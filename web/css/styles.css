@@ -58,6 +58,9 @@ html {
   font-size: calc(var(--base-font-size, 15px) * var(--page-font-scale, 1));
   zoom: var(--page-zoom, 1);
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
 }
 
 * {
@@ -72,6 +75,20 @@ body {
   color: var(--text-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+  position: relative;
+  overscroll-behavior-x: none;
+}
+
+/* Global Responsive Table Containers */
+.table-responsive,
+.data-table-wrapper {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  -webkit-overflow-scrolling: touch !important;
 }
 
 /* ==========================================================================
@@ -3627,3 +3644,672 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   PWA & Mobile Demonstration Enhancements (v0.18.0)
+   ========================================================================== */
+
+/* Top Accessibility Bar APK Download Badge */
+.gov-apk-badge {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border-color: #22c55e !important;
+  box-shadow: 0 1px 4px rgba(22, 163, 74, 0.4);
+  transition: all 0.2s ease;
+}
+
+.gov-apk-badge:hover {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Top Accessibility Bar Install Badge */
+.gov-install-badge {
+  background: linear-gradient(135deg, #ff9933 0%, #e65100 100%) !important;
+  color: #002147 !important;
+  font-weight: 800 !important;
+  border-color: #ff9933 !important;
+  box-shadow: 0 1px 4px rgba(255, 153, 51, 0.4);
+  animation: pulse-install 3s infinite;
+}
+
+@keyframes pulse-install {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* Mobile Installation Banner */
+.pwa-mobile-banner {
+  background: linear-gradient(90deg, #002147 0%, #0a3d62 100%);
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid #ff9933;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1000;
+}
+
+.pwa-banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.pwa-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pwa-banner-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.pwa-banner-sub {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pwa-banner-btn {
+  background: #ff9933;
+  color: #002147;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.pwa-banner-btn:hover {
+  background: #f57c00;
+  color: #ffffff;
+}
+
+.pwa-banner-close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+.pwa-banner-close:hover {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Mobile Responsive Viewport Rules (Native Mobile App Ergonomics)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* Prevent horizontal scroll under any circumstance */
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    position: relative !important;
+  }
+
+  /* Hide Web-Only PWA / APK install banners when already on mobile / native app */
+  .pwa-mobile-banner,
+  .gov-apk-badge,
+  .gov-install-badge {
+    display: none !important;
+  }
+
+  /* Sleek, Single-Row Government Top Bar */
+  .gov-top-bar {
+    padding: 6px 12px !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    font-size: 0.72rem !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .gov-emblem-badge {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 0.72rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .gov-emblem-badge span:nth-child(n+4) {
+    display: none !important; /* Hide long ministry text on phone top bar */
+  }
+
+  .gov-accessibility-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .gov-acc-link {
+    display: none !important; /* Skip link not needed on touch */
+  }
+
+  .acc-divider {
+    display: none !important;
+  }
+
+  .gov-acc-btn {
+    display: none !important; /* Hide font size resize buttons on phone */
+  }
+
+  .gov-lang-btn {
+    padding: 3px 10px !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    min-height: 28px !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    color: #ffffff !important;
+  }
+
+  /* Main System Header */
+  .main-header {
+    padding: 10px 12px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .header-inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .brand-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  .ashoka-emblem-img {
+    height: 42px !important;
+    max-height: 42px !important;
+    width: 26px !important;
+    max-width: 26px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+  }
+
+  .brand-text-block {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .brand-sub-ministry {
+    font-size: 0.68rem !important;
+    color: #64748b !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .brand-agency-title {
+    display: none !important; /* Compact header on phone */
+  }
+
+  .brand-title-row {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 6px !important;
+  }
+
+  .brand-title {
+    font-size: 1.25rem !important;
+    font-weight: 800 !important;
+    color: #002147 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  .hindi-title {
+    color: #ff9933 !important;
+    font-size: 1.1rem !important;
+  }
+
+  .tagline-text {
+    display: none !important;
+  }
+
+  /* Header Controls & Role Selector */
+  .header-controls {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .role-badge-selector {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: #f8fafc !important;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .role-label {
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    color: #002147 !important;
+    white-space: nowrap !important;
+  }
+
+  .role-select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    font-size: 0.8rem !important;
+    height: 38px !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+  }
+
+  .header-status-row {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+  }
+
+  .header-controls .status-pill-live {
+    display: inline-flex !important;
+    padding: 4px 10px !important;
+    font-size: 0.72rem !important;
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Sticky Horizontal Pill App Navigation Tabs */
+  .nav-tab-container {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    background: #ffffff !important;
+    border-bottom: 2px solid #002147 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    box-shadow: 0 2px 6px rgba(0, 33, 71, 0.08) !important;
+    scrollbar-width: none !important;
+    touch-action: pan-x pan-y !important;
+  }
+
+  .nav-tab-container::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .nav-tab-btn {
+    flex: 0 0 auto !important;
+    padding: 8px 14px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    border-radius: 20px !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-height: 36px !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .nav-tab-btn.active {
+    background: #002147 !important;
+    color: #ffffff !important;
+    border-color: #002147 !important;
+    box-shadow: 0 2px 6px rgba(0, 33, 71, 0.2) !important;
+  }
+
+  /* App Container */
+  .app-container {
+    padding: 12px 10px 90px !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+
+  /* Tracker Hero Banner */
+  .tracker-hero {
+    padding: 16px 14px !important;
+    border-radius: 12px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .tracker-hero-title {
+    font-size: 1.15rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .tracker-hero-subtitle {
+    font-size: 0.78rem !important;
+    line-height: 1.45 !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Quick Select Corridors (Horizontal Swipe Carousel on Mobile) */
+  .quick-select-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    white-space: nowrap !important;
+    padding: 2px 2px 8px !important;
+    scrollbar-width: none !important;
+  }
+
+  .quick-select-bar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .quick-proj-btn {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 280px !important;
+    min-height: 38px !important;
+    padding: 8px 14px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    border-radius: 20px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  /* Search & Forms */
+  .search-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .form-group-gov {
+    width: 100% !important;
+  }
+
+  .form-label-gov {
+    font-size: 0.82rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .form-input-gov,
+  .form-select-gov {
+    min-height: 44px !important;
+    font-size: 16px !important; /* Prevents auto-zoom on iOS/Android */
+    width: 100% !important;
+    padding: 10px 12px !important;
+  }
+
+  .search-actions-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  .btn-gov-primary,
+  .btn-gov-warning,
+  .btn-gov-danger {
+    min-height: 44px !important;
+    width: 100% !important;
+    justify-content: center !important;
+    font-size: 0.88rem !important;
+  }
+
+  /* Dossier Cards & Grids */
+  .dossier-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .dossier-card {
+    padding: 16px 14px !important;
+    border-radius: 10px !important;
+  }
+
+  .rule-checklist-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .guidance-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .cockpit-split-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .kpi-grid-container {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .kpi-card {
+    padding: 12px 10px !important;
+  }
+
+  .kpi-value {
+    font-size: 1.35rem !important;
+  }
+
+  /* Responsive Tables with Smooth Touch Scroll */
+  .table-responsive,
+  .data-table-wrapper {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    -webkit-overflow-scrolling: touch !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .custom-table,
+  .history-diff-table,
+  .mis-meta-table,
+  .mis-data-table {
+    width: 100% !important;
+    min-width: 540px !important; /* Table scrolls within wrapper, does NOT break page */
+    font-size: 0.78rem !important;
+  }
+
+  .custom-table th,
+  .custom-table td,
+  .history-diff-table th,
+  .history-diff-table td {
+    padding: 8px 10px !important;
+  }
+
+  /* Floating NICCI AI Assistant FAB & Drawer */
+  .nicci-widget-container {
+    right: 14px !important;
+    bottom: 74px !important; /* Floats right above the 60px mobile bottom navigation bar */
+    z-index: 9990 !important;
+  }
+
+  .nicci-avatar-outer-ring {
+    width: 54px !important;
+    height: 54px !important;
+    padding: 3px !important;
+  }
+
+  .nicci-speech-callout {
+    display: none !important; /* Speech bubble takes up too much screen on mobile */
+  }
+
+  #dharini-panel,
+  .nicci-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+    right: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    height: 84vh !important;
+    max-height: 84vh !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -8px 30px rgba(0, 33, 71, 0.3) !important;
+    z-index: 10000 !important;
+  }
+
+  /* Modals */
+  .modal-dialog {
+    max-width: calc(100% - 20px) !important;
+    margin: 12px auto !important;
+    width: 100% !important;
+  }
+
+  /* Mobile App Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 60px !important;
+    background: #ffffff !important;
+    border-top: 1px solid #e2e8f0 !important;
+    box-shadow: 0 -3px 14px rgba(0, 33, 71, 0.08) !important;
+    z-index: 9999 !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    padding: 2px 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-nav-item {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    height: 100% !important;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: #64748b !important;
+    font-size: 0.65rem !important;
+    font-weight: 600 !important;
+    padding: 4px 2px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  .mobile-nav-item.active {
+    color: #002147 !important;
+    font-weight: 800 !important;
+  }
+
+  .mobile-nav-item .mobile-nav-icon {
+    font-size: 1.2rem !important;
+    line-height: 1 !important;
+    transition: transform 0.15s ease !important;
+  }
+
+  .mobile-nav-item.active .mobile-nav-icon {
+    transform: scale(1.15) !important;
+  }
+
+  .mobile-nav-item .mobile-nav-label {
+    white-space: nowrap !important;
+    letter-spacing: -0.2px !important;
+  }
+
+  /* Footer */
+  .gov-footer {
+    padding: 24px 14px 80px !important;
+  }
+
+  .gov-footer-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  .gov-footer-bottom {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+}
+
+/* Base Desktop: Hide Mobile Bottom Nav */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .guidance-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .kpi-grid-container {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+

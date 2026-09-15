@@ -1,0 +1,57 @@
+{
+  "name": "DHARTI - National Land Acquisition Control Plane",
+  "short_name": "DHARTI",
+  "description": "Authoritative Land Acquisition Evidentiary Vault, Continuous Frontage (PCI) & 7-Rule Gate Control Plane (MoRTH / NHAI / PM GatiShakti)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#002147",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["government", "productivity", "business"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "National Project Search",
+      "short_name": "Search",
+      "description": "Query corridor clearance and Bhoomi Rashi Gazette dossiers",
+      "url": "./index.html#panel-project-tracker",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Executive GIS Cockpit",
+      "short_name": "GIS Cockpit",
+      "description": "Inspect alignment map, parcel bottlenecks and PCI",
+      "url": "./index.html#panel-cockpit",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "NICCI AI Assistant",
+      "short_name": "NICCI AI",
+      "description": "Ask questions to the intelligent regulatory assistant",
+      "url": "./index.html#nicci-assistant",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

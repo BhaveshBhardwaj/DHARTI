@@ -36,6 +36,15 @@ class AppController {
       });
     });
 
+    // Mobile Bottom Navigation Bar Items
+    document.querySelectorAll(".mobile-nav-item").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const target = e.currentTarget.getAttribute("data-tab");
+        this.switchTab(target);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
     // Custom Data Uploader
     const uploadBtn = document.getElementById("btn-apply-custom-json");
     if (uploadBtn) {
@@ -91,6 +100,10 @@ class AppController {
   switchTab(tabId) {
     this.activeTab = tabId;
     document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+    });
+
+    document.querySelectorAll(".mobile-nav-item").forEach(btn => {
       btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
     });
 

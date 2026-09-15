@@ -30,8 +30,14 @@ class ProjectTracker {
   }
 
   async loadEvidenceData() {
+    if (window.DHARTI_LIVE_EVIDENCE) {
+      this.projectsData = window.DHARTI_LIVE_EVIDENCE.projects || [];
+      this.portalsData = window.DHARTI_LIVE_EVIDENCE.federated_portals || [];
+      return;
+    }
     try {
-      const res = await fetch("data/live_scraped_evidence.json?v=" + Date.now());
+      const url = window.location.protocol === "file:" ? "data/live_scraped_evidence.json" : ("data/live_scraped_evidence.json?v=" + Date.now());
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         this.projectsData = data.projects || [];

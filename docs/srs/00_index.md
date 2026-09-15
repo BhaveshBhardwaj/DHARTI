@@ -24,7 +24,8 @@ This specification is organized into modular chapters, each detailing a specific
 | **07** | [Canonical Event Model](07_canonical_event_model.md) | Bitemporal event envelope, SHA-256 provenance, and immutable event store. |
 | **08** | [Federated Source Adapters](08_federated_adapters.md) | Land Record (RoR/Cadastral), Court (eCourts/RCCMS), and Finance (PFMS) adapter contracts. |
 | **09** | [Security, Privacy & Governance](09_security_privacy_governance.md) | PII tokenization, ABAC/RBAC, field-level redaction, and audit logging. |
-| **10** | [Acceptance & Demo Walkthrough](10_acceptance_and_demo_scenarios.md) | Acceptance criteria (AT-01 to AT-08) and exact 4-minute demo scenario. |
+| **[10](10_acceptance_and_demo_scenarios.md)** | [Acceptance & Demo Walkthrough](10_acceptance_and_demo_scenarios.md) | Acceptance criteria (AT-01 to AT-08) and exact 4-minute demo scenario. |
+| **[11](11_mobile_control_plane_and_offline_survey.md)** | [Mobile Control Plane & Offline Field Survey](11_mobile_control_plane_and_offline_survey.md) | PWA standalone installation, native Android APK shell, offline corridor caching, and touch ergonomics. |
 
 ---
 
@@ -36,3 +37,5 @@ This specification is organized into modular chapters, each detailing a specific
 | **1.1.0** | 2026-09-05 | Antigravity AI / Bhavesh Bhardwaj | Added Native C++ Acceleration specifications (Section 7.1.1). |
 | **1.2.0** | 2026-09-05 | Antigravity AI / Bhavesh Bhardwaj | Converted codebase structure to 100% pure C++17 modular architecture. |
 | **1.3.0** | 2026-09-05 | Antigravity AI / Bhavesh Bhardwaj | Modularized SRS into multi-chapter directory format with federated adapter specifications. |
+| **1.4.0** | 2026-09-16 | Antigravity AI / Bhavesh Bhardwaj | Added Standalone Android APK specifications with POSIX asset resolution and virtual HTTPS origin interception. |
+| **1.5.0** | 2026-09-16 | Antigravity AI / Bhavesh Bhardwaj | Added FR-MOB-05: Strict zero-overflow viewport enforcement, mobile bottom navigation bar, and hardware-accelerated WebView rendering. |

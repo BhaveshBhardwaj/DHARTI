@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Standard Native Android Theme (Zero Third-Party Library Dependencies) -->
+    <style name="Theme.DHARTI" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:statusBarColor">@color/gov_navy_dark</item>
+        <item name="android:navigationBarColor">@color/gov_navy</item>
+        <item name="android:windowBackground">@color/gov_bg</item>
+    </style>
+
+    <style name="Theme.DHARTI.NoActionBar" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/gov_bg</item>
+        <item name="android:statusBarColor">@color/gov_navy_dark</item>
+        <item name="android:navigationBarColor">@color/gov_navy</item>
+    </style>
+</resources>

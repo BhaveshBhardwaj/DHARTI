@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gov_navy">#002147</color>
+    <color name="gov_navy_dark">#001633</color>
+    <color name="gov_saffron">#FF9933</color>
+    <color name="gov_green">#138808</color>
+    <color name="gov_bg">#F8FAFC</color>
+    <color name="white">#FFFFFF</color>
+</resources>

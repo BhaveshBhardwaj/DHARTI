@@ -25,6 +25,8 @@ build/
 develop-eggs/
 dist/
 downloads/
+!web/downloads/
+!web/downloads/*.apk
 eggs/
 .eggs/
 lib/
@@ -76,5 +78,9 @@ tests/cpp/test_dharti_core
 *.dylib
 *.so
 *.o
-*.a
+# Android Build Artifacts
+android/build/
+android/.gradle/
+*.idsig
+android/*.keystore
 
