@@ -16,4 +16,13 @@ Start-Process "http://localhost:$Port"
 
 # Run Python static server in the web directory
 Set-Location -Path $WebDir
-python -m http.server $Port
+
+$pyBin = if (Get-Command py -ErrorAction SilentlyContinue) { "py" } elseif (Get-Command python -ErrorAction SilentlyContinue) { "python" } elseif (Get-Command python3 -ErrorAction SilentlyContinue) { "python3" } else { $null }
+
+if ($pyBin) {
+    & $pyBin -m http.server $Port
+} else {
+    Write-Host "[WARN] Python not found in PATH, attempting Node.js serve..." -ForegroundColor Yellow
+    npx -y serve -l $Port .
+}
+

@@ -3,6 +3,10 @@
    ========================================================================== */
 
 :root {
+  --page-font-scale: 1;
+  --base-font-size: 15px;
+  --page-zoom: 1;
+
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
@@ -48,6 +52,12 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
+}
+
+html {
+  font-size: calc(var(--base-font-size, 15px) * var(--page-font-scale, 1));
+  zoom: var(--page-zoom, 1);
+  scroll-behavior: smooth;
 }
 
 * {
@@ -120,27 +130,144 @@ body {
 }
 
 .gov-acc-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #f8fafc;
-  padding: 1px 7px;
-  border-radius: 3px;
+  padding: 2px 8px;
+  border-radius: 4px;
   cursor: pointer;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  transition: all 0.2s;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
 .gov-acc-btn:hover {
   background: #ff9933;
   color: #002147;
   border-color: #ff9933;
+  transform: translateY(-1px);
+}
+
+.gov-acc-btn.active-acc-btn {
+  background: #ff9933 !important;
+  color: #002147 !important;
+  border-color: #ff9933 !important;
+  font-weight: 800;
+  box-shadow: 0 0 8px rgba(255, 153, 51, 0.6);
+}
+
+.gov-lang-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  padding: 2px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.gov-lang-btn:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+  transform: translateY(-1px);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
 }
 
 .gov-lang-badge {
   color: #cbd5e1;
   font-size: 0.72rem;
   font-weight: 600;
+}
+
+/* Dynamic On-Map Role Legend */
+.map-role-legend {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  font-size: 0.74rem;
+  color: #0f172a;
+  max-width: 320px;
+  pointer-events: auto;
+  z-index: 1000;
+  font-family: var(--font-main);
+  transition: all 0.3s ease;
+}
+
+.role-legend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.role-legend-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #002147;
+}
+
+.role-legend-badge {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.role-legend-items {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.role-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.role-legend-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.role-legend-swatch.dashed {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.role-legend-footer {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #e2e8f0;
+  font-size: 0.67rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .main-header {
@@ -3237,6 +3364,266 @@ body {
   background: #f8fafc;
 }
 
+/* ==========================================================================
+   ROLE-BASED COMMAND BANNER & ADAPTIVE DASHBOARD
+   ========================================================================== */
 
+.role-command-banner {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #2563eb;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.25s ease;
+}
 
+.role-banner-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
 
+.role-banner-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.role-avatar-seal {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.role-pulse-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(0.95); opacity: 1; }
+}
+
+.role-official-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #002147;
+  flex-wrap: wrap;
+}
+
+.role-mandate-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.role-officer-meta {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-sep {
+  color: #cbd5e1;
+}
+
+.role-quick-switcher {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.quick-switch-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.role-chips-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.role-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.role-chip-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.active-role-chip {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Role Advisory Alert Bar */
+.role-advisory-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.role-advisory-bar.alert-warning {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.role-advisory-bar.alert-danger {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.role-advisory-bar.alert-info {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+}
+
+.advisory-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.advisory-content {
+  flex: 1;
+}
+
+/* Role Quick Actions Bar */
+.role-quick-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.quick-actions-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.quick-actions-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-role-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-role-action:hover {
+  background: #002147;
+  color: #ffffff;
+  border-color: #002147;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Role Dossier Box in Inspector Drawer */
+.role-dossier-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 14px;
+}
+
+.role-dossier-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #002147;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+.role-dossier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .role-banner-top-row {
+    flex-direction: column;
+  }
+  .role-quick-switcher {
+    align-items: flex-start;
+  }
+  .role-dossier-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,7 +1,73 @@
 /**
  * DHARTI - Leaflet GIS Map Visualization Service
- * Parses WKT geometries, renders parcel boundaries, and binds interactive inspectors.
+ * Parses WKT geometries, renders parcel boundaries, binds interactive inspectors,
+ * and dynamically adapts polygon styles, popups, and legends based on the active role:
+ * CALA, MoRTH Ministry, State Revenue (Bhoomi), NHAI PIU, or CAG Auditor.
  */
+
+const ROLE_MAP_CONFIGS = {
+  cala: {
+    title: "🏛️ CALA Office (Devanahalli)",
+    subtitle: "Section 3G Awards & Sec 3H Court Stays",
+    badgeClass: "badge-cala",
+    badgeColor: "#1d4ed8",
+    badgeBg: "#eff6ff",
+    items: [
+      { color: "#dc2626", label: "Injunction / Sec 3H Dispute (P-118)", dashed: true },
+      { color: "#d97706", label: "Sec 3G Award Determined", dashed: false },
+      { color: "#2563eb", label: "Sec 3E Possession Notice Issued", dashed: false },
+      { color: "#059669", label: "Compensation Disbursed (Title Clear)", dashed: false }
+    ]
+  },
+  ministry: {
+    title: "🇮🇳 MoRTH Central Ministry",
+    subtitle: "Macro Corridor & Statutory Clearances",
+    badgeClass: "badge-ministry",
+    badgeColor: "#7c3aed",
+    badgeBg: "#faf5ff",
+    items: [
+      { color: "#7c3aed", label: "Stage-I/II Forest Clearance Pending", dashed: true },
+      { color: "#0284c7", label: "Gazetted Sec 3D National Alignment", dashed: false },
+      { color: "#059669", label: "100% Cleared & Central Sanctioned", dashed: false }
+    ]
+  },
+  state: {
+    title: "🌾 State Revenue (Bhoomi Karnataka)",
+    subtitle: "Bhoomi Cadastral Area & RoR Reconciliation",
+    badgeClass: "badge-state",
+    badgeColor: "#ea580c",
+    badgeBg: "#fff7ed",
+    items: [
+      { color: "#ea580c", label: "Cadastral Area Mismatch (>350 sqm)", dashed: true },
+      { color: "#d97706", label: "Khata Mutation in Process", dashed: false },
+      { color: "#059669", label: "Bhoomi RTC Verified & Mutated", dashed: false }
+    ]
+  },
+  piu: {
+    title: "🛣️ NHAI PIU (Project Directorate)",
+    subtitle: "Continuous Frontage (PCI) & Civil Handover",
+    badgeClass: "badge-piu",
+    badgeColor: "#059669",
+    badgeBg: "#f0fdf4",
+    items: [
+      { color: "#e11d48", label: "Critical Bottleneck (0m PCI Barrier)", dashed: true },
+      { color: "#2563eb", label: "Site Panchnama Certified", dashed: false },
+      { color: "#16a34a", label: "Unbroken Continuous Frontage", dashed: false }
+    ]
+  },
+  auditor: {
+    title: "⚖️ CAG / Statutory Auditor",
+    subtitle: "PFMS Bank Reconciliation & Invariants",
+    badgeClass: "badge-auditor",
+    badgeColor: "#b91c1c",
+    badgeBg: "#fef2f2",
+    items: [
+      { color: "#b91c1c", label: "Missing UTR / Invariant-3 Violation", dashed: true },
+      { color: "#ca8a04", label: "Treasury Payment In-Transit", dashed: false },
+      { color: "#15803d", label: "PFMS Reconciled & SHA-256 Verified", dashed: false }
+    ]
+  }
+};
 
 class MapView {
   constructor(mapContainerId) {
@@ -9,6 +75,8 @@ class MapView {
     this.map = null;
     this.parcelLayers = {};
     this.alignmentLine = null;
+    this.currentRole = "cala";
+    this.legendControl = null;
   }
 
   init() {
@@ -21,7 +89,7 @@ class MapView {
       zoomControl: true
     });
 
-    // Keyless, high-performance OpenStreetMap & Esri GIS basemap layers (No API key required)
+    // Keyless, high-performance OpenStreetMap & Esri GIS basemap layers
     const osmStreet = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Government of India GIS',
       maxZoom: 19
@@ -37,7 +105,6 @@ class MapView {
       maxZoom: 19
     });
 
-    // Default to clean OpenStreetMap (100% free, zero watermarks)
     osmStreet.addTo(this.map);
 
     // Interactive Base Map Selector
@@ -48,11 +115,65 @@ class MapView {
     };
     L.control.layers(baseLayers, null, { position: 'topright' }).addTo(this.map);
 
+    // Create and attach Dynamic Role-Aware Legend Control
+    this.createLegendControl();
+
+    // Render Parcels
     this.renderParcels();
   }
 
+  createLegendControl() {
+    this.legendControl = L.control({ position: 'bottomright' });
+    this.legendControl.onAdd = () => {
+      const div = L.DomUtil.create('div', 'map-role-legend');
+      div.id = 'map-role-legend-box';
+      return div;
+    };
+    this.legendControl.addTo(this.map);
+    this.updateLegend(this.currentRole);
+  }
+
+  setRole(roleId) {
+    if (!ROLE_MAP_CONFIGS[roleId]) return;
+    this.currentRole = roleId;
+    this.updateLegend(roleId);
+    this.renderParcels();
+  }
+
+  updateLegend(roleId) {
+    const box = document.getElementById('map-role-legend-box');
+    if (!box) return;
+
+    const conf = ROLE_MAP_CONFIGS[roleId] || ROLE_MAP_CONFIGS.cala;
+
+    box.innerHTML = `
+      <div class="role-legend-header">
+        <div class="role-legend-title">
+          <span>${conf.title}</span>
+        </div>
+        <span class="role-legend-badge" style="background: ${conf.badgeBg}; color: ${conf.badgeColor}; border: 1px solid ${conf.badgeColor}40;">
+          ${roleId.toUpperCase()}
+        </span>
+      </div>
+      <div style="font-size: 0.68rem; color: #64748b; margin-bottom: 6px;">
+        ${conf.subtitle}
+      </div>
+      <div class="role-legend-items">
+        ${conf.items.map(item => `
+          <div class="role-legend-item">
+            <span class="role-legend-swatch ${item.dashed ? 'dashed' : ''}" style="background: ${item.color}; border-color: ${item.color};"></span>
+            <span>${item.label}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="role-legend-footer">
+        <span>CRS: EPSG:4326</span>
+        <span>${window.dataStore.parcels.length} Cadastral Polygons</span>
+      </div>
+    `;
+  }
+
   parseWKT(wktString) {
-    // Basic parser for POLYGON((lon lat, ...))
     const coordsMatch = wktString.match(/\(\((.*?)\)\)/);
     if (!coordsMatch || !coordsMatch[1]) return [];
 
@@ -72,46 +193,137 @@ class MapView {
     return latLngs;
   }
 
-  getStyleForState(state, isStay) {
-    if (isStay || state === "InjunctionImposed") {
-      return {
-        color: "#dc2626",
-        fillColor: "#ef4444",
-        weight: 3,
-        fillOpacity: 0.55,
-        dashArray: "6, 4"
-      };
-    }
-    switch (state) {
-      case "ConstructionReady":
-        return {
-          color: "#059669",
-          fillColor: "#10b981",
-          weight: 2,
-          fillOpacity: 0.55
-        };
-      case "PossessionConfirmed":
-        return {
-          color: "#2563eb",
-          fillColor: "#3b82f6",
-          weight: 2,
-          fillOpacity: 0.50
-        };
-      case "AwardDeclared":
-        return {
-          color: "#d97706",
-          fillColor: "#f59e0b",
-          weight: 2,
-          fillOpacity: 0.45
-        };
+  getStyleForRole(p, roleId) {
+    const isStay = p.court_stay || p.state === "InjunctionImposed";
+
+    switch (roleId) {
+      case "ministry":
+        if (p.parcel_id === 118 || isStay) {
+          return { color: "#7c3aed", fillColor: "#a855f7", weight: 3, fillOpacity: 0.65, dashArray: "6, 4" };
+        }
+        if (p.state === "ConstructionReady") {
+          return { color: "#059669", fillColor: "#10b981", weight: 2, fillOpacity: 0.55 };
+        }
+        return { color: "#0284c7", fillColor: "#38bdf8", weight: 2, fillOpacity: 0.45 };
+
+      case "state":
+        // Highlight cadastral discrepancy (P-118 has 11,200 sqm polygon vs 10,850 sqm RoR)
+        if (p.parcel_id === 118 || Math.abs(p.polygon_area_sqm - p.ror_area_sqm) > 200) {
+          return { color: "#ea580c", fillColor: "#f97316", weight: 3, fillOpacity: 0.65, dashArray: "6, 4" };
+        }
+        if (p.state === "ConstructionReady") {
+          return { color: "#059669", fillColor: "#10b981", weight: 2, fillOpacity: 0.55 };
+        }
+        return { color: "#d97706", fillColor: "#f59e0b", weight: 2, fillOpacity: 0.45 };
+
+      case "piu":
+        // Highlight PCI bottleneck barrier (P-118 breaks the corridor run)
+        if (p.parcel_id === 118 || isStay) {
+          return { color: "#e11d48", fillColor: "#f43f5e", weight: 4, fillOpacity: 0.70, dashArray: "4, 4" };
+        }
+        if (p.state === "ConstructionReady") {
+          return { color: "#16a34a", fillColor: "#22c55e", weight: 2, fillOpacity: 0.60 };
+        }
+        return { color: "#2563eb", fillColor: "#3b82f6", weight: 2, fillOpacity: 0.50 };
+
+      case "auditor":
+        // Highlight missing UTR or audit invariant violations
+        if (p.parcel_id === 118 || !p.bank_utr || isStay) {
+          return { color: "#b91c1c", fillColor: "#ef4444", weight: 3, fillOpacity: 0.65, dashArray: "6, 3" };
+        }
+        if (p.state === "ConstructionReady" && p.bank_utr) {
+          return { color: "#15803d", fillColor: "#22c55e", weight: 2, fillOpacity: 0.55 };
+        }
+        return { color: "#ca8a04", fillColor: "#facc15", weight: 2, fillOpacity: 0.45 };
+
+      case "cala":
       default:
-        return {
-          color: "#475569",
-          fillColor: "#94a3b8",
-          weight: 2,
-          fillOpacity: 0.40
-        };
+        if (isStay) {
+          return { color: "#dc2626", fillColor: "#ef4444", weight: 3, fillOpacity: 0.60, dashArray: "6, 4" };
+        }
+        if (p.state === "ConstructionReady") {
+          return { color: "#059669", fillColor: "#10b981", weight: 2, fillOpacity: 0.55 };
+        }
+        if (p.state === "PossessionConfirmed") {
+          return { color: "#2563eb", fillColor: "#3b82f6", weight: 2, fillOpacity: 0.50 };
+        }
+        if (p.state === "AwardDeclared") {
+          return { color: "#d97706", fillColor: "#f59e0b", weight: 2, fillOpacity: 0.45 };
+        }
+        return { color: "#475569", fillColor: "#94a3b8", weight: 2, fillOpacity: 0.40 };
     }
+  }
+
+  getPopupForRole(p, roleId) {
+    const areaDelta = p.polygon_area_sqm - p.ror_area_sqm;
+    const isDelta = Math.abs(areaDelta) > 100;
+
+    let roleBody = "";
+    if (roleId === "cala") {
+      roleBody = `
+        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 6px 8px; margin: 8px 0; font-size: 0.73rem;">
+          <div style="font-weight: 700; color: #1e40af; margin-bottom: 2px;">🏛️ CALA Statutory Hearing Details</div>
+          <div><b>Sec 3G Determination:</b> ${p.parcel_id === 118 ? 'Contested Dispute' : 'Award Published'}</div>
+          <div><b>Award Sanctioned:</b> ₹${(p.sanctioned_amount_inr / 1e7).toFixed(2)} Cr (100% Solatium Included)</div>
+          <div><b>Sec 3H Reference:</b> ${p.court_stay ? '<span class="text-danger">Escrow Court Deposit Required</span>' : 'Cleared for Release'}</div>
+        </div>
+      `;
+    } else if (roleId === "ministry") {
+      roleBody = `
+        <div style="background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 6px; padding: 6px 8px; margin: 8px 0; font-size: 0.73rem;">
+          <div style="font-weight: 700; color: #6b21a8; margin-bottom: 2px;">🇮🇳 MoRTH National Corridor Status</div>
+          <div><b>Corridor S.O. Notification:</b> S.O. 3842(E) Gazetted</div>
+          <div><b>Forest Stage-II:</b> ${p.parcel_id === 118 ? '<span class="text-danger">PARIVESH Stage-II Pending</span>' : '<span class="text-success">Forest Clear (Stage-II Granted)</span>'}</div>
+          <div><b>Central Budget Allocation:</b> ₹${(p.sanctioned_amount_inr / 1e7).toFixed(2)} Cr</div>
+        </div>
+      `;
+    } else if (roleId === "state") {
+      roleBody = `
+        <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px 8px; margin: 8px 0; font-size: 0.73rem;">
+          <div style="font-weight: 700; color: #9a3412; margin-bottom: 2px;">🌾 Bhoomi Land Records Reconciliation</div>
+          <div><b>Cadastral Polygon Area:</b> ${p.polygon_area_sqm.toLocaleString()} sqm</div>
+          <div><b>Bhoomi RoR / Pahani Area:</b> ${p.ror_area_sqm.toLocaleString()} sqm</div>
+          <div><b>Area Discrepancy:</b> ${isDelta ? `<span class="text-danger font-bold">${areaDelta > 0 ? '+' : ''}${areaDelta} sqm (Cadastral Overlap)</span>` : '<span class="text-success">Exact Match (0 delta)</span>'}</div>
+          <div><b>Mutation Status:</b> ${p.parcel_id === 118 ? 'Stayed by Revenue Inspector' : 'Mutated to NHAI'}</div>
+        </div>
+      `;
+    } else if (roleId === "piu") {
+      roleBody = `
+        <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 6px 8px; margin: 8px 0; font-size: 0.73rem;">
+          <div style="font-weight: 700; color: #166534; margin-bottom: 2px;">🛣️ NHAI PIU Civil Works Status</div>
+          <div><b>Chainage Window:</b> KM ${p.chainage_start_km} &rarr; KM ${p.chainage_end_km} (${(p.chainage_end_km - p.chainage_start_km).toFixed(1)} km)</div>
+          <div><b>Continuous Frontage:</b> ${p.parcel_id === 118 ? '<span class="text-danger font-bold">⛔ Bottleneck Breaks PCI Run</span>' : '<span class="text-success font-bold">✅ Continuous Run Unlocked</span>'}</div>
+          <div><b>Civil Contractor Access:</b> ${p.state === "ConstructionReady" ? 'Handed Over to EPC Agency' : 'Access Restricted'}</div>
+        </div>
+      `;
+    } else if (roleId === "auditor") {
+      roleBody = `
+        <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 6px 8px; margin: 8px 0; font-size: 0.73rem;">
+          <div style="font-weight: 700; color: #991b1b; margin-bottom: 2px;">⚖️ CAG Statutory Audit Trail</div>
+          <div><b>PFMS Bank UTR:</b> ${p.bank_utr ? `<code>${p.bank_utr}</code>` : '<span class="text-danger">None / Unreconciled</span>'}</div>
+          <div><b>Invariant-3 (Premature Handover):</b> ${p.bank_utr ? '<span class="text-success">PASS</span>' : '<span class="text-danger">BLOCKED</span>'}</div>
+          <div><b>Invariant-4 (SIA Vulnerable Census):</b> ${p.parcel_id === 118 ? '<span class="text-danger">4 Families Omitted</span>' : '<span class="text-success">100% Surveyed</span>'}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="map-popup-card">
+        <div class="popup-header">
+          <span class="popup-title">Parcel P-${p.parcel_id} (Sy ${p.survey_number})</span>
+          <span class="popup-badge badge-${p.state}">${p.state}</span>
+        </div>
+        <div class="popup-body">
+          <p><b>ULPIN:</b> <code>${p.ulpin}</code></p>
+          <p><b>Owner:</b> ${p.owner_name}</p>
+          <p><b>Chainage:</b> KM ${p.chainage_start_km} &rarr; KM ${p.chainage_end_km}</p>
+          <p><b>Disbursement:</b> ₹${(p.disbursed_amount_inr / 1e7).toFixed(2)} Cr / ₹${(p.sanctioned_amount_inr / 1e7).toFixed(2)} Cr</p>
+          ${roleBody}
+          ${p.court_stay ? `<div class="popup-alert-danger"><b>High Court Stay Active:</b> ${p.stay_details}</div>` : ""}
+        </div>
+        <button class="popup-action-btn" onclick="window.app.selectParcel(${p.parcel_id})">Inspect in Sandbox</button>
+      </div>
+    `;
   }
 
   renderParcels() {
@@ -132,34 +344,16 @@ class MapView {
         latLngs.forEach(pt => bounds.extend(pt));
         alignmentPoints.push(latLngs[0]);
 
-        const style = this.getStyleForState(p.state, p.court_stay);
+        const style = this.getStyleForRole(p, this.currentRole);
         const polygon = L.polygon(latLngs, style).addTo(this.map);
 
-        // Tooltip & Popup
-        polygon.bindTooltip(`<b>Parcel ${p.parcel_id} (Sy ${p.survey_number})</b><br>${p.state}`, {
+        // Tooltip & Popup tailored to role
+        polygon.bindTooltip(`<b>Parcel ${p.parcel_id} (Sy ${p.survey_number})</b><br>${p.state} [${this.currentRole.toUpperCase()}]`, {
           sticky: true,
           className: "custom-map-tooltip"
         });
 
-        polygon.bindPopup(`
-          <div class="map-popup-card">
-            <div class="popup-header">
-              <span class="popup-title">Parcel ID: P-${p.parcel_id}</span>
-              <span class="popup-badge badge-${p.state}">${p.state}</span>
-            </div>
-            <div class="popup-body">
-              <p><b>ULPIN:</b> <code>${p.ulpin}</code></p>
-              <p><b>Survey No:</b> ${p.survey_number}/${p.sub_division} (${p.village})</p>
-              <p><b>Owner:</b> ${p.owner_name}</p>
-              <p><b>Chainage:</b> KM ${p.chainage_start_km} &rarr; KM ${p.chainage_end_km} (${(p.chainage_end_km - p.chainage_start_km).toFixed(1)} km)</p>
-              <p><b>Polygon Area:</b> ${p.polygon_area_sqm.toLocaleString()} sqm (RoR: ${p.ror_area_sqm.toLocaleString()} sqm)</p>
-              <p><b>Disbursement:</b> ₹${(p.disbursed_amount_inr / 1e7).toFixed(2)} Cr / ₹${(p.sanctioned_amount_inr / 1e7).toFixed(2)} Cr</p>
-              ${p.bank_utr ? `<p><b>Bank UTR:</b> <code>${p.bank_utr}</code></p>` : `<p><b>Bank UTR:</b> <span class="text-danger">None / Unreconciled</span></p>`}
-              ${p.court_stay ? `<div class="popup-alert-danger"><b>High Court Stay Active:</b> ${p.stay_details}</div>` : ""}
-            </div>
-            <button class="popup-action-btn" onclick="window.app.selectParcel(${p.parcel_id})">Inspect in Sandbox</button>
-          </div>
-        `);
+        polygon.bindPopup(this.getPopupForRole(p, this.currentRole));
 
         polygon.on('click', () => {
           window.app.selectParcel(p.parcel_id);
@@ -191,11 +385,11 @@ class MapView {
         layer.setStyle({
           weight: 4,
           color: "#4338ca",
-          fillOpacity: 0.8
+          fillOpacity: 0.85
         });
         layer.openPopup();
       } else if (p) {
-        layer.setStyle(this.getStyleForState(p.state, p.court_stay));
+        layer.setStyle(this.getStyleForRole(p, this.currentRole));
       }
     });
   }

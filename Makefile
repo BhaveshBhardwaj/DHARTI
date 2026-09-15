@@ -46,6 +46,7 @@ else
     else
         TARGET_LIB = src/native/libdharti_core.so
     endif
+    CXXFLAGS += -fPIC
     TEST_BIN = tests/cpp/test_dharti_core
     CLI_BIN = bin/dharti_cli
     MKDIR_BIN = mkdir -p bin

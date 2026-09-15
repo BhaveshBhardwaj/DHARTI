@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <!-- Light Theme Design System -->
-  <link rel="stylesheet" href="css/styles.css?v=2.2.0">
+  <link rel="stylesheet" href="css/styles.css?v=2.4.0">
 </head>
 <body>
 
@@ -31,13 +31,13 @@
       <span style="color: #cbd5e1;">सड़क परिवहन एवं राजमार्ग मंत्रालय | Ministry of Road Transport & Highways</span>
     </div>
     <div class="gov-accessibility-links">
-      <a href="#panel-project-tracker" class="gov-acc-link">मुख्य सामग्री पर जाएं / Skip to Main</a>
+      <a href="#panel-project-tracker" class="gov-acc-link" data-i18n="skip_to_main">मुख्य सामग्री पर जाएं / Skip to Main</a>
       <span class="acc-divider">|</span>
-      <button class="gov-acc-btn" onclick="document.body.style.fontSize='14px'" title="Decrease Text Size">A-</button>
-      <button class="gov-acc-btn" onclick="document.body.style.fontSize='15px'" title="Normal Text Size">A</button>
-      <button class="gov-acc-btn" onclick="document.body.style.fontSize='16px'" title="Increase Text Size">A+</button>
+      <button id="btn-font-dec" class="gov-acc-btn" title="Decrease Text Size">A-</button>
+      <button id="btn-font-reset" class="gov-acc-btn active-acc-btn" title="Normal Text Size">A</button>
+      <button id="btn-font-inc" class="gov-acc-btn" title="Increase Text Size">A+</button>
       <span class="acc-divider">|</span>
-      <span class="gov-lang-badge">हिन्दी / English</span>
+      <button id="btn-lang-toggle" class="gov-lang-btn" title="Switch Language">🌐 हिन्दी</button>
     </div>
   </header>
 
@@ -48,19 +48,18 @@
         <!-- Authentic State Emblem of India -->
         <img src="assets/emblem_of_india.svg" class="ashoka-emblem-img" width="36" height="56" style="height: 56px !important; width: 36px !important; max-height: 56px !important; max-width: 36px !important; object-fit: contain !important; display: block !important; flex-shrink: 0 !important;" alt="State Emblem of India">
         <div class="brand-text-block">
-          <div class="brand-sub-ministry">सड़क परिवहन एवं राजमार्ग मंत्रालय | Ministry of Road Transport and Highways</div>
-          <div class="brand-agency-title">भारतीय राष्ट्रीय राजमार्ग प्राधिकरण | National Highways Authority of India</div>
+          <div class="brand-sub-ministry" data-i18n="morth_title">सड़क परिवहन एवं राजमार्ग मंत्रालय | Ministry of Road Transport and Highways</div>
+          <div class="brand-agency-title" data-i18n="nhai_title">भारतीय राष्ट्रीय राजमार्ग प्राधिकरण | National Highways Authority of India</div>
           <div class="brand-title-row">
             <h1 class="brand-title">DHARTI <span class="hindi-title">धरती</span></h1>
-            <span class="gatishakti-badge">PM GatiShakti</span>
-            <span class="tagline-text">National Land Acquisition Evidentiary Vault & Control Plane</span>
+            <span class="tagline-text" data-i18n="system_tagline">National Land Acquisition Evidentiary Vault & Control Plane</span>
           </div>
         </div>
       </div>
 
       <div class="header-controls">
         <div class="role-badge-selector">
-          <span class="role-label">अधिकारी / Role:</span>
+          <span class="role-label" data-i18n="role_label">अधिकारी / Role:</span>
           <select id="user-role-select" class="role-select">
             <option value="cala">CALA / Competent Authority (Devanahalli)</option>
             <option value="ministry">Central Ministry / MoRTH</option>
@@ -86,31 +85,31 @@
   <!-- Main Navigation Tabs -->
   <nav class="nav-tab-container">
     <button class="nav-tab-btn active" data-tab="project-tracker">
-      <span>🏛️ Project Search & Live Tracking (परियोजना खोज)</span>
+      <span data-i18n="tab_tracker">🏛️ Project Search & Live Tracking</span>
     </button>
     <button class="nav-tab-btn" data-tab="explanatory-ai">
-      <span>💡 Explanatory Query & AI Diagnosis</span>
+      <span data-i18n="tab_explain">💡 Explanatory Query & AI Diagnosis</span>
     </button>
     <button class="nav-tab-btn" data-tab="history-timeline">
-      <span>⏱️ Bitemporal History & Datasets</span>
+      <span data-i18n="tab_history">⏱️ Bitemporal History & Datasets</span>
     </button>
     <button class="nav-tab-btn" data-tab="cockpit">
-      <span>Executive Cockpit & GIS Map</span>
+      <span data-i18n="tab_cockpit">📊 Executive Cockpit & GIS Map</span>
     </button>
     <button class="nav-tab-btn" data-tab="sandbox">
-      <span>Manual Testing Sandbox</span>
+      <span data-i18n="tab_sandbox">🧪 Manual Testing Sandbox</span>
     </button>
     <button class="nav-tab-btn" data-tab="pci">
-      <span>Bottleneck Unlock Simulator</span>
+      <span data-i18n="tab_pci">⚡ Bottleneck Unlock Simulator</span>
     </button>
     <button class="nav-tab-btn" data-tab="clocks">
-      <span>Statutory Clocks & SLAs</span>
+      <span data-i18n="tab_clocks">⏳ Statutory Clocks & SLAs</span>
     </button>
     <button class="nav-tab-btn" data-tab="custom-data">
-      <span>Custom Dataset Ingestion</span>
+      <span data-i18n="tab_custom">📁 Custom Dataset Ingestion</span>
     </button>
     <button class="nav-tab-btn" data-tab="mis">
-      <span>Executive MIS Report</span>
+      <span data-i18n="tab_mis">📑 Executive MIS Report</span>
     </button>
   </nav>
 
@@ -534,6 +533,9 @@
     <!-- TAB 1: EXECUTIVE COCKPIT & GIS MAP -->
     <section id="panel-cockpit" class="tab-content-panel">
       
+      <!-- Role Command & Context Banner (Adapts dynamically by Role) -->
+      <div id="role-command-banner-container"></div>
+
       <!-- KPI Summary Grid (8 Key Parameters for Alignment Corridor) -->
       <section class="kpi-grid-container" aria-label="Key Land Acquisition Parameters">
         <div class="kpi-card">
@@ -672,6 +674,9 @@
                 <label>Disputes & Speaking Orders</label>
                 <span id="insp-disputes">-</span>
               </div>
+
+              <!-- Role-Specific Dynamic Evaluation Dossier -->
+              <div id="role-inspector-dossier-container"></div>
             </div>
           </div>
 
@@ -1091,8 +1096,10 @@
   <script src="js/document_proof_modal.js?v=2.3.0"></script>
   <script src="js/explanatory_engine.js?v=2.3.0"></script>
   <script src="js/dharini_assistant.js?v=2.3.0"></script>
-  <script src="js/project_tracker.js?v=2.3.0"></script>
-  <script src="js/app.js?v=2.3.0"></script>
+  <script src="js/project_tracker.js?v=2.4.0"></script>
+  <script src="js/role_dashboard.js?v=2.4.0"></script>
+  <script src="js/i18n.js?v=2.5.0"></script>
+  <script src="js/app.js?v=2.5.0"></script>
 
   <!-- Test Runner Glue -->
   <script>

@@ -19,6 +19,12 @@ class AppController {
     if (window.ProjectTracker) {
       window.projectTracker = new ProjectTracker();
     }
+    if (window.roleDashboard) {
+      window.roleDashboard.init();
+    }
+    if (window.i18nManager) {
+      window.i18nManager.init();
+    }
   }
 
   bindEvents() {
@@ -336,6 +342,11 @@ class AppController {
     if (this.mapView) {
       this.mapView.renderParcels();
     }
+
+    // Role-based dashboard adaptation
+    if (window.roleDashboard && window.roleDashboard.applyRoleToDashboard) {
+      window.roleDashboard.applyRoleToDashboard();
+    }
   }
 
   renderCorridorStrip(parcels, totalLengthKm) {
@@ -411,6 +422,10 @@ class AppController {
       } else {
         stayEl.style.display = "none";
       }
+    }
+
+    if (window.roleDashboard && window.roleDashboard.updateInspectorDossier) {
+      window.roleDashboard.updateInspectorDossier();
     }
   }
 
