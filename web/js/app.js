@@ -28,6 +28,12 @@ class AppController {
     if (window.dashboardCharts) {
       window.dashboardCharts.init();
     }
+    if (window.awardCalculator) {
+      window.awardCalculator.init();
+    }
+    if (window.kisanPortal) {
+      window.kisanPortal.init();
+    }
   }
 
   bindEvents() {

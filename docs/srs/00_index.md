@@ -27,6 +27,7 @@ This specification is organized into modular chapters, each detailing a specific
 | **[10](10_acceptance_and_demo_scenarios.md)** | [Acceptance & Demo Walkthrough](10_acceptance_and_demo_scenarios.md) | Acceptance criteria (AT-01 to AT-08) and exact 4-minute demo scenario. |
 | **[11](11_mobile_control_plane_and_offline_survey.md)** | [Mobile Control Plane & Offline Field Survey](11_mobile_control_plane_and_offline_survey.md) | PWA standalone installation, native Android APK shell, offline corridor caching, and touch ergonomics. |
 | **[12](12_visual_intelligence_and_decision_analytics.md)** | [Visual Intelligence & Decision Analytics](12_visual_intelligence_and_decision_analytics.md) | Interactive multi-dimensional charts (Stage Funnel, PFMS Escrow, 5-Corridor Benchmark, Section 25 SLA Velocity) with 100% offline bundled Chart.js runtime. |
+| **[13](13_statutory_award_calculator_and_kisan_transparency.md)** | [Statutory Award Calculator & Citizen Transparency](13_statutory_award_calculator_and_kisan_transparency.md) | RFCTLARR First Schedule deterministic compensation math ($1.0\times$–$2.0\times$ factor, assets, $100\%$ solatium, $12\%$ interest), Kisan Seva Portal with Hissa residual land certification, and 5-stage lifecycle stepper. |
 
 ---
 

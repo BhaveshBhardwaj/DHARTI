@@ -104,6 +104,14 @@
         </div>
 
         <div class="header-status-row">
+          <button class="btn-top-action btn-calc-quick" id="btn-quick-award-calc" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="RFCTLARR Section 23/3G Statutory Award & Solatium Calculator">
+            <span>🧮 Award Calculator</span>
+          </button>
+
+          <button class="btn-top-action btn-kisan-quick" id="btn-quick-kisan-portal" onclick="if(window.kisanPortal) window.kisanPortal.open();" title="Kisan Seva & Citizen Landowner Transparency Portal">
+            <span>🌾 किसान सेवा केंद्र</span>
+          </button>
+
           <div class="status-pill-live status-drive">
             <span class="status-dot dot-drive"></span>
             <span>Google Drive: dharti/</span>
@@ -573,6 +581,79 @@
       
       <!-- Role Command & Context Banner (Adapts dynamically by Role) -->
       <div id="role-command-banner-container"></div>
+
+      <!-- 5-STAGE STATUTORY LIFECYCLE STEPPER -->
+      <section class="lifecycle-stepper-section" aria-label="Statutory Land Acquisition Lifecycle Journey">
+        <div class="stepper-header-row">
+          <div class="stepper-tag-title">
+            <span class="stepper-section-tag">🏛️ RFCTLARR 2013 & NH ACT 1956 STATUTORY LIFECYCLE</span>
+            <span class="stepper-section-sub">Interactive Decision Flow: Click any stage to inspect regulatory gateways & decision tools</span>
+          </div>
+          <div class="stepper-actions-quick">
+            <button class="stepper-quick-btn" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="Launch Statutory Award & Solatium Calculator">
+              🧮 Award Calculator
+            </button>
+            <button class="stepper-quick-btn" onclick="if(window.kisanPortal) window.kisanPortal.open();" title="Launch Kisan Seva & Grievance Portal">
+              🌾 Kisan Seva Portal
+            </button>
+          </div>
+        </div>
+
+        <div class="lifecycle-stepper-container">
+          <div class="stepper-step completed" onclick="if(window.app) window.app.switchTab('project-tracker');" title="Stage 1: Requisition & Alignment DPR">
+            <div class="step-circle">1</div>
+            <div class="step-info">
+              <span class="step-title">Requisition & DPR</span>
+              <span class="step-sub">Alignment Freezing</span>
+            </div>
+            <span class="step-badge badge-cleared">✓ Cleared</span>
+          </div>
+
+          <div class="stepper-connector active-connector"></div>
+
+          <div class="stepper-step completed" onclick="if(window.app) window.app.switchTab('cockpit');" title="Stage 2: Cadastral Survey & Joint Measurement Survey">
+            <div class="step-circle">2</div>
+            <div class="step-info">
+              <span class="step-title">Cadastral GIS & JMS</span>
+              <span class="step-sub">Area Concordance</span>
+            </div>
+            <span class="step-badge badge-cleared">✓ Vested 71%</span>
+          </div>
+
+          <div class="stepper-connector active-connector"></div>
+
+          <div class="stepper-step current" onclick="if(window.kisanPortal) window.kisanPortal.open('118/2A');" title="Stage 3: Social Impact Assessment & Citizen R&R Matrix">
+            <div class="step-circle">3</div>
+            <div class="step-info">
+              <span class="step-title">SIA & Citizen R&R</span>
+              <span class="step-sub">Kisan Seva Portal</span>
+            </div>
+            <span class="step-badge badge-flagged">⚠️ 4 In Review</span>
+          </div>
+
+          <div class="stepper-connector"></div>
+
+          <div class="stepper-step" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="Stage 4: Statutory Award Determination & 100% Solatium">
+            <div class="step-circle">4</div>
+            <div class="step-info">
+              <span class="step-title">Award & Solatium</span>
+              <span class="step-sub">Sec 23/3G Calculator</span>
+            </div>
+            <span class="step-badge badge-calc">🧮 Calculator</span>
+          </div>
+
+          <div class="stepper-connector"></div>
+
+          <div class="stepper-step" onclick="if(window.app) window.app.switchTab('pci');" title="Stage 5: Direct PFMS Settlement & PCI Handover">
+            <div class="step-circle">5</div>
+            <div class="step-info">
+              <span class="step-title">PFMS DBT & PCI</span>
+              <span class="step-sub">Frontage Unlock</span>
+            </div>
+            <span class="step-badge badge-ready">⚡ Continuous PCI</span>
+          </div>
+        </div>
+      </section>
 
       <!-- KPI Summary Grid (8 Key Parameters for Alignment Corridor) -->
       <section class="kpi-grid-container" aria-label="Key Land Acquisition Parameters">
@@ -1249,7 +1330,292 @@
       <span class="mobile-nav-icon">⚡</span>
       <span class="mobile-nav-label">Simulator</span>
     </button>
-  </nav>
+  <!-- MODAL 1: RFCTLARR SECTION 23/3G STATUTORY AWARD & SOLATIUM CALCULATOR -->
+  <div id="award-calculator-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+    <div class="calc-modal-dialog">
+      <div class="calc-modal-header">
+        <div class="calc-hdr-left">
+          <span class="proof-badge-official">भारत सरकार | भूमि संसाधन विभाग (DoLR)</span>
+          <h3 class="calc-title">⚖️ RFCTLARR Section 23/3G Statutory Award & Solatium Calculator</h3>
+          <span class="calc-subtitle">Authoritative First Schedule Computation & Solatium Determination</span>
+        </div>
+        <div class="calc-hdr-right">
+          <button class="btn-action btn-secondary" id="btn-print-award-dossier" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ Export PDF</button>
+          <button class="proof-btn-close" id="btn-close-calc-modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="calc-modal-body">
+        <!-- Preset selector -->
+        <div class="calc-preset-bar">
+          <label for="calc-preset-select"><strong>त्वरित पार्सल चयन (Load Parcel Preset):</strong></label>
+          <select id="calc-preset-select" class="calc-select-input">
+            <option value="p118" selected>P-118: Sy 118/2A (17,250 sq.m - High Court Injunction Parcel)</option>
+            <option value="p101">P-101: Sy 116/1 (30,050 sq.m - Handover Ready)</option>
+            <option value="p102">P-102: Sy 117/3B (20,020 sq.m - Section 3E Published)</option>
+            <option value="p104">P-104: Sy 119/1 (35,080 sq.m - Large Agrarian Parcel)</option>
+            <option value="p105">P-105: Sy 120/4 (20,040 sq.m - Treasury Batch Queued)</option>
+          </select>
+        </div>
+
+        <div class="calc-grid-layout">
+          <!-- Left: Input parameters -->
+          <div class="calc-inputs-column">
+            <h4 class="calc-col-heading">1. Land & Geography Parameters</h4>
+            
+            <div class="calc-field-row">
+              <label>Survey Number / ULPIN:</label>
+              <input type="text" id="calc-input-survey" class="calc-input-text" value="Sy 118/2A">
+            </div>
+
+            <div class="calc-field-row">
+              <label>Circle Rate / Guidance Value (₹ / sq.m):</label>
+              <input type="number" id="calc-input-rate" class="calc-input-text" value="2500" step="50" min="500">
+            </div>
+
+            <div class="calc-field-row">
+              <label>Acquired Area (sq.m):</label>
+              <input type="number" id="calc-input-area" class="calc-input-text" value="17250" step="100" min="100">
+            </div>
+
+            <div class="calc-field-row">
+              <label>Rural Distance Multiplier (First Schedule Item 2):</label>
+              <select id="calc-factor-select" class="calc-select-input">
+                <option value="1.0">Urban (0 - 10 km): 1.0x Multiplier</option>
+                <option value="1.2">Semi-Rural (10 - 20 km): 1.2x Multiplier</option>
+                <option value="1.5" selected>Rural (20 - 30 km): 1.5x Multiplier</option>
+                <option value="2.0">Deep Rural (> 30 km): 2.0x Multiplier (Double)</option>
+              </select>
+            </div>
+
+            <h4 class="calc-col-heading" style="margin-top: 16px;">2. Section 29 Standing Assets Valuation</h4>
+            <div class="calc-field-grid-2">
+              <div class="calc-field-row">
+                <label>Fruit Trees (Mango @ ₹8.5k):</label>
+                <input type="number" id="calc-input-mango" class="calc-input-text" value="24" min="0">
+              </div>
+              <div class="calc-field-row">
+                <label>Timber Trees (Teak @ ₹18k):</label>
+                <input type="number" id="calc-input-teak" class="calc-input-text" value="10" min="0">
+              </div>
+            </div>
+
+            <div class="calc-field-grid-2">
+              <div class="calc-field-row">
+                <label>Borewells / Tubewells (@ ₹1.85L):</label>
+                <input type="number" id="calc-input-borewell" class="calc-input-text" value="2" min="0">
+              </div>
+              <div class="calc-field-row">
+                <label>Civil Structures / Sheds (₹):</label>
+                <input type="number" id="calc-input-structure" class="calc-input-text" value="450000" step="10000" min="0">
+              </div>
+            </div>
+
+            <h4 class="calc-col-heading" style="margin-top: 16px;">3. Section 30(3) Statutory Interest</h4>
+            <div class="calc-field-row">
+              <label>Months Elapsed Since Sec 11/3A Notice (12% p.a.):</label>
+              <input type="number" id="calc-input-months" class="calc-input-text" value="14" min="1" max="48">
+            </div>
+          </div>
+
+          <!-- Right: Mathematical output dossier -->
+          <div class="calc-results-column">
+            <h4 class="calc-col-heading">Statutory Award Schedule (First Schedule)</h4>
+            
+            <div class="calc-breakdown-card">
+              <div class="calc-line-item">
+                <span>Base Land Value (Circle Rate × Area):</span>
+                <strong id="calc-out-base-land">₹ 4,31,25,000</strong>
+              </div>
+
+              <div class="calc-line-item highlight-subtle">
+                <span>Multiplied Land Value (<span id="calc-out-factor-pill">1.5x Multiplier</span>):</span>
+                <strong id="calc-out-multiplied-land">₹ 6,46,87,500</strong>
+              </div>
+
+              <div class="calc-line-item">
+                <span>Sec 29 Assets (Trees, Borewells, Structures):</span>
+                <strong id="calc-out-assets-total">₹ 8,34,000</strong>
+              </div>
+
+              <div class="calc-line-item divider-top">
+                <span><strong>Market Sub-Total (A + B):</strong></span>
+                <strong id="calc-out-subtotal" style="color: #002147; font-size: 1.05rem;">₹ 6,55,21,500</strong>
+              </div>
+
+              <div class="calc-line-item highlight-solatium">
+                <span><strong>100% Compulsory Solatium (Sec 30(1)):</strong></span>
+                <strong id="calc-out-solatium" style="color: #059669; font-size: 1.05rem;">₹ 6,55,21,500</strong>
+              </div>
+
+              <div class="calc-line-item">
+                <span>12% p.a. Additional Interest (Sec 30(3)):</span>
+                <strong id="calc-out-interest">₹ 91,73,010</strong>
+              </div>
+
+              <div class="calc-grand-total-card">
+                <div class="calc-grand-label">TOTAL STATUTORY SANCTIONED AWARD</div>
+                <div class="calc-grand-val" id="calc-out-total-award">₹ 14,02,16,010</div>
+                <div class="calc-grand-sub" id="calc-out-total-cr">₹ 14.02 Cr</div>
+              </div>
+            </div>
+
+            <div class="calc-actions-row">
+              <button class="btn-action btn-primary" id="btn-push-calc-pfms" style="width: 100%; padding: 10px; font-weight: 700;">
+                💳 Push to PFMS DBT Batch Schedule
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: KISAN SEVA & CITIZEN TRANSPARENCY PORTAL -->
+  <div id="kisan-portal-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+    <div class="calc-modal-dialog kisan-dialog">
+      <div class="calc-modal-header kisan-header">
+        <div class="calc-hdr-left">
+          <span class="proof-badge-official">नागरिक एवं किसान सहायता केंद्र | DIGITAL INDIA</span>
+          <h3 class="calc-title">🌾 किसान सेवा एवं भूमि अधिग्रहण पारदर्शिता पोर्टल</h3>
+          <span class="calc-subtitle">Citizen & Landowner Self-Service: Transparent Award Status, Hissa Residual Land & Grievance Desk</span>
+        </div>
+        <div class="calc-hdr-right">
+          <button class="btn-action btn-secondary" id="btn-print-residual-cert" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ अवशेष भूमि प्रमाण-पत्र (PDF)</button>
+          <button class="proof-btn-close" id="btn-close-kisan-modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="calc-modal-body">
+        <!-- Search bar -->
+        <div class="kisan-search-banner">
+          <div class="kisan-search-row">
+            <span style="font-size: 1.25rem;">🔍</span>
+            <input type="text" id="kisan-search-survey-input" class="kisan-search-input" placeholder="खसरा / सर्वे नंबर दर्ज करें (e.g. 118/2A, 116/1, 117/3B)..." value="118/2A">
+            <button class="btn-action btn-primary" id="btn-kisan-search">सत्यापन करें / Search</button>
+          </div>
+          <div class="kisan-quick-pills-row">
+            <span style="font-size: 0.74rem; font-weight: 700; color: #475569;">त्वरित चयन (Quick Select):</span>
+            <button class="kisan-survey-quick-pill" data-survey="118/2A">Sy 118/2A (High Court Stay)</button>
+            <button class="kisan-survey-quick-pill" data-survey="116/1">Sy 116/1 (Ready & Paid)</button>
+            <button class="kisan-survey-quick-pill" data-survey="117/3B">Sy 117/3B (Sec 3E Award)</button>
+            <button class="kisan-survey-quick-pill" data-survey="119/1">Sy 119/1 (Full Vested)</button>
+            <button class="kisan-survey-quick-pill" data-survey="120/4">Sy 120/4 (Treasury Queued)</button>
+          </div>
+        </div>
+
+        <div class="kisan-portal-grid">
+          <!-- Left: Citizen Status & Residual Land Certificate -->
+          <div class="kisan-status-col">
+            <div class="kisan-dossier-card">
+              <div class="kisan-card-header">
+                <div>
+                  <h4 id="kisan-res-survey-title" style="margin: 0; font-size: 1.1rem; color: #002147;">Survey No. 118/2A</h4>
+                  <span class="text-xs text-muted" id="kisan-res-village">Kundana, Devanahalli Taluk</span>
+                </div>
+                <span class="chart-badge chart-badge-primary" id="kisan-res-ulpin">ULPIN: 29010041800118</span>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>पट्टेदार / Khatedar:</span>
+                <strong id="kisan-res-khatedar">Ramesh Kumar vs Suresh Kumar (Co-heirs)</strong>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>अधिग्रहण वर्तमान स्थिति (Statutory Stage):</span>
+                <strong id="kisan-res-stage" style="color: #2563eb;">न्यायालय स्थगन / धारा 3H संदर्भ</strong>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>स्वीकृत कुल मुआवजा (Sanctioned Award):</span>
+                <strong id="kisan-res-award-amount" style="color: #059669; font-size: 1.1rem;">₹ 4.50 Cr</strong>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>भुगतान स्थिति (PFMS DBT / Escrow):</span>
+                <span id="kisan-res-payment-status" class="kisan-badge text-danger">Secured in District Court Escrow</span>
+              </div>
+
+              <div id="kisan-res-stay-alert" class="kisan-alert-stay" style="display: block;">
+                ⚠️ <strong>उच्च न्यायालय स्थगन आदेश:</strong> <span id="kisan-res-stay-ref">High Court WP 4021/2023</span>. किसान बंधु कृपया ध्यान दें: विवादित राशि धारा 3H(4) के तहत जिला न्यायालय एस्क्रो में सुरक्षित जमा है।
+              </div>
+
+              <!-- Hissa-Phani Residual Land Card -->
+              <div class="kisan-residual-card">
+                <div class="residual-header">
+                  <span style="font-size: 1.1rem;">🌾</span>
+                  <div>
+                    <strong>अधिग्रहण उपरांत अवशेष भूमि (Hissa-Phani Residual Land)</strong>
+                    <div class="text-xs text-muted">Statutory Protection under RFCTLARR Section 94</div>
+                  </div>
+                </div>
+
+                <div class="residual-stats-grid">
+                  <div class="residual-stat-box">
+                    <span class="text-xs text-muted">मूल कुल रकबा (Original):</span>
+                    <strong id="kisan-res-total-area">1.73 Ha (17,250 sq.m)</strong>
+                  </div>
+                  <div class="residual-stat-box">
+                    <span class="text-xs text-danger">अधिग्रहित रकबा (Acquired):</span>
+                    <strong id="kisan-res-acq-area" style="color: #ef4444;">0.50 Ha (5,000 sq.m)</strong>
+                  </div>
+                  <div class="residual-stat-box highlight-residual">
+                    <span class="text-xs text-success">अवशेष रकबा (Residual Land):</span>
+                    <strong id="kisan-res-residual-area" style="color: #059669; font-size: 1.05rem;">1.23 Ha (12,250 sq.m)</strong>
+                  </div>
+                </div>
+
+                <div id="kisan-res-kcc-badge" class="kisan-cert-badge-success" style="margin-top: 10px;">
+                  ✓ 100% Lien-Free (Eligible for Kisan Credit Card Loans)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Citizen Grievance Desk -->
+          <div class="kisan-grievance-col">
+            <div class="kisan-dossier-card">
+              <h4 style="margin: 0 0 10px 0; color: #002147; font-size: 0.98rem;">⚖️ नागरिक शिकायत एवं निवारण प्रकोष्ठ (Grievance Desk)</h4>
+              <p class="text-xs text-muted" style="margin-bottom: 12px;">
+                CALA एवं जिला कलेक्टर कार्यालय को सीधा आवेदन प्रेषित करें। समाधान की वैधानिक सीमा: 15 कार्यदिवस।
+              </p>
+
+              <form id="kisan-grievance-form">
+                <div class="calc-field-row">
+                  <label>आवेदक का नाम (Applicant Name):</label>
+                  <input type="text" id="kisan-grv-name" class="calc-input-text" placeholder="अपना नाम दर्ज करें..." required>
+                </div>
+                <div class="calc-field-row">
+                  <label>मोबाइल नंबर (Aadhaar-Linked Mobile):</label>
+                  <input type="tel" id="kisan-grv-phone" class="calc-input-text" placeholder="10-digit mobile number..." required>
+                </div>
+                <div class="calc-field-row">
+                  <label>शिकायत का प्रकार (Grievance Category):</label>
+                  <select id="kisan-grv-category" class="calc-select-input">
+                    <option value="Title Apportionment Dispute (Section 3H Reference)">स्वामित्व / वारिसाना हक विवाद (Title Dispute)</option>
+                    <option value="Tree / Structure Count Verification (Schedule-I)">पेड़ एवं परिसंपत्ति गणना सत्यापन (Asset Count)</option>
+                    <option value="Area Mismatch between RoR and Field Survey">रकबा / क्षेत्रफल विसंगति (Area Mismatch)</option>
+                    <option value="R&R Vulnerable Family Entitlement Inclusion">पुनर्वास पैकेज में नाम छूटने की शिकायत (R&R Inclusion)</option>
+                    <option value="PFMS Bank Payment Rejection / Delayed Disbursal">बैंक भुगतान विफलता / देरी (Payment Issue)</option>
+                  </select>
+                </div>
+                <div class="calc-field-row">
+                  <label>शिकायत का संक्षिप्त विवरण (Description):</label>
+                  <textarea id="kisan-grv-desc" class="calc-input-text" rows="2" placeholder="समस्या का विवरण लिखें..."></textarea>
+                </div>
+                <button type="submit" class="btn-action btn-primary" style="width: 100%; padding: 8px; font-weight: 700; margin-top: 6px;">
+                  📨 शिकायत दर्ज करें (Submit Grievance)
+                </button>
+              </form>
+
+              <h5 style="margin: 16px 0 8px 0; color: #002147; font-size: 0.85rem;">दर्ज शिकायतों का विवरण (Grievance Ledger):</h5>
+              <div id="kisan-grievance-history-list" class="kisan-grv-list-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Leaflet GIS JS (Bundled Local for 100% Offline Android APK & Desktop Operation) -->
   <script src="assets/leaflet/leaflet.js"></script>
@@ -1271,6 +1637,8 @@
   <script src="js/project_tracker.js?v=2.4.0"></script>
   <script src="js/role_dashboard.js?v=2.4.0"></script>
   <script src="js/i18n.js?v=2.5.0"></script>
+  <script src="js/award_calculator.js?v=1.0.0"></script>
+  <script src="js/kisan_portal.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.8.3"></script>
   <script src="js/pwa_installer.js?v=2.6.0"></script>
 
