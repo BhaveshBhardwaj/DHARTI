@@ -625,6 +625,111 @@
         </div>
       </section>
 
+      <!-- VISUAL INTELLIGENCE & ANALYTICS SUITE (4 DYNAMIC CHARTS) -->
+      <section class="dashboard-charts-section" id="dashboard-charts-section" aria-label="Visual Intelligence Analytics">
+        <div class="charts-header-card">
+          <div class="charts-header-left">
+            <div class="charts-header-title-row">
+              <span style="font-size: 1.25rem;">📈</span>
+              <h3 class="charts-header-title">National Land Acquisition & Evidentiary Decision Support Analytics</h3>
+              <span class="chart-badge chart-badge-success" id="analytics-live-status-badge">● LIVE TELEMETRY</span>
+            </div>
+            <p class="charts-header-subtitle" id="analytics-role-perspective-badge">
+              Comprehensive Land Acquisition & Evidentiary Control Plane View | Powered by C++17 Domain Engine & PostGIS Vectors
+            </p>
+          </div>
+
+          <div class="charts-header-actions">
+            <div class="chart-filter-group" aria-label="Chart Scope Toggle">
+              <button class="chart-filter-btn active" data-filter="ALL">National & Corridor</button>
+              <button class="chart-filter-btn" data-filter="FINANCE">Financials Only</button>
+              <button class="chart-filter-btn" data-filter="PCI">Frontage Only</button>
+            </div>
+            <button class="btn-action btn-secondary" id="btn-refresh-charts" onclick="if(window.dashboardCharts){window.dashboardCharts.updateCharts(); window.app.showNotification('Analytics Telemetry Refreshed from DataStore.', 'info');}" style="padding: 5px 12px; font-size: 0.76rem; border: 1px solid var(--border-medium);">
+              🔄 Refresh Charts
+            </button>
+          </div>
+        </div>
+
+        <div class="charts-grid-container">
+          <!-- Chart 1: Acquisition Stage Funnel & Cadastral Area -->
+          <div class="chart-card" id="card-chart-stages">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>🏗️</span> Statutory Acquisition Pipeline</h4>
+                <p class="chart-card-sub">RFCTLARR / NH Act Section 3A &rarr; 3D &rarr; 3G &rarr; 3H &rarr; Ready</p>
+              </div>
+              <span class="chart-badge chart-badge-primary">5-Stage Cadastral Funnel</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-acquisition-stages"></canvas>
+            </div>
+            <div class="chart-card-footer">
+              <span>Primary Engine: <strong>Bhoomi Cadastral Vectors</strong></span>
+              <span>Unit: <strong>Parcels & Hectares (Ha)</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart 2: PFMS Financial Settlement & Escrow Breakdown -->
+          <div class="chart-card" id="card-chart-finance">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>💰</span> PFMS Compensation & Court Escrow</h4>
+                <p class="chart-card-sub">Direct Bank Transfers vs Disputed Section 3H(4) Court Deposits</p>
+              </div>
+              <span class="chart-badge chart-badge-success">PFMS Settlement</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-finance-breakdown"></canvas>
+              <div class="chart-center-cutout">
+                <div class="chart-cutout-value" id="chart-finance-disbursed-pct">62%</div>
+                <div class="chart-cutout-label">Disbursed</div>
+              </div>
+            </div>
+            <div class="chart-card-footer">
+              <span>Sanctioned: <strong id="chart-card-sanctioned-val">₹20.25 Cr</strong></span>
+              <span>Settlement: <strong>DBT Mandate Batch 2026</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart 3: National 5-Corridor Benchmark Comparison -->
+          <div class="chart-card" id="card-chart-national">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>🇮🇳</span> National Corridors Frontage (PCI) Benchmark</h4>
+                <p class="chart-card-sub">Current Continuous Run vs Projected Potential Post-Unlock</p>
+              </div>
+              <span class="chart-badge chart-badge-warning">MoRTH Benchmark</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-national-corridors"></canvas>
+            </div>
+            <div class="chart-card-footer">
+              <span>Corridors: <strong>KA, GJ, PB, JH, UP</strong></span>
+              <span>Algorithm: <strong>O(M log M) Frontage Merge</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart 4: Statutory Timeline & Section 25 SLA Lapse Trajectory -->
+          <div class="chart-card" id="card-chart-velocity">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>⏱️</span> Statutory Velocity & SLA Lapse Tracker</h4>
+                <p class="chart-card-sub">12-Month Section 25 Statutory Deadline Adherence Trajectory</p>
+              </div>
+              <span class="chart-badge chart-badge-primary">SLA Compliance</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-statutory-velocity"></canvas>
+            </div>
+            <div class="chart-card-footer">
+              <span>Lapse Risk: <strong style="color: #059669;">0% (Within Statutory Limit)</strong></span>
+              <span>Authority: <strong>RFCTLARR Sec 25</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="cockpit-split-grid">
         <!-- Left: Map & Linear Corridor -->
         <div>
@@ -1149,10 +1254,14 @@
   <!-- Leaflet GIS JS (Bundled Local for 100% Offline Android APK & Desktop Operation) -->
   <script src="assets/leaflet/leaflet.js"></script>
 
+  <!-- Chart.js (Bundled Local for 100% Offline Android APK & Desktop Operation) -->
+  <script src="assets/chartjs/chart.umd.min.js"></script>
+
   <!-- Application Modules -->
   <script src="js/data_store.js?v=2.3.0"></script>
   <script src="js/pci_engine.js?v=2.3.0"></script>
   <script src="js/map_view.js?v=2.3.0"></script>
+  <script src="js/dashboard_charts.js?v=1.0.0"></script>
   <script src="js/test_sandbox.js?v=2.3.0"></script>
   <script src="js/mis_reports.js?v=2.3.0"></script>
   <script src="js/document_proof_modal.js?v=2.3.0"></script>

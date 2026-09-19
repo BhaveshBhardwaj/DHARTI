@@ -7,13 +7,14 @@
  * 2. Real-time API & Live Data: Network-first with cache fallback.
  */
 
-const CACHE_NAME = 'dharti-vault-v2.8.0';
+const CACHE_NAME = 'dharti-vault-v2.9.0';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './css/styles.css',
   './js/app.js',
+  './js/dashboard_charts.js',
   './js/project_tracker.js',
   './js/role_dashboard.js',
   './js/map_view.js',
@@ -24,6 +25,9 @@ const PRECACHE_URLS = [
   './js/pwa_installer.js',
   './data/i18n.json',
   './data/live_scraped_evidence.json',
+  './assets/chartjs/chart.umd.min.js',
+  './assets/leaflet/leaflet.js',
+  './assets/leaflet/leaflet.css',
   './assets/emblem_of_india.svg',
   './assets/nicci_avatar.jpg',
   './assets/icons/icon-192.png',

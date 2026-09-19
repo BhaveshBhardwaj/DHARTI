@@ -25,6 +25,9 @@ class AppController {
     if (window.i18nManager) {
       window.i18nManager.init();
     }
+    if (window.dashboardCharts) {
+      window.dashboardCharts.init();
+    }
   }
 
   bindEvents() {
@@ -111,8 +114,13 @@ class AppController {
       panel.classList.toggle("active", panel.id === `panel-${tabId}`);
     });
 
-    if (tabId === "cockpit" && this.mapView && this.mapView.map) {
-      setTimeout(() => this.mapView.map.invalidateSize(), 200);
+    if (tabId === "cockpit") {
+      if (this.mapView && this.mapView.map) {
+        setTimeout(() => this.mapView.map.invalidateSize(), 200);
+      }
+      if (window.dashboardCharts) {
+        setTimeout(() => window.dashboardCharts.resize(), 200);
+      }
     }
 
     if (tabId === "mis") {
@@ -359,6 +367,11 @@ class AppController {
     // Role-based dashboard adaptation
     if (window.roleDashboard && window.roleDashboard.applyRoleToDashboard) {
       window.roleDashboard.applyRoleToDashboard();
+    }
+
+    // Real-time Visual Intelligence Charts update
+    if (window.dashboardCharts && typeof window.dashboardCharts.updateCharts === "function") {
+      window.dashboardCharts.updateCharts();
     }
   }
 

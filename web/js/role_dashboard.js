@@ -739,6 +739,11 @@ class RoleDashboardManager {
     if (window.app && window.app.mapView && typeof window.app.mapView.setRole === "function") {
       window.app.mapView.setRole(this.currentRole);
     }
+
+    // 6. Update Visual Intelligence Dashboard Charts Perspective
+    if (window.dashboardCharts && typeof window.dashboardCharts.adaptToRole === "function") {
+      window.dashboardCharts.adaptToRole(this.currentRole);
+    }
   }
 
   selectParcel(parcelId) {
