@@ -493,6 +493,120 @@ class AppController {
     container.innerHTML = MISReports.generateReport(window.dataStore, pci);
   }
 
+  loadCustomSample(key) {
+    const textarea = document.getElementById("custom-json-input");
+    if (!textarea) return;
+
+    let sampleData = null;
+
+    if (key === "UP_PURVANCHAL") {
+      sampleData = {
+        project_name: "Purvanchal Expressway (UPEIDA) - Package III (Sultanpur)",
+        alignment_length_km: 25.0,
+        parcels: [
+          {
+            parcel_id: 601,
+            ulpin: "09010041800601",
+            survey_number: "512",
+            sub_division: "1",
+            chainage_start_km: 0.0,
+            chainage_end_km: 8.0,
+            polygon_area_sqm: 95000.0,
+            ror_area_sqm: 95000.0,
+            owner_name: "Yadav Ramkishore & Sons",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 58000000.0,
+            disbursed_amount_inr: 58000000.0,
+            bank_utr: "UBIN090100418601",
+            court_stay: false,
+            boundary_wkt: "POLYGON((82.0500 26.2650, 82.0950 26.2900, 82.0970 26.2870, 82.0520 26.2620, 82.0500 26.2650))"
+          },
+          {
+            parcel_id: 602,
+            ulpin: "09010041800602",
+            survey_number: "518",
+            sub_division: "3A",
+            chainage_start_km: 8.0,
+            chainage_end_km: 12.5,
+            polygon_area_sqm: 54000.0,
+            ror_area_sqm: 48000.0,
+            owner_name: "Pandey Vidyadhar",
+            state: "InjunctionImposed",
+            sanctioned_amount_inr: 32000000.0,
+            disbursed_amount_inr: 0.0,
+            bank_utr: null,
+            court_stay: true,
+            stay_details: "Allahabad High Court (Lucknow Bench) Misc. Bench 8812/2024. Tree count dispute.",
+            boundary_wkt: "POLYGON((82.0950 26.2900, 82.1300 26.3100, 82.1320 26.3070, 82.0970 26.2870, 82.0950 26.2900))"
+          },
+          {
+            parcel_id: 603,
+            ulpin: "09010041800603",
+            survey_number: "525",
+            sub_division: "2",
+            chainage_start_km: 12.5,
+            chainage_end_km: 25.0,
+            polygon_area_sqm: 145000.0,
+            ror_area_sqm: 145000.0,
+            owner_name: "Mishra Anand & Co-heirs",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 88000000.0,
+            disbursed_amount_inr: 88000000.0,
+            bank_utr: "UBIN090100418603",
+            court_stay: false,
+            boundary_wkt: "POLYGON((82.1300 26.3100, 82.2100 26.3500, 82.2120 26.3470, 82.1320 26.3070, 82.1300 26.3100))"
+          }
+        ]
+      };
+    } else if (key === "MH_SAMRUDDHI") {
+      sampleData = {
+        project_name: "Maharashtra Samruddhi Mahamarg - Package 14 (Nashik-Igatpuri)",
+        alignment_length_km: 30.0,
+        parcels: [
+          {
+            parcel_id: 701,
+            ulpin: "27010041800701",
+            survey_number: "142",
+            sub_division: "1",
+            chainage_start_km: 0.0,
+            chainage_end_km: 14.0,
+            polygon_area_sqm: 160000.0,
+            ror_area_sqm: 160000.0,
+            owner_name: "Deshmukh Eknath Bhaurao",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 96000000.0,
+            disbursed_amount_inr: 96000000.0,
+            bank_utr: "MAHB000100418701",
+            court_stay: false,
+            boundary_wkt: "POLYGON((73.7400 19.8200, 73.7900 19.8550, 73.7920 19.8520, 73.7420 19.8170, 73.7400 19.8200))"
+          },
+          {
+            parcel_id: 702,
+            ulpin: "27010041800702",
+            survey_number: "148",
+            sub_division: "2",
+            chainage_start_km: 14.0,
+            chainage_end_km: 30.0,
+            polygon_area_sqm: 185000.0,
+            ror_area_sqm: 185000.0,
+            owner_name: "Shinde Prakash & Brothers",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 112000000.0,
+            disbursed_amount_inr: 112000000.0,
+            bank_utr: "MAHB000100418702",
+            court_stay: false,
+            boundary_wkt: "POLYGON((73.7900 19.8550, 73.8500 19.8950, 73.8520 19.8920, 73.7920 19.8520, 73.7900 19.8550))"
+          }
+        ]
+      };
+    }
+
+    if (sampleData) {
+      textarea.value = JSON.stringify(sampleData, null, 2);
+      this.handleCustomDataApply();
+    }
+  }
+
   handleCustomDataApply() {
     const textarea = document.getElementById("custom-json-input");
     if (!textarea || !textarea.value.trim()) {
@@ -503,13 +617,26 @@ class AppController {
     try {
       const parsed = JSON.parse(textarea.value.trim());
       if (parsed.parcels && Array.isArray(parsed.parcels)) {
+        // Synthesize valid boundary WKT polygons if not provided
+        parsed.parcels.forEach((p, idx) => {
+          if (!p.boundary_wkt || !p.boundary_wkt.includes("POLYGON")) {
+            const baseLat = 13.20 + (idx * 0.02);
+            const baseLon = 77.70 + (idx * 0.03);
+            p.boundary_wkt = `POLYGON((${baseLon.toFixed(4)} ${baseLat.toFixed(4)}, ${(baseLon + 0.02).toFixed(4)} ${(baseLat + 0.015).toFixed(4)}, ${(baseLon + 0.022).toFixed(4)} ${(baseLat + 0.013).toFixed(4)}, ${(baseLon + 0.002).toFixed(4)} ${(baseLat - 0.002).toFixed(4)}, ${baseLon.toFixed(4)} ${baseLat.toFixed(4)}))`;
+          }
+        });
+
         window.dataStore.parcels = parsed.parcels;
         if (parsed.alignment_length_km) {
           window.dataStore.project.alignment_length_km = parsed.alignment_length_km;
         }
+        if (parsed.project_name) {
+          window.dataStore.project.project_name = parsed.project_name;
+        }
+
         this.updateUI();
         this.switchTab("cockpit");
-        this.showNotification(`Successfully ingested ${parsed.parcels.length} custom parcels!`, "success");
+        this.showNotification(`Successfully ingested ${parsed.parcels.length} custom parcels! PCI & Map synchronized.`, "success");
       } else {
         this.showNotification("JSON must contain a 'parcels' array.", "danger");
       }

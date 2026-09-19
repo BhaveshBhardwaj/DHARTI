@@ -1176,12 +1176,18 @@
   ]
 }'></textarea>
 
-        <div style="display: flex; gap: 12px; margin-top: 14px;">
+        <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
           <button id="btn-apply-custom-json" class="btn-action btn-primary">
-            Apply Custom Dataset & Recalculate
+            ⚡ Apply Custom Dataset & Recalculate
+          </button>
+          <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('UP_PURVANCHAL')">
+            📥 Load Sample: UP Purvanchal Expressway (Lucknow-Ghazipur)
+          </button>
+          <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('MH_SAMRUDDHI')">
+            📥 Load Sample: Maharashtra Samruddhi Mahamarg
           </button>
           <button class="btn-action btn-secondary" onclick="document.getElementById('custom-json-input').value = JSON.stringify({alignment_length_km: window.dataStore.project.alignment_length_km, parcels: window.dataStore.parcels}, null, 2)">
-            Load Current Live Dataset
+            📋 Load Current Live Dataset
           </button>
         </div>
       </div>
