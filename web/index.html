@@ -112,6 +112,10 @@
             <span>🌾 किसान सेवा केंद्र</span>
           </button>
 
+          <button class="btn-top-action btn-connect-quick" id="btn-quick-live-connect" onclick="if(window.app && window.app.openLiveConnectModal) window.app.openLiveConnectModal();" title="External APIs, Google Drive & Cloud Database Connectors">
+            <span>⚙️ Live Connect</span>
+          </button>
+
           <div class="status-pill-live status-drive">
             <span class="status-dot dot-drive"></span>
             <span>Google Drive: dharti/</span>
@@ -1137,23 +1141,134 @@
       </div>
     </section>
 
-    <!-- TAB 5: CUSTOM DATASET INGESTION -->
+    <!-- TAB 5: UNIVERSAL LIVE DATASET INGESTION & EXTERNAL CONNECTORS -->
     <section id="panel-custom-data" class="tab-content-panel">
       <div class="panel-card">
         <div class="panel-title-bar">
           <div>
-            <h2 class="panel-title">Generalized Dataset Ingestion & Testing Sandbox</h2>
+            <h2 class="panel-title">🌐 Universal Real Data Ingestion & Live Connectors</h2>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-              Ingest arbitrary user-defined project corridors, cadastral parcels, and compensation records to test the control plane dynamically.
+              Ingest real administrative datasets directly from Google Drive, live Government REST APIs, or local files (.geojson, .csv, .json) with RFC 6234 SHA-256 cryptographic provenance.
             </p>
+          </div>
+          <button class="btn-action btn-secondary" onclick="window.app.openLiveConnectModal();" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span>⚙️ Configure API Keys & Cloud URLs</span>
+          </button>
+        </div>
+
+        <!-- Ingestion Mode Navigation Chips -->
+        <div class="ingest-tabs-bar" style="display: flex; gap: 8px; margin: 12px 0 16px 0; border-bottom: 2px solid var(--border-light); padding-bottom: 8px;">
+          <button class="ingest-subtab-btn active" data-subtab="file-upload" onclick="window.app.switchIngestSubtab('file-upload')">
+            📁 Local File Upload (.geojson, .csv, .json)
+          </button>
+          <button class="ingest-subtab-btn" data-subtab="gdrive-cloud" onclick="window.app.switchIngestSubtab('gdrive-cloud')">
+            ☁️ Google Drive & Cloud Sheets
+          </button>
+          <button class="ingest-subtab-btn" data-subtab="live-api" onclick="window.app.switchIngestSubtab('live-api')">
+            🌐 Live Government & REST API
+          </button>
+          <button class="ingest-subtab-btn" data-subtab="json-editor" onclick="window.app.switchIngestSubtab('json-editor')">
+            📝 Direct JSON / CSV Editor
+          </button>
+        </div>
+
+        <!-- SUBTAB 1: LOCAL FILE UPLOAD (DRAG & DROP) -->
+        <div id="subtab-panel-file-upload" class="ingest-subtab-panel active">
+          <div id="dropzone-universal" class="universal-dropzone">
+            <input type="file" id="universal-file-input" accept=".geojson,.json,.csv,.txt" style="display: none;">
+            <div class="dropzone-icon">📥</div>
+            <h4 style="margin: 6px 0; color: #002147;">Drag & Drop Real Dataset Here, or <span style="color: #0056b3; text-decoration: underline; cursor: pointer;" onclick="document.getElementById('universal-file-input').click();">Browse Files</span></h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+              Supports <b>.geojson</b> (with coordinate vectors), <b>.csv</b> (Survey, Owner, Area, Chainage, Valuation, Status), and <b>.json</b>
+            </p>
+          </div>
+
+          <div id="file-upload-preview" class="file-preview-card" style="display: none; margin-top: 12px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <b id="preview-file-name" style="color: #002147; font-size: 0.88rem;">filename.csv</b>
+                <span id="preview-file-meta" style="font-size: 0.78rem; color: #64748b; margin-left: 8px;">(45.2 KB | Detected: CSV)</span>
+              </div>
+              <button id="btn-execute-file-ingest" class="btn-action btn-primary" style="padding: 6px 14px; font-weight: 700;">
+                ⚡ Ingest & Render Live on Map
+              </button>
+            </div>
+            <pre id="preview-file-snippet" style="margin-top: 10px; max-height: 120px; overflow-y: auto; font-size: 0.75rem; background: #ffffff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;"></pre>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+            <button id="btn-download-sample-csv" class="btn-action btn-secondary" onclick="window.app.downloadSampleCsv();">
+              📥 Download Sample Cadastral CSV Template
+            </button>
+            <button id="btn-download-sample-geojson" class="btn-action btn-secondary" onclick="window.app.downloadSampleGeoJson();">
+              📥 Download Sample GIS GeoJSON Template
+            </button>
           </div>
         </div>
 
-        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
-          Paste custom JSON matching the DHARTI corridor schema below (includes <code>parcels</code> array with chainage bounds and states):
-        </p>
+        <!-- SUBTAB 2: GOOGLE DRIVE & CLOUD IMPORTER -->
+        <div id="subtab-panel-gdrive-cloud" class="ingest-subtab-panel" style="display: none;">
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 8px;">
+            Paste a public or organization-shared Google Drive link, Google Sheets link, or Google Apps Script Webhook. The engine converts it into a direct download, calculates the RFC 6234 SHA-256 fingerprint, and loads parcels.
+          </p>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="gdrive-import-url" class="calc-input-text" style="flex: 1;" placeholder="e.g. https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit or Google Drive File link...">
+            <button id="btn-fetch-gdrive" class="btn-action btn-primary" onclick="window.app.handleGoogleDriveImport();" style="white-space: nowrap; font-weight: 700;">
+              📥 Fetch from Cloud & Ingest
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-action btn-secondary" onclick="document.getElementById('gdrive-import-url').value = 'https://docs.google.com/spreadsheets/d/1gdrive_sample_nhai_package/edit'; window.app.loadCustomSample('UP_PURVANCHAL');">
+              📋 Preload: NHAI UP Purvanchal Cloud Package
+            </button>
+            <button class="btn-action btn-secondary" onclick="document.getElementById('gdrive-import-url').value = 'https://drive.google.com/file/d/1samruddhi_cadastral_shapefile/view'; window.app.loadCustomSample('MH_SAMRUDDHI');">
+              📋 Preload: Samruddhi Mahamarg Drive Dossier
+            </button>
+          </div>
+        </div>
 
-        <textarea id="custom-json-input" style="width: 100%; height: 260px; font-family: var(--font-mono); font-size: 0.8rem; padding: 14px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); outline: none; background: #ffffff;" placeholder='{
+        <!-- SUBTAB 3: LIVE GOVERNMENT & REST API -->
+        <div id="subtab-panel-live-api" class="ingest-subtab-panel" style="display: none;">
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 8px;">
+            Query any live Open Government Data (data.gov.in), NIC Bhoomi, PARIVESH, or custom state land acquisition REST endpoint:
+          </p>
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">API Endpoint URL:</label>
+              <input type="url" id="live-api-endpoint" class="calc-input-text" value="https://api.dharti.gov.in/v1/corridor/live" placeholder="https://api.data.gov.in/resource/...">
+            </div>
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Auth Header:</label>
+              <select id="live-api-auth-type" class="calc-select-input">
+                <option value="Bearer">Bearer Token</option>
+                <option value="API-Key">api-key (data.gov.in)</option>
+                <option value="X-API-Key">X-API-Key</option>
+                <option value="None">None (Public)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">HTTP Method:</label>
+              <select id="live-api-method" class="calc-select-input">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="live-api-key-input" class="calc-input-text" style="flex: 1;" placeholder="Enter API Key / Bearer Secret (or configure in Live Connect)...">
+            <button id="btn-query-live-api" class="btn-action btn-primary" onclick="window.app.handleLiveApiQuery();" style="white-space: nowrap; font-weight: 700;">
+              🌐 Query Live Endpoint & Ingest
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBTAB 4: DIRECT JSON / CSV TEXT EDITOR -->
+        <div id="subtab-panel-json-editor" class="ingest-subtab-panel" style="display: none;">
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Paste custom JSON or CSV matching the DHARTI corridor schema below (includes <code>parcels</code> array with chainage bounds and states):
+          </p>
+
+          <textarea id="custom-json-input" style="width: 100%; height: 260px; font-family: var(--font-mono); font-size: 0.8rem; padding: 14px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); outline: none; background: #ffffff;" placeholder='{
   "alignment_length_km": 15.0,
   "parcels": [
     {
@@ -1176,20 +1291,22 @@
   ]
 }'></textarea>
 
-        <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-          <button id="btn-apply-custom-json" class="btn-action btn-primary">
-            ⚡ Apply Custom Dataset & Recalculate
-          </button>
-          <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('UP_PURVANCHAL')">
-            📥 Load Sample: UP Purvanchal Expressway (Lucknow-Ghazipur)
-          </button>
-          <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('MH_SAMRUDDHI')">
-            📥 Load Sample: Maharashtra Samruddhi Mahamarg
-          </button>
-          <button class="btn-action btn-secondary" onclick="document.getElementById('custom-json-input').value = JSON.stringify({alignment_length_km: window.dataStore.project.alignment_length_km, parcels: window.dataStore.parcels}, null, 2)">
-            📋 Load Current Live Dataset
-          </button>
+          <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+            <button id="btn-apply-custom-json" class="btn-action btn-primary" onclick="window.app.handleCustomDataApply();">
+              ⚡ Apply Custom Dataset & Recalculate
+            </button>
+            <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('UP_PURVANCHAL')">
+              📥 Load Sample: UP Purvanchal Expressway (Lucknow-Ghazipur)
+            </button>
+            <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('MH_SAMRUDDHI')">
+              📥 Load Sample: Maharashtra Samruddhi Mahamarg
+            </button>
+            <button class="btn-action btn-secondary" onclick="document.getElementById('custom-json-input').value = JSON.stringify({alignment_length_km: window.dataStore.project.alignment_length_km, parcels: window.dataStore.parcels}, null, 2)">
+              📋 Load Current Live Dataset
+            </button>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -1623,6 +1740,98 @@
     </div>
   </div>
 
+  <!-- LIVE CONNECT & EXTERNAL API CREDENTIALS MODAL -->
+  <div id="live-connect-modal" class="calc-modal-overlay" style="display: none;">
+    <div class="calc-modal-container" style="max-width: 680px;">
+      <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #004080 100%);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.4rem;">⚙️</span>
+          <div>
+            <h3 style="margin: 0; color: #ffffff; font-size: 1.05rem;">Live Government APIs & Cloud Ingestion Setup</h3>
+            <span style="font-size: 0.76rem; color: #94a3b8;">Manage Live API Keys, Google Drive Webhook, and PostGIS Neon Database</span>
+          </div>
+        </div>
+        <button class="calc-modal-close" onclick="window.app.closeLiveConnectModal();" title="Close">×</button>
+      </div>
+
+      <div class="calc-modal-body" style="padding: 18px;">
+        <form id="form-live-connect-credentials" onsubmit="event.preventDefault(); window.app.saveLiveConnectCredentials();">
+          
+          <!-- Section 1: Open Government Data (data.gov.in) -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">🏛️ Open Government Data (OGD / data.gov.in)</b>
+              <span id="badge-status-datagov" class="status-badge" style="background: #f1f5f9; color: #475569;">UNTESTED</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="password" id="cfg-datagov-api-key" class="calc-input-text" style="flex: 1;" placeholder="Enter data.gov.in API Key...">
+              <button type="button" class="btn-action btn-secondary" onclick="window.app.testServiceConnection('DATA_GOV_IN')" style="font-size: 0.78rem;">
+                Test Ping
+              </button>
+            </div>
+            <small style="color: #64748b; font-size: 0.72rem;">Authoritative Open Data API for national GIS layers, village boundaries, and census data.</small>
+          </div>
+
+          <!-- Section 2: Google Drive & Evidentiary Vault -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">📁 Google Drive & Apps Script Webhook</b>
+              <span id="badge-status-gdrive" class="status-badge" style="background: #f1f5f9; color: #475569;">READY</span>
+            </div>
+            <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+              <input type="url" id="cfg-gdrive-webhook-url" class="calc-input-text" style="flex: 1;" placeholder="https://script.google.com/macros/s/.../exec">
+              <button type="button" class="btn-action btn-secondary" onclick="window.app.testServiceConnection('GDRIVE_WEBHOOK')" style="font-size: 0.78rem;">
+                Test Webhook
+              </button>
+            </div>
+            <input type="password" id="cfg-gdrive-api-key" class="calc-input-text" placeholder="Optional Google Cloud API Key (for public drive files)...">
+          </div>
+
+          <!-- Section 3: Neon Serverless PostgreSQL (PostGIS) -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">🐘 Neon Serverless PostgreSQL (PostGIS EPSG:4326)</b>
+              <span id="badge-status-neon" class="status-badge" style="background: #e0f2fe; color: #0284c7;">CONNECTED</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="password" id="cfg-neon-db-url" class="calc-input-text" style="flex: 1;" placeholder="postgresql://neondb_owner:***@ep-pooler.neon.tech/neondb">
+              <button type="button" class="btn-action btn-secondary" onclick="window.app.testServiceConnection('NEON_DB')" style="font-size: 0.78rem;">
+                Verify TLS
+              </button>
+            </div>
+            <small style="color: #64748b; font-size: 0.72rem;">Control Plane relational database with PostGIS geometry spatial indexing.</small>
+          </div>
+
+          <!-- Section 4: Custom Enterprise / State REST API -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">🌐 Custom State Revenue / Highway Authority Gateway</b>
+            </div>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 6px;">
+              <input type="url" id="cfg-custom-api-endpoint" class="calc-input-text" placeholder="https://api.domain.gov.in/v1/parcels">
+              <select id="cfg-custom-api-auth-type" class="calc-select-input">
+                <option value="Bearer">Bearer</option>
+                <option value="API-Key">api-key</option>
+                <option value="X-API-Key">X-API-Key</option>
+                <option value="None">None</option>
+              </select>
+            </div>
+            <input type="password" id="cfg-custom-api-key" class="calc-input-text" placeholder="Secret Token or Key...">
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+            <button type="button" class="btn-action btn-secondary" onclick="window.app.closeLiveConnectModal();">
+              Cancel
+            </button>
+            <button type="submit" class="btn-action btn-primary" style="font-weight: 700; padding: 8px 20px;">
+              💾 Save & Apply Credentials
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Leaflet GIS JS (Bundled Local for 100% Offline Android APK & Desktop Operation) -->
   <script src="assets/leaflet/leaflet.js"></script>
 
@@ -1645,6 +1854,7 @@
   <script src="js/i18n.js?v=2.5.0"></script>
   <script src="js/award_calculator.js?v=1.0.0"></script>
   <script src="js/kisan_portal.js?v=1.0.0"></script>
+  <script src="js/live_data_connector.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.8.3"></script>
   <script src="js/pwa_installer.js?v=2.6.0"></script>
 

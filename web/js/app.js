@@ -85,6 +85,134 @@ class AppController {
       });
     }
 
+    // Live Connect button (opens modal)
+    const liveConnectBtn = document.getElementById('btn-quick-live-connect');
+    if (liveConnectBtn) {
+      liveConnectBtn.addEventListener('click', () => this.openLiveConnectModal());
+    }
+
+    // Live Connect modal save & test buttons
+    const saveLiveBtn = document.getElementById('btn-save-live-config');
+    if (saveLiveBtn) {
+      saveLiveBtn.addEventListener('click', () => this.saveLiveConnectCredentials());
+    }
+    const testServiceBtns = document.querySelectorAll('.btn-test-service');
+    testServiceBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const service = e.currentTarget.getAttribute('data-service');
+        this.testServiceConnection(service);
+      });
+    });
+
+    // Google Drive import button
+    const gdriveImportBtn = document.getElementById('btn-fetch-gdrive');
+    if (gdriveImportBtn) {
+      gdriveImportBtn.addEventListener('click', () => this.handleGoogleDriveImport());
+    }
+
+    // Live API query button
+    const liveApiBtn = document.getElementById('btn-query-live-api');
+    if (liveApiBtn) {
+      liveApiBtn.addEventListener('click', () => this.handleLiveApiQuery());
+    }
+
+    // File upload (dropzone) handlers
+    const dropzone = document.getElementById('dropzone-universal');
+    if (dropzone) {
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          this.executeFileIngest(files[0]);
+        }
+      });
+    }
+
+    // Subtab navigation buttons
+    document.querySelectorAll('.ingest-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tabId = e.currentTarget.getAttribute('data-subtab');
+        this.switchIngestSubtab(tabId);
+      });
+    });
+
+    // Sample download buttons
+    const sampleCsvBtn = document.getElementById('btn-download-sample-csv');
+    if (sampleCsvBtn) {
+      sampleCsvBtn.addEventListener('click', () => this.downloadSampleCsv());
+    }
+    const sampleGeoJsonBtn = document.getElementById('btn-download-sample-geojson');
+    if (sampleGeoJsonBtn) {
+      sampleGeoJsonBtn.addEventListener('click', () => this.downloadSampleGeoJson());
+    }
+
+    // Live Connect button (opens modal)
+    const liveConnectBtn = document.getElementById('btn-quick-live-connect');
+    if (liveConnectBtn) {
+      liveConnectBtn.addEventListener('click', () => this.openLiveConnectModal());
+    }
+
+    // Live Connect modal save & test buttons
+    const saveLiveBtn = document.getElementById('btn-save-live-config');
+    if (saveLiveBtn) {
+      saveLiveBtn.addEventListener('click', () => this.saveLiveConnectCredentials());
+    }
+    const testServiceBtns = document.querySelectorAll('.btn-test-service');
+    testServiceBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const service = e.currentTarget.getAttribute('data-service');
+        this.testServiceConnection(service);
+      });
+    });
+
+    // Google Drive import button
+    const gdriveImportBtn = document.getElementById('btn-fetch-gdrive');
+    if (gdriveImportBtn) {
+      gdriveImportBtn.addEventListener('click', () => this.handleGoogleDriveImport());
+    }
+
+    // Live API query button
+    const liveApiBtn = document.getElementById('btn-query-live-api');
+    if (liveApiBtn) {
+      liveApiBtn.addEventListener('click', () => this.handleLiveApiQuery());
+    }
+
+    // File upload (dropzone) handlers
+    const dropzone = document.getElementById('dropzone-universal');
+    if (dropzone) {
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          this.executeFileIngest(files[0]);
+        }
+      });
+    }
+
+    // Subtab navigation buttons
+    document.querySelectorAll('.ingest-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tabId = e.currentTarget.getAttribute('data-subtab');
+        this.switchIngestSubtab(tabId);
+      });
+    });
+
+    // Sample download buttons
+    const sampleCsvBtn = document.getElementById('btn-download-sample-csv');
+    if (sampleCsvBtn) {
+      sampleCsvBtn.addEventListener('click', () => this.downloadSampleCsv());
+    }
+    const sampleGeoJsonBtn = document.getElementById('btn-download-sample-geojson');
+    if (sampleGeoJsonBtn) {
+      sampleGeoJsonBtn.addEventListener('click', () => this.downloadSampleGeoJson());
+    }
+
     // Explanatory Prompts
     document.querySelectorAll(".quick-explain-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
