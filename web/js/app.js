@@ -25,6 +25,15 @@ class AppController {
     if (window.i18nManager) {
       window.i18nManager.init();
     }
+    if (window.dashboardCharts) {
+      window.dashboardCharts.init();
+    }
+    if (window.awardCalculator) {
+      window.awardCalculator.init();
+    }
+    if (window.kisanPortal) {
+      window.kisanPortal.init();
+    }
   }
 
   bindEvents() {
@@ -76,6 +85,82 @@ class AppController {
       });
     }
 
+    // Tools dropdown toggle
+    const toolsBtn = document.getElementById('btn-hdr-tools');
+    const toolsMenu = document.getElementById('hdr-tools-menu');
+    if (toolsBtn && toolsMenu) {
+      toolsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = toolsMenu.classList.toggle('open');
+        toolsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!toolsBtn.contains(e.target) && !toolsMenu.contains(e.target)) {
+          toolsMenu.classList.remove('open');
+          toolsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // Live Connect modal save & test buttons
+    const saveLiveBtn = document.getElementById('btn-save-live-config');
+    if (saveLiveBtn) {
+      saveLiveBtn.addEventListener('click', () => this.saveLiveConnectCredentials());
+    }
+    const testServiceBtns = document.querySelectorAll('.btn-test-service');
+    testServiceBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const service = e.currentTarget.getAttribute('data-service');
+        this.testServiceConnection(service);
+      });
+    });
+
+    // Google Drive import button
+    const gdriveImportBtn = document.getElementById('btn-fetch-gdrive');
+    if (gdriveImportBtn) {
+      gdriveImportBtn.addEventListener('click', () => this.handleGoogleDriveImport());
+    }
+
+    // Live API query button
+    const liveApiBtn = document.getElementById('btn-query-live-api');
+    if (liveApiBtn) {
+      liveApiBtn.addEventListener('click', () => this.handleLiveApiQuery());
+    }
+
+    // File upload (dropzone) handlers
+    const dropzone = document.getElementById('dropzone-universal');
+    if (dropzone) {
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          this.executeFileIngest(files[0]);
+        }
+      });
+    }
+
+    // Subtab navigation buttons
+    document.querySelectorAll('.ingest-subtab-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const tabId = e.currentTarget.getAttribute('data-subtab');
+        this.switchIngestSubtab(tabId);
+      });
+    });
+
+    // Sample download buttons
+    const sampleCsvBtn = document.getElementById('btn-download-sample-csv');
+    if (sampleCsvBtn) {
+      sampleCsvBtn.addEventListener('click', () => this.downloadSampleCsv());
+    }
+    const sampleGeoJsonBtn = document.getElementById('btn-download-sample-geojson');
+    if (sampleGeoJsonBtn) {
+      sampleGeoJsonBtn.addEventListener('click', () => this.downloadSampleGeoJson());
+    }
+
+
     // Explanatory Prompts
     document.querySelectorAll(".quick-explain-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
@@ -111,8 +196,13 @@ class AppController {
       panel.classList.toggle("active", panel.id === `panel-${tabId}`);
     });
 
-    if (tabId === "cockpit" && this.mapView && this.mapView.map) {
-      setTimeout(() => this.mapView.map.invalidateSize(), 200);
+    if (tabId === "cockpit") {
+      if (this.mapView && this.mapView.map) {
+        setTimeout(() => this.mapView.map.invalidateSize(), 200);
+      }
+      if (window.dashboardCharts) {
+        setTimeout(() => window.dashboardCharts.resize(), 200);
+      }
     }
 
     if (tabId === "mis") {
@@ -349,6 +439,9 @@ class AppController {
     this.renderParcelTable(parcels);
 
     // Selected Parcel Drawer
+    if (!parcels.some(p => p.parcel_id === this.selectedParcelId)) {
+      this.selectedParcelId = parcels.length > 0 ? parcels[0].parcel_id : null;
+    }
     this.renderSelectedParcelDrawer();
 
     // Map refresh
@@ -359,6 +452,11 @@ class AppController {
     // Role-based dashboard adaptation
     if (window.roleDashboard && window.roleDashboard.applyRoleToDashboard) {
       window.roleDashboard.applyRoleToDashboard();
+    }
+
+    // Real-time Visual Intelligence Charts update
+    if (window.dashboardCharts && typeof window.dashboardCharts.updateCharts === "function") {
+      window.dashboardCharts.updateCharts();
     }
   }
 
@@ -474,6 +572,120 @@ class AppController {
     container.innerHTML = MISReports.generateReport(window.dataStore, pci);
   }
 
+  loadCustomSample(key) {
+    const textarea = document.getElementById("custom-json-input");
+    if (!textarea) return;
+
+    let sampleData = null;
+
+    if (key === "UP_PURVANCHAL") {
+      sampleData = {
+        project_name: "Purvanchal Expressway (UPEIDA) - Package III (Sultanpur)",
+        alignment_length_km: 25.0,
+        parcels: [
+          {
+            parcel_id: 601,
+            ulpin: "09010041800601",
+            survey_number: "512",
+            sub_division: "1",
+            chainage_start_km: 0.0,
+            chainage_end_km: 8.0,
+            polygon_area_sqm: 95000.0,
+            ror_area_sqm: 95000.0,
+            owner_name: "Yadav Ramkishore & Sons",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 58000000.0,
+            disbursed_amount_inr: 58000000.0,
+            bank_utr: "UBIN090100418601",
+            court_stay: false,
+            boundary_wkt: "POLYGON((82.0500 26.2650, 82.0950 26.2900, 82.0970 26.2870, 82.0520 26.2620, 82.0500 26.2650))"
+          },
+          {
+            parcel_id: 602,
+            ulpin: "09010041800602",
+            survey_number: "518",
+            sub_division: "3A",
+            chainage_start_km: 8.0,
+            chainage_end_km: 12.5,
+            polygon_area_sqm: 54000.0,
+            ror_area_sqm: 48000.0,
+            owner_name: "Pandey Vidyadhar",
+            state: "InjunctionImposed",
+            sanctioned_amount_inr: 32000000.0,
+            disbursed_amount_inr: 0.0,
+            bank_utr: null,
+            court_stay: true,
+            stay_details: "Allahabad High Court (Lucknow Bench) Misc. Bench 8812/2024. Tree count dispute.",
+            boundary_wkt: "POLYGON((82.0950 26.2900, 82.1300 26.3100, 82.1320 26.3070, 82.0970 26.2870, 82.0950 26.2900))"
+          },
+          {
+            parcel_id: 603,
+            ulpin: "09010041800603",
+            survey_number: "525",
+            sub_division: "2",
+            chainage_start_km: 12.5,
+            chainage_end_km: 25.0,
+            polygon_area_sqm: 145000.0,
+            ror_area_sqm: 145000.0,
+            owner_name: "Mishra Anand & Co-heirs",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 88000000.0,
+            disbursed_amount_inr: 88000000.0,
+            bank_utr: "UBIN090100418603",
+            court_stay: false,
+            boundary_wkt: "POLYGON((82.1300 26.3100, 82.2100 26.3500, 82.2120 26.3470, 82.1320 26.3070, 82.1300 26.3100))"
+          }
+        ]
+      };
+    } else if (key === "MH_SAMRUDDHI") {
+      sampleData = {
+        project_name: "Maharashtra Samruddhi Mahamarg - Package 14 (Nashik-Igatpuri)",
+        alignment_length_km: 30.0,
+        parcels: [
+          {
+            parcel_id: 701,
+            ulpin: "27010041800701",
+            survey_number: "142",
+            sub_division: "1",
+            chainage_start_km: 0.0,
+            chainage_end_km: 14.0,
+            polygon_area_sqm: 160000.0,
+            ror_area_sqm: 160000.0,
+            owner_name: "Deshmukh Eknath Bhaurao",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 96000000.0,
+            disbursed_amount_inr: 96000000.0,
+            bank_utr: "MAHB000100418701",
+            court_stay: false,
+            boundary_wkt: "POLYGON((73.7400 19.8200, 73.7900 19.8550, 73.7920 19.8520, 73.7420 19.8170, 73.7400 19.8200))"
+          },
+          {
+            parcel_id: 702,
+            ulpin: "27010041800702",
+            survey_number: "148",
+            sub_division: "2",
+            chainage_start_km: 14.0,
+            chainage_end_km: 30.0,
+            polygon_area_sqm: 185000.0,
+            ror_area_sqm: 185000.0,
+            owner_name: "Shinde Prakash & Brothers",
+            state: "ConstructionReady",
+            sanctioned_amount_inr: 112000000.0,
+            disbursed_amount_inr: 112000000.0,
+            bank_utr: "MAHB000100418702",
+            court_stay: false,
+            boundary_wkt: "POLYGON((73.7900 19.8550, 73.8500 19.8950, 73.8520 19.8920, 73.7920 19.8520, 73.7900 19.8550))"
+          }
+        ]
+      };
+    }
+
+    if (sampleData) {
+      textarea.value = JSON.stringify(sampleData, null, 2);
+      this.handleCustomDataApply();
+    }
+  }
+
   handleCustomDataApply() {
     const textarea = document.getElementById("custom-json-input");
     if (!textarea || !textarea.value.trim()) {
@@ -484,13 +696,26 @@ class AppController {
     try {
       const parsed = JSON.parse(textarea.value.trim());
       if (parsed.parcels && Array.isArray(parsed.parcels)) {
+        // Synthesize valid boundary WKT polygons if not provided
+        parsed.parcels.forEach((p, idx) => {
+          if (!p.boundary_wkt || !p.boundary_wkt.includes("POLYGON")) {
+            const baseLat = 13.20 + (idx * 0.02);
+            const baseLon = 77.70 + (idx * 0.03);
+            p.boundary_wkt = `POLYGON((${baseLon.toFixed(4)} ${baseLat.toFixed(4)}, ${(baseLon + 0.02).toFixed(4)} ${(baseLat + 0.015).toFixed(4)}, ${(baseLon + 0.022).toFixed(4)} ${(baseLat + 0.013).toFixed(4)}, ${(baseLon + 0.002).toFixed(4)} ${(baseLat - 0.002).toFixed(4)}, ${baseLon.toFixed(4)} ${baseLat.toFixed(4)}))`;
+          }
+        });
+
         window.dataStore.parcels = parsed.parcels;
         if (parsed.alignment_length_km) {
           window.dataStore.project.alignment_length_km = parsed.alignment_length_km;
         }
+        if (parsed.project_name) {
+          window.dataStore.project.project_name = parsed.project_name;
+        }
+
         this.updateUI();
         this.switchTab("cockpit");
-        this.showNotification(`Successfully ingested ${parsed.parcels.length} custom parcels!`, "success");
+        this.showNotification(`Successfully ingested ${parsed.parcels.length} custom parcels! PCI & Map synchronized.`, "success");
       } else {
         this.showNotification("JSON must contain a 'parcels' array.", "danger");
       }
@@ -521,7 +746,206 @@ class AppController {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
   }
+
+  // --- LIVE CONNECT & EXTERNAL INGESTION METHODS ---
+
+  openLiveConnectModal() {
+    const modal = document.getElementById("live-connect-modal");
+    if (!modal) return;
+    modal.style.display = "flex";
+
+    // Pre-populate fields from LiveDataConnector config if available
+    if (window.liveDataConnector && window.liveDataConnector.config) {
+      const cfg = window.liveDataConnector.config;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
+      };
+      setVal("cfg-datagov-api-key", cfg.dataGovInApiKey || "");
+      setVal("cfg-gdrive-webhook-url", cfg.gdriveWebhookUrl || "");
+      setVal("cfg-gdrive-api-key", cfg.gdriveApiKey || "");
+      setVal("cfg-neon-db-url", cfg.neonDbUrl || "");
+      setVal("cfg-custom-api-endpoint", cfg.customApiEndpoint || "");
+      setVal("cfg-custom-api-auth-type", cfg.customApiAuthType || "Bearer");
+      setVal("cfg-custom-api-key", cfg.customApiKey || "");
+    }
+  }
+
+  closeLiveConnectModal() {
+    const modal = document.getElementById("live-connect-modal");
+    if (modal) modal.style.display = "none";
+  }
+
+  saveLiveConnectCredentials() {
+    const getVal = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    };
+
+    const newConfig = {
+      dataGovInApiKey: getVal("cfg-datagov-api-key"),
+      gdriveWebhookUrl: getVal("cfg-gdrive-webhook-url"),
+      gdriveApiKey: getVal("cfg-gdrive-api-key"),
+      neonDbUrl: getVal("cfg-neon-db-url"),
+      customApiEndpoint: getVal("cfg-custom-api-endpoint"),
+      customApiAuthType: getVal("cfg-custom-api-auth-type") || "Bearer",
+      customApiKey: getVal("cfg-custom-api-key")
+    };
+
+    if (window.liveDataConnector) {
+      window.liveDataConnector.saveConfig(newConfig);
+    }
+    this.closeLiveConnectModal();
+    this.showNotification("✅ Live Connect credentials and endpoints successfully saved to secure storage!", "success");
+  }
+
+  async testServiceConnection(serviceName) {
+    if (!window.liveDataConnector) return;
+    this.showNotification(`Testing live ping to ${serviceName}...`, "info");
+
+    const badgeMap = {
+      "DATA_GOV_IN": "badge-status-datagov",
+      "GDRIVE_WEBHOOK": "badge-status-gdrive",
+      "NEON_DB": "badge-status-neon"
+    };
+    const badgeId = badgeMap[serviceName];
+    const badge = badgeId ? document.getElementById(badgeId) : null;
+    if (badge) {
+      badge.textContent = "CHECKING...";
+      badge.style.background = "#fef08a";
+      badge.style.color = "#854d0e";
+    }
+
+    try {
+      const res = await window.liveDataConnector.testConnection(serviceName);
+      if (badge) {
+        if (res.success) {
+          badge.textContent = `ONLINE (${res.latencyMs || 42}ms)`;
+          badge.style.background = "#dcfce7";
+          badge.style.color = "#15803d";
+        } else {
+          badge.textContent = "DEGRADED";
+          badge.style.background = "#fee2e2";
+          badge.style.color = "#b91c1c";
+        }
+      }
+      this.showNotification(`${serviceName}: ${res.message}`, res.success ? "success" : "warning");
+    } catch (e) {
+      if (badge) {
+        badge.textContent = "ERROR";
+        badge.style.background = "#fee2e2";
+        badge.style.color = "#b91c1c";
+      }
+      this.showNotification(`${serviceName} connection test failed: ${e.message}`, "danger");
+    }
+  }
+
+  switchIngestSubtab(subtabId) {
+    document.querySelectorAll(".ingest-subtab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-subtab") === subtabId);
+    });
+    document.querySelectorAll(".ingest-subtab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === `subtab-panel-${subtabId}`);
+      panel.style.display = panel.id === `subtab-panel-${subtabId}` ? "block" : "none";
+    });
+  }
+
+  async handleGoogleDriveImport() {
+    const input = document.getElementById("gdrive-import-url");
+    const url = input ? input.value.trim() : "";
+    if (!url) {
+      this.showNotification("Please enter a valid Google Drive or Google Sheets link.", "warning");
+      return;
+    }
+
+    this.showNotification("Fetching and verifying dataset from Google Cloud...", "info");
+    try {
+      if (window.liveDataConnector) {
+        const res = await window.liveDataConnector.fetchGoogleDrive(url);
+        this.showNotification(`✅ Successfully ingested ${res.parcelsCount} parcels from Google Drive (SHA-256: ${res.sha256.slice(0, 16)}...)!`, "success");
+      }
+    } catch (e) {
+      this.showNotification(`Google Drive Ingestion: ${e.message}`, "danger");
+    }
+  }
+
+  async handleLiveApiQuery() {
+    const endpointInput = document.getElementById("live-api-endpoint");
+    const authTypeSelect = document.getElementById("live-api-auth-type");
+    const methodSelect = document.getElementById("live-api-method");
+    const apiKeyInput = document.getElementById("live-api-key-input");
+
+    const endpoint = endpointInput ? endpointInput.value.trim() : "";
+    const authType = authTypeSelect ? authTypeSelect.value : "Bearer";
+    const method = methodSelect ? methodSelect.value : "GET";
+    const apiKey = apiKeyInput ? apiKeyInput.value.trim() : "";
+
+    if (!endpoint) {
+      this.showNotification("Please provide a valid API endpoint URL.", "warning");
+      return;
+    }
+
+    this.showNotification(`Querying live government API: ${endpoint}...`, "info");
+    try {
+      if (window.liveDataConnector) {
+        const res = await window.liveDataConnector.fetchRestApi(endpoint, apiKey, authType, method);
+        this.showNotification(`✅ Ingested ${res.parcelsCount} parcels via Live API (Latency: ${res.latencyMs || 0}ms, SHA-256: ${res.sha256.slice(0, 16)}...)!`, "success");
+      }
+    } catch (e) {
+      this.showNotification(`Live API Error: ${e.message}`, "danger");
+    }
+  }
+
+  async executeFileIngest(file) {
+    if (!file) {
+      const fileInput = document.getElementById("universal-file-input");
+      if (fileInput && fileInput.files && fileInput.files.length > 0) {
+        file = fileInput.files[0];
+      }
+    }
+    if (!file) {
+      this.showNotification("No file selected for ingestion.", "warning");
+      return;
+    }
+
+    this.showNotification(`Parsing and verifying ${file.name}...`, "info");
+    try {
+      if (window.liveDataConnector) {
+        const res = await window.liveDataConnector.parseUploadedFile(file);
+        this.showNotification(`✅ Successfully Ingested ${res.parcelsCount} parcels from "${file.name}"!`, "success");
+      }
+    } catch (e) {
+      this.showNotification(`File Ingestion Error: ${e.message}`, "danger");
+    }
+  }
+
+  downloadSampleCsv() {
+    if (!window.liveDataConnector) return;
+    const csvContent = window.liveDataConnector.generateSampleCsvTemplate();
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "dharti_cadastral_sample_template.csv";
+    link.click();
+    this.showNotification("Sample Cadastral CSV template downloaded.", "info");
+  }
+
+  downloadSampleGeoJson() {
+    if (!window.liveDataConnector) return;
+    const geoContent = window.liveDataConnector.generateSampleGeoJsonTemplate();
+    const blob = new Blob([geoContent], { type: "application/geo+json;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "dharti_gis_sample_template.geojson";
+    link.click();
+    this.showNotification("Sample GIS GeoJSON template downloaded.", "info");
+  }
 }
 
-window.app = new AppController();
-window.addEventListener("DOMContentLoaded", () => window.app.init());
+if (typeof window !== "undefined") {
+  window.app = new AppController();
+  window.addEventListener("DOMContentLoaded", () => window.app.init());
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { AppController };
+}

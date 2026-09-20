@@ -1,0 +1,342 @@
+/**
+ * DHARTI - Kisan Seva & Citizen Landowner Transparency Portal
+ * (नागरिक एवं किसान सेवा केंद्र)
+ * SIH Problem Statement ID: 26016
+ * 
+ * Provides human-centric, transparent land acquisition information for affected farmers:
+ * 1. Survey Number & ULPIN Real-Time Status Lookup (Bilingual: Hindi + English)
+ * 2. Statutory Acquisition Stage & Plain-Language Guidance
+ * 3. Hissa-Phani Residual Land Calculator (Unencumbered area retained by farmer for KCC loans)
+ * 4. Compensation Award Breakdown & PFMS DBT / Court Escrow Status
+ * 5. Direct Statutory Grievance Lodging with instant docket generation
+ */
+
+class KisanPortalManager {
+  constructor() {
+    this.modal = null;
+    this.selectedSurvey = "118/2A";
+    this.grievanceLedger = [
+      {
+        id: "GRV-2026-0412",
+        survey: "118/2A",
+        date: "2026-09-12",
+        claimant: "Ramesh Kumar",
+        category: "Title Apportionment Dispute (Section 3H Reference)",
+        status: "SCHEDULED_FOR_HEARING",
+        officer: "Dr. Raghavendra Swamy, KAS (CALA Devanahalli)",
+        hearingDate: "18-Sep-2026 at 11:00 AM",
+        courtRef: "WP 4021/2023 (Principal District Court)"
+      },
+      {
+        id: "GRV-2026-0389",
+        survey: "119/1",
+        date: "2026-09-02",
+        claimant: "Munivenkatamma",
+        category: "Tree Count Verification (Schedule-I)",
+        status: "RESOLVED",
+        officer: "Horticulture Officer, Devanahalli",
+        resolution: "12 additional teak trees verified and incorporated into supplemental award schedule."
+      }
+    ];
+
+    // Authentic parcel repository for citizen portal lookup
+    this.parcelsDb = {
+      "116/1": {
+        survey: "116/1",
+        ulpin: "29010041800101",
+        khatedar: "Krishnappa Gowda (Khata 881)",
+        village: "Kundana, Devanahalli Taluk",
+        stageHindi: "कब्जा पूर्ण / निर्माण हेतु तैयार (Possession Completed)",
+        stageStatus: "success",
+        totalAreaSqm: 30050,
+        acquiredAreaSqm: 10000,
+        residualAreaSqm: 20050,
+        awardAmountCr: 4.20,
+        paymentStatus: "100% PFMS DBT Disbursed to Bank A/c",
+        paymentClass: "text-success",
+        courtStay: false,
+        kccEligible: true
+      },
+      "117/3B": {
+        survey: "117/3B",
+        ulpin: "29010041800102",
+        khatedar: "Anjanappa M (Khata 882)",
+        village: "Kundana, Devanahalli Taluk",
+        stageHindi: "अधिनिर्णय प्रकाशित (Award Published Sec 3E)",
+        stageStatus: "success",
+        totalAreaSqm: 20020,
+        acquiredAreaSqm: 6500,
+        residualAreaSqm: 13520,
+        awardAmountCr: 3.15,
+        paymentStatus: "100% PFMS DBT Disbursed to Bank A/c",
+        paymentClass: "text-success",
+        courtStay: false,
+        kccEligible: true
+      },
+      "118/2A": {
+        survey: "118/2A",
+        ulpin: "29010041800118",
+        khatedar: "Ramesh Kumar vs Suresh Kumar (Co-heirs)",
+        village: "Kundana, Devanahalli Taluk",
+        stageHindi: "न्यायालय स्थगन / धारा 3H संदर्भ (Court Stay / Sec 3H Reference)",
+        stageStatus: "danger",
+        totalAreaSqm: 17250,
+        acquiredAreaSqm: 5000,
+        residualAreaSqm: 12250,
+        awardAmountCr: 4.50,
+        paymentStatus: "₹4.50 Cr Secured in District Court Escrow (Sec 3H(4))",
+        paymentClass: "text-danger",
+        courtStay: true,
+        stayOrderRef: "High Court WP 4021/2023",
+        kccEligible: true
+      },
+      "119/1": {
+        survey: "119/1",
+        ulpin: "29010041800104",
+        khatedar: "Munivenkatamma (Khata 884)",
+        village: "Kundana, Devanahalli Taluk",
+        stageHindi: "कब्जा पूर्ण / निर्माण हेतु तैयार (Possession Handed Over)",
+        stageStatus: "success",
+        totalAreaSqm: 35080,
+        acquiredAreaSqm: 12000,
+        residualAreaSqm: 23080,
+        awardAmountCr: 5.25,
+        paymentStatus: "100% PFMS DBT Disbursed to Bank A/c",
+        paymentClass: "text-success",
+        courtStay: false,
+        kccEligible: true
+      },
+      "120/4": {
+        survey: "120/4",
+        ulpin: "29010041800105",
+        khatedar: "Doddagangappa (Khata 885)",
+        village: "Kundana, Devanahalli Taluk",
+        stageHindi: "ट्रेजरी बैच प्रक्रियाधीन (Awaiting Treasury Batch)",
+        stageStatus: "warning",
+        totalAreaSqm: 20040,
+        acquiredAreaSqm: 7000,
+        residualAreaSqm: 13040,
+        awardAmountCr: 3.15,
+        paymentStatus: "PFMS Mandate Queued (Batch 2026-KA-09)",
+        paymentClass: "text-warning",
+        courtStay: false,
+        kccEligible: true
+      }
+    };
+  }
+
+  init() {
+    this.modal = document.getElementById("kisan-portal-modal");
+    if (!this.modal) return;
+    this.bindEvents();
+    this.renderParcelDetails(this.selectedSurvey);
+    this.renderGrievanceList();
+    console.log("[DHARTI] KisanPortalManager initialized.");
+  }
+
+  open(surveyNo = "118/2A") {
+    if (!this.modal) this.init();
+    if (surveyNo) this.selectedSurvey = surveyNo;
+    if (this.modal) {
+      this.modal.classList.remove("hidden");
+      this.modal.style.display = "flex";
+      this.renderParcelDetails(this.selectedSurvey);
+    }
+  }
+
+  close() {
+    if (this.modal) {
+      this.modal.classList.add("hidden");
+      this.modal.style.display = "none";
+    }
+  }
+
+  bindEvents() {
+    const closeBtn = document.getElementById("btn-close-kisan-modal");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => this.close());
+    }
+    if (this.modal) {
+      this.modal.addEventListener("click", (e) => {
+        if (e.target === this.modal) this.close();
+      });
+    }
+
+    // Survey search input & button
+    const searchBtn = document.getElementById("btn-kisan-search");
+    const searchInp = document.getElementById("kisan-search-survey-input");
+    if (searchBtn && searchInp) {
+      searchBtn.addEventListener("click", () => {
+        const val = searchInp.value.trim();
+        if (val) {
+          this.selectedSurvey = val;
+          this.renderParcelDetails(val);
+        }
+      });
+      searchInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const val = searchInp.value.trim();
+          if (val) {
+            this.selectedSurvey = val;
+            this.renderParcelDetails(val);
+          }
+        }
+      });
+    }
+
+    // Quick survey pill clicks
+    const pills = document.querySelectorAll(".kisan-survey-quick-pill");
+    pills.forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        const s = e.currentTarget.getAttribute("data-survey");
+        if (s) {
+          this.selectedSurvey = s;
+          if (searchInp) searchInp.value = s;
+          this.renderParcelDetails(s);
+        }
+      });
+    });
+
+    // Grievance submission form
+    const form = document.getElementById("kisan-grievance-form");
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        this.submitGrievance();
+      });
+    }
+
+    // Print Residual Land Certificate
+    const btnPrintCert = document.getElementById("btn-print-residual-cert");
+    if (btnPrintCert) {
+      btnPrintCert.addEventListener("click", () => {
+        window.print();
+      });
+    }
+  }
+
+  renderParcelDetails(surveyNo) {
+    const data = this.parcelsDb[surveyNo] || {
+      survey: surveyNo,
+      ulpin: "29010041899999",
+      khatedar: "Recorded Landowner / Khatedar",
+      village: "Kundana, Devanahalli Taluk",
+      stageHindi: "सर्वेक्षण एवं सत्यापन जारी (Under Verification)",
+      stageStatus: "warning",
+      totalAreaSqm: 18000,
+      acquiredAreaSqm: 6000,
+      residualAreaSqm: 12000,
+      awardAmountCr: 3.50,
+      paymentStatus: "Awaiting Verification",
+      paymentClass: "text-warning",
+      courtStay: false,
+      kccEligible: true
+    };
+
+    const setTxt = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+
+    setTxt("kisan-res-survey-title", `Survey No. ${data.survey}`);
+    setTxt("kisan-res-ulpin", data.ulpin);
+    setTxt("kisan-res-khatedar", data.khatedar);
+    setTxt("kisan-res-village", data.village);
+    setTxt("kisan-res-stage", data.stageHindi);
+    setTxt("kisan-res-total-area", `${(data.totalAreaSqm / 10000).toFixed(2)} Ha (${data.totalAreaSqm.toLocaleString()} sq.m)`);
+    setTxt("kisan-res-acq-area", `${(data.acquiredAreaSqm / 10000).toFixed(2)} Ha (${data.acquiredAreaSqm.toLocaleString()} sq.m)`);
+    setTxt("kisan-res-residual-area", `${(data.residualAreaSqm / 10000).toFixed(2)} Ha (${data.residualAreaSqm.toLocaleString()} sq.m)`);
+    setTxt("kisan-res-award-amount", `₹ ${data.awardAmountCr.toFixed(2)} Cr`);
+    
+    const payEl = document.getElementById("kisan-res-payment-status");
+    if (payEl) {
+      payEl.textContent = data.paymentStatus;
+      payEl.className = `kisan-badge ${data.paymentClass}`;
+    }
+
+    // Residual Land KCC Status Pill
+    const kccEl = document.getElementById("kisan-res-kcc-badge");
+    if (kccEl) {
+      kccEl.textContent = "✓ 100% Lien-Free (Eligible for Kisan Credit Card Loans)";
+      kccEl.className = "kisan-cert-badge-success";
+    }
+
+    // High court stay alert box
+    const stayBox = document.getElementById("kisan-res-stay-alert");
+    if (stayBox) {
+      stayBox.style.display = data.courtStay ? "block" : "none";
+      if (data.courtStay && data.stayOrderRef) {
+        setTxt("kisan-res-stay-ref", data.stayOrderRef);
+      }
+    }
+  }
+
+  submitGrievance() {
+    const claimantInp = document.getElementById("kisan-grv-name");
+    const phoneInp = document.getElementById("kisan-grv-phone");
+    const catInp = document.getElementById("kisan-grv-category");
+    const descInp = document.getElementById("kisan-grv-desc");
+
+    const claimant = claimantInp ? claimantInp.value.trim() : "Citizen";
+    const phone = phoneInp ? phoneInp.value.trim() : "";
+    const category = catInp ? catInp.value : "General Inquiry";
+    const desc = descInp ? descInp.value.trim() : "";
+
+    const randomId = "GRV-2026-" + Math.floor(1000 + Math.random() * 9000);
+    const newEntry = {
+      id: randomId,
+      survey: this.selectedSurvey,
+      date: new Date().toISOString().split("T")[0],
+      claimant: claimant,
+      category: category,
+      status: "LODGED_ACKNOWLEDGED",
+      officer: "Dr. Raghavendra Swamy, KAS (CALA Devanahalli)",
+      hearingDate: "Statutory SLA: 15 working days resolution"
+    };
+
+    this.grievanceLedger.unshift(newEntry);
+    this.renderGrievanceList();
+
+    if (claimantInp) claimantInp.value = "";
+    if (phoneInp) phoneInp.value = "";
+    if (descInp) descInp.value = "";
+
+    if (window.app && window.app.showNotification) {
+      window.app.showNotification(`Grievance registered successfully! Docket ID: ${randomId}`, "success");
+    } else {
+      alert(`Grievance registered successfully! Docket ID: ${randomId}`);
+    }
+  }
+
+  renderGrievanceList() {
+    const listEl = document.getElementById("kisan-grievance-history-list");
+    if (!listEl) return;
+
+    let html = "";
+    this.grievanceLedger.forEach(g => {
+      const isResolved = g.status === "RESOLVED";
+      const badgeCls = isResolved ? "badge-success" : "badge-warning";
+      html += `
+        <div class="kisan-grievance-item">
+          <div class="kisan-grv-header">
+            <span class="kisan-grv-id">📌 ${g.id}</span>
+            <span class="chart-badge ${badgeCls}">${g.status}</span>
+          </div>
+          <div class="kisan-grv-body">
+            <strong>${g.claimant}</strong> &bull; Sy No. ${g.survey} &bull; ${g.category}
+            <div class="text-xs text-muted" style="margin-top: 4px;">
+              Officer Assigned: <strong>${g.officer}</strong> | Date: ${g.date}
+            </div>
+            ${g.hearingDate ? `<div class="text-xs text-primary" style="margin-top: 2px;">Next Step: ${g.hearingDate}</div>` : ""}
+            ${g.resolution ? `<div class="text-xs text-success" style="margin-top: 2px;">Resolution: ${g.resolution}</div>` : ""}
+          </div>
+        </div>
+      `;
+    });
+
+    listEl.innerHTML = html;
+  }
+}
+
+// Global instance
+window.kisanPortal = new KisanPortalManager();

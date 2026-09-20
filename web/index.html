@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -104,6 +104,30 @@
         </div>
 
         <div class="header-status-row">
+          <!-- Compact quick-tools dropdown -->
+          <div class="hdr-tools-dropdown" id="hdr-tools-dropdown">
+            <button class="hdr-tools-trigger" id="btn-hdr-tools" aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
+              <span>🛠</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
+            </button>
+            <div class="hdr-tools-menu" id="hdr-tools-menu" role="menu">
+              <button class="hdr-tools-item" role="menuitem"
+                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.awardCalculator) window.awardCalculator.open();"
+                title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
+                🧮 <span>Award Calculator</span>
+              </button>
+              <button class="hdr-tools-item" role="menuitem"
+                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.kisanPortal) window.kisanPortal.open();"
+                title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
+                🌾 <span>किसान सेवा केंद्र</span>
+              </button>
+              <button class="hdr-tools-item" role="menuitem"
+                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
+                title="External APIs, Google Drive &amp; Cloud Database Connectors">
+                ⚙️ <span>Live Connect</span>
+              </button>
+            </div>
+          </div>
+
           <div class="status-pill-live status-drive">
             <span class="status-dot dot-drive"></span>
             <span>Google Drive: dharti/</span>
@@ -174,6 +198,8 @@
           <button class="quick-proj-btn" data-pid="NHAI-NE4-PKG-17">Delhi-Mumbai (NE-4)</button>
           <button class="quick-proj-btn" data-pid="NHAI-NE5-PKG-05">Delhi-Amritsar-Katra (NE-5)</button>
           <button class="quick-proj-btn" data-pid="NHAI-NH319B-PKG-06">Varanasi-Ranchi-Kolkata (NH-319B)</button>
+          <button class="quick-proj-btn" data-pid="NHAI-NE2-PKG-02">Eastern Peripheral (NE-2)</button>
+          <button class="quick-proj-btn" data-pid="NHAI-PURVANCHAL-PKG03">Purvanchal Expressway [LIVE]</button>
         </div>
       </div>
 
@@ -192,6 +218,8 @@
               <option value="NHAI-NE4-PKG-17">Delhi-Mumbai Expressway (NE-4) Pkg 17 [GJ]</option>
               <option value="NHAI-NE5-PKG-05">Delhi-Amritsar-Katra Expressway (NE-5) Pkg 5 [PB]</option>
               <option value="NHAI-NH319B-PKG-06">Varanasi-Ranchi-Kolkata Expressway (NH-319B) [JH]</option>
+              <option value="NHAI-NE2-PKG-02">Eastern Peripheral Expressway (NH-NE-II) [UP]</option>
+              <option value="NHAI-PURVANCHAL-PKG03">Purvanchal Expressway (UP-EXP-03) [UPEIDA LIVE]</option>
               <option value="CUSTOM">-- Search Any Other Project / Custom Query --</option>
             </select>
           </div>
@@ -574,6 +602,79 @@
       <!-- Role Command & Context Banner (Adapts dynamically by Role) -->
       <div id="role-command-banner-container"></div>
 
+      <!-- 5-STAGE STATUTORY LIFECYCLE STEPPER -->
+      <section class="lifecycle-stepper-section" aria-label="Statutory Land Acquisition Lifecycle Journey">
+        <div class="stepper-header-row">
+          <div class="stepper-tag-title">
+            <span class="stepper-section-tag">🏛️ RFCTLARR 2013 & NH ACT 1956 STATUTORY LIFECYCLE</span>
+            <span class="stepper-section-sub">Interactive Decision Flow: Click any stage to inspect regulatory gateways & decision tools</span>
+          </div>
+          <div class="stepper-actions-quick">
+            <button class="stepper-quick-btn" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="Launch Statutory Award & Solatium Calculator">
+              🧮 Award Calculator
+            </button>
+            <button class="stepper-quick-btn" onclick="if(window.kisanPortal) window.kisanPortal.open();" title="Launch Kisan Seva & Grievance Portal">
+              🌾 Kisan Seva Portal
+            </button>
+          </div>
+        </div>
+
+        <div class="lifecycle-stepper-container">
+          <div class="stepper-step completed" onclick="if(window.app) window.app.switchTab('project-tracker');" title="Stage 1: Requisition & Alignment DPR">
+            <div class="step-circle">1</div>
+            <div class="step-info">
+              <span class="step-title">Requisition & DPR</span>
+              <span class="step-sub">Alignment Freezing</span>
+            </div>
+            <span class="step-badge badge-cleared">✓ Cleared</span>
+          </div>
+
+          <div class="stepper-connector active-connector"></div>
+
+          <div class="stepper-step completed" onclick="if(window.app) window.app.switchTab('cockpit');" title="Stage 2: Cadastral Survey & Joint Measurement Survey">
+            <div class="step-circle">2</div>
+            <div class="step-info">
+              <span class="step-title">Cadastral GIS & JMS</span>
+              <span class="step-sub">Area Concordance</span>
+            </div>
+            <span class="step-badge badge-cleared">✓ Vested 71%</span>
+          </div>
+
+          <div class="stepper-connector active-connector"></div>
+
+          <div class="stepper-step current" onclick="if(window.kisanPortal) window.kisanPortal.open('118/2A');" title="Stage 3: Social Impact Assessment & Citizen R&R Matrix">
+            <div class="step-circle">3</div>
+            <div class="step-info">
+              <span class="step-title">SIA & Citizen R&R</span>
+              <span class="step-sub">Kisan Seva Portal</span>
+            </div>
+            <span class="step-badge badge-flagged">⚠️ 4 In Review</span>
+          </div>
+
+          <div class="stepper-connector"></div>
+
+          <div class="stepper-step" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="Stage 4: Statutory Award Determination & 100% Solatium">
+            <div class="step-circle">4</div>
+            <div class="step-info">
+              <span class="step-title">Award & Solatium</span>
+              <span class="step-sub">Sec 23/3G Calculator</span>
+            </div>
+            <span class="step-badge badge-calc">🧮 Calculator</span>
+          </div>
+
+          <div class="stepper-connector"></div>
+
+          <div class="stepper-step" onclick="if(window.app) window.app.switchTab('pci');" title="Stage 5: Direct PFMS Settlement & PCI Handover">
+            <div class="step-circle">5</div>
+            <div class="step-info">
+              <span class="step-title">PFMS DBT & PCI</span>
+              <span class="step-sub">Frontage Unlock</span>
+            </div>
+            <span class="step-badge badge-ready">⚡ Continuous PCI</span>
+          </div>
+        </div>
+      </section>
+
       <!-- KPI Summary Grid (8 Key Parameters for Alignment Corridor) -->
       <section class="kpi-grid-container" aria-label="Key Land Acquisition Parameters">
         <div class="kpi-card">
@@ -622,6 +723,111 @@
           <div class="kpi-header">R&R Entitlements</div>
           <div class="kpi-value text-warning" id="kpi-rnr-status">60% Mapped</div>
           <div class="kpi-sub">4 Unmapped Vulnerable</div>
+        </div>
+      </section>
+
+      <!-- VISUAL INTELLIGENCE & ANALYTICS SUITE (4 DYNAMIC CHARTS) -->
+      <section class="dashboard-charts-section" id="dashboard-charts-section" aria-label="Visual Intelligence Analytics">
+        <div class="charts-header-card">
+          <div class="charts-header-left">
+            <div class="charts-header-title-row">
+              <span style="font-size: 1.25rem;">📈</span>
+              <h3 class="charts-header-title">National Land Acquisition & Evidentiary Decision Support Analytics</h3>
+              <span class="chart-badge chart-badge-success" id="analytics-live-status-badge">● LIVE TELEMETRY</span>
+            </div>
+            <p class="charts-header-subtitle" id="analytics-role-perspective-badge">
+              Comprehensive Land Acquisition & Evidentiary Control Plane View | Powered by C++17 Domain Engine & PostGIS Vectors
+            </p>
+          </div>
+
+          <div class="charts-header-actions">
+            <div class="chart-filter-group" aria-label="Chart Scope Toggle">
+              <button class="chart-filter-btn active" data-filter="ALL">National & Corridor</button>
+              <button class="chart-filter-btn" data-filter="FINANCE">Financials Only</button>
+              <button class="chart-filter-btn" data-filter="PCI">Frontage Only</button>
+            </div>
+            <button class="btn-action btn-secondary" id="btn-refresh-charts" onclick="if(window.dashboardCharts){window.dashboardCharts.updateCharts(); window.app.showNotification('Analytics Telemetry Refreshed from DataStore.', 'info');}" style="padding: 5px 12px; font-size: 0.76rem; border: 1px solid var(--border-medium);">
+              🔄 Refresh Charts
+            </button>
+          </div>
+        </div>
+
+        <div class="charts-grid-container">
+          <!-- Chart 1: Acquisition Stage Funnel & Cadastral Area -->
+          <div class="chart-card" id="card-chart-stages">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>🏗️</span> Statutory Acquisition Pipeline</h4>
+                <p class="chart-card-sub">RFCTLARR / NH Act Section 3A &rarr; 3D &rarr; 3G &rarr; 3H &rarr; Ready</p>
+              </div>
+              <span class="chart-badge chart-badge-primary">5-Stage Cadastral Funnel</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-acquisition-stages"></canvas>
+            </div>
+            <div class="chart-card-footer">
+              <span>Primary Engine: <strong>Bhoomi Cadastral Vectors</strong></span>
+              <span>Unit: <strong>Parcels & Hectares (Ha)</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart 2: PFMS Financial Settlement & Escrow Breakdown -->
+          <div class="chart-card" id="card-chart-finance">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>💰</span> PFMS Compensation & Court Escrow</h4>
+                <p class="chart-card-sub">Direct Bank Transfers vs Disputed Section 3H(4) Court Deposits</p>
+              </div>
+              <span class="chart-badge chart-badge-success">PFMS Settlement</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-finance-breakdown"></canvas>
+              <div class="chart-center-cutout">
+                <div class="chart-cutout-value" id="chart-finance-disbursed-pct">62%</div>
+                <div class="chart-cutout-label">Disbursed</div>
+              </div>
+            </div>
+            <div class="chart-card-footer">
+              <span>Sanctioned: <strong id="chart-card-sanctioned-val">₹20.25 Cr</strong></span>
+              <span>Settlement: <strong>DBT Mandate Batch 2026</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart 3: National 5-Corridor Benchmark Comparison -->
+          <div class="chart-card" id="card-chart-national">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>🇮🇳</span> National Corridors Frontage (PCI) Benchmark</h4>
+                <p class="chart-card-sub">Current Continuous Run vs Projected Potential Post-Unlock</p>
+              </div>
+              <span class="chart-badge chart-badge-warning">MoRTH Benchmark</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-national-corridors"></canvas>
+            </div>
+            <div class="chart-card-footer">
+              <span>Corridors: <strong>KA, GJ, PB, JH, UP</strong></span>
+              <span>Algorithm: <strong>O(M log M) Frontage Merge</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart 4: Statutory Timeline & Section 25 SLA Lapse Trajectory -->
+          <div class="chart-card" id="card-chart-velocity">
+            <div class="chart-card-header">
+              <div class="chart-card-title-box">
+                <h4 class="chart-card-title"><span>⏱️</span> Statutory Velocity & SLA Lapse Tracker</h4>
+                <p class="chart-card-sub">12-Month Section 25 Statutory Deadline Adherence Trajectory</p>
+              </div>
+              <span class="chart-badge chart-badge-primary">SLA Compliance</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-statutory-velocity"></canvas>
+            </div>
+            <div class="chart-card-footer">
+              <span>Lapse Risk: <strong style="color: #059669;">0% (Within Statutory Limit)</strong></span>
+              <span>Authority: <strong>RFCTLARR Sec 25</strong></span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -951,23 +1157,134 @@
       </div>
     </section>
 
-    <!-- TAB 5: CUSTOM DATASET INGESTION -->
+    <!-- TAB 5: UNIVERSAL LIVE DATASET INGESTION & EXTERNAL CONNECTORS -->
     <section id="panel-custom-data" class="tab-content-panel">
       <div class="panel-card">
         <div class="panel-title-bar">
           <div>
-            <h2 class="panel-title">Generalized Dataset Ingestion & Testing Sandbox</h2>
+            <h2 class="panel-title">🌐 Universal Real Data Ingestion & Live Connectors</h2>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-              Ingest arbitrary user-defined project corridors, cadastral parcels, and compensation records to test the control plane dynamically.
+              Ingest real administrative datasets directly from Google Drive, live Government REST APIs, or local files (.geojson, .csv, .json) with RFC 6234 SHA-256 cryptographic provenance.
             </p>
+          </div>
+          <button class="btn-action btn-secondary" onclick="window.app.openLiveConnectModal();" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span>⚙️ Configure API Keys & Cloud URLs</span>
+          </button>
+        </div>
+
+        <!-- Ingestion Mode Navigation Chips -->
+        <div class="ingest-tabs-bar" style="display: flex; gap: 8px; margin: 12px 0 16px 0; border-bottom: 2px solid var(--border-light); padding-bottom: 8px;">
+          <button class="ingest-subtab-btn active" data-subtab="file-upload" onclick="window.app.switchIngestSubtab('file-upload')">
+            📁 Local File Upload (.geojson, .csv, .json)
+          </button>
+          <button class="ingest-subtab-btn" data-subtab="gdrive-cloud" onclick="window.app.switchIngestSubtab('gdrive-cloud')">
+            ☁️ Google Drive & Cloud Sheets
+          </button>
+          <button class="ingest-subtab-btn" data-subtab="live-api" onclick="window.app.switchIngestSubtab('live-api')">
+            🌐 Live Government & REST API
+          </button>
+          <button class="ingest-subtab-btn" data-subtab="json-editor" onclick="window.app.switchIngestSubtab('json-editor')">
+            📝 Direct JSON / CSV Editor
+          </button>
+        </div>
+
+        <!-- SUBTAB 1: LOCAL FILE UPLOAD (DRAG & DROP) -->
+        <div id="subtab-panel-file-upload" class="ingest-subtab-panel active">
+          <div id="dropzone-universal" class="universal-dropzone">
+            <input type="file" id="universal-file-input" accept=".geojson,.json,.csv,.txt" style="display: none;">
+            <div class="dropzone-icon">📥</div>
+            <h4 style="margin: 6px 0; color: #002147;">Drag & Drop Real Dataset Here, or <span style="color: #0056b3; text-decoration: underline; cursor: pointer;" onclick="document.getElementById('universal-file-input').click();">Browse Files</span></h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+              Supports <b>.geojson</b> (with coordinate vectors), <b>.csv</b> (Survey, Owner, Area, Chainage, Valuation, Status), and <b>.json</b>
+            </p>
+          </div>
+
+          <div id="file-upload-preview" class="file-preview-card" style="display: none; margin-top: 12px; padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <b id="preview-file-name" style="color: #002147; font-size: 0.88rem;">filename.csv</b>
+                <span id="preview-file-meta" style="font-size: 0.78rem; color: #64748b; margin-left: 8px;">(45.2 KB | Detected: CSV)</span>
+              </div>
+              <button id="btn-execute-file-ingest" class="btn-action btn-primary" style="padding: 6px 14px; font-weight: 700;">
+                ⚡ Ingest & Render Live on Map
+              </button>
+            </div>
+            <pre id="preview-file-snippet" style="margin-top: 10px; max-height: 120px; overflow-y: auto; font-size: 0.75rem; background: #ffffff; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;"></pre>
+          </div>
+
+          <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+            <button id="btn-download-sample-csv" class="btn-action btn-secondary" onclick="window.app.downloadSampleCsv();">
+              📥 Download Sample Cadastral CSV Template
+            </button>
+            <button id="btn-download-sample-geojson" class="btn-action btn-secondary" onclick="window.app.downloadSampleGeoJson();">
+              📥 Download Sample GIS GeoJSON Template
+            </button>
           </div>
         </div>
 
-        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
-          Paste custom JSON matching the DHARTI corridor schema below (includes <code>parcels</code> array with chainage bounds and states):
-        </p>
+        <!-- SUBTAB 2: GOOGLE DRIVE & CLOUD IMPORTER -->
+        <div id="subtab-panel-gdrive-cloud" class="ingest-subtab-panel" style="display: none;">
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 8px;">
+            Paste a public or organization-shared Google Drive link, Google Sheets link, or Google Apps Script Webhook. The engine converts it into a direct download, calculates the RFC 6234 SHA-256 fingerprint, and loads parcels.
+          </p>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="gdrive-import-url" class="calc-input-text" style="flex: 1;" placeholder="e.g. https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/edit or Google Drive File link...">
+            <button id="btn-fetch-gdrive" class="btn-action btn-primary" onclick="window.app.handleGoogleDriveImport();" style="white-space: nowrap; font-weight: 700;">
+              📥 Fetch from Cloud & Ingest
+            </button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-action btn-secondary" onclick="document.getElementById('gdrive-import-url').value = 'https://docs.google.com/spreadsheets/d/1gdrive_sample_nhai_package/edit'; window.app.loadCustomSample('UP_PURVANCHAL');">
+              📋 Preload: NHAI UP Purvanchal Cloud Package
+            </button>
+            <button class="btn-action btn-secondary" onclick="document.getElementById('gdrive-import-url').value = 'https://drive.google.com/file/d/1samruddhi_cadastral_shapefile/view'; window.app.loadCustomSample('MH_SAMRUDDHI');">
+              📋 Preload: Samruddhi Mahamarg Drive Dossier
+            </button>
+          </div>
+        </div>
 
-        <textarea id="custom-json-input" style="width: 100%; height: 260px; font-family: var(--font-mono); font-size: 0.8rem; padding: 14px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); outline: none; background: #ffffff;" placeholder='{
+        <!-- SUBTAB 3: LIVE GOVERNMENT & REST API -->
+        <div id="subtab-panel-live-api" class="ingest-subtab-panel" style="display: none;">
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 8px;">
+            Query any live Open Government Data (data.gov.in), NIC Bhoomi, PARIVESH, or custom state land acquisition REST endpoint:
+          </p>
+          <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">API Endpoint URL:</label>
+              <input type="url" id="live-api-endpoint" class="calc-input-text" value="https://api.dharti.gov.in/v1/corridor/live" placeholder="https://api.data.gov.in/resource/...">
+            </div>
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">Auth Header:</label>
+              <select id="live-api-auth-type" class="calc-select-input">
+                <option value="Bearer">Bearer Token</option>
+                <option value="API-Key">api-key (data.gov.in)</option>
+                <option value="X-API-Key">X-API-Key</option>
+                <option value="None">None (Public)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.75rem; font-weight: 700; color: #475569;">HTTP Method:</label>
+              <select id="live-api-method" class="calc-select-input">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input type="text" id="live-api-key-input" class="calc-input-text" style="flex: 1;" placeholder="Enter API Key / Bearer Secret (or configure in Live Connect)...">
+            <button id="btn-query-live-api" class="btn-action btn-primary" onclick="window.app.handleLiveApiQuery();" style="white-space: nowrap; font-weight: 700;">
+              🌐 Query Live Endpoint & Ingest
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBTAB 4: DIRECT JSON / CSV TEXT EDITOR -->
+        <div id="subtab-panel-json-editor" class="ingest-subtab-panel" style="display: none;">
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Paste custom JSON or CSV matching the DHARTI corridor schema below (includes <code>parcels</code> array with chainage bounds and states):
+          </p>
+
+          <textarea id="custom-json-input" style="width: 100%; height: 260px; font-family: var(--font-mono); font-size: 0.8rem; padding: 14px; border: 1px solid var(--border-medium); border-radius: var(--radius-md); outline: none; background: #ffffff;" placeholder='{
   "alignment_length_km": 15.0,
   "parcels": [
     {
@@ -990,14 +1307,22 @@
   ]
 }'></textarea>
 
-        <div style="display: flex; gap: 12px; margin-top: 14px;">
-          <button id="btn-apply-custom-json" class="btn-action btn-primary">
-            Apply Custom Dataset & Recalculate
-          </button>
-          <button class="btn-action btn-secondary" onclick="document.getElementById('custom-json-input').value = JSON.stringify({alignment_length_km: window.dataStore.project.alignment_length_km, parcels: window.dataStore.parcels}, null, 2)">
-            Load Current Live Dataset
-          </button>
+          <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+            <button id="btn-apply-custom-json" class="btn-action btn-primary" onclick="window.app.handleCustomDataApply();">
+              ⚡ Apply Custom Dataset & Recalculate
+            </button>
+            <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('UP_PURVANCHAL')">
+              📥 Load Sample: UP Purvanchal Expressway (Lucknow-Ghazipur)
+            </button>
+            <button class="btn-action btn-secondary" onclick="window.app.loadCustomSample('MH_SAMRUDDHI')">
+              📥 Load Sample: Maharashtra Samruddhi Mahamarg
+            </button>
+            <button class="btn-action btn-secondary" onclick="document.getElementById('custom-json-input').value = JSON.stringify({alignment_length_km: window.dataStore.project.alignment_length_km, parcels: window.dataStore.parcels}, null, 2)">
+              📋 Load Current Live Dataset
+            </button>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -1144,15 +1469,396 @@
       <span class="mobile-nav-icon">⚡</span>
       <span class="mobile-nav-label">Simulator</span>
     </button>
-  </nav>
+  <!-- MODAL 1: RFCTLARR SECTION 23/3G STATUTORY AWARD & SOLATIUM CALCULATOR -->
+  <div id="award-calculator-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+    <div class="calc-modal-dialog">
+      <div class="calc-modal-header">
+        <div class="calc-hdr-left">
+          <span class="proof-badge-official">भारत सरकार | भूमि संसाधन विभाग (DoLR)</span>
+          <h3 class="calc-title">⚖️ RFCTLARR Section 23/3G Statutory Award & Solatium Calculator</h3>
+          <span class="calc-subtitle">Authoritative First Schedule Computation & Solatium Determination</span>
+        </div>
+        <div class="calc-hdr-right">
+          <button class="btn-action btn-secondary" id="btn-print-award-dossier" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ Export PDF</button>
+          <button class="proof-btn-close" id="btn-close-calc-modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="calc-modal-body">
+        <!-- Preset selector -->
+        <div class="calc-preset-bar">
+          <label for="calc-preset-select"><strong>त्वरित पार्सल चयन (Load Parcel Preset):</strong></label>
+          <select id="calc-preset-select" class="calc-select-input">
+            <option value="p118" selected>P-118: Sy 118/2A (17,250 sq.m - High Court Injunction Parcel)</option>
+            <option value="p101">P-101: Sy 116/1 (30,050 sq.m - Handover Ready)</option>
+            <option value="p102">P-102: Sy 117/3B (20,020 sq.m - Section 3E Published)</option>
+            <option value="p104">P-104: Sy 119/1 (35,080 sq.m - Large Agrarian Parcel)</option>
+            <option value="p105">P-105: Sy 120/4 (20,040 sq.m - Treasury Batch Queued)</option>
+          </select>
+        </div>
+
+        <div class="calc-grid-layout">
+          <!-- Left: Input parameters -->
+          <div class="calc-inputs-column">
+            <h4 class="calc-col-heading">1. Land & Geography Parameters</h4>
+            
+            <div class="calc-field-row">
+              <label>Survey Number / ULPIN:</label>
+              <input type="text" id="calc-input-survey" class="calc-input-text" value="Sy 118/2A">
+            </div>
+
+            <div class="calc-field-row">
+              <label>Circle Rate / Guidance Value (₹ / sq.m):</label>
+              <input type="number" id="calc-input-rate" class="calc-input-text" value="2500" step="50" min="500">
+            </div>
+
+            <div class="calc-field-row">
+              <label>Acquired Area (sq.m):</label>
+              <input type="number" id="calc-input-area" class="calc-input-text" value="17250" step="100" min="100">
+            </div>
+
+            <div class="calc-field-row">
+              <label>Rural Distance Multiplier (First Schedule Item 2):</label>
+              <select id="calc-factor-select" class="calc-select-input">
+                <option value="1.0">Urban (0 - 10 km): 1.0x Multiplier</option>
+                <option value="1.2">Semi-Rural (10 - 20 km): 1.2x Multiplier</option>
+                <option value="1.5" selected>Rural (20 - 30 km): 1.5x Multiplier</option>
+                <option value="2.0">Deep Rural (> 30 km): 2.0x Multiplier (Double)</option>
+              </select>
+            </div>
+
+            <h4 class="calc-col-heading" style="margin-top: 16px;">2. Section 29 Standing Assets Valuation</h4>
+            <div class="calc-field-grid-2">
+              <div class="calc-field-row">
+                <label>Fruit Trees (Mango @ ₹8.5k):</label>
+                <input type="number" id="calc-input-mango" class="calc-input-text" value="24" min="0">
+              </div>
+              <div class="calc-field-row">
+                <label>Timber Trees (Teak @ ₹18k):</label>
+                <input type="number" id="calc-input-teak" class="calc-input-text" value="10" min="0">
+              </div>
+            </div>
+
+            <div class="calc-field-grid-2">
+              <div class="calc-field-row">
+                <label>Borewells / Tubewells (@ ₹1.85L):</label>
+                <input type="number" id="calc-input-borewell" class="calc-input-text" value="2" min="0">
+              </div>
+              <div class="calc-field-row">
+                <label>Civil Structures / Sheds (₹):</label>
+                <input type="number" id="calc-input-structure" class="calc-input-text" value="450000" step="10000" min="0">
+              </div>
+            </div>
+
+            <h4 class="calc-col-heading" style="margin-top: 16px;">3. Section 30(3) Statutory Interest</h4>
+            <div class="calc-field-row">
+              <label>Months Elapsed Since Sec 11/3A Notice (12% p.a.):</label>
+              <input type="number" id="calc-input-months" class="calc-input-text" value="14" min="1" max="48">
+            </div>
+          </div>
+
+          <!-- Right: Mathematical output dossier -->
+          <div class="calc-results-column">
+            <h4 class="calc-col-heading">Statutory Award Schedule (First Schedule)</h4>
+            
+            <div class="calc-breakdown-card">
+              <div class="calc-line-item">
+                <span>Base Land Value (Circle Rate × Area):</span>
+                <strong id="calc-out-base-land">₹ 4,31,25,000</strong>
+              </div>
+
+              <div class="calc-line-item highlight-subtle">
+                <span>Multiplied Land Value (<span id="calc-out-factor-pill">1.5x Multiplier</span>):</span>
+                <strong id="calc-out-multiplied-land">₹ 6,46,87,500</strong>
+              </div>
+
+              <div class="calc-line-item">
+                <span>Sec 29 Assets (Trees, Borewells, Structures):</span>
+                <strong id="calc-out-assets-total">₹ 8,34,000</strong>
+              </div>
+
+              <div class="calc-line-item divider-top">
+                <span><strong>Market Sub-Total (A + B):</strong></span>
+                <strong id="calc-out-subtotal" style="color: #002147; font-size: 1.05rem;">₹ 6,55,21,500</strong>
+              </div>
+
+              <div class="calc-line-item highlight-solatium">
+                <span><strong>100% Compulsory Solatium (Sec 30(1)):</strong></span>
+                <strong id="calc-out-solatium" style="color: #059669; font-size: 1.05rem;">₹ 6,55,21,500</strong>
+              </div>
+
+              <div class="calc-line-item">
+                <span>12% p.a. Additional Interest (Sec 30(3)):</span>
+                <strong id="calc-out-interest">₹ 91,73,010</strong>
+              </div>
+
+              <div class="calc-grand-total-card">
+                <div class="calc-grand-label">TOTAL STATUTORY SANCTIONED AWARD</div>
+                <div class="calc-grand-val" id="calc-out-total-award">₹ 14,02,16,010</div>
+                <div class="calc-grand-sub" id="calc-out-total-cr">₹ 14.02 Cr</div>
+              </div>
+            </div>
+
+            <div class="calc-actions-row">
+              <button class="btn-action btn-primary" id="btn-push-calc-pfms" style="width: 100%; padding: 10px; font-weight: 700;">
+                💳 Push to PFMS DBT Batch Schedule
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: KISAN SEVA & CITIZEN TRANSPARENCY PORTAL -->
+  <div id="kisan-portal-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+    <div class="calc-modal-dialog kisan-dialog">
+      <div class="calc-modal-header kisan-header">
+        <div class="calc-hdr-left">
+          <span class="proof-badge-official">नागरिक एवं किसान सहायता केंद्र | DIGITAL INDIA</span>
+          <h3 class="calc-title">🌾 किसान सेवा एवं भूमि अधिग्रहण पारदर्शिता पोर्टल</h3>
+          <span class="calc-subtitle">Citizen & Landowner Self-Service: Transparent Award Status, Hissa Residual Land & Grievance Desk</span>
+        </div>
+        <div class="calc-hdr-right">
+          <button class="btn-action btn-secondary" id="btn-print-residual-cert" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ अवशेष भूमि प्रमाण-पत्र (PDF)</button>
+          <button class="proof-btn-close" id="btn-close-kisan-modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="calc-modal-body">
+        <!-- Search bar -->
+        <div class="kisan-search-banner">
+          <div class="kisan-search-row">
+            <span style="font-size: 1.25rem;">🔍</span>
+            <input type="text" id="kisan-search-survey-input" class="kisan-search-input" placeholder="खसरा / सर्वे नंबर दर्ज करें (e.g. 118/2A, 116/1, 117/3B)..." value="118/2A">
+            <button class="btn-action btn-primary" id="btn-kisan-search">सत्यापन करें / Search</button>
+          </div>
+          <div class="kisan-quick-pills-row">
+            <span style="font-size: 0.74rem; font-weight: 700; color: #475569;">त्वरित चयन (Quick Select):</span>
+            <button class="kisan-survey-quick-pill" data-survey="118/2A">Sy 118/2A (High Court Stay)</button>
+            <button class="kisan-survey-quick-pill" data-survey="116/1">Sy 116/1 (Ready & Paid)</button>
+            <button class="kisan-survey-quick-pill" data-survey="117/3B">Sy 117/3B (Sec 3E Award)</button>
+            <button class="kisan-survey-quick-pill" data-survey="119/1">Sy 119/1 (Full Vested)</button>
+            <button class="kisan-survey-quick-pill" data-survey="120/4">Sy 120/4 (Treasury Queued)</button>
+          </div>
+        </div>
+
+        <div class="kisan-portal-grid">
+          <!-- Left: Citizen Status & Residual Land Certificate -->
+          <div class="kisan-status-col">
+            <div class="kisan-dossier-card">
+              <div class="kisan-card-header">
+                <div>
+                  <h4 id="kisan-res-survey-title" style="margin: 0; font-size: 1.1rem; color: #002147;">Survey No. 118/2A</h4>
+                  <span class="text-xs text-muted" id="kisan-res-village">Kundana, Devanahalli Taluk</span>
+                </div>
+                <span class="chart-badge chart-badge-primary" id="kisan-res-ulpin">ULPIN: 29010041800118</span>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>पट्टेदार / Khatedar:</span>
+                <strong id="kisan-res-khatedar">Ramesh Kumar vs Suresh Kumar (Co-heirs)</strong>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>अधिग्रहण वर्तमान स्थिति (Statutory Stage):</span>
+                <strong id="kisan-res-stage" style="color: #2563eb;">न्यायालय स्थगन / धारा 3H संदर्भ</strong>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>स्वीकृत कुल मुआवजा (Sanctioned Award):</span>
+                <strong id="kisan-res-award-amount" style="color: #059669; font-size: 1.1rem;">₹ 4.50 Cr</strong>
+              </div>
+
+              <div class="kisan-kv-row">
+                <span>भुगतान स्थिति (PFMS DBT / Escrow):</span>
+                <span id="kisan-res-payment-status" class="kisan-badge text-danger">Secured in District Court Escrow</span>
+              </div>
+
+              <div id="kisan-res-stay-alert" class="kisan-alert-stay" style="display: block;">
+                ⚠️ <strong>उच्च न्यायालय स्थगन आदेश:</strong> <span id="kisan-res-stay-ref">High Court WP 4021/2023</span>. किसान बंधु कृपया ध्यान दें: विवादित राशि धारा 3H(4) के तहत जिला न्यायालय एस्क्रो में सुरक्षित जमा है।
+              </div>
+
+              <!-- Hissa-Phani Residual Land Card -->
+              <div class="kisan-residual-card">
+                <div class="residual-header">
+                  <span style="font-size: 1.1rem;">🌾</span>
+                  <div>
+                    <strong>अधिग्रहण उपरांत अवशेष भूमि (Hissa-Phani Residual Land)</strong>
+                    <div class="text-xs text-muted">Statutory Protection under RFCTLARR Section 94</div>
+                  </div>
+                </div>
+
+                <div class="residual-stats-grid">
+                  <div class="residual-stat-box">
+                    <span class="text-xs text-muted">मूल कुल रकबा (Original):</span>
+                    <strong id="kisan-res-total-area">1.73 Ha (17,250 sq.m)</strong>
+                  </div>
+                  <div class="residual-stat-box">
+                    <span class="text-xs text-danger">अधिग्रहित रकबा (Acquired):</span>
+                    <strong id="kisan-res-acq-area" style="color: #ef4444;">0.50 Ha (5,000 sq.m)</strong>
+                  </div>
+                  <div class="residual-stat-box highlight-residual">
+                    <span class="text-xs text-success">अवशेष रकबा (Residual Land):</span>
+                    <strong id="kisan-res-residual-area" style="color: #059669; font-size: 1.05rem;">1.23 Ha (12,250 sq.m)</strong>
+                  </div>
+                </div>
+
+                <div id="kisan-res-kcc-badge" class="kisan-cert-badge-success" style="margin-top: 10px;">
+                  ✓ 100% Lien-Free (Eligible for Kisan Credit Card Loans)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Citizen Grievance Desk -->
+          <div class="kisan-grievance-col">
+            <div class="kisan-dossier-card">
+              <h4 style="margin: 0 0 10px 0; color: #002147; font-size: 0.98rem;">⚖️ नागरिक शिकायत एवं निवारण प्रकोष्ठ (Grievance Desk)</h4>
+              <p class="text-xs text-muted" style="margin-bottom: 12px;">
+                CALA एवं जिला कलेक्टर कार्यालय को सीधा आवेदन प्रेषित करें। समाधान की वैधानिक सीमा: 15 कार्यदिवस।
+              </p>
+
+              <form id="kisan-grievance-form">
+                <div class="calc-field-row">
+                  <label>आवेदक का नाम (Applicant Name):</label>
+                  <input type="text" id="kisan-grv-name" class="calc-input-text" placeholder="अपना नाम दर्ज करें..." required>
+                </div>
+                <div class="calc-field-row">
+                  <label>मोबाइल नंबर (Aadhaar-Linked Mobile):</label>
+                  <input type="tel" id="kisan-grv-phone" class="calc-input-text" placeholder="10-digit mobile number..." required>
+                </div>
+                <div class="calc-field-row">
+                  <label>शिकायत का प्रकार (Grievance Category):</label>
+                  <select id="kisan-grv-category" class="calc-select-input">
+                    <option value="Title Apportionment Dispute (Section 3H Reference)">स्वामित्व / वारिसाना हक विवाद (Title Dispute)</option>
+                    <option value="Tree / Structure Count Verification (Schedule-I)">पेड़ एवं परिसंपत्ति गणना सत्यापन (Asset Count)</option>
+                    <option value="Area Mismatch between RoR and Field Survey">रकबा / क्षेत्रफल विसंगति (Area Mismatch)</option>
+                    <option value="R&R Vulnerable Family Entitlement Inclusion">पुनर्वास पैकेज में नाम छूटने की शिकायत (R&R Inclusion)</option>
+                    <option value="PFMS Bank Payment Rejection / Delayed Disbursal">बैंक भुगतान विफलता / देरी (Payment Issue)</option>
+                  </select>
+                </div>
+                <div class="calc-field-row">
+                  <label>शिकायत का संक्षिप्त विवरण (Description):</label>
+                  <textarea id="kisan-grv-desc" class="calc-input-text" rows="2" placeholder="समस्या का विवरण लिखें..."></textarea>
+                </div>
+                <button type="submit" class="btn-action btn-primary" style="width: 100%; padding: 8px; font-weight: 700; margin-top: 6px;">
+                  📨 शिकायत दर्ज करें (Submit Grievance)
+                </button>
+              </form>
+
+              <h5 style="margin: 16px 0 8px 0; color: #002147; font-size: 0.85rem;">दर्ज शिकायतों का विवरण (Grievance Ledger):</h5>
+              <div id="kisan-grievance-history-list" class="kisan-grv-list-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE CONNECT & EXTERNAL API CREDENTIALS MODAL -->
+  <div id="live-connect-modal" class="calc-modal-overlay" style="display: none;">
+    <div class="calc-modal-container" style="max-width: 680px;">
+      <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #004080 100%);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 1.4rem;">⚙️</span>
+          <div>
+            <h3 style="margin: 0; color: #ffffff; font-size: 1.05rem;">Live Government APIs & Cloud Ingestion Setup</h3>
+            <span style="font-size: 0.76rem; color: #94a3b8;">Manage Live API Keys, Google Drive Webhook, and PostGIS Neon Database</span>
+          </div>
+        </div>
+        <button class="calc-modal-close" onclick="window.app.closeLiveConnectModal();" title="Close">×</button>
+      </div>
+
+      <div class="calc-modal-body" style="padding: 18px;">
+        <form id="form-live-connect-credentials" onsubmit="event.preventDefault(); window.app.saveLiveConnectCredentials();">
+          
+          <!-- Section 1: Open Government Data (data.gov.in) -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">🏛️ Open Government Data (OGD / data.gov.in)</b>
+              <span id="badge-status-datagov" class="status-badge" style="background: #f1f5f9; color: #475569;">UNTESTED</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="password" id="cfg-datagov-api-key" class="calc-input-text" style="flex: 1;" placeholder="Enter data.gov.in API Key...">
+              <button type="button" class="btn-action btn-secondary" onclick="window.app.testServiceConnection('DATA_GOV_IN')" style="font-size: 0.78rem;">
+                Test Ping
+              </button>
+            </div>
+            <small style="color: #64748b; font-size: 0.72rem;">Authoritative Open Data API for national GIS layers, village boundaries, and census data.</small>
+          </div>
+
+          <!-- Section 2: Google Drive & Evidentiary Vault -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">📁 Google Drive & Apps Script Webhook</b>
+              <span id="badge-status-gdrive" class="status-badge" style="background: #f1f5f9; color: #475569;">READY</span>
+            </div>
+            <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+              <input type="url" id="cfg-gdrive-webhook-url" class="calc-input-text" style="flex: 1;" placeholder="https://script.google.com/macros/s/.../exec">
+              <button type="button" class="btn-action btn-secondary" onclick="window.app.testServiceConnection('GDRIVE_WEBHOOK')" style="font-size: 0.78rem;">
+                Test Webhook
+              </button>
+            </div>
+            <input type="password" id="cfg-gdrive-api-key" class="calc-input-text" placeholder="Optional Google Cloud API Key (for public drive files)...">
+          </div>
+
+          <!-- Section 3: Neon Serverless PostgreSQL (PostGIS) -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">🐘 Neon Serverless PostgreSQL (PostGIS EPSG:4326)</b>
+              <span id="badge-status-neon" class="status-badge" style="background: #e0f2fe; color: #0284c7;">CONNECTED</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <input type="password" id="cfg-neon-db-url" class="calc-input-text" style="flex: 1;" placeholder="postgresql://neondb_owner:***@ep-pooler.neon.tech/neondb">
+              <button type="button" class="btn-action btn-secondary" onclick="window.app.testServiceConnection('NEON_DB')" style="font-size: 0.78rem;">
+                Verify TLS
+              </button>
+            </div>
+            <small style="color: #64748b; font-size: 0.72rem;">Control Plane relational database with PostGIS geometry spatial indexing.</small>
+          </div>
+
+          <!-- Section 4: Custom Enterprise / State REST API -->
+          <div class="connect-field-group" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <b style="color: #002147; font-size: 0.85rem;">🌐 Custom State Revenue / Highway Authority Gateway</b>
+            </div>
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-bottom: 6px;">
+              <input type="url" id="cfg-custom-api-endpoint" class="calc-input-text" placeholder="https://api.domain.gov.in/v1/parcels">
+              <select id="cfg-custom-api-auth-type" class="calc-select-input">
+                <option value="Bearer">Bearer</option>
+                <option value="API-Key">api-key</option>
+                <option value="X-API-Key">X-API-Key</option>
+                <option value="None">None</option>
+              </select>
+            </div>
+            <input type="password" id="cfg-custom-api-key" class="calc-input-text" placeholder="Secret Token or Key...">
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+            <button type="button" class="btn-action btn-secondary" onclick="window.app.closeLiveConnectModal();">
+              Cancel
+            </button>
+            <button type="submit" class="btn-action btn-primary" style="font-weight: 700; padding: 8px 20px;">
+              💾 Save & Apply Credentials
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- Leaflet GIS JS (Bundled Local for 100% Offline Android APK & Desktop Operation) -->
   <script src="assets/leaflet/leaflet.js"></script>
+
+  <!-- Chart.js (Bundled Local for 100% Offline Android APK & Desktop Operation) -->
+  <script src="assets/chartjs/chart.umd.min.js"></script>
 
   <!-- Application Modules -->
   <script src="js/data_store.js?v=2.3.0"></script>
   <script src="js/pci_engine.js?v=2.3.0"></script>
   <script src="js/map_view.js?v=2.3.0"></script>
+  <script src="js/dashboard_charts.js?v=1.0.0"></script>
   <script src="js/test_sandbox.js?v=2.3.0"></script>
   <script src="js/mis_reports.js?v=2.3.0"></script>
   <script src="js/document_proof_modal.js?v=2.3.0"></script>
@@ -1162,6 +1868,9 @@
   <script src="js/project_tracker.js?v=2.4.0"></script>
   <script src="js/role_dashboard.js?v=2.4.0"></script>
   <script src="js/i18n.js?v=2.5.0"></script>
+  <script src="js/award_calculator.js?v=1.0.0"></script>
+  <script src="js/kisan_portal.js?v=1.0.0"></script>
+  <script src="js/live_data_connector.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.8.3"></script>
   <script src="js/pwa_installer.js?v=2.6.0"></script>
 

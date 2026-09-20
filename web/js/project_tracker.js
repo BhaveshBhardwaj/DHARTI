@@ -670,6 +670,19 @@ class ProjectTracker {
 
     // Render Bitemporal History & Version Diff
     this.renderBitemporalHistory(p);
+
+    // Synchronize active corridor parcels with DataStore and re-center Leaflet Map
+    if (window.dataStore && typeof window.dataStore.loadCorridor === "function") {
+      window.dataStore.loadCorridor(p.project_id);
+      if (window.app && typeof window.app.updateUI === "function") {
+        window.app.updateUI();
+      }
+    }
+
+    // Synchronize Visual Intelligence Dashboard Charts
+    if (window.dashboardCharts && typeof window.dashboardCharts.onProjectChanged === "function") {
+      window.dashboardCharts.onProjectChanged(p);
+    }
   }
 
   renderBitemporalHistory(p) {

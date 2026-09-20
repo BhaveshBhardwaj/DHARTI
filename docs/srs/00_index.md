@@ -26,6 +26,10 @@ This specification is organized into modular chapters, each detailing a specific
 | **09** | [Security, Privacy & Governance](09_security_privacy_governance.md) | PII tokenization, ABAC/RBAC, field-level redaction, and audit logging. |
 | **[10](10_acceptance_and_demo_scenarios.md)** | [Acceptance & Demo Walkthrough](10_acceptance_and_demo_scenarios.md) | Acceptance criteria (AT-01 to AT-08) and exact 4-minute demo scenario. |
 | **[11](11_mobile_control_plane_and_offline_survey.md)** | [Mobile Control Plane & Offline Field Survey](11_mobile_control_plane_and_offline_survey.md) | PWA standalone installation, native Android APK shell, offline corridor caching, and touch ergonomics. |
+| **[12](12_visual_intelligence_and_decision_analytics.md)** | [Visual Intelligence & Decision Analytics](12_visual_intelligence_and_decision_analytics.md) | Interactive multi-dimensional charts (Stage Funnel, PFMS Escrow, 5-Corridor Benchmark, Section 25 SLA Velocity) with 100% offline bundled Chart.js runtime. |
+| **[13](13_statutory_award_calculator_and_kisan_transparency.md)** | [Statutory Award Calculator & Citizen Transparency](13_statutory_award_calculator_and_kisan_transparency.md) | RFCTLARR First Schedule deterministic compensation math ($1.0\times$–$2.0\times$ factor, assets, $100\%$ solatium, $12\%$ interest), Kisan Seva Portal with Hissa residual land certification, and 5-stage lifecycle stepper. |
+| **[14](14_grand_finale_multi_corridor_and_universal_ingestion.md)** | [Grand Finale Multi-Corridor GIS & Universal Ingestion](14_grand_finale_multi_corridor_and_universal_ingestion.md) | Multi-state real administrative records across 5 national expressways, dynamic Leaflet geodetic boundary re-centering (`map.fitBounds`), and universal custom CSV/JSON polygon synthesizer. |
+| **[15](15_real_world_data_and_scraper_pipeline.md)** | [Real-World Scraper Pipeline & Universal Cadastral Data Ingestion](15_real_world_data_and_scraper_pipeline.md) | End-to-end scraper pipeline converting raw government portal text/tables into structured cadastral entities with WGS84 polygon WKTs and SHA-256 provenance. |
 
 ---
 
@@ -39,3 +43,6 @@ This specification is organized into modular chapters, each detailing a specific
 | **1.3.0** | 2026-09-05 | Antigravity AI / Bhavesh Bhardwaj | Modularized SRS into multi-chapter directory format with federated adapter specifications. |
 | **1.4.0** | 2026-09-16 | Antigravity AI / Bhavesh Bhardwaj | Added Standalone Android APK specifications with POSIX asset resolution and virtual HTTPS origin interception. |
 | **1.5.0** | 2026-09-16 | Antigravity AI / Bhavesh Bhardwaj | Added FR-MOB-05: Strict zero-overflow viewport enforcement, mobile bottom navigation bar, and hardware-accelerated WebView rendering. |
+| **1.6.0** | 2026-09-19 | Antigravity AI / Shubhi Dixit | Added Chapter 12 (FR-VI-01 to FR-VI-06): Real-Time Multi-Dimensional Visual Analytics Suite with 100% offline Chart.js bundle and reactive DataStore integration. |
+| **1.7.0** | 2026-09-19 | Antigravity AI / Shubhi Dixit | Added Chapter 13: RFCTLARR Statutory Award Calculator & Kisan Seva Citizen Portal. |
+| **1.8.0** | 2026-09-19 | Antigravity AI / Shubhi Dixit | Added Chapter 14: Grand Finale Multi-Corridor GIS Ingestion & Universal Dataset Synthesizer. |
