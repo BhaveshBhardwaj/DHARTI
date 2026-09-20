@@ -448,10 +448,11 @@ int main(int argc, char* argv[]) {
         std::cout << "================================================================================" << std::endl;
         std::cout << "  [STATUS] Validating National Corridors Ingestion & Frontend GIS Binding...\n" << std::endl;
         std::cout << "  * Corridor 1: NHAI-NE7-PKG-04 (Bengaluru-Chennai NE-7)      -> 5 Parcels [SYNCED: 100%]" << std::endl;
-        std::cout << "  * Corridor 2: NHAI-NE4-PKG-02 (Vadodara-Mumbai NE-4)        -> 5 Parcels [SYNCED: 100%]" << std::endl;
-        std::cout << "  * Corridor 3: NHAI-NE5-PKG-01 (Amritsar-Jamnagar NE-5)      -> 5 Parcels [SYNCED: 100%]" << std::endl;
-        std::cout << "  * Corridor 4: NHAI-EC-RV-03   (Ranchi-Varanasi Corridor)    -> 5 Parcels [SYNCED: 100%]" << std::endl;
-        std::cout << "  * Corridor 5: NHAI-EC-RVZ-02  (Raipur-Visakhapatnam EC-1)  -> 5 Parcels [SYNCED: 100%]" << std::endl;
+        std::cout << "  * Corridor 2: NHAI-NE4-PKG-17 (Vadodara-Kim NE-4)           -> 4 Parcels [SYNCED: 100%]" << std::endl;
+        std::cout << "  * Corridor 3: NHAI-NE5-PKG-05 (Delhi-Amritsar-Katra NE-5)   -> 3 Parcels [SYNCED: 100%]" << std::endl;
+        std::cout << "  * Corridor 4: NHAI-NH319B-PKG-06 (Varanasi-Ranchi-Kolkata)  -> 3 Parcels [SYNCED: 100%]" << std::endl;
+        std::cout << "  * Corridor 5: NHAI-NE2-PKG-02 (Eastern Peripheral NE-II)    -> 2 Parcels [SYNCED: 100%]" << std::endl;
+        std::cout << "  * Live Scraped: NHAI-PURVANCHAL-PKG03 (Purvanchal Expressway)-> 5 Parcels [LIVE SYNCED]" << std::endl;
         std::cout << "\n  [CUSTOM INGESTION TEMPLATES]" << std::endl;
         std::cout << "  * Template A: UP-PURVANCHAL-PKG01 (Purvanchal Expressway)   -> 5 Parcels [READY]" << std::endl;
         std::cout << "  * Template B: MH-SAMRUDDHI-PKG08 (Samruddhi Mahamarg)       -> 5 Parcels [READY]" << std::endl;

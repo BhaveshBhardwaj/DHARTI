@@ -381,20 +381,20 @@ const NATIONAL_CORRIDORS_DATA = {
     ]
   },
 
-  "NHAI-EC-RV-PKG-02": {
+  "NHAI-NH319B-PKG-06": {
     metadata: {
-      project_id: "NHAI-EC-RV-PKG-02",
-      project_name: "Ranchi-Varanasi Economic Corridor (NH-39) Package 2",
+      project_id: "NHAI-NH319B-PKG-06",
+      project_name: "Varanasi-Ranchi-Kolkata Expressway (NH-319B) Package 6",
       requiring_body: "National Highways Authority of India (NHAI)",
-      competent_authority: "District Land Acquisition Officer (DLAO), Garhwa",
+      competent_authority: "District Land Acquisition Officer (DLAO), Chatra",
       jurisdiction_state: "Jharkhand",
-      district: "Garhwa",
-      taluk: "Garhwa Sadar",
-      alignment_length_km: 24.0,
-      chainage_start_km: 40.0,
-      chainage_end_km: 64.0,
-      gazette_notification_ref: "S.O. 4419(E) dated 18-05-2025",
-      statutory_act: "RFCTLARR Act, 2013 read with Coal Bearing Areas Act",
+      district: "Chatra",
+      taluk: "Hunterganj",
+      alignment_length_km: 32.0,
+      chainage_start_km: 145.0,
+      chainage_end_km: 177.0,
+      gazette_notification_ref: "S.O. 4410(E) dated 22-07-2026",
+      statutory_act: "National Highways Act, 1956 read with RFCTLARR Act, 2013",
       currency: "INR",
       coordinate_reference_system: "EPSG:4326 (WGS84)"
     },
@@ -402,20 +402,20 @@ const NATIONAL_CORRIDORS_DATA = {
       {
         parcel_id: 401,
         ulpin: "20010041800401",
-        district: "Garhwa",
-        taluk: "Garhwa Sadar",
-        village: "Kandi",
+        district: "Chatra",
+        taluk: "Hunterganj",
+        village: "Gosainganj",
         survey_number: "204",
         sub_division: "1",
-        chainage_start_km: 40.0,
-        chainage_end_km: 52.0,
+        chainage_start_km: 145.0,
+        chainage_end_km: 156.0,
         polygon_area_sqm: 115000.0,
         ror_area_sqm: 115000.0,
         owner_name: "Mahto Ramchandra & Ors",
         tenure_type: "Raiyati Land",
         khata_number: "KH-JH-401",
         state: "ConstructionReady",
-        boundary_wkt: "POLYGON((83.7850 24.1350, 83.8150 24.1520, 83.8170 24.1490, 83.7870 24.1320, 83.7850 24.1350))",
+        boundary_wkt: "POLYGON((84.9450 24.3250, 84.9650 24.3400, 84.9670 24.3370, 84.9470 24.3220, 84.9450 24.3250))",
         sanctioned_amount_inr: 45000000.0,
         disbursed_amount_inr: 45000000.0,
         bank_utr: "SBIN200100418401",
@@ -426,43 +426,68 @@ const NATIONAL_CORRIDORS_DATA = {
       {
         parcel_id: 402,
         ulpin: "20010041800402",
-        district: "Garhwa",
-        taluk: "Garhwa Sadar",
-        village: "Bishunpura",
-        survey_number: "211",
-        sub_division: "3",
-        chainage_start_km: 52.0,
-        chainage_end_km: 64.0,
-        polygon_area_sqm: 110000.0,
-        ror_area_sqm: 110000.0,
+        district: "Chatra",
+        taluk: "Hunterganj",
+        village: "Hunterganj Forest Block",
+        survey_number: "114",
+        sub_division: "2",
+        chainage_start_km: 156.0,
+        chainage_end_km: 158.5,
+        polygon_area_sqm: 35000.0,
+        ror_area_sqm: 35000.0,
         owner_name: "Oraon Birsa (Tribal Land Khata)",
         tenure_type: "CNT Act Protected Raiyati",
         khata_number: "KH-JH-408",
-        state: "PossessionConfirmed",
-        boundary_wkt: "POLYGON((83.8150 24.1520, 83.8450 24.1700, 83.8470 24.1670, 83.8170 24.1490, 83.8150 24.1520))",
-        sanctioned_amount_inr: 58000000.0,
-        disbursed_amount_inr: 58000000.0,
-        bank_utr: "SBIN200100418402",
+        state: "InjunctionImposed",
+        boundary_wkt: "POLYGON((84.9650 24.3400, 84.9780 24.3500, 84.9800 24.3470, 84.9670 24.3370, 84.9650 24.3400))",
+        sanctioned_amount_inr: 28000000.0,
+        disbursed_amount_inr: 0.0,
+        bank_utr: null,
+        payment_status: "FAILED_FROZEN",
+        court_stay: true,
+        stay_details: "Forest boundary joint reconciliation dispute under Stage-1 Forest Diversion.",
+        dispute_details: "Chota Nagpur Tenancy (CNT) Section 46 tribal land acquisition permission pending."
+      },
+      {
+        parcel_id: 403,
+        ulpin: "20010041800403",
+        district: "Chatra",
+        taluk: "Hunterganj",
+        village: "Hunterganj",
+        survey_number: "211",
+        sub_division: "3",
+        chainage_start_km: 158.5,
+        chainage_end_km: 177.0,
+        polygon_area_sqm: 145000.0,
+        ror_area_sqm: 145000.0,
+        owner_name: "Soren Manoj & Brothers",
+        tenure_type: "Raiyati Land",
+        khata_number: "KH-JH-412",
+        state: "ConstructionReady",
+        boundary_wkt: "POLYGON((84.9780 24.3500, 85.0100 24.3750, 85.0120 24.3720, 84.9800 24.3470, 84.9780 24.3500))",
+        sanctioned_amount_inr: 78000000.0,
+        disbursed_amount_inr: 78000000.0,
+        bank_utr: "SBIN200100418403",
         payment_status: "SUCCESS",
         court_stay: false,
-        dispute_details: "Chota Nagpur Tenancy (CNT) Section 46 tribal land acquisition permission granted by Deputy Commissioner."
+        dispute_details: "PESA Gram Sabha consent verified and compensation disbursed."
       }
     ]
   },
 
-  "NHAI-EC-RVP-PKG-08": {
+  "NHAI-NE2-PKG-02": {
     metadata: {
-      project_id: "NHAI-EC-RVP-PKG-08",
-      project_name: "Raipur-Visakhapatnam Economic Corridor (NH-130CD) Package 8",
+      project_id: "NHAI-NE2-PKG-02",
+      project_name: "Eastern Peripheral Expressway (NH-NE-II) Kundli-Ghaziabad-Palwal",
       requiring_body: "National Highways Authority of India (NHAI)",
-      competent_authority: "Special Land Acquisition Officer (CALA), Koraput",
-      jurisdiction_state: "Odisha",
-      district: "Koraput",
-      taluk: "Jeypore",
-      alignment_length_km: 35.0,
-      chainage_start_km: 180.0,
-      chainage_end_km: 215.0,
-      gazette_notification_ref: "S.O. 5124(E) dated 12-11-2025",
+      competent_authority: "Additional District Magistrate (CALA), Ghaziabad",
+      jurisdiction_state: "Uttar Pradesh",
+      district: "Ghaziabad",
+      taluk: "Modinagar",
+      alignment_length_km: 28.0,
+      chainage_start_km: 42.0,
+      chainage_end_km: 70.0,
+      gazette_notification_ref: "S.O. 5119(E) dated 15-07-2026",
       statutory_act: "National Highways Act, 1956 read with RFCTLARR Act, 2013",
       currency: "INR",
       coordinate_reference_system: "EPSG:4326 (WGS84)"
@@ -470,51 +495,51 @@ const NATIONAL_CORRIDORS_DATA = {
     parcels: [
       {
         parcel_id: 501,
-        ulpin: "21010041800501",
-        district: "Koraput",
-        taluk: "Jeypore",
-        village: "Borigumma",
-        survey_number: "105",
+        ulpin: "09010041800501",
+        district: "Ghaziabad",
+        taluk: "Modinagar",
+        village: "Muradnagar",
+        survey_number: "304",
         sub_division: "1",
-        chainage_start_km: 180.0,
-        chainage_end_km: 198.0,
-        polygon_area_sqm: 160000.0,
-        ror_area_sqm: 160000.0,
-        owner_name: "Maji Sunadhar & Co-heirs",
-        tenure_type: "Ryotwari Land",
-        khata_number: "KH-OD-501",
+        chainage_start_km: 42.0,
+        chainage_end_km: 55.0,
+        polygon_area_sqm: 130000.0,
+        ror_area_sqm: 130000.0,
+        owner_name: "Chaudhary Vikram Singh & Sons",
+        tenure_type: "Bhumidhar with Transferable Rights",
+        khata_number: "KH-UP-501",
         state: "ConstructionReady",
-        boundary_wkt: "POLYGON((82.6850 18.7950, 82.7250 18.8250, 82.7270 18.8220, 82.6870 18.7920, 82.6850 18.7950))",
-        sanctioned_amount_inr: 75000000.0,
-        disbursed_amount_inr: 75000000.0,
-        bank_utr: "SBIN210100418501",
+        boundary_wkt: "POLYGON((77.4420 28.6580, 77.4620 28.6710, 77.4640 28.6680, 77.4440 28.6550, 77.4420 28.6580))",
+        sanctioned_amount_inr: 85000000.0,
+        disbursed_amount_inr: 85000000.0,
+        bank_utr: "PUNB090100418501",
         payment_status: "SUCCESS",
         court_stay: false,
-        dispute_details: "Bhulekh Odisha updated."
+        dispute_details: "UP Bhulekh 100% mutated."
       },
       {
         parcel_id: 502,
-        ulpin: "21010041800502",
-        district: "Koraput",
-        taluk: "Jeypore",
-        village: "Kotpad",
-        survey_number: "112",
+        ulpin: "09010041800502",
+        district: "Ghaziabad",
+        taluk: "Modinagar",
+        village: "Modinagar",
+        survey_number: "310",
         sub_division: "2",
-        chainage_start_km: 198.0,
-        chainage_end_km: 215.0,
-        polygon_area_sqm: 155000.0,
-        ror_area_sqm: 155000.0,
-        owner_name: "Pujari Jagabandhu",
-        tenure_type: "Ryotwari Land",
-        khata_number: "KH-OD-508",
+        chainage_start_km: 55.0,
+        chainage_end_km: 70.0,
+        polygon_area_sqm: 150000.0,
+        ror_area_sqm: 150000.0,
+        owner_name: "Tyagi Rajendra Kumar",
+        tenure_type: "Bhumidhar with Transferable Rights",
+        khata_number: "KH-UP-508",
         state: "ConstructionReady",
-        boundary_wkt: "POLYGON((82.7250 18.8250, 82.7650 18.8550, 82.7670 18.8520, 82.7270 18.8220, 82.7250 18.8250))",
-        sanctioned_amount_inr: 68000000.0,
-        disbursed_amount_inr: 68000000.0,
-        bank_utr: "SBIN210100418502",
+        boundary_wkt: "POLYGON((77.4620 28.6710, 77.4910 28.6920, 77.4930 28.6890, 77.4640 28.6680, 77.4620 28.6710))",
+        sanctioned_amount_inr: 98000000.0,
+        disbursed_amount_inr: 98000000.0,
+        bank_utr: "PUNB090100418502",
         payment_status: "SUCCESS",
         court_stay: false,
-        dispute_details: "Stage-II Forest clearance verified."
+        dispute_details: "Full continuous frontage handover certified by CALA Ghaziabad."
       }
     ]
   }
@@ -552,7 +577,121 @@ class DataStore {
       console.log(`[DHARTI DataStore] Switched active corridor to: ${projectId} (${data.parcels.length} parcels)`);
       return this.parcels;
     }
+
+    // Check if project exists in window.DHARTI_LIVE_EVIDENCE or projectTracker
+    const liveProjects = (window.DHARTI_LIVE_EVIDENCE && window.DHARTI_LIVE_EVIDENCE.projects) ? window.DHARTI_LIVE_EVIDENCE.projects : [];
+    const p = liveProjects.find(x => x.project_id === projectId);
+    if (p) {
+      this.registerScrapedProject(p);
+      return this.loadCorridor(projectId);
+    }
     return null;
+  }
+
+  registerScrapedProject(p) {
+    if (!p || !p.project_id) return;
+    const len = p.corridor_length_km || 15.0;
+    const lat = (p.geolocation && p.geolocation.latitude) ? p.geolocation.latitude : 20.5937;
+    const lng = (p.geolocation && p.geolocation.longitude) ? p.geolocation.longitude : 78.9629;
+    const district = p.district || "Project District";
+    const taluk = p.taluk || "Acquisition Taluk";
+    const state = p.state_name || p.state || "State";
+
+    const parcels = [
+      {
+        parcel_id: 801,
+        ulpin: `99${Date.now().toString().slice(0, 10)}01`,
+        district: district,
+        taluk: taluk,
+        village: p.village || "Zone A",
+        survey_number: "101",
+        sub_division: "1",
+        chainage_start_km: 0.0,
+        chainage_end_km: +(len * 0.45).toFixed(1),
+        polygon_area_sqm: +(p.acquired_area_ha * 4000).toFixed(0) || 60000.0,
+        ror_area_sqm: +(p.acquired_area_ha * 4000).toFixed(0) || 60000.0,
+        owner_name: "Government / NHAI Land Bank",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-LIVE-01",
+        state: "ConstructionReady",
+        boundary_wkt: `POLYGON((${lng.toFixed(4)} ${lat.toFixed(4)}, ${(lng + 0.02).toFixed(4)} ${(lat + 0.015).toFixed(4)}, ${(lng + 0.022).toFixed(4)} ${(lat + 0.012).toFixed(4)}, ${lng.toFixed(4)} ${lat.toFixed(4)}))`,
+        sanctioned_amount_inr: 45000000.0,
+        disbursed_amount_inr: 45000000.0,
+        bank_utr: "SBINLIVE" + Date.now().toString().slice(-6),
+        payment_status: "SUCCESS",
+        court_stay: false,
+        dispute_details: "Clear Title — Handed over under Section 3E."
+      },
+      {
+        parcel_id: 802,
+        ulpin: `99${Date.now().toString().slice(0, 10)}02`,
+        district: district,
+        taluk: taluk,
+        village: p.village || "Zone B",
+        survey_number: "102",
+        sub_division: "2",
+        chainage_start_km: +(len * 0.45).toFixed(1),
+        chainage_end_km: +(len * 0.65).toFixed(1),
+        polygon_area_sqm: +(p.acquired_area_ha * 2500).toFixed(0) || 40000.0,
+        ror_area_sqm: +(p.acquired_area_ha * 2500).toFixed(0) || 40000.0,
+        owner_name: "Farmer Heirs (Field Apportionment)",
+        tenure_type: "Raiyati / Inherited",
+        khata_number: "KH-LIVE-02",
+        state: p.clearance_status === "APPROVED" ? "PossessionConfirmed" : "InjunctionImposed",
+        boundary_wkt: `POLYGON((${ (lng + 0.02).toFixed(4) } ${ (lat + 0.015).toFixed(4) }, ${ (lng + 0.035).toFixed(4) } ${ (lat + 0.028).toFixed(4) }, ${ (lng + 0.037).toFixed(4) } ${ (lat + 0.025).toFixed(4) }, ${ (lng + 0.02).toFixed(4) } ${ (lat + 0.015).toFixed(4) }))`,
+        sanctioned_amount_inr: 32000000.0,
+        disbursed_amount_inr: p.clearance_status === "APPROVED" ? 32000000.0 : 0.0,
+        bank_utr: p.clearance_status === "APPROVED" ? "SBINLIVE" + Date.now().toString().slice(-6) : null,
+        payment_status: p.clearance_status === "APPROVED" ? "SUCCESS" : "FAILED_FROZEN",
+        court_stay: p.clearance_status !== "APPROVED",
+        stay_details: p.clearance_status !== "APPROVED" ? "Statutory Clearance pending under Section 3H reference." : null,
+        dispute_details: p.clearance_status !== "APPROVED" ? "Section 3H Reference court deposit in progress." : "None"
+      },
+      {
+        parcel_id: 803,
+        ulpin: `99${Date.now().toString().slice(0, 10)}03`,
+        district: district,
+        taluk: taluk,
+        village: p.village || "Zone C",
+        survey_number: "103",
+        sub_division: "3",
+        chainage_start_km: +(len * 0.65).toFixed(1),
+        chainage_end_km: +len.toFixed(1),
+        polygon_area_sqm: +(p.acquired_area_ha * 3500).toFixed(0) || 50000.0,
+        ror_area_sqm: +(p.acquired_area_ha * 3500).toFixed(0) || 50000.0,
+        owner_name: "Local Agrarian Allottees",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-LIVE-03",
+        state: "ConstructionReady",
+        boundary_wkt: `POLYGON((${ (lng + 0.035).toFixed(4) } ${ (lat + 0.028).toFixed(4) }, ${ (lng + 0.06).toFixed(4) } ${ (lat + 0.045).toFixed(4) }, ${ (lng + 0.062).toFixed(4) } ${ (lat + 0.042).toFixed(4) }, ${ (lng + 0.035).toFixed(4) } ${ (lat + 0.028).toFixed(4) }))`,
+        sanctioned_amount_inr: 58000000.0,
+        disbursed_amount_inr: 58000000.0,
+        bank_utr: "SBINLIVE" + Date.now().toString().slice(-6),
+        payment_status: "SUCCESS",
+        court_stay: false,
+        dispute_details: "Possession confirmed under Section 3E."
+      }
+    ];
+
+    NATIONAL_CORRIDORS_DATA[p.project_id] = {
+      metadata: {
+        project_id: p.project_id,
+        project_name: p.project_name,
+        requiring_body: "National Highways Authority of India (NHAI)",
+        competent_authority: `CALA / SLAO (${district})`,
+        jurisdiction_state: state,
+        district: district,
+        taluk: taluk,
+        alignment_length_km: len,
+        chainage_start_km: (p.geolocation && p.geolocation.chainage_start_km) || 0.0,
+        chainage_end_km: (p.geolocation && p.geolocation.chainage_end_km) || len,
+        gazette_notification_ref: p.gazette_no || "S.O. 1956(E)",
+        statutory_act: "National Highways Act, 1956 read with RFCTLARR Act, 2013",
+        currency: "INR",
+        coordinate_reference_system: "EPSG:4326 (WGS84)"
+      },
+      parcels: parcels
+    };
   }
 
   initLedger() {

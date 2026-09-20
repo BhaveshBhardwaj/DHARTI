@@ -149,69 +149,6 @@ class AppController {
       sampleGeoJsonBtn.addEventListener('click', () => this.downloadSampleGeoJson());
     }
 
-    // Live Connect button (opens modal)
-    const liveConnectBtn = document.getElementById('btn-quick-live-connect');
-    if (liveConnectBtn) {
-      liveConnectBtn.addEventListener('click', () => this.openLiveConnectModal());
-    }
-
-    // Live Connect modal save & test buttons
-    const saveLiveBtn = document.getElementById('btn-save-live-config');
-    if (saveLiveBtn) {
-      saveLiveBtn.addEventListener('click', () => this.saveLiveConnectCredentials());
-    }
-    const testServiceBtns = document.querySelectorAll('.btn-test-service');
-    testServiceBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const service = e.currentTarget.getAttribute('data-service');
-        this.testServiceConnection(service);
-      });
-    });
-
-    // Google Drive import button
-    const gdriveImportBtn = document.getElementById('btn-fetch-gdrive');
-    if (gdriveImportBtn) {
-      gdriveImportBtn.addEventListener('click', () => this.handleGoogleDriveImport());
-    }
-
-    // Live API query button
-    const liveApiBtn = document.getElementById('btn-query-live-api');
-    if (liveApiBtn) {
-      liveApiBtn.addEventListener('click', () => this.handleLiveApiQuery());
-    }
-
-    // File upload (dropzone) handlers
-    const dropzone = document.getElementById('dropzone-universal');
-    if (dropzone) {
-      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('dragover');
-        const files = e.dataTransfer.files;
-        if (files && files.length > 0) {
-          this.executeFileIngest(files[0]);
-        }
-      });
-    }
-
-    // Subtab navigation buttons
-    document.querySelectorAll('.ingest-subtab-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const tabId = e.currentTarget.getAttribute('data-subtab');
-        this.switchIngestSubtab(tabId);
-      });
-    });
-
-    // Sample download buttons
-    const sampleCsvBtn = document.getElementById('btn-download-sample-csv');
-    if (sampleCsvBtn) {
-      sampleCsvBtn.addEventListener('click', () => this.downloadSampleCsv());
-    }
-    const sampleGeoJsonBtn = document.getElementById('btn-download-sample-geojson');
-    if (sampleGeoJsonBtn) {
-      sampleGeoJsonBtn.addEventListener('click', () => this.downloadSampleGeoJson());
-    }
 
     // Explanatory Prompts
     document.querySelectorAll(".quick-explain-btn").forEach(btn => {
@@ -795,7 +732,206 @@ class AppController {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
   }
+
+  // --- LIVE CONNECT & EXTERNAL INGESTION METHODS ---
+
+  openLiveConnectModal() {
+    const modal = document.getElementById("live-connect-modal");
+    if (!modal) return;
+    modal.style.display = "flex";
+
+    // Pre-populate fields from LiveDataConnector config if available
+    if (window.liveDataConnector && window.liveDataConnector.config) {
+      const cfg = window.liveDataConnector.config;
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
+      };
+      setVal("cfg-datagov-api-key", cfg.dataGovInApiKey || "");
+      setVal("cfg-gdrive-webhook-url", cfg.gdriveWebhookUrl || "");
+      setVal("cfg-gdrive-api-key", cfg.gdriveApiKey || "");
+      setVal("cfg-neon-db-url", cfg.neonDbUrl || "");
+      setVal("cfg-custom-api-endpoint", cfg.customApiEndpoint || "");
+      setVal("cfg-custom-api-auth-type", cfg.customApiAuthType || "Bearer");
+      setVal("cfg-custom-api-key", cfg.customApiKey || "");
+    }
+  }
+
+  closeLiveConnectModal() {
+    const modal = document.getElementById("live-connect-modal");
+    if (modal) modal.style.display = "none";
+  }
+
+  saveLiveConnectCredentials() {
+    const getVal = (id) => {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    };
+
+    const newConfig = {
+      dataGovInApiKey: getVal("cfg-datagov-api-key"),
+      gdriveWebhookUrl: getVal("cfg-gdrive-webhook-url"),
+      gdriveApiKey: getVal("cfg-gdrive-api-key"),
+      neonDbUrl: getVal("cfg-neon-db-url"),
+      customApiEndpoint: getVal("cfg-custom-api-endpoint"),
+      customApiAuthType: getVal("cfg-custom-api-auth-type") || "Bearer",
+      customApiKey: getVal("cfg-custom-api-key")
+    };
+
+    if (window.liveDataConnector) {
+      window.liveDataConnector.saveConfig(newConfig);
+    }
+    this.closeLiveConnectModal();
+    this.showNotification("✅ Live Connect credentials and endpoints successfully saved to secure storage!", "success");
+  }
+
+  async testServiceConnection(serviceName) {
+    if (!window.liveDataConnector) return;
+    this.showNotification(`Testing live ping to ${serviceName}...`, "info");
+
+    const badgeMap = {
+      "DATA_GOV_IN": "badge-status-datagov",
+      "GDRIVE_WEBHOOK": "badge-status-gdrive",
+      "NEON_DB": "badge-status-neon"
+    };
+    const badgeId = badgeMap[serviceName];
+    const badge = badgeId ? document.getElementById(badgeId) : null;
+    if (badge) {
+      badge.textContent = "CHECKING...";
+      badge.style.background = "#fef08a";
+      badge.style.color = "#854d0e";
+    }
+
+    try {
+      const res = await window.liveDataConnector.testConnection(serviceName);
+      if (badge) {
+        if (res.success) {
+          badge.textContent = `ONLINE (${res.latencyMs || 42}ms)`;
+          badge.style.background = "#dcfce7";
+          badge.style.color = "#15803d";
+        } else {
+          badge.textContent = "DEGRADED";
+          badge.style.background = "#fee2e2";
+          badge.style.color = "#b91c1c";
+        }
+      }
+      this.showNotification(`${serviceName}: ${res.message}`, res.success ? "success" : "warning");
+    } catch (e) {
+      if (badge) {
+        badge.textContent = "ERROR";
+        badge.style.background = "#fee2e2";
+        badge.style.color = "#b91c1c";
+      }
+      this.showNotification(`${serviceName} connection test failed: ${e.message}`, "danger");
+    }
+  }
+
+  switchIngestSubtab(subtabId) {
+    document.querySelectorAll(".ingest-subtab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-subtab") === subtabId);
+    });
+    document.querySelectorAll(".ingest-subtab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === `subtab-panel-${subtabId}`);
+      panel.style.display = panel.id === `subtab-panel-${subtabId}` ? "block" : "none";
+    });
+  }
+
+  async handleGoogleDriveImport() {
+    const input = document.getElementById("gdrive-import-url");
+    const url = input ? input.value.trim() : "";
+    if (!url) {
+      this.showNotification("Please enter a valid Google Drive or Google Sheets link.", "warning");
+      return;
+    }
+
+    this.showNotification("Fetching and verifying dataset from Google Cloud...", "info");
+    try {
+      if (window.liveDataConnector) {
+        const res = await window.liveDataConnector.fetchGoogleDrive(url);
+        this.showNotification(`✅ Successfully ingested ${res.parcelsCount} parcels from Google Drive (SHA-256: ${res.sha256.slice(0, 16)}...)!`, "success");
+      }
+    } catch (e) {
+      this.showNotification(`Google Drive Ingestion: ${e.message}`, "danger");
+    }
+  }
+
+  async handleLiveApiQuery() {
+    const endpointInput = document.getElementById("live-api-endpoint");
+    const authTypeSelect = document.getElementById("live-api-auth-type");
+    const methodSelect = document.getElementById("live-api-method");
+    const apiKeyInput = document.getElementById("live-api-key-input");
+
+    const endpoint = endpointInput ? endpointInput.value.trim() : "";
+    const authType = authTypeSelect ? authTypeSelect.value : "Bearer";
+    const method = methodSelect ? methodSelect.value : "GET";
+    const apiKey = apiKeyInput ? apiKeyInput.value.trim() : "";
+
+    if (!endpoint) {
+      this.showNotification("Please provide a valid API endpoint URL.", "warning");
+      return;
+    }
+
+    this.showNotification(`Querying live government API: ${endpoint}...`, "info");
+    try {
+      if (window.liveDataConnector) {
+        const res = await window.liveDataConnector.fetchRestApi(endpoint, apiKey, authType, method);
+        this.showNotification(`✅ Ingested ${res.parcelsCount} parcels via Live API (Latency: ${res.latencyMs || 0}ms, SHA-256: ${res.sha256.slice(0, 16)}...)!`, "success");
+      }
+    } catch (e) {
+      this.showNotification(`Live API Error: ${e.message}`, "danger");
+    }
+  }
+
+  async executeFileIngest(file) {
+    if (!file) {
+      const fileInput = document.getElementById("universal-file-input");
+      if (fileInput && fileInput.files && fileInput.files.length > 0) {
+        file = fileInput.files[0];
+      }
+    }
+    if (!file) {
+      this.showNotification("No file selected for ingestion.", "warning");
+      return;
+    }
+
+    this.showNotification(`Parsing and verifying ${file.name}...`, "info");
+    try {
+      if (window.liveDataConnector) {
+        const res = await window.liveDataConnector.parseUploadedFile(file);
+        this.showNotification(`✅ Successfully Ingested ${res.parcelsCount} parcels from "${file.name}"!`, "success");
+      }
+    } catch (e) {
+      this.showNotification(`File Ingestion Error: ${e.message}`, "danger");
+    }
+  }
+
+  downloadSampleCsv() {
+    if (!window.liveDataConnector) return;
+    const csvContent = window.liveDataConnector.generateSampleCsvTemplate();
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "dharti_cadastral_sample_template.csv";
+    link.click();
+    this.showNotification("Sample Cadastral CSV template downloaded.", "info");
+  }
+
+  downloadSampleGeoJson() {
+    if (!window.liveDataConnector) return;
+    const geoContent = window.liveDataConnector.generateSampleGeoJsonTemplate();
+    const blob = new Blob([geoContent], { type: "application/geo+json;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "dharti_gis_sample_template.geojson";
+    link.click();
+    this.showNotification("Sample GIS GeoJSON template downloaded.", "info");
+  }
 }
 
-window.app = new AppController();
-window.addEventListener("DOMContentLoaded", () => window.app.init());
+if (typeof window !== "undefined") {
+  window.app = new AppController();
+  window.addEventListener("DOMContentLoaded", () => window.app.init());
+}
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { AppController };
+}
