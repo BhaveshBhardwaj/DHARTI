@@ -51,6 +51,7 @@ class AwardCalculatorManager {
     }
     if (this.modal) {
       this.modal.classList.remove("hidden");
+      this.modal.style.display = "flex";
       this.recalculate();
     }
   }
@@ -58,6 +59,7 @@ class AwardCalculatorManager {
   close() {
     if (this.modal) {
       this.modal.classList.add("hidden");
+      this.modal.style.display = "none";
     }
   }
 

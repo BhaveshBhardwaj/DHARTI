@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -104,17 +104,29 @@
         </div>
 
         <div class="header-status-row">
-          <button class="btn-top-action btn-calc-quick" id="btn-quick-award-calc" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="RFCTLARR Section 23/3G Statutory Award & Solatium Calculator">
-            <span>🧮 Award Calculator</span>
-          </button>
-
-          <button class="btn-top-action btn-kisan-quick" id="btn-quick-kisan-portal" onclick="if(window.kisanPortal) window.kisanPortal.open();" title="Kisan Seva & Citizen Landowner Transparency Portal">
-            <span>🌾 किसान सेवा केंद्र</span>
-          </button>
-
-          <button class="btn-top-action btn-connect-quick" id="btn-quick-live-connect" onclick="if(window.app && window.app.openLiveConnectModal) window.app.openLiveConnectModal();" title="External APIs, Google Drive & Cloud Database Connectors">
-            <span>⚙️ Live Connect</span>
-          </button>
+          <!-- Compact quick-tools dropdown -->
+          <div class="hdr-tools-dropdown" id="hdr-tools-dropdown">
+            <button class="hdr-tools-trigger" id="btn-hdr-tools" aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
+              <span>🛠</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
+            </button>
+            <div class="hdr-tools-menu" id="hdr-tools-menu" role="menu">
+              <button class="hdr-tools-item" role="menuitem"
+                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.awardCalculator) window.awardCalculator.open();"
+                title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
+                🧮 <span>Award Calculator</span>
+              </button>
+              <button class="hdr-tools-item" role="menuitem"
+                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.kisanPortal) window.kisanPortal.open();"
+                title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
+                🌾 <span>किसान सेवा केंद्र</span>
+              </button>
+              <button class="hdr-tools-item" role="menuitem"
+                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
+                title="External APIs, Google Drive &amp; Cloud Database Connectors">
+                ⚙️ <span>Live Connect</span>
+              </button>
+            </div>
+          </div>
 
           <div class="status-pill-live status-drive">
             <span class="status-dot dot-drive"></span>

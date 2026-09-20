@@ -85,10 +85,21 @@ class AppController {
       });
     }
 
-    // Live Connect button (opens modal)
-    const liveConnectBtn = document.getElementById('btn-quick-live-connect');
-    if (liveConnectBtn) {
-      liveConnectBtn.addEventListener('click', () => this.openLiveConnectModal());
+    // Tools dropdown toggle
+    const toolsBtn = document.getElementById('btn-hdr-tools');
+    const toolsMenu = document.getElementById('hdr-tools-menu');
+    if (toolsBtn && toolsMenu) {
+      toolsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = toolsMenu.classList.toggle('open');
+        toolsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!toolsBtn.contains(e.target) && !toolsMenu.contains(e.target)) {
+          toolsMenu.classList.remove('open');
+          toolsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
     }
 
     // Live Connect modal save & test buttons
@@ -428,6 +439,9 @@ class AppController {
     this.renderParcelTable(parcels);
 
     // Selected Parcel Drawer
+    if (!parcels.some(p => p.parcel_id === this.selectedParcelId)) {
+      this.selectedParcelId = parcels.length > 0 ? parcels[0].parcel_id : null;
+    }
     this.renderSelectedParcelDrawer();
 
     // Map refresh

@@ -139,6 +139,7 @@ class KisanPortalManager {
     if (surveyNo) this.selectedSurvey = surveyNo;
     if (this.modal) {
       this.modal.classList.remove("hidden");
+      this.modal.style.display = "flex";
       this.renderParcelDetails(this.selectedSurvey);
     }
   }
@@ -146,6 +147,7 @@ class KisanPortalManager {
   close() {
     if (this.modal) {
       this.modal.classList.add("hidden");
+      this.modal.style.display = "none";
     }
   }
 
