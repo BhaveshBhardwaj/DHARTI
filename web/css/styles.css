@@ -43,8 +43,9 @@
   --info-subtle: #f0f9ff;
   --info-border: #bae6fd;
 
-  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-main: 'IBM Plex Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
 
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.05);
@@ -73,13 +74,32 @@ body {
   font-family: var(--font-main);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
   position: relative;
   overscroll-behavior-x: none;
+}
+
+/* Devanagari / Hindi text gets Noto Sans Devanagari */
+.hindi-title,
+[lang="hi"],
+.gov-top-bar,
+.mobile-nav-label,
+.proof-badge-official {
+  font-family: var(--font-devanagari);
+}
+
+/* Monospace: code, UTR numbers, SHA hashes */
+code, pre, kbd, samp,
+.sha-hash, .bank-utr, .ulpin-code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 
 /* Global Responsive Table Containers */

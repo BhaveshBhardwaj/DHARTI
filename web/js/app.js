@@ -85,15 +85,11 @@ class AppController {
       });
     }
 
-    // Tools dropdown toggle
+    // Tools dropdown — outside-click dismissal only
+    // (Open/close is handled by window.toggleToolsMenu() via onclick on the button element)
     const toolsBtn = document.getElementById('btn-hdr-tools');
     const toolsMenu = document.getElementById('hdr-tools-menu');
     if (toolsBtn && toolsMenu) {
-      toolsBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = toolsMenu.classList.toggle('open');
-        toolsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      });
       document.addEventListener('click', (e) => {
         if (!toolsBtn.contains(e.target) && !toolsMenu.contains(e.target)) {
           toolsMenu.classList.remove('open');
