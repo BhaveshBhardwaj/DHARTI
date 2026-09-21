@@ -569,7 +569,7 @@
       "gz_drive_url": "https://drive.google.com/file/d/1DRIVE_NHAI-PUR_GZ/view",
       "gz_sha256": "8b2ddc30b1d11af563f545dd24389c9d01a998ab25def8b190dc868cc6696ed7",
       "evidence_gate_decision": "ACCEPTED",
-      "last_retrieved_utc": "2026-09-19T14:01:11Z",
+      "last_retrieved_utc": "2026-09-20T14:03:19Z",
       "pci_current": 0.85,
       "pci_potential": 1.0,
       "top_bottleneck": "None \u2014 Real Cadastral Data Synchronized",
@@ -584,7 +584,7 @@
         "surveyor_officer": "Shri A. K. Verma (CALA)",
         "device_imei": "GNSS-DHARTI-NHAI-P",
         "gps_accuracy_meters": 1.1,
-        "geotag_timestamp_utc": "2026-09-19T14:01:11Z",
+        "geotag_timestamp_utc": "2026-09-20T14:03:19Z",
         "boundary_wkt": "POLYGON((82.03999999999999 26.255, 82.07 26.275000000000002, 82.07 26.255, 82.03999999999999 26.255))"
       },
       "document_proofs": {
@@ -633,7 +633,7 @@
           "state": "ConstructionReady",
           "sanctioned_amount_inr": 37500000.0,
           "disbursed_amount_inr": 37500000.0,
-          "bank_utr": "SBIN00001789826471",
+          "bank_utr": "SBIN00001789912999",
           "court_stay": false,
           "stay_details": null,
           "boundary_wkt": "POLYGON((82.0480 26.2640, 82.0520 26.2660, 82.0530 26.2640, 82.0490 26.2620, 82.0480 26.2640))"
@@ -654,7 +654,7 @@
           "state": "ConstructionReady",
           "sanctioned_amount_inr": 45000000.0,
           "disbursed_amount_inr": 45000000.0,
-          "bank_utr": "SBIN00011789826471",
+          "bank_utr": "SBIN00011789912999",
           "court_stay": false,
           "stay_details": null,
           "boundary_wkt": "POLYGON((82.0600 26.2720, 82.0640 26.2740, 82.0650 26.2720, 82.0610 26.2700, 82.0600 26.2720))"
@@ -696,7 +696,7 @@
           "state": "ConstructionReady",
           "sanctioned_amount_inr": 60000000.0,
           "disbursed_amount_inr": 60000000.0,
-          "bank_utr": "SBIN00031789826471",
+          "bank_utr": "SBIN00031789912999",
           "court_stay": false,
           "stay_details": null,
           "boundary_wkt": "POLYGON((82.0840 26.2880, 82.0880 26.2900, 82.0890 26.2880, 82.0850 26.2860, 82.0840 26.2880))"
@@ -717,7 +717,7 @@
           "state": "ConstructionReady",
           "sanctioned_amount_inr": 67500000.0,
           "disbursed_amount_inr": 67500000.0,
-          "bank_utr": "SBIN00041789826471",
+          "bank_utr": "SBIN00041789912999",
           "court_stay": false,
           "stay_details": null,
           "boundary_wkt": "POLYGON((82.0960 26.2960, 82.1000 26.2980, 82.1010 26.2960, 82.0970 26.2940, 82.0960 26.2960))"

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -106,24 +106,38 @@
         <div class="header-status-row">
           <!-- Compact quick-tools dropdown -->
           <div class="hdr-tools-dropdown" id="hdr-tools-dropdown">
-            <button class="hdr-tools-trigger" id="btn-hdr-tools" aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
-              <span>🛠</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
+            <button class="hdr-tools-trigger" id="btn-hdr-tools"
+              onclick="if(window.toggleToolsMenu) window.toggleToolsMenu(); else { const m = document.getElementById('hdr-tools-menu'); const o = m.classList.toggle('open'); this.setAttribute('aria-expanded', o); }"
+              aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
+              <span>🛠️</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
             </button>
             <div class="hdr-tools-menu" id="hdr-tools-menu" role="menu">
               <button class="hdr-tools-item" role="menuitem"
-                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.awardCalculator) window.awardCalculator.open();"
+                onclick="if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
                 title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
-                🧮 <span>Award Calculator</span>
+                <span class="hdr-tool-icon">🧮</span>
+                <div class="hdr-tool-text">
+                  <div class="hdr-tool-name">Award Calculator</div>
+                  <div class="hdr-tool-sub">RFCTLARR Sec 23/3G Compensation</div>
+                </div>
               </button>
               <button class="hdr-tools-item" role="menuitem"
-                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.kisanPortal) window.kisanPortal.open();"
+                onclick="if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
                 title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
-                🌾 <span>किसान सेवा केंद्र</span>
+                <span class="hdr-tool-icon">🌾</span>
+                <div class="hdr-tool-text">
+                  <div class="hdr-tool-name">किसान सेवा केंद्र</div>
+                  <div class="hdr-tool-sub">Citizen Landowner Transparency</div>
+                </div>
               </button>
               <button class="hdr-tools-item" role="menuitem"
-                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
+                onclick="if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
                 title="External APIs, Google Drive &amp; Cloud Database Connectors">
-                ⚙️ <span>Live Connect</span>
+                <span class="hdr-tool-icon">⚙️</span>
+                <div class="hdr-tool-text">
+                  <div class="hdr-tool-name">Live Connect</div>
+                  <div class="hdr-tool-sub">APIs, Google Drive &amp; PostGIS</div>
+                </div>
               </button>
             </div>
           </div>
@@ -1469,8 +1483,9 @@
       <span class="mobile-nav-icon">⚡</span>
       <span class="mobile-nav-label">Simulator</span>
     </button>
+  </nav>
   <!-- MODAL 1: RFCTLARR SECTION 23/3G STATUTORY AWARD & SOLATIUM CALCULATOR -->
-  <div id="award-calculator-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+  <div id="award-calculator-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog" onclick="if(event.target === this && window.awardCalculator) window.awardCalculator.close();">
     <div class="calc-modal-dialog">
       <div class="calc-modal-header">
         <div class="calc-hdr-left">
@@ -1480,7 +1495,7 @@
         </div>
         <div class="calc-hdr-right">
           <button class="btn-action btn-secondary" id="btn-print-award-dossier" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ Export PDF</button>
-          <button class="proof-btn-close" id="btn-close-calc-modal">&times;</button>
+          <button class="proof-btn-close" id="btn-close-calc-modal" onclick="if(window.awardCalculator) window.awardCalculator.close();">&times;</button>
         </div>
       </div>
 
@@ -1611,7 +1626,7 @@
   </div>
 
   <!-- MODAL 2: KISAN SEVA & CITIZEN TRANSPARENCY PORTAL -->
-  <div id="kisan-portal-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+  <div id="kisan-portal-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog" onclick="if(event.target === this && window.kisanPortal) window.kisanPortal.close();">
     <div class="calc-modal-dialog kisan-dialog">
       <div class="calc-modal-header kisan-header">
         <div class="calc-hdr-left">
@@ -1621,7 +1636,7 @@
         </div>
         <div class="calc-hdr-right">
           <button class="btn-action btn-secondary" id="btn-print-residual-cert" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ अवशेष भूमि प्रमाण-पत्र (PDF)</button>
-          <button class="proof-btn-close" id="btn-close-kisan-modal">&times;</button>
+          <button class="proof-btn-close" id="btn-close-kisan-modal" onclick="if(window.kisanPortal) window.kisanPortal.close();">&times;</button>
         </div>
       </div>
 
@@ -1757,7 +1772,7 @@
   </div>
 
   <!-- LIVE CONNECT & EXTERNAL API CREDENTIALS MODAL -->
-  <div id="live-connect-modal" class="calc-modal-overlay" style="display: none;">
+  <div id="live-connect-modal" class="calc-modal-overlay hidden" style="display: none;" onclick="if(event.target === this) window.closeLiveConnectModal();">
     <div class="calc-modal-container" style="max-width: 680px;">
       <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #004080 100%);">
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -1767,7 +1782,7 @@
             <span style="font-size: 0.76rem; color: #94a3b8;">Manage Live API Keys, Google Drive Webhook, and PostGIS Neon Database</span>
           </div>
         </div>
-        <button class="calc-modal-close" onclick="window.app.closeLiveConnectModal();" title="Close">×</button>
+        <button class="calc-modal-close" onclick="window.closeLiveConnectModal();" title="Close" aria-label="Close Modal">&times;</button>
       </div>
 
       <div class="calc-modal-body" style="padding: 18px;">

@@ -943,6 +943,67 @@ class AppController {
 }
 
 if (typeof window !== "undefined") {
+  // Global bulletproof modal and tool openers
+  window.toggleToolsMenu = function(forceOpen) {
+    const menu = document.getElementById('hdr-tools-menu');
+    const btn = document.getElementById('btn-hdr-tools');
+    if (!menu || !btn) return;
+    const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !menu.classList.contains('open');
+    if (shouldOpen) {
+      menu.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  };
+
+  window.openAwardCalculator = function(presetParcelId = null) {
+    window.toggleToolsMenu(false);
+    if (window.awardCalculator) {
+      window.awardCalculator.open(presetParcelId);
+    } else {
+      const modal = document.getElementById("award-calculator-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.style.display = "flex";
+      }
+    }
+  };
+
+  window.openKisanPortal = function(surveyNo = "118/2A") {
+    window.toggleToolsMenu(false);
+    if (window.kisanPortal) {
+      window.kisanPortal.open(surveyNo);
+    } else {
+      const modal = document.getElementById("kisan-portal-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.style.display = "flex";
+      }
+    }
+  };
+
+  window.openLiveConnectModal = function() {
+    window.toggleToolsMenu(false);
+    const modal = document.getElementById("live-connect-modal");
+    if (modal) {
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+    }
+    if (window.app && typeof window.app.openLiveConnectModal === "function") {
+      window.app.openLiveConnectModal();
+    }
+  };
+
+  window.closeLiveConnectModal = function() {
+    const modal = document.getElementById("live-connect-modal");
+    if (modal) {
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+    }
+  };
+
   window.app = new AppController();
   window.addEventListener("DOMContentLoaded", () => window.app.init());
 }
