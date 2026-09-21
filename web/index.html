@@ -1498,7 +1498,10 @@
           <h3 class="calc-title">⚖️ RFCTLARR Section 23/3G Statutory Award & Solatium Calculator</h3>
           <span class="calc-subtitle">Authoritative First Schedule Computation & Solatium Determination</span>
         </div>
-        <div class="calc-hdr-right">
+        <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="if(window.awardCalculator) window.awardCalculator.close();" style="padding: 6px 14px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: #002147; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; gap: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back to Dashboard / वापस जाएं</span>
+          </button>
           <button class="btn-action btn-secondary" id="btn-print-award-dossier" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ Export PDF</button>
           <button class="proof-btn-close" id="btn-close-calc-modal" onclick="if(window.awardCalculator) window.awardCalculator.close();">&times;</button>
         </div>
@@ -1619,8 +1622,11 @@
               </div>
             </div>
 
-            <div class="calc-actions-row">
-              <button class="btn-action btn-primary" id="btn-push-calc-pfms" style="width: 100%; padding: 10px; font-weight: 700;">
+            <div class="calc-actions-row" style="display: flex; gap: 10px; margin-top: 12px;">
+              <button type="button" class="btn-action btn-secondary" onclick="if(window.awardCalculator) window.awardCalculator.close();" style="flex: 1; padding: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                <span>← Back to Dashboard</span>
+              </button>
+              <button class="btn-action btn-primary" id="btn-push-calc-pfms" style="flex: 2; padding: 10px; font-weight: 700;">
                 💳 Push to PFMS DBT Batch Schedule
               </button>
             </div>
@@ -1639,7 +1645,10 @@
           <h3 class="calc-title">🌾 किसान सेवा एवं भूमि अधिग्रहण पारदर्शिता पोर्टल</h3>
           <span class="calc-subtitle">Citizen & Landowner Self-Service: Transparent Award Status, Hissa Residual Land & Grievance Desk</span>
         </div>
-        <div class="calc-hdr-right">
+        <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="if(window.kisanPortal) window.kisanPortal.close();" style="padding: 6px 14px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: #002147; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; gap: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back to Dashboard / वापस जाएं</span>
+          </button>
           <button class="btn-action btn-secondary" id="btn-print-residual-cert" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ अवशेष भूमि प्रमाण-पत्र (PDF)</button>
           <button class="proof-btn-close" id="btn-close-kisan-modal" onclick="if(window.kisanPortal) window.kisanPortal.close();">&times;</button>
         </div>
@@ -1787,7 +1796,12 @@
             <span style="font-size: 0.76rem; color: #94a3b8;">Manage Live API Keys, Google Drive Webhook, and PostGIS Neon Database</span>
           </div>
         </div>
-        <button class="calc-modal-close" onclick="window.closeLiveConnectModal();" title="Close" aria-label="Close Modal">&times;</button>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="window.closeLiveConnectModal();" style="padding: 5px 12px; font-size: 0.78rem; font-weight: 700; background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); display: inline-flex; align-items: center; gap: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back</span>
+          </button>
+          <button class="calc-modal-close" onclick="window.closeLiveConnectModal();" title="Close" aria-label="Close Modal">&times;</button>
+        </div>
       </div>
 
       <div class="calc-modal-body" style="padding: 18px;">
@@ -1856,8 +1870,8 @@
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
-            <button type="button" class="btn-action btn-secondary" onclick="window.app.closeLiveConnectModal();">
-              Cancel
+            <button type="button" class="btn-action btn-secondary" onclick="window.closeLiveConnectModal();" style="display: inline-flex; align-items: center; gap: 4px; font-weight: 600;">
+              ← Back to Dashboard / वापस जाएं
             </button>
             <button type="submit" id="btn-save-live-config" class="btn-action btn-primary" style="font-weight: 700; padding: 8px 20px;">
               💾 Save & Apply Credentials

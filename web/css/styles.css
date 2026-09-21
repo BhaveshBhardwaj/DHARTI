@@ -57,8 +57,6 @@
 
 html {
   font-size: calc(var(--base-font-size, 15px) * var(--page-font-scale, 1));
-  zoom: var(--page-zoom, 1);
-  scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
@@ -75,15 +73,22 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.6;
-  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
   position: relative;
-  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+}
+
+/* Hardware-accelerated smooth scrolling for dashboard cards */
+.tab-content-panel {
+  contain: paint;
+}
+
+.chart-card, .gov-card, .panel-card {
+  transform: translateZ(0);
 }
 
 /* Devanagari / Hindi text gets Noto Sans Devanagari */

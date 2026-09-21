@@ -86,7 +86,8 @@ class MapView {
     this.map = L.map(this.mapContainerId, {
       center: [13.245, 77.737],
       zoom: 13,
-      zoomControl: true
+      zoomControl: true,
+      scrollWheelZoom: false // Prevents mouse wheel hijack when scrolling down the page
     });
 
     // Keyless, high-performance OpenStreetMap & Esri GIS basemap layers

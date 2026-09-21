@@ -98,6 +98,27 @@ class AppController {
       });
     }
 
+    // Global ESC key listener to return to normal dashboard page from any modal/tool
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        if (window.awardCalculator && typeof window.awardCalculator.close === 'function') {
+          window.awardCalculator.close();
+        }
+        if (window.kisanPortal && typeof window.kisanPortal.close === 'function') {
+          window.kisanPortal.close();
+        }
+        if (typeof window.closeLiveConnectModal === 'function') {
+          window.closeLiveConnectModal();
+        }
+        if (window.documentProofModal && typeof window.documentProofModal.close === 'function') {
+          window.documentProofModal.close();
+        }
+        if (typeof window.toggleToolsMenu === 'function') {
+          window.toggleToolsMenu(false);
+        }
+      }
+    });
+
     // Live Connect modal save & test buttons
     const saveLiveBtn = document.getElementById('btn-save-live-config');
     if (saveLiveBtn) {
