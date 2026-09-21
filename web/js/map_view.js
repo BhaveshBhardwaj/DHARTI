@@ -145,11 +145,14 @@ class MapView {
     if (!box) return;
 
     const conf = ROLE_MAP_CONFIGS[roleId] || ROLE_MAP_CONFIGS.cala;
+    const project = window.dataStore && window.dataStore.project ? window.dataStore.project : null;
+    const districtTitle = project && project.district ? `CALA Office (${project.district})` : conf.title;
+    const headerTitle = roleId === "cala" ? `🏛️ ${districtTitle}` : conf.title;
 
     box.innerHTML = `
       <div class="role-legend-header">
         <div class="role-legend-title">
-          <span>${conf.title}</span>
+          <span>${headerTitle}</span>
         </div>
         <span class="role-legend-badge" style="background: ${conf.badgeBg}; color: ${conf.badgeColor}; border: 1px solid ${conf.badgeColor}40;">
           ${roleId.toUpperCase()}

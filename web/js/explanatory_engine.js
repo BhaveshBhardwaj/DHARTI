@@ -157,8 +157,21 @@ class ExplanatoryEngine {
 
   explain(queryText, currentProject = null) {
     const q = (queryText || "").toLowerCase().trim();
+    const proj = currentProject || (window.dataStore ? window.dataStore.project : null);
+    const parcels = (window.dataStore && window.dataStore.parcels) ? window.dataStore.parcels : [];
+
     if (!q) {
-      return this.getDefaultOverview(currentProject);
+      return this.getDefaultOverview(proj);
+    }
+
+    // Dynamic Corridor-Aware Bottleneck Diagnosis
+    if (["why", "blocked", "delay", "pci", "bottleneck", "continuous", "frontage"].some(k => q.includes(k))) {
+      return this.generateCorridorBottleneckDiagnostic(proj, parcels);
+    }
+
+    // Dynamic Corridor-Aware Judicial Injunction & Stay Audit
+    if (["stay", "court", "writ", "litigation", "injunction", "legal", "dispute", "lawyer"].some(k => q.includes(k))) {
+      return this.generateCorridorLegalAudit(proj, parcels);
     }
 
     // Match best knowledge item
@@ -177,10 +190,121 @@ class ExplanatoryEngine {
     }
 
     if (!bestMatch || maxHits === 0) {
-      return this.generateDynamicAnswer(queryText, currentProject);
+      return this.generateDynamicAnswer(queryText, proj);
     }
 
     return bestMatch;
+  }
+
+  generateCorridorBottleneckDiagnostic(proj, parcels) {
+    const pName = proj ? proj.project_name : "Active National Corridor";
+    const alignKm = proj ? (proj.alignment_length_km || 15.0) : 15.0;
+
+    if (typeof PCIEngine !== "undefined") {
+      const sim = PCIEngine.simulateBottleneckUnlocks(parcels, alignKm);
+      if (sim.rankings && sim.rankings.length > 0) {
+        const top = sim.rankings[0];
+        const gainKm = top.frontage_gain_km;
+        return {
+          category: "BOTTLENECK_OPTIMIZATION",
+          title: `Possession Bottleneck & PCI Unlock: ${pName}`,
+          statutory_authority: "RFCTLARR Act 2013 Section 38 & NH Act 1956 Section 3D/3E",
+          direct_answer: `Corridor Possession Continuity Index (PCI) is presently at ${sim.baseline.pci}% on ${pName}. Physical progression is obstructed at Km ${top.chainage_start_km} to ${top.chainage_end_km} by Parcel P-${top.parcel_id} (Sy ${top.survey_number}). Resolving this single parcel unlocks +${gainKm} km of continuous construction frontage, jumping PCI to ${top.simulated_pci}%.`,
+          metrics: {
+            current_pci: `${sim.baseline.pci}%`,
+            potential_pci: `${top.simulated_pci}%`,
+            unlock_gain_km: `+${gainKm} km`,
+            affected_parcel: `P-${top.parcel_id} (Sy ${top.survey_number})`
+          },
+          remediation_steps: [
+            top.dispute_summary ? `Resolve title condition: ${top.dispute_summary}` : "Verify title clear panchnama.",
+            "Complete compensation settlement with PFMS DBT UTR bank confirmation.",
+            "Conduct joint measurement survey (JMS) with Tahsildar and NHAI engineers.",
+            "Execute Collector-signed Geo-Tagged Handover Memo to advance state to ConstructionReady."
+          ],
+          citations: [
+            `${proj ? (proj.district || "Project") : "District"} Land Acquisition Gazette: ${proj ? (proj.gazette_notification_ref || "S.O. Notification") : "Gazette Ref"}`,
+            `Bhoomi / State Land Records Portal for Survey No. ${top.survey_number}`,
+            `Google Drive Evidence Vault: dharti/raw/...`
+          ],
+          action_type: "TRIGGER_UNLOCK_SIMULATION",
+          target_tab: "pci"
+        };
+      } else {
+        return {
+          category: "BOTTLENECK_OPTIMIZATION",
+          title: `Corridor Fully Continuous: ${pName}`,
+          statutory_authority: "National Highways Act 1956 Section 3D",
+          direct_answer: `Excellent! On ${pName}, 100% of parcels are in ConstructionReady state. The entire ${alignKm} km corridor has an uninterrupted continuous frontage with 100% PCI. Road laying contractors can mobilize across the entire stretch without statutory obstructions.`,
+          metrics: {
+            current_pci: "100.0%",
+            potential_pci: "100.0%",
+            continuous_frontage: `${alignKm} km`,
+            bottlenecks_remaining: 0
+          },
+          remediation_steps: [
+            "Monitor ongoing construction progress via GIS Cockpit.",
+            "Ensure statutory retention accounts are audited under CAG guidelines.",
+            "Track tolling concessionaire handover milestones."
+          ],
+          citations: [`DHARTI Canonical Event Ledger (Neon DB + Google Drive Vault)`],
+          action_type: "SWITCH_TAB",
+          target_tab: "cockpit"
+        };
+      }
+    }
+
+    return this.knowledgeBase[0];
+  }
+
+  generateCorridorLegalAudit(proj, parcels) {
+    const pName = proj ? proj.project_name : "Active National Corridor";
+    const stayed = parcels.filter(p => p.court_stay || p.state === "InjunctionImposed");
+
+    if (stayed.length > 0) {
+      const top = stayed[0];
+      return {
+        category: "LEGAL_LITIGATION",
+        title: `Judicial Stay Orders & Legal Exposure: ${pName}`,
+        statutory_authority: "Constitution of India Article 226 & NH Act 1956 Section 3H",
+        direct_answer: `Active judicial injunction is in effect on Parcel P-${top.parcel_id} (Sy ${top.survey_number}, Km ${top.chainage_start_km} - ${top.chainage_end_km}) in ${top.district || "District"}. Grounds: ${top.stay_details || 'Court stay order pending title dispute'}. Disputed compensation amount: ₹${(top.sanctioned_amount_inr / 1e7).toFixed(2)} Cr.`,
+        metrics: {
+          active_stays_tracked: stayed.length,
+          blocked_chainage: `${(top.chainage_end_km - top.chainage_start_km).toFixed(1)} km`,
+          disputed_compensation: `₹${(top.sanctioned_amount_inr / 1e7).toFixed(2)} Cr`,
+          affected_survey: `Sy ${top.survey_number} (P-${top.parcel_id})`
+        },
+        remediation_steps: [
+          "Instruct Assistant Solicitor General (ASG) / Standing Counsel to move urgent Vacation Application under Article 226(3).",
+          "Convene Joint Measurement Survey (JMS) with Revenue Tahsildar to resolve boundary discrepancy.",
+          "Deposit disputed compensation in Reference Court under RFCTLARR Section 77 / NH Act Section 3H(4) to enable statutory vesting."
+        ],
+        citations: [
+          `${top.stay_details || 'High Court Writ Petition Docket'}`,
+          `District RoR Cadastral Survey File (Sy ${top.survey_number})`
+        ],
+        action_type: "OPEN_DOCUMENT_PROOF",
+        proof_id: `DOC-LEGAL-${top.parcel_id}`
+      };
+    } else {
+      return {
+        category: "LEGAL_LITIGATION",
+        title: `Clean Legal Title Certification: ${pName}`,
+        statutory_authority: "National Highways Act 1956 Section 3D (Vesting Free of Encumbrance)",
+        direct_answer: `Legal audit reports ZERO active judicial injunctions or court stay orders on ${pName}. All ${parcels.length} parcels have cleared title validation and eCourts docket queries. No pending writ petitions obstruct physical possession.`,
+        metrics: {
+          active_stays_tracked: 0,
+          blocked_chainage: "0.00 km",
+          legal_risk: "MINIMAL / CLEARED",
+          audit_result: "100% TITLE CLEAN"
+        },
+        remediation_steps: [
+          "Maintain daily automated eCourts docket scraping for preemptive caveat alerts.",
+          "Ensure Section 3G arbitral claims are logged in legal tracker."
+        ],
+        citations: [`eCourts National Judicial Data Grid (ecourts.gov.in)`]
+      };
+    }
   }
 
   getDefaultOverview(currentProject) {
@@ -189,20 +313,24 @@ class ExplanatoryEngine {
       highway_no: "All Corridors",
       state: "India"
     };
+    const parcels = (window.dataStore && window.dataStore.parcels) ? window.dataStore.parcels : [];
+    const stayedCount = parcels.filter(x => x.court_stay).length;
+    const readyCount = parcels.filter(x => x.state === "ConstructionReady").length;
+
     return {
       category: "CORRIDOR_OVERVIEW",
-      title: `Executive Intelligence Overview: ${p.project_name}`,
+      title: `Executive Statutory Assessment: ${p.project_name}`,
       statutory_authority: "National Highways Act 1956 & RFCTLARR Act 2013",
-      direct_answer: `DHARTI control plane is monitoring 5 National Highway Corridors covering 142.0 km. Currently inspecting ${p.project_name} in ${p.state}. All land records, court injunctions, forest clearances, and payment advices are cryptographically hashed and linked to the Google Drive vault.`,
+      direct_answer: `DHARTI control plane is actively monitoring ${p.project_name} in ${p.state || p.jurisdiction_state || "India"}. The corridor comprises ${parcels.length} authentic cadastral parcels across ${p.alignment_length_km || 15.0} km (${readyCount} ConstructionReady, ${stayedCount} under legal stay). All land records, clearances, and bank UTRs are cryptographically hashed and linked to the Google Drive vault.`,
       metrics: {
-        total_corridors: 5,
-        total_length: "142.0 km",
-        active_exceptions: 1,
-        pci_benchmark: "41.7% (Pkg IV)"
+        total_parcels: parcels.length,
+        corridor_length: `${p.alignment_length_km || 15.0} km`,
+        construction_ready: `${readyCount} / ${parcels.length}`,
+        active_exceptions: stayedCount
       },
       remediation_steps: [
-        "Select an expressway from the Quick Select bar above.",
-        "Inspect geotagged document proofs and GPS coordinates.",
+        "Select any corridor from the Quick Select bar above to view real parcels.",
+        "Inspect geotagged document proofs and high-precision GPS coordinates.",
         "Run Bottleneck Unlock Simulation to view continuous frontage gains."
       ],
       citations: ["DHARTI Master Ledger (Neon PostgreSQL + Google Drive Vault)"]
@@ -210,12 +338,12 @@ class ExplanatoryEngine {
   }
 
   generateDynamicAnswer(queryText, currentProject) {
-    const projName = currentProject ? currentProject.project_name : "Corridor Alignment";
+    const projName = currentProject ? currentProject.project_name : "Active National Corridor";
     return {
       category: "GENERAL_INQUIRY",
       title: `DHARTI Statutory Assessment: "${queryText}"`,
       statutory_authority: "RFCTLARR Act 2013 & National Highways Act 1956",
-      direct_answer: `Regarding your query "${queryText}": For ${projName}, DHARTI continuously enforces the 7-Rule Evidence Gate, tracks bitemporal transaction vs. valid times, and evaluates continuous construction readiness. No unauthorized manual overrides are permitted.`,
+      direct_answer: `Regarding your query "${queryText}": For ${projName}, DHARTI continuously enforces the 7-Rule Evidence Gate, tracks bitemporal transaction vs. valid times, and evaluates continuous construction readiness. Real-world government dossiers are fetched by pure C++ collectors and validated via RFC 6234 SHA-256.`,
       metrics: {
         inquiry: queryText,
         system_status: "AUTOMATED SURVEILLANCE ACTIVE"

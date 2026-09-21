@@ -39,7 +39,7 @@ class MISReports {
           <table class="mis-meta-table">
             <tr>
               <td><b>Project Code:</b></td><td><code>${p.project_id}</code></td>
-              <td><b>Corridor Length:</b></td><td>${p.alignment_length_km} km (Chainage 0.0 &rarr; 12.0 km)</td>
+              <td><b>Corridor Length:</b></td><td>${p.alignment_length_km} km (Chainage ${p.chainage_start_km != null ? p.chainage_start_km : 0.0} &rarr; ${p.chainage_end_km != null ? p.chainage_end_km : p.alignment_length_km} km)</td>
             </tr>
             <tr>
               <td><b>Project Name:</b></td><td colspan="3">${p.project_name}</td>

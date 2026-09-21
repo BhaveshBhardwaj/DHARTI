@@ -32,7 +32,8 @@ class DashboardChartsManager {
     }
 
     // Set Chart.js defaults to match GIGW 3.0 government typography & design system
-    Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+    Chart.defaults.font.family = "'IBM Plex Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif";
+    Chart.defaults.font.size = 12;
     Chart.defaults.color = "#334155";
     Chart.defaults.plugins.tooltip.backgroundColor = "#002147";
     Chart.defaults.plugins.tooltip.titleColor = "#ffffff";

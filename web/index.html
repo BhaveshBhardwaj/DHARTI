@@ -1,14 +1,14 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>DHARTI - National Land Acquisition Control Plane & Management System</title>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Fonts: IBM Plex Sans (body/UI) + IBM Plex Mono (code) + Noto Sans Devanagari (Hindi) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Leaflet GIS CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -106,24 +106,38 @@
         <div class="header-status-row">
           <!-- Compact quick-tools dropdown -->
           <div class="hdr-tools-dropdown" id="hdr-tools-dropdown">
-            <button class="hdr-tools-trigger" id="btn-hdr-tools" aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
-              <span>🛠</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
+            <button class="hdr-tools-trigger" id="btn-hdr-tools"
+              onclick="if(window.toggleToolsMenu) window.toggleToolsMenu(); else { const m = document.getElementById('hdr-tools-menu'); const o = m.classList.toggle('open'); this.setAttribute('aria-expanded', o); }"
+              aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
+              <span>🛠️</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
             </button>
             <div class="hdr-tools-menu" id="hdr-tools-menu" role="menu">
               <button class="hdr-tools-item" role="menuitem"
-                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.awardCalculator) window.awardCalculator.open();"
+                onclick="if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
                 title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
-                🧮 <span>Award Calculator</span>
+                <span class="hdr-tool-icon">🧮</span>
+                <div class="hdr-tool-text">
+                  <div class="hdr-tool-name">Award Calculator</div>
+                  <div class="hdr-tool-sub">RFCTLARR Sec 23/3G Compensation</div>
+                </div>
               </button>
               <button class="hdr-tools-item" role="menuitem"
-                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.kisanPortal) window.kisanPortal.open();"
+                onclick="if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
                 title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
-                🌾 <span>किसान सेवा केंद्र</span>
+                <span class="hdr-tool-icon">🌾</span>
+                <div class="hdr-tool-text">
+                  <div class="hdr-tool-name">किसान सेवा केंद्र</div>
+                  <div class="hdr-tool-sub">Citizen Landowner Transparency</div>
+                </div>
               </button>
               <button class="hdr-tools-item" role="menuitem"
-                onclick="document.getElementById('hdr-tools-menu').classList.remove('open'); document.getElementById('btn-hdr-tools').setAttribute('aria-expanded','false'); if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
+                onclick="if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
                 title="External APIs, Google Drive &amp; Cloud Database Connectors">
-                ⚙️ <span>Live Connect</span>
+                <span class="hdr-tool-icon">⚙️</span>
+                <div class="hdr-tool-text">
+                  <div class="hdr-tool-name">Live Connect</div>
+                  <div class="hdr-tool-sub">APIs, Google Drive &amp; PostGIS</div>
+                </div>
               </button>
             </div>
           </div>
@@ -1095,8 +1109,9 @@
     <!-- TAB 4: STATUTORY CLOCKS & SLAS -->
     <section id="panel-clocks" class="tab-content-panel">
       <div class="panel-card">
-        <div class="panel-title-bar">
+        <div class="panel-title-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <h2 class="panel-title">Statutory Timeline Clocks & SLA Monitor (RFCTLARR & NH Act)</h2>
+          <span id="clock-corridor-title" class="badge-gov-highway" style="background: #002147; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem;">Bengaluru-Chennai (NE-7)</span>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
@@ -1104,17 +1119,17 @@
           <div class="inspector-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span class="sandbox-step-num">Statutory Clock 1</span>
-              <span class="status-badge badge-PossessionConfirmed">Active</span>
+              <span id="clock1-badge" class="status-badge badge-PossessionConfirmed">Active</span>
             </div>
             <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 19 Final Declaration Lapse</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Mandatory 12-month statutory limit from Sec 11 preliminary notification.</p>
             <div class="inspector-field">
               <label>Time Elapsed</label>
-              <span>7 Months, 12 Days (61%)</span>
+              <span id="clock1-elapsed">7 Months, 12 Days (61%)</span>
             </div>
             <div class="inspector-field">
               <label>Statutory Deadline</label>
-              <span class="text-success font-semibold">142 Days Remaining (Compliant)</span>
+              <span id="clock1-deadline" class="text-success font-semibold">142 Days Remaining (Compliant)</span>
             </div>
           </div>
 
@@ -1122,17 +1137,17 @@
           <div class="inspector-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span class="sandbox-step-num">Statutory Clock 2</span>
-              <span class="status-badge badge-AwardDeclared">Monitoring</span>
+              <span id="clock2-badge" class="status-badge badge-AwardDeclared">Monitoring</span>
             </div>
             <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 25 Award Declaration Deadline</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Award must be pronounced within 12 months from Sec 19 declaration.</p>
             <div class="inspector-field">
               <label>Time Elapsed</label>
-              <span>4 Months, 3 Days (34%)</span>
+              <span id="clock2-elapsed">4 Months, 3 Days (34%)</span>
             </div>
             <div class="inspector-field">
               <label>Statutory Deadline</label>
-              <span class="text-success font-semibold">241 Days Remaining (No Delay Risk)</span>
+              <span id="clock2-deadline" class="text-success font-semibold">241 Days Remaining (No Delay Risk)</span>
             </div>
           </div>
 
@@ -1140,17 +1155,17 @@
           <div class="inspector-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span class="sandbox-step-num">Statutory Clock 3</span>
-              <span class="status-badge badge-InjunctionImposed">Action Required</span>
+              <span id="clock3-badge" class="status-badge badge-InjunctionImposed">Action Required</span>
             </div>
             <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 3E 60-Day Possession Notice</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Notice period for physical possession following compensation deposit.</p>
             <div class="inspector-field">
-              <label>Notice Status on P-118</label>
-              <span class="text-danger font-semibold">Suspended by High Court Injunction</span>
+              <label id="clock3-label">Notice Status on P-118</label>
+              <span id="clock3-status" class="text-danger font-semibold">Suspended by High Court Injunction</span>
             </div>
             <div class="inspector-field">
               <label>Remedy Action</label>
-              <span>Deposit under Section 3H(4) to vacate stay.</span>
+              <span id="clock3-remedy">Deposit under Section 3H(4) to vacate stay.</span>
             </div>
           </div>
         </div>
@@ -1395,6 +1410,7 @@
           <button class="history-select-btn" data-pid="NHAI-NE5-PKG-05">Delhi-Amritsar-Katra (NE-5)</button>
           <button class="history-select-btn" data-pid="NHAI-NH319B-PKG-06">Varanasi-Ranchi-Kolkata (NH-319B)</button>
           <button class="history-select-btn" data-pid="NHAI-NE2-PKG-02">Eastern Peripheral (NE-II)</button>
+          <button class="history-select-btn" data-pid="NHAI-PURVANCHAL-PKG03">Purvanchal Expressway [LIVE]</button>
         </div>
       </div>
 
@@ -1469,8 +1485,9 @@
       <span class="mobile-nav-icon">⚡</span>
       <span class="mobile-nav-label">Simulator</span>
     </button>
+  </nav>
   <!-- MODAL 1: RFCTLARR SECTION 23/3G STATUTORY AWARD & SOLATIUM CALCULATOR -->
-  <div id="award-calculator-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+  <div id="award-calculator-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog" onclick="if(event.target === this && window.awardCalculator) window.awardCalculator.close();">
     <div class="calc-modal-dialog">
       <div class="calc-modal-header">
         <div class="calc-hdr-left">
@@ -1480,7 +1497,7 @@
         </div>
         <div class="calc-hdr-right">
           <button class="btn-action btn-secondary" id="btn-print-award-dossier" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ Export PDF</button>
-          <button class="proof-btn-close" id="btn-close-calc-modal">&times;</button>
+          <button class="proof-btn-close" id="btn-close-calc-modal" onclick="if(window.awardCalculator) window.awardCalculator.close();">&times;</button>
         </div>
       </div>
 
@@ -1611,7 +1628,7 @@
   </div>
 
   <!-- MODAL 2: KISAN SEVA & CITIZEN TRANSPARENCY PORTAL -->
-  <div id="kisan-portal-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog">
+  <div id="kisan-portal-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog" onclick="if(event.target === this && window.kisanPortal) window.kisanPortal.close();">
     <div class="calc-modal-dialog kisan-dialog">
       <div class="calc-modal-header kisan-header">
         <div class="calc-hdr-left">
@@ -1621,7 +1638,7 @@
         </div>
         <div class="calc-hdr-right">
           <button class="btn-action btn-secondary" id="btn-print-residual-cert" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ अवशेष भूमि प्रमाण-पत्र (PDF)</button>
-          <button class="proof-btn-close" id="btn-close-kisan-modal">&times;</button>
+          <button class="proof-btn-close" id="btn-close-kisan-modal" onclick="if(window.kisanPortal) window.kisanPortal.close();">&times;</button>
         </div>
       </div>
 
@@ -1757,7 +1774,7 @@
   </div>
 
   <!-- LIVE CONNECT & EXTERNAL API CREDENTIALS MODAL -->
-  <div id="live-connect-modal" class="calc-modal-overlay" style="display: none;">
+  <div id="live-connect-modal" class="calc-modal-overlay hidden" style="display: none;" onclick="if(event.target === this) window.closeLiveConnectModal();">
     <div class="calc-modal-container" style="max-width: 680px;">
       <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #004080 100%);">
         <div style="display: flex; align-items: center; gap: 10px;">
@@ -1767,7 +1784,7 @@
             <span style="font-size: 0.76rem; color: #94a3b8;">Manage Live API Keys, Google Drive Webhook, and PostGIS Neon Database</span>
           </div>
         </div>
-        <button class="calc-modal-close" onclick="window.app.closeLiveConnectModal();" title="Close">×</button>
+        <button class="calc-modal-close" onclick="window.closeLiveConnectModal();" title="Close" aria-label="Close Modal">&times;</button>
       </div>
 
       <div class="calc-modal-body" style="padding: 18px;">
@@ -1881,18 +1898,26 @@
         this.sandbox = window.app.sandbox;
       }
 
+      getTargetId() {
+        const p = this.sandbox ? this.sandbox.getTargetDisputedParcel() : null;
+        return p ? p.parcel_id : 118;
+      }
+
       runMultiAgencyAudit() {
-        const res = this.sandbox.runMultiAgencyCheck();
+        const targetId = this.getTargetId();
+        const res = this.sandbox.runMultiAgencyCheck(targetId);
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = "Multi-Agency Exceptions Detected (eCourts & RoR)";
-          bodyEl.innerHTML = `<ul>${res.contradictions.map(c => `<li><b>${c.code}:</b> ${c.message}</li>`).join('')}</ul>`;
+          titleEl.textContent = `Multi-Agency Exceptions Detected on P-${targetId} (eCourts & RoR)`;
+          bodyEl.innerHTML = res.contradictions.length > 0 
+            ? `<ul>${res.contradictions.map(c => `<li><b>${c.code}:</b> ${c.message}</li>`).join('')}</ul>`
+            : `<p class="text-success">Zero contradictions detected. All records match authoritative registries.</p>`;
         }
-        window.app.showNotification("Multi-agency audit flagged 3 critical exceptions on P-118.", "warning");
-        window.app.selectParcel(118);
+        window.app.showNotification(`Multi-agency audit flagged ${res.contradictions.length} exceptions on P-${targetId}.`, "warning");
+        window.app.selectParcel(targetId);
       }
 
       runSIAAudit() {
@@ -1904,50 +1929,54 @@
           alertBox.style.display = "block";
           titleEl.textContent = "INVARIANT-4 VIOLATION: No Family Invisible Circuit Breaker Engaged";
           bodyEl.innerHTML = `
-            <p>SIA Household Census contains <b>4 vulnerable families</b> residing on Sy No. 118 with zero Section 23 award mapping:</p>
+            <p>SIA Household Census contains <b>${res.missingVulnerable.length} vulnerable families</b> with zero Section 23 award mapping:</p>
             <ul>${res.missingVulnerable.map(h => `<li><b>${h.head}</b> (${h.category}) - ${h.count} members [Livelihood: Landless]</li>`).join('')}</ul>
             <p style="margin-top: 8px;"><b>Statutory Enforcement:</b> Section 19 final acquisition declaration is blocked until supplementary rehabilitation award is formulated.</p>
           `;
         }
-        window.app.showNotification("SIA Circuit Breaker Engaged: 4 vulnerable families protected.", "danger");
+        window.app.showNotification(`SIA Circuit Breaker Engaged: ${res.missingVulnerable.length} vulnerable families protected.`, "danger");
       }
 
       testPrematureHandover() {
-        const res = this.sandbox.attemptPrematureHandover(118);
+        const targetId = this.getTargetId();
+        const res = this.sandbox.attemptPrematureHandover(targetId);
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = res.title;
-          bodyEl.innerHTML = `<p>${res.reason}</p><p style="margin-top: 6px;"><b>Evidence Defense:</b> Construction handover rejected by DHARTI invariant engine.</p>`;
+          titleEl.textContent = res.title || `Handover Attempt for P-${targetId}`;
+          bodyEl.innerHTML = `<p>${res.reason || res.message}</p><p style="margin-top: 6px;"><b>Evidence Defense:</b> Invariant engine enforcement verified.</p>`;
         }
-        window.app.showNotification(res.title, "danger");
-        window.app.selectParcel(118);
+        window.app.showNotification(res.title || res.message, res.success ? "success" : "danger");
+        window.app.selectParcel(targetId);
       }
 
       vacateStayAndRefresh() {
-        this.sandbox.vacateCourtStay(118);
+        const targetId = this.getTargetId();
+        this.sandbox.vacateCourtStay(targetId);
         window.app.updateUI();
-        window.app.selectParcel(118);
-        window.app.showNotification("High Court stay vacated under Section 3H(4) deposit.", "success");
+        window.app.selectParcel(targetId);
+        window.app.showNotification(`Judicial stay vacated for P-${targetId} under Section 3H(4) deposit.`, "success");
         const alertBox = document.getElementById("sandbox-invariant-alert");
         if (alertBox) alertBox.style.display = "none";
       }
 
       disburseCompensationAndRefresh() {
-        this.sandbox.reconcilePFMSPayment(118);
+        const targetId = this.getTargetId();
+        this.sandbox.reconcilePFMSPayment(targetId);
         window.app.updateUI();
-        window.app.selectParcel(118);
-        window.app.showNotification("PFMS Bank settlement confirmed! UTR: SBIN426245890118.", "success");
+        window.app.selectParcel(targetId);
+        window.app.showNotification(`PFMS Bank settlement confirmed for P-${targetId}!`, "success");
       }
 
       completePossessionAndRefresh() {
-        this.sandbox.confirmFieldPossession(118);
+        const targetId = this.getTargetId();
+        this.sandbox.confirmFieldPossession(targetId);
         window.app.updateUI();
-        window.app.selectParcel(118);
+        window.app.selectParcel(targetId);
         const pci = PCIEngine.computePCI(window.dataStore.parcels, window.dataStore.project.alignment_length_km);
-        window.app.showNotification(`Field Panchnama Certified! Parcel P-118 is Ready. Corridor PCI jumped to ${pci.pci}%!`, "success");
+        window.app.showNotification(`Field Panchnama Certified! Parcel P-${targetId} is Ready. Corridor PCI jumped to ${pci.pci}%!`, "success");
       }
 
       async runFullWalkthroughDemo() {

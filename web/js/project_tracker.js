@@ -50,13 +50,15 @@ class ProjectTracker {
 
   setupAutocomplete() {
     const input = document.getElementById("search-custom-query");
-    if (!input) return;
+    if (!input || !input.parentNode) return;
 
     // Create autocomplete dropdown container
     const dropdown = document.createElement("div");
     dropdown.id = "search-autocomplete-dropdown";
     dropdown.className = "search-autocomplete-dropdown hidden";
-    input.parentNode.style.position = "relative";
+    if (input.parentNode.style) {
+      input.parentNode.style.position = "relative";
+    }
     input.parentNode.appendChild(dropdown);
     this.autocompleteEl = dropdown;
 
