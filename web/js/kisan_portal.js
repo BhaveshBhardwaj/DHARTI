@@ -162,7 +162,7 @@ class KisanPortalManager {
   }
 
   renderActiveCorridorPills() {
-    const pillsContainer = document.querySelector(".kisan-survey-pills-bar");
+    const pillsContainer = document.querySelector(".kisan-survey-pills-bar, .kisan-quick-pills-row");
     if (!pillsContainer || !window.dataStore || !window.dataStore.parcels) return;
 
     const parcels = window.dataStore.parcels;

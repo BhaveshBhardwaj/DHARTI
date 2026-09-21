@@ -809,6 +809,7 @@ class AppController {
   openLiveConnectModal() {
     const modal = document.getElementById("live-connect-modal");
     if (!modal) return;
+    modal.classList.remove("hidden");
     modal.style.display = "flex";
 
     // Pre-populate fields from LiveDataConnector config if available
@@ -830,7 +831,10 @@ class AppController {
 
   closeLiveConnectModal() {
     const modal = document.getElementById("live-connect-modal");
-    if (modal) modal.style.display = "none";
+    if (modal) {
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+    }
   }
 
   saveLiveConnectCredentials() {

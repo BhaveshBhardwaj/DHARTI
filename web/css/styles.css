@@ -312,6 +312,7 @@ code, pre, kbd, samp,
   border-bottom: 2px solid #002147;
   padding: 10px 32px;
   position: relative;
+  z-index: 1001;
   box-shadow: 0 2px 8px rgba(0, 33, 71, 0.05);
 }
 
@@ -4570,6 +4571,7 @@ code, pre, kbd, samp,
 .hdr-tools-dropdown {
   position: relative;
   display: inline-flex;
+  z-index: 1002;
 }
 
 /* Trigger pill button */
@@ -4614,12 +4616,14 @@ code, pre, kbd, samp,
   flex-direction: column;
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
+  right: 0;
+  left: auto;
   min-width: 260px;
+  max-width: calc(100vw - 24px);
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.16);
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.18);
   z-index: 10005;
   overflow: hidden;
   padding: 6px 0;
