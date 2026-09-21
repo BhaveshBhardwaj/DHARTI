@@ -205,14 +205,19 @@ class AppController {
       this.renderMISReport();
     } else if (tabId === "pci") {
       this.renderPCISimulator();
+    } else if (tabId === "clocks") {
+      this.renderStatutoryClocks();
     } else if (tabId === "explanatory-ai") {
       const inp = document.getElementById("explanatory-user-input");
       const q = inp ? inp.value.trim() : "";
-      this.renderExplanatoryView(q || "Why is Bengaluru-Chennai corridor blocked?");
+      const pName = (window.dataStore && window.dataStore.project) ? window.dataStore.project.project_name : "corridor";
+      this.renderExplanatoryView(q || `Why is ${pName} blocked?`);
     } else if (tabId === "history-timeline") {
-      const activeBtn = document.querySelector(".history-select-btn.active-history-btn");
-      const pid = activeBtn ? activeBtn.getAttribute("data-pid") : "NHAI-NE7-PKG-04";
-      this.renderHistoryTimelineView(pid);
+      const activeCorridor = (window.dataStore && window.dataStore.currentCorridorId) ? window.dataStore.currentCorridorId : "NHAI-NE7-PKG-04";
+      document.querySelectorAll(".history-select-btn").forEach(b => {
+        b.classList.toggle("active-history-btn", b.getAttribute("data-pid") === activeCorridor);
+      });
+      this.renderHistoryTimelineView(activeCorridor);
     }
   }
 
@@ -566,6 +571,62 @@ class AppController {
     if (!container) return;
     const pci = PCIEngine.computePCI(window.dataStore.parcels, window.dataStore.project.alignment_length_km);
     container.innerHTML = MISReports.generateReport(window.dataStore, pci);
+  }
+
+  renderStatutoryClocks() {
+    const proj = window.dataStore ? window.dataStore.project : null;
+    const parcels = (window.dataStore && window.dataStore.parcels) ? window.dataStore.parcels : [];
+    if (!proj) return;
+
+    // Corridor title badge
+    const titleEl = document.getElementById("clock-corridor-title");
+    if (titleEl) {
+      titleEl.innerText = `${proj.project_name} (${proj.district}, ${proj.jurisdiction_state || proj.state || ''})`;
+    }
+
+    // Clock 1 (Section 19 Final Declaration Lapse)
+    const c1Deadline = document.getElementById("clock1-deadline");
+    if (c1Deadline) {
+      c1Deadline.innerText = `Compliant under ${proj.gazette_notification_ref || 'Gazette Notification'}`;
+    }
+
+    // Clock 2 (Section 25 Award Declaration Deadline)
+    const c2Deadline = document.getElementById("clock2-deadline");
+    if (c2Deadline) {
+      const awarded = parcels.filter(p => p.state === 'AwardDeclared' || p.state === 'PossessionConfirmed' || p.state === 'ConstructionReady').length;
+      c2Deadline.innerText = `${awarded} / ${parcels.length} Awards Declared (On Schedule)`;
+    }
+
+    // Clock 3 (Section 3E 60-Day Possession Notice)
+    const c3Label = document.getElementById("clock3-label");
+    const c3Status = document.getElementById("clock3-status");
+    const c3Remedy = document.getElementById("clock3-remedy");
+    const c3Badge = document.getElementById("clock3-badge");
+
+    const stayed = parcels.find(p => p.court_stay || p.state === "InjunctionImposed");
+    if (stayed) {
+      if (c3Label) c3Label.innerText = `Notice Status on P-${stayed.parcel_id} (Sy ${stayed.survey_number})`;
+      if (c3Status) {
+        c3Status.className = "text-danger font-semibold";
+        c3Status.innerText = stayed.stay_details ? `Suspended: ${stayed.stay_details}` : "Suspended by Judicial Injunction";
+      }
+      if (c3Remedy) c3Remedy.innerText = `Deposit disputed compensation under Section 3H(4) / Section 77 Reference Court to vacate stay.`;
+      if (c3Badge) {
+        c3Badge.className = "status-badge badge-InjunctionImposed";
+        c3Badge.innerText = "Action Required";
+      }
+    } else {
+      if (c3Label) c3Label.innerText = `Section 3E Notices (All ${parcels.length} Parcels)`;
+      if (c3Status) {
+        c3Status.className = "text-success font-semibold";
+        c3Status.innerText = "100% Notices Discharged & Physical Possession Taken";
+      }
+      if (c3Remedy) c3Remedy.innerText = `All land parcels vested absolutely in Central Govt free from encumbrances.`;
+      if (c3Badge) {
+        c3Badge.className = "status-badge badge-ConstructionReady";
+        c3Badge.innerText = "✓ Compliant";
+      }
+    }
   }
 
   loadCustomSample(key) {

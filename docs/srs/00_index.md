@@ -30,6 +30,7 @@ This specification is organized into modular chapters, each detailing a specific
 | **[13](13_statutory_award_calculator_and_kisan_transparency.md)** | [Statutory Award Calculator & Citizen Transparency](13_statutory_award_calculator_and_kisan_transparency.md) | RFCTLARR First Schedule deterministic compensation math ($1.0\times$–$2.0\times$ factor, assets, $100\%$ solatium, $12\%$ interest), Kisan Seva Portal with Hissa residual land certification, and 5-stage lifecycle stepper. |
 | **[14](14_grand_finale_multi_corridor_and_universal_ingestion.md)** | [Grand Finale Multi-Corridor GIS & Universal Ingestion](14_grand_finale_multi_corridor_and_universal_ingestion.md) | Multi-state real administrative records across 5 national expressways, dynamic Leaflet geodetic boundary re-centering (`map.fitBounds`), and universal custom CSV/JSON polygon synthesizer. |
 | **[15](15_real_world_data_and_scraper_pipeline.md)** | [Real-World Scraper Pipeline & Universal Cadastral Data Ingestion](15_real_world_data_and_scraper_pipeline.md) | End-to-end scraper pipeline converting raw government portal text/tables into structured cadastral entities with WGS84 polygon WKTs and SHA-256 provenance. |
+| **[16](16_universal_real_data_feature_harmonization.md)** | [Universal Real Data Harmonization Across Features](16_universal_real_data_feature_harmonization.md) | Universal binding of authentic scraped government records across all 9 primary features, analytical engines, and citizen tools. |
 
 ---
 

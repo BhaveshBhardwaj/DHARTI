@@ -43,8 +43,17 @@ class AwardCalculatorManager {
 
   open(presetParcelId = null) {
     if (!this.modal) this.init();
-    if (presetParcelId && window.dataStore && window.dataStore.parcels) {
-      const p = window.dataStore.parcels.find(x => x.parcel_id === Number(presetParcelId));
+    if (window.dataStore && window.dataStore.parcels && window.dataStore.parcels.length > 0) {
+      let p = null;
+      if (presetParcelId) {
+        p = window.dataStore.parcels.find(x => x.parcel_id === Number(presetParcelId));
+      }
+      if (!p && window.app && window.app.selectedParcelId) {
+        p = window.dataStore.parcels.find(x => x.parcel_id === Number(window.app.selectedParcelId));
+      }
+      if (!p) {
+        p = window.dataStore.parcels[0];
+      }
       if (p) {
         this.loadPresetFromParcel(p);
       }

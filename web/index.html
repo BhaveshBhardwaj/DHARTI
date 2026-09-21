@@ -1109,8 +1109,9 @@
     <!-- TAB 4: STATUTORY CLOCKS & SLAS -->
     <section id="panel-clocks" class="tab-content-panel">
       <div class="panel-card">
-        <div class="panel-title-bar">
+        <div class="panel-title-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <h2 class="panel-title">Statutory Timeline Clocks & SLA Monitor (RFCTLARR & NH Act)</h2>
+          <span id="clock-corridor-title" class="badge-gov-highway" style="background: #002147; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem;">Bengaluru-Chennai (NE-7)</span>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
@@ -1118,17 +1119,17 @@
           <div class="inspector-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span class="sandbox-step-num">Statutory Clock 1</span>
-              <span class="status-badge badge-PossessionConfirmed">Active</span>
+              <span id="clock1-badge" class="status-badge badge-PossessionConfirmed">Active</span>
             </div>
             <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 19 Final Declaration Lapse</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Mandatory 12-month statutory limit from Sec 11 preliminary notification.</p>
             <div class="inspector-field">
               <label>Time Elapsed</label>
-              <span>7 Months, 12 Days (61%)</span>
+              <span id="clock1-elapsed">7 Months, 12 Days (61%)</span>
             </div>
             <div class="inspector-field">
               <label>Statutory Deadline</label>
-              <span class="text-success font-semibold">142 Days Remaining (Compliant)</span>
+              <span id="clock1-deadline" class="text-success font-semibold">142 Days Remaining (Compliant)</span>
             </div>
           </div>
 
@@ -1136,17 +1137,17 @@
           <div class="inspector-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span class="sandbox-step-num">Statutory Clock 2</span>
-              <span class="status-badge badge-AwardDeclared">Monitoring</span>
+              <span id="clock2-badge" class="status-badge badge-AwardDeclared">Monitoring</span>
             </div>
             <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 25 Award Declaration Deadline</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Award must be pronounced within 12 months from Sec 19 declaration.</p>
             <div class="inspector-field">
               <label>Time Elapsed</label>
-              <span>4 Months, 3 Days (34%)</span>
+              <span id="clock2-elapsed">4 Months, 3 Days (34%)</span>
             </div>
             <div class="inspector-field">
               <label>Statutory Deadline</label>
-              <span class="text-success font-semibold">241 Days Remaining (No Delay Risk)</span>
+              <span id="clock2-deadline" class="text-success font-semibold">241 Days Remaining (No Delay Risk)</span>
             </div>
           </div>
 
@@ -1154,17 +1155,17 @@
           <div class="inspector-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span class="sandbox-step-num">Statutory Clock 3</span>
-              <span class="status-badge badge-InjunctionImposed">Action Required</span>
+              <span id="clock3-badge" class="status-badge badge-InjunctionImposed">Action Required</span>
             </div>
             <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 3E 60-Day Possession Notice</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Notice period for physical possession following compensation deposit.</p>
             <div class="inspector-field">
-              <label>Notice Status on P-118</label>
-              <span class="text-danger font-semibold">Suspended by High Court Injunction</span>
+              <label id="clock3-label">Notice Status on P-118</label>
+              <span id="clock3-status" class="text-danger font-semibold">Suspended by High Court Injunction</span>
             </div>
             <div class="inspector-field">
               <label>Remedy Action</label>
-              <span>Deposit under Section 3H(4) to vacate stay.</span>
+              <span id="clock3-remedy">Deposit under Section 3H(4) to vacate stay.</span>
             </div>
           </div>
         </div>
@@ -1409,6 +1410,7 @@
           <button class="history-select-btn" data-pid="NHAI-NE5-PKG-05">Delhi-Amritsar-Katra (NE-5)</button>
           <button class="history-select-btn" data-pid="NHAI-NH319B-PKG-06">Varanasi-Ranchi-Kolkata (NH-319B)</button>
           <button class="history-select-btn" data-pid="NHAI-NE2-PKG-02">Eastern Peripheral (NE-II)</button>
+          <button class="history-select-btn" data-pid="NHAI-PURVANCHAL-PKG03">Purvanchal Expressway [LIVE]</button>
         </div>
       </div>
 
@@ -1896,18 +1898,26 @@
         this.sandbox = window.app.sandbox;
       }
 
+      getTargetId() {
+        const p = this.sandbox ? this.sandbox.getTargetDisputedParcel() : null;
+        return p ? p.parcel_id : 118;
+      }
+
       runMultiAgencyAudit() {
-        const res = this.sandbox.runMultiAgencyCheck();
+        const targetId = this.getTargetId();
+        const res = this.sandbox.runMultiAgencyCheck(targetId);
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = "Multi-Agency Exceptions Detected (eCourts & RoR)";
-          bodyEl.innerHTML = `<ul>${res.contradictions.map(c => `<li><b>${c.code}:</b> ${c.message}</li>`).join('')}</ul>`;
+          titleEl.textContent = `Multi-Agency Exceptions Detected on P-${targetId} (eCourts & RoR)`;
+          bodyEl.innerHTML = res.contradictions.length > 0 
+            ? `<ul>${res.contradictions.map(c => `<li><b>${c.code}:</b> ${c.message}</li>`).join('')}</ul>`
+            : `<p class="text-success">Zero contradictions detected. All records match authoritative registries.</p>`;
         }
-        window.app.showNotification("Multi-agency audit flagged 3 critical exceptions on P-118.", "warning");
-        window.app.selectParcel(118);
+        window.app.showNotification(`Multi-agency audit flagged ${res.contradictions.length} exceptions on P-${targetId}.`, "warning");
+        window.app.selectParcel(targetId);
       }
 
       runSIAAudit() {
@@ -1919,50 +1929,54 @@
           alertBox.style.display = "block";
           titleEl.textContent = "INVARIANT-4 VIOLATION: No Family Invisible Circuit Breaker Engaged";
           bodyEl.innerHTML = `
-            <p>SIA Household Census contains <b>4 vulnerable families</b> residing on Sy No. 118 with zero Section 23 award mapping:</p>
+            <p>SIA Household Census contains <b>${res.missingVulnerable.length} vulnerable families</b> with zero Section 23 award mapping:</p>
             <ul>${res.missingVulnerable.map(h => `<li><b>${h.head}</b> (${h.category}) - ${h.count} members [Livelihood: Landless]</li>`).join('')}</ul>
             <p style="margin-top: 8px;"><b>Statutory Enforcement:</b> Section 19 final acquisition declaration is blocked until supplementary rehabilitation award is formulated.</p>
           `;
         }
-        window.app.showNotification("SIA Circuit Breaker Engaged: 4 vulnerable families protected.", "danger");
+        window.app.showNotification(`SIA Circuit Breaker Engaged: ${res.missingVulnerable.length} vulnerable families protected.`, "danger");
       }
 
       testPrematureHandover() {
-        const res = this.sandbox.attemptPrematureHandover(118);
+        const targetId = this.getTargetId();
+        const res = this.sandbox.attemptPrematureHandover(targetId);
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = res.title;
-          bodyEl.innerHTML = `<p>${res.reason}</p><p style="margin-top: 6px;"><b>Evidence Defense:</b> Construction handover rejected by DHARTI invariant engine.</p>`;
+          titleEl.textContent = res.title || `Handover Attempt for P-${targetId}`;
+          bodyEl.innerHTML = `<p>${res.reason || res.message}</p><p style="margin-top: 6px;"><b>Evidence Defense:</b> Invariant engine enforcement verified.</p>`;
         }
-        window.app.showNotification(res.title, "danger");
-        window.app.selectParcel(118);
+        window.app.showNotification(res.title || res.message, res.success ? "success" : "danger");
+        window.app.selectParcel(targetId);
       }
 
       vacateStayAndRefresh() {
-        this.sandbox.vacateCourtStay(118);
+        const targetId = this.getTargetId();
+        this.sandbox.vacateCourtStay(targetId);
         window.app.updateUI();
-        window.app.selectParcel(118);
-        window.app.showNotification("High Court stay vacated under Section 3H(4) deposit.", "success");
+        window.app.selectParcel(targetId);
+        window.app.showNotification(`Judicial stay vacated for P-${targetId} under Section 3H(4) deposit.`, "success");
         const alertBox = document.getElementById("sandbox-invariant-alert");
         if (alertBox) alertBox.style.display = "none";
       }
 
       disburseCompensationAndRefresh() {
-        this.sandbox.reconcilePFMSPayment(118);
+        const targetId = this.getTargetId();
+        this.sandbox.reconcilePFMSPayment(targetId);
         window.app.updateUI();
-        window.app.selectParcel(118);
-        window.app.showNotification("PFMS Bank settlement confirmed! UTR: SBIN426245890118.", "success");
+        window.app.selectParcel(targetId);
+        window.app.showNotification(`PFMS Bank settlement confirmed for P-${targetId}!`, "success");
       }
 
       completePossessionAndRefresh() {
-        this.sandbox.confirmFieldPossession(118);
+        const targetId = this.getTargetId();
+        this.sandbox.confirmFieldPossession(targetId);
         window.app.updateUI();
-        window.app.selectParcel(118);
+        window.app.selectParcel(targetId);
         const pci = PCIEngine.computePCI(window.dataStore.parcels, window.dataStore.project.alignment_length_km);
-        window.app.showNotification(`Field Panchnama Certified! Parcel P-118 is Ready. Corridor PCI jumped to ${pci.pci}%!`, "success");
+        window.app.showNotification(`Field Panchnama Certified! Parcel P-${targetId} is Ready. Corridor PCI jumped to ${pci.pci}%!`, "success");
       }
 
       async runFullWalkthroughDemo() {

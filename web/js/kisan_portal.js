@@ -134,14 +134,55 @@ class KisanPortalManager {
     console.log("[DHARTI] KisanPortalManager initialized.");
   }
 
-  open(surveyNo = "118/2A") {
+  open(surveyNo = null) {
     if (!this.modal) this.init();
-    if (surveyNo) this.selectedSurvey = surveyNo;
+
+    // Default to active corridor's first parcel if none passed
+    if (!surveyNo) {
+      if (window.dataStore && window.dataStore.parcels && window.dataStore.parcels.length > 0) {
+        const first = window.dataStore.parcels[0];
+        surveyNo = `${first.survey_number}/${first.sub_division || '1'}`;
+      } else {
+        surveyNo = "118/2A";
+      }
+    }
+
+    this.selectedSurvey = surveyNo;
+    const searchInp = document.getElementById("kisan-search-survey-input");
+    if (searchInp) searchInp.value = surveyNo;
+
+    // Render dynamic survey pills for the active corridor
+    this.renderActiveCorridorPills();
+
     if (this.modal) {
       this.modal.classList.remove("hidden");
       this.modal.style.display = "flex";
       this.renderParcelDetails(this.selectedSurvey);
     }
+  }
+
+  renderActiveCorridorPills() {
+    const pillsContainer = document.querySelector(".kisan-survey-pills-bar");
+    if (!pillsContainer || !window.dataStore || !window.dataStore.parcels) return;
+
+    const parcels = window.dataStore.parcels;
+    pillsContainer.innerHTML = parcels.map(p => {
+      const s = `${p.survey_number}/${p.sub_division || '1'}`;
+      const isStay = p.court_stay || p.state === "InjunctionImposed";
+      return `<button class="kisan-survey-quick-pill ${isStay ? 'pill-dispute' : ''}" data-survey="${s}">Sy ${s}${isStay ? ' (Stay)' : ''}</button>`;
+    }).join("");
+
+    pillsContainer.querySelectorAll(".kisan-survey-quick-pill").forEach(pill => {
+      pill.addEventListener("click", (e) => {
+        const s = e.currentTarget.getAttribute("data-survey");
+        if (s) {
+          this.selectedSurvey = s;
+          const searchInp = document.getElementById("kisan-search-survey-input");
+          if (searchInp) searchInp.value = s;
+          this.renderParcelDetails(s);
+        }
+      });
+    });
   }
 
   close() {
@@ -216,22 +257,71 @@ class KisanPortalManager {
   }
 
   renderParcelDetails(surveyNo) {
-    const data = this.parcelsDb[surveyNo] || {
-      survey: surveyNo,
-      ulpin: "29010041899999",
-      khatedar: "Recorded Landowner / Khatedar",
-      village: "Kundana, Devanahalli Taluk",
-      stageHindi: "सर्वेक्षण एवं सत्यापन जारी (Under Verification)",
-      stageStatus: "warning",
-      totalAreaSqm: 18000,
-      acquiredAreaSqm: 6000,
-      residualAreaSqm: 12000,
-      awardAmountCr: 3.50,
-      paymentStatus: "Awaiting Verification",
-      paymentClass: "text-warning",
-      courtStay: false,
-      kccEligible: true
-    };
+    let data = this.parcelsDb[surveyNo];
+
+    // Search active dataStore parcels across all real corridors
+    if (!data && window.dataStore && window.dataStore.parcels) {
+      const qClean = (surveyNo || "").toString().toLowerCase().trim();
+      const match = window.dataStore.parcels.find(p => {
+        const sFull = `${p.survey_number}/${p.sub_division || '1'}`.toLowerCase();
+        const sNum = (p.survey_number || "").toString().toLowerCase();
+        const ulp = (p.ulpin || "").toString().toLowerCase();
+        const pid = (p.parcel_id || "").toString().toLowerCase();
+        const owner = (p.owner_name || "").toString().toLowerCase();
+        return sFull === qClean || sNum === qClean || ulp === qClean || pid === qClean || owner.includes(qClean);
+      });
+
+      if (match) {
+        const totalArea = match.polygon_area_sqm || 25000;
+        const acqArea = +(totalArea * 0.45).toFixed(0);
+        const resArea = totalArea - acqArea;
+        const awardCr = (match.sanctioned_amount_inr || 40000000) / 1e7;
+        const proj = window.dataStore.project || {};
+        const isReady = match.state === "ConstructionReady";
+        const isStay = !!match.court_stay || match.state === "InjunctionImposed";
+
+        data = {
+          survey: `${match.survey_number}/${match.sub_division || '1'}`,
+          ulpin: match.ulpin || "99000000000000",
+          khatedar: `${match.owner_name} (${match.khata_number || 'Khata Verified'})`,
+          village: `${match.village || proj.district || 'Corridor Sector'}, ${match.taluk || proj.district || 'Taluk'}`,
+          stageHindi: isReady 
+            ? "कब्जा पूर्ण / निर्माण हेतु तैयार (Possession Handed Over)"
+            : (isStay ? "न्यायालय स्थगन / धारा 3H संदर्भ (Court Stay / Sec 3H Reference)" : "अधिनिर्णय प्रकाशित (Award Declared Sec 3E)"),
+          stageStatus: isReady ? "success" : (isStay ? "danger" : "warning"),
+          totalAreaSqm: totalArea,
+          acquiredAreaSqm: acqArea,
+          residualAreaSqm: resArea,
+          awardAmountCr: awardCr,
+          paymentStatus: match.payment_status === "SUCCESS" 
+            ? `100% PFMS DBT Disbursed (UTR: ${match.bank_utr || 'VERIFIED'})` 
+            : `₹${awardCr.toFixed(2)} Cr In Judicial / Escrow Custody`,
+          paymentClass: match.payment_status === "SUCCESS" ? "text-success" : "text-danger",
+          courtStay: isStay,
+          stayOrderRef: match.stay_details || (isStay ? "Active Court Injunction" : null),
+          kccEligible: true
+        };
+      }
+    }
+
+    if (!data) {
+      data = {
+        survey: surveyNo,
+        ulpin: "29010041899999",
+        khatedar: "Recorded Landowner / Khatedar",
+        village: "Corridor Jurisdiction",
+        stageHindi: "सर्वेक्षण एवं सत्यापन जारी (Under Verification)",
+        stageStatus: "warning",
+        totalAreaSqm: 18000,
+        acquiredAreaSqm: 6000,
+        residualAreaSqm: 12000,
+        awardAmountCr: 3.50,
+        paymentStatus: "Awaiting Verification",
+        paymentClass: "text-warning",
+        courtStay: false,
+        kccEligible: true
+      };
+    }
 
     const setTxt = (id, txt) => {
       const el = document.getElementById(id);

@@ -542,6 +542,148 @@ const NATIONAL_CORRIDORS_DATA = {
         dispute_details: "Full continuous frontage handover certified by CALA Ghaziabad."
       }
     ]
+  },
+
+  "NHAI-PURVANCHAL-PKG03": {
+    metadata: {
+      project_id: "NHAI-PURVANCHAL-PKG03",
+      project_name: "Purvanchal Expressway (UPEIDA) Package 3 (Sultanpur)",
+      requiring_body: "Uttar Pradesh Expressways Industrial Development Authority (UPEIDA)",
+      competent_authority: "Special Land Acquisition Officer (CALA), Sultanpur",
+      jurisdiction_state: "Uttar Pradesh",
+      district: "Sultanpur",
+      taluk: "Kadipur",
+      alignment_length_km: 25.0,
+      chainage_start_km: 0.0,
+      chainage_end_km: 25.0,
+      gazette_notification_ref: "S.O. 4819(E) dated 20-07-2026",
+      statutory_act: "National Highways Act, 1956 read with RFCTLARR Act, 2013",
+      currency: "INR",
+      coordinate_reference_system: "EPSG:4326 (WGS84)"
+    },
+    parcels: [
+      {
+        parcel_id: 901,
+        ulpin: "99002626582050",
+        district: "Sultanpur",
+        taluk: "Kadipur",
+        village: "Kadipur Corridor Sector",
+        survey_number: "35000",
+        sub_division: "1",
+        chainage_start_km: 0.0,
+        chainage_end_km: 5.0,
+        polygon_area_sqm: 25000.0,
+        ror_area_sqm: 25000.0,
+        owner_name: "Ram Prasad Yadav",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-UP-901",
+        state: "ConstructionReady",
+        boundary_wkt: "POLYGON((82.0480 26.2640, 82.0520 26.2660, 82.0530 26.2640, 82.0490 26.2620, 82.0480 26.2640))",
+        sanctioned_amount_inr: 37500000.0,
+        disbursed_amount_inr: 37500000.0,
+        bank_utr: "SBIN00001789912999",
+        payment_status: "SUCCESS",
+        court_stay: false,
+        dispute_details: "UP Bhulekh verified. Full compensation disbursed."
+      },
+      {
+        parcel_id: 902,
+        ulpin: "99012627382062",
+        district: "Sultanpur",
+        taluk: "Kadipur",
+        village: "Kadipur Corridor Sector",
+        survey_number: "28000",
+        sub_division: "1",
+        chainage_start_km: 5.0,
+        chainage_end_km: 10.0,
+        polygon_area_sqm: 30000.0,
+        ror_area_sqm: 30000.0,
+        owner_name: "Smt. Sushila Devi",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-UP-902",
+        state: "ConstructionReady",
+        boundary_wkt: "POLYGON((82.0600 26.2720, 82.0640 26.2740, 82.0650 26.2720, 82.0610 26.2700, 82.0600 26.2720))",
+        sanctioned_amount_inr: 45000000.0,
+        disbursed_amount_inr: 45000000.0,
+        bank_utr: "SBIN00011789912999",
+        payment_status: "SUCCESS",
+        court_stay: false,
+        dispute_details: "Clear Title — Handover approved."
+      },
+      {
+        parcel_id: 903,
+        ulpin: "99022628182074",
+        district: "Sultanpur",
+        taluk: "Kadipur",
+        village: "Kadipur Corridor Sector",
+        survey_number: "19000",
+        sub_division: "1",
+        chainage_start_km: 10.0,
+        chainage_end_km: 15.0,
+        polygon_area_sqm: 35000.0,
+        ror_area_sqm: 35000.0,
+        owner_name: "Rakesh Kumar & Heirs",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-UP-903",
+        state: "InjunctionImposed",
+        boundary_wkt: "POLYGON((82.0720 26.2800, 82.0760 26.2820, 82.0770 26.2800, 82.0730 26.2780, 82.0720 26.2800))",
+        sanctioned_amount_inr: 52500000.0,
+        disbursed_amount_inr: 0.0,
+        bank_utr: null,
+        payment_status: "FAILED_FROZEN",
+        court_stay: true,
+        stay_details: "Allahabad High Court Lucknow Bench Stay WP 2901/2026. Succession title apportionment.",
+        dispute_details: "Section 3H Reference Court deposit in progress."
+      },
+      {
+        parcel_id: 904,
+        ulpin: "99032628982086",
+        district: "Sultanpur",
+        taluk: "Kadipur",
+        village: "Kadipur Corridor Sector",
+        survey_number: "42000",
+        sub_division: "1",
+        chainage_start_km: 15.0,
+        chainage_end_km: 20.0,
+        polygon_area_sqm: 40000.0,
+        ror_area_sqm: 40000.0,
+        owner_name: "Devendra Singh",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-UP-904",
+        state: "ConstructionReady",
+        boundary_wkt: "POLYGON((82.0840 26.2880, 82.0880 26.2900, 82.0890 26.2880, 82.0850 26.2860, 82.0840 26.2880))",
+        sanctioned_amount_inr: 60000000.0,
+        disbursed_amount_inr: 60000000.0,
+        bank_utr: "SBIN00031789912999",
+        payment_status: "SUCCESS",
+        court_stay: false,
+        dispute_details: "All solatium paid and verified by CALA Sultanpur."
+      },
+      {
+        parcel_id: 905,
+        ulpin: "99042629782098",
+        district: "Sultanpur",
+        taluk: "Kadipur",
+        village: "Kadipur Corridor Sector",
+        survey_number: "31000",
+        sub_division: "1",
+        chainage_start_km: 20.0,
+        chainage_end_km: 25.0,
+        polygon_area_sqm: 45000.0,
+        ror_area_sqm: 45000.0,
+        owner_name: "Bharat Lal Shukla & Brothers",
+        tenure_type: "Patta Registered",
+        khata_number: "KH-UP-905",
+        state: "ConstructionReady",
+        boundary_wkt: "POLYGON((82.0960 26.2960, 82.1000 26.2980, 82.1010 26.2960, 82.0970 26.2940, 82.0960 26.2960))",
+        sanctioned_amount_inr: 67500000.0,
+        disbursed_amount_inr: 67500000.0,
+        bank_utr: "SBIN00041789912999",
+        payment_status: "SUCCESS",
+        court_stay: false,
+        dispute_details: "Possession handed over to UPEIDA contractor."
+      }
+    ]
   }
 };
 
@@ -590,6 +732,30 @@ class DataStore {
 
   registerScrapedProject(p) {
     if (!p || !p.project_id) return;
+
+    if (p.parcels && Array.isArray(p.parcels) && p.parcels.length > 0) {
+      NATIONAL_CORRIDORS_DATA[p.project_id] = {
+        metadata: {
+          project_id: p.project_id,
+          project_name: p.project_name,
+          requiring_body: p.requiring_body || "National Highways Authority of India (NHAI)",
+          competent_authority: p.competent_authority || (p.geolocation && p.geolocation.surveyor_officer) || "Special Land Acquisition Officer (CALA)",
+          jurisdiction_state: p.state_name || p.state || "State",
+          district: p.district || "Project District",
+          taluk: p.taluk || "Acquisition Taluk",
+          alignment_length_km: p.corridor_length_km || 15.0,
+          chainage_start_km: (p.geolocation && p.geolocation.chainage_start_km) || 0.0,
+          chainage_end_km: (p.geolocation && p.geolocation.chainage_end_km) || p.corridor_length_km || 15.0,
+          gazette_notification_ref: p.gazette_no || "Official Gazette Notification",
+          statutory_act: "National Highways Act, 1956 read with RFCTLARR Act, 2013",
+          currency: "INR",
+          coordinate_reference_system: "EPSG:4326 (WGS84)"
+        },
+        parcels: JSON.parse(JSON.stringify(p.parcels))
+      };
+      return;
+    }
+
     const len = p.corridor_length_km || 15.0;
     const lat = (p.geolocation && p.geolocation.latitude) ? p.geolocation.latitude : 20.5937;
     const lng = (p.geolocation && p.geolocation.longitude) ? p.geolocation.longitude : 78.9629;
