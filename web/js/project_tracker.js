@@ -136,6 +136,8 @@ class ProjectTracker {
         const pId = e.currentTarget.getAttribute("data-pid");
         const found = this.projectsData.find(p => p.project_id === pId);
         if (found) {
+          document.querySelectorAll(".quick-proj-btn").forEach(b => b.classList.remove("active-proj-btn"));
+          e.currentTarget.classList.add("active-proj-btn");
           this.populateSearchInputs(found);
           this.displayProject(found);
         }
