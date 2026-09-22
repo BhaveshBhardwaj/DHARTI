@@ -101,6 +101,9 @@ class AppController {
     // Global ESC key listener to return to normal dashboard page from any modal/tool
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' || e.key === 'Esc') {
+        if (typeof window.closeRolePanel === 'function') {
+          window.closeRolePanel();
+        }
         if (window.awardCalculator && typeof window.awardCalculator.close === 'function') {
           window.awardCalculator.close();
         }
@@ -1084,6 +1087,66 @@ if (typeof window !== "undefined") {
       modal.classList.add("hidden");
       modal.style.display = "none";
     }
+  };
+
+  window.updateRoleTriggerUI = function(roleId) {
+    const roleMeta = {
+      cala: { icon: "⚖️", title: "CALA / Competent Authority", full: "CALA / Competent Authority (Devanahalli)" },
+      ministry: { icon: "🏛️", title: "Central Ministry / MoRTH", full: "Central Ministry / MoRTH (New Delhi)" },
+      state: { icon: "🗺️", title: "State Revenue Department", full: "State Revenue Department (Karnataka Bhoomi)" },
+      piu: { icon: "🛣️", title: "Project Director (NHAI PIU)", full: "Project Director (NHAI PIU Bengaluru)" },
+      auditor: { icon: "🛡️", title: "CAG / Statutory Auditor", full: "CAG / Statutory Auditor (Audit Directorate)" }
+    };
+    const meta = roleMeta[roleId] || roleMeta.cala;
+
+    const triggerIcon = document.querySelector(".role-trigger-icon");
+    if (triggerIcon) triggerIcon.textContent = meta.icon;
+    const triggerName = document.getElementById("role-trigger-name");
+    if (triggerName) triggerName.textContent = meta.title;
+
+    const activeLabel = document.getElementById("role-modal-active-label");
+    if (activeLabel) activeLabel.textContent = meta.full;
+
+    const cards = document.querySelectorAll(".role-card");
+    cards.forEach(card => {
+      const isThis = card.getAttribute("data-role") === roleId;
+      card.classList.toggle("active", isThis);
+      const ind = card.querySelector(".role-select-indicator");
+      if (ind) {
+        ind.textContent = isThis ? "Active Role ✓" : "Switch to Role →";
+      }
+    });
+  };
+
+  window.openRolePanel = function() {
+    window.toggleToolsMenu(false);
+    const modal = document.getElementById("role-switcher-modal");
+    if (modal) {
+      modal.classList.remove("hidden");
+      modal.style.display = "flex";
+    }
+    const currentRole = document.getElementById("user-role-select")?.value || "cala";
+    window.updateRoleTriggerUI(currentRole);
+  };
+
+  window.closeRolePanel = function() {
+    const modal = document.getElementById("role-switcher-modal");
+    if (modal) {
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+    }
+  };
+
+  window.selectRole = function(roleId) {
+    const roleSelect = document.getElementById("user-role-select");
+    if (roleSelect) {
+      roleSelect.value = roleId;
+      roleSelect.dispatchEvent(new Event("change"));
+    } else if (window.roleDashboard) {
+      window.roleDashboard.switchRole(roleId);
+    }
+    window.updateRoleTriggerUI(roleId);
+    window.closeRolePanel();
   };
 
   window.app = new AppController();

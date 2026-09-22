@@ -582,6 +582,9 @@ class RoleDashboardManager {
 
     this.renderRoleBanner();
     this.applyRoleToDashboard();
+    if (typeof window.updateRoleTriggerUI === "function") {
+      window.updateRoleTriggerUI(this.currentRole);
+    }
   }
 
   switchRole(roleId) {
@@ -594,6 +597,10 @@ class RoleDashboardManager {
     const roleSelect = document.getElementById("user-role-select");
     if (roleSelect && roleSelect.value !== roleId) {
       roleSelect.value = roleId;
+    }
+
+    if (typeof window.updateRoleTriggerUI === "function") {
+      window.updateRoleTriggerUI(roleId);
     }
 
     // Render components
