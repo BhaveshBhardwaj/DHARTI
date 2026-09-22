@@ -424,10 +424,10 @@ code, pre, kbd, samp,
 .role-badge-selector {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   background: #f8fafc;
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 3px 6px 3px 10px;
+  border-radius: 8px;
   border: 1px solid #cbd5e1;
   font-size: 0.8rem;
 }
@@ -436,6 +436,47 @@ code, pre, kbd, samp,
   font-size: 0.72rem;
   color: #64748b;
   font-weight: 700;
+  white-space: nowrap;
+}
+
+.role-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-radius: 6px;
+  padding: 5px 12px;
+  color: #002147;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.08);
+}
+
+.role-trigger-btn:hover {
+  background: #f0f7ff;
+  border-color: #002147;
+  color: #002147;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.14);
+}
+
+.role-trigger-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.role-trigger-name {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.role-trigger-chevron {
+  font-size: 0.68rem;
+  color: #64748b;
+  margin-left: 2px;
 }
 
 .role-select {
@@ -4064,6 +4105,13 @@ code, pre, kbd, samp,
     white-space: nowrap !important;
   }
 
+  .role-trigger-btn {
+    width: 100% !important;
+    justify-content: space-between !important;
+    height: 38px !important;
+    box-sizing: border-box !important;
+  }
+
   .role-select {
     width: 100% !important;
     max-width: 100% !important;
@@ -4677,30 +4725,32 @@ code, pre, kbd, samp,
 .hdr-tools-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.74rem;
+  gap: 8px;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 20px;
   cursor: pointer;
   background: #f1f5f9;
   color: #1e293b;
-  border: 1px solid #cbd5e1;
+  border: 1.5px solid #cbd5e1;
   transition: all 0.18s ease;
   white-space: nowrap;
   user-select: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .hdr-tools-trigger:hover,
 .hdr-tools-trigger[aria-expanded="true"] {
   background: #e2e8f0;
-  border-color: #94a3b8;
+  border-color: #002147;
   color: #002147;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.12);
 }
 
 .hdr-tools-chevron {
-  font-size: 0.65rem;
-  opacity: 0.7;
+  font-size: 0.7rem;
+  opacity: 0.75;
   transition: transform 0.18s ease;
   display: inline-block;
 }
@@ -4714,18 +4764,18 @@ code, pre, kbd, samp,
   display: none;
   flex-direction: column;
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   right: 0;
   left: auto;
-  min-width: 260px;
+  min-width: 320px;
   max-width: calc(100vw - 24px);
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.18);
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(0, 33, 71, 0.22);
   z-index: 10005;
   overflow: hidden;
-  padding: 6px 0;
+  padding: 8px 0;
 }
 
 .hdr-tools-menu.open {
@@ -4736,26 +4786,30 @@ code, pre, kbd, samp,
 .hdr-tools-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   width: 100%;
-  padding: 9px 14px;
-  font-size: 0.8rem;
+  padding: 12px 18px;
+  font-size: 0.84rem;
   background: transparent;
   border: none;
   text-align: left;
   cursor: pointer;
-  transition: background 0.12s ease;
+  transition: all 0.15s ease;
   white-space: nowrap;
 }
 
 .hdr-tools-item:hover {
   background: #f0f9ff;
+  padding-left: 21px;
 }
 
 .hdr-tool-icon {
-  font-size: 1.2rem;
+  font-size: 1.55rem;
   flex-shrink: 0;
   line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hdr-tool-text {
@@ -4765,7 +4819,7 @@ code, pre, kbd, samp,
 }
 
 .hdr-tool-name {
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #002147;
 }
@@ -4775,13 +4829,166 @@ code, pre, kbd, samp,
 }
 
 .hdr-tool-sub {
-  font-size: 0.68rem;
+  font-size: 0.74rem;
   color: #64748b;
   font-weight: 500;
 }
 
 .hdr-tools-item:not(:last-child) {
-  border-bottom: 1px solid #f8fafc;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* ==========================================================================
+   ROLE / OFFICER SWITCHER MODAL STYLING (Main Feature Expanded Panel)
+   ========================================================================== */
+.calc-modal-dialog.role-modal-dialog {
+  max-width: 960px;
+  border-top: 4px solid #ff9933;
+}
+
+.role-modal-body {
+  padding: 0;
+  background: #f8fafc;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  padding: 18px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.role-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.role-card:hover {
+  transform: translateY(-3px);
+  border-color: #002147;
+  box-shadow: 0 12px 24px rgba(0, 33, 71, 0.12);
+}
+
+.role-card.active {
+  border-color: #ff9933;
+  background: #fffcf8;
+  box-shadow: 0 0 0 2px #ff9933, 0 10px 24px rgba(255, 153, 51, 0.18);
+}
+
+.role-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.role-card-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.role-card-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.role-card-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+
+.role-card-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #002147;
+  line-height: 1.25;
+}
+
+.role-card-hin {
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.role-card-desc {
+  margin: 0;
+  font-size: 0.77rem;
+  color: #475569;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.role-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.role-tag {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.role-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.72rem;
+}
+
+.role-jurisdiction {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.role-select-indicator {
+  font-weight: 700;
+  color: #0284c7;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f0f9ff;
+  transition: all 0.15s ease;
+}
+
+.role-card.active .role-select-indicator {
+  background: #ffedd5;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
 }
 
 /* ==========================================================================
