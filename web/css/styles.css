@@ -4900,7 +4900,7 @@ code, pre, kbd, samp,
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   position: relative;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
@@ -4956,40 +4956,31 @@ code, pre, kbd, samp,
 
 .role-card-title {
   margin: 0;
-  font-size: 0.96rem;
-  font-weight: 800;
+  font-size: 1.18rem;
+  font-weight: 900;
   color: #002147;
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .role-card-hin {
-  font-size: 0.74rem;
-  color: #64748b;
+  font-size: 0.78rem;
+  color: #475569;
   font-weight: 600;
+  margin-top: 2px;
 }
 
+/* Hide verbose description and pill tags — officer POV, not explainer */
 .role-card-desc {
-  margin: 0;
-  font-size: 0.77rem;
-  color: #475569;
-  line-height: 1.45;
-  flex: 1;
+  display: none;
 }
 
 .role-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  display: none;
 }
 
 .role-tag {
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  display: none;
 }
 
 .role-card-footer {
