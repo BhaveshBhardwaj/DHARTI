@@ -25,7 +25,10 @@ class DocumentProofModal {
               <h3 id="proof-modal-heading" class="proof-title">Official Evidentiary Document Proof</h3>
               <span id="proof-modal-subheading" class="proof-subtitle">Certified Electronic Evidence Record</span>
             </div>
-            <div class="proof-header-actions">
+            <div class="proof-header-actions" style="display: flex; align-items: center; gap: 8px;">
+              <button id="proof-btn-back" class="proof-btn-action" title="Return to DHARTI Dashboard" style="background: #e2e8f0; color: #002147; font-weight: 700; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; gap: 4px;">
+                <span>←</span><span>Back / वापस जाएं</span>
+              </button>
               <button id="proof-btn-print" class="proof-btn-action" title="Print or Save PDF">🖨️ Print / PDF</button>
               <button id="proof-btn-close" class="proof-btn-close" title="Close Modal">&times;</button>
             </div>
@@ -47,6 +50,10 @@ class DocumentProofModal {
     const closeBtn = document.getElementById("proof-btn-close");
     if (closeBtn) {
       closeBtn.addEventListener("click", () => this.close());
+    }
+    const backBtn = document.getElementById("proof-btn-back");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => this.close());
     }
     this.modalEl.addEventListener("click", (e) => {
       if (e.target === this.modalEl) this.close();

@@ -98,6 +98,27 @@ class AppController {
       });
     }
 
+    // Global ESC key listener to return to normal dashboard page from any modal/tool
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        if (window.awardCalculator && typeof window.awardCalculator.close === 'function') {
+          window.awardCalculator.close();
+        }
+        if (window.kisanPortal && typeof window.kisanPortal.close === 'function') {
+          window.kisanPortal.close();
+        }
+        if (typeof window.closeLiveConnectModal === 'function') {
+          window.closeLiveConnectModal();
+        }
+        if (window.documentProofModal && typeof window.documentProofModal.close === 'function') {
+          window.documentProofModal.close();
+        }
+        if (typeof window.toggleToolsMenu === 'function') {
+          window.toggleToolsMenu(false);
+        }
+      }
+    });
+
     // Live Connect modal save & test buttons
     const saveLiveBtn = document.getElementById('btn-save-live-config');
     if (saveLiveBtn) {
@@ -809,6 +830,7 @@ class AppController {
   openLiveConnectModal() {
     const modal = document.getElementById("live-connect-modal");
     if (!modal) return;
+    modal.classList.remove("hidden");
     modal.style.display = "flex";
 
     // Pre-populate fields from LiveDataConnector config if available
@@ -830,7 +852,10 @@ class AppController {
 
   closeLiveConnectModal() {
     const modal = document.getElementById("live-connect-modal");
-    if (modal) modal.style.display = "none";
+    if (modal) {
+      modal.classList.add("hidden");
+      modal.style.display = "none";
+    }
   }
 
   saveLiveConnectCredentials() {

@@ -57,8 +57,6 @@
 
 html {
   font-size: calc(var(--base-font-size, 15px) * var(--page-font-scale, 1));
-  zoom: var(--page-zoom, 1);
-  scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
@@ -75,15 +73,22 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1.6;
-  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   overflow-x: hidden;
   max-width: 100%;
   width: 100%;
   position: relative;
-  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+}
+
+/* Hardware-accelerated smooth scrolling for dashboard cards */
+.tab-content-panel {
+  contain: paint;
+}
+
+.chart-card, .gov-card, .panel-card {
+  transform: translateZ(0);
 }
 
 /* Devanagari / Hindi text gets Noto Sans Devanagari */
@@ -312,6 +317,7 @@ code, pre, kbd, samp,
   border-bottom: 2px solid #002147;
   padding: 10px 32px;
   position: relative;
+  z-index: 1001;
   box-shadow: 0 2px 8px rgba(0, 33, 71, 0.05);
 }
 
@@ -1054,68 +1060,162 @@ code, pre, kbd, samp,
    ========================================================================== */
 
 .tracker-hero-banner {
-  background: #002147;
+  background: linear-gradient(135deg, #021a36 0%, #002b5e 45%, #051e3d 100%);
   color: #ffffff;
-  padding: 20px 26px;
+  padding: 22px 28px;
   border-radius: var(--radius-md);
   margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  border-left: 5px solid #ff9933;
+  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.22);
+  border: 1px solid #1d4ed8;
+  border-left: 6px solid #ff9933;
+  border-top: 3px solid #ff9933;
   position: relative;
 }
 
 .tracker-hero-title {
   font-size: 1.25rem;
   font-weight: 800;
+  color: #ffffff;
   letter-spacing: -0.2px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  line-height: 1.35;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .tracker-hero-subtitle {
-  font-size: 0.82rem;
-  color: #cbd5e1;
-  margin-top: 5px;
-  max-width: 1000px;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  color: #f1f5f9;
+  margin-top: 8px;
+  max-width: 1080px;
+  line-height: 1.65;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.tracker-hero-subtitle code {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fde047;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 700;
 }
 
 .quick-select-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .quick-select-label {
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  color: #ff9933;
+  color: #ffb74d;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
+  margin-bottom: 2px;
 }
 
+/* Individual Highway Corridor Buttons — High-Contrast Stand-Out Pills */
 .quick-proj-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #f8fafc;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.74rem;
-  font-weight: 600;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  color: #002147;
+  padding: 7px 16px;
+  border-radius: 22px;
+  font-size: 0.8rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-main);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Specific Distinct Accent Borders for Each Corridor */
+.quick-proj-btn[data-pid="NHAI-NE7-PKG-04"] {
+  border-left: 5px solid #2563eb;
+}
+.quick-proj-btn[data-pid="NHAI-NE4-PKG-17"] {
+  border-left: 5px solid #059669;
+}
+.quick-proj-btn[data-pid="NHAI-NE5-PKG-05"] {
+  border-left: 5px solid #7c3aed;
+}
+.quick-proj-btn[data-pid="NHAI-NH319B-PKG-06"] {
+  border-left: 5px solid #ea580c;
+}
+.quick-proj-btn[data-pid="NHAI-NE2-PKG-02"] {
+  border-left: 5px solid #0284c7;
+}
+.quick-proj-btn[data-pid="NHAI-PURVANCHAL-PKG03"] {
+  border-left: 5px solid #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
 }
 
 .quick-proj-btn:hover {
-  background: #ff9933;
+  background: #fef08a;
   color: #002147;
-  border-color: #ff9933;
+  border-color: #facc15;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.quick-proj-btn.active,
+.quick-proj-btn.active-proj-btn {
+  background: #ff9933 !important;
+  color: #002147 !important;
+  border-color: #ff9933 !important;
+  border-left: 5px solid #b45309 !important;
+  font-weight: 800;
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(255, 153, 51, 0.7);
+}
+
+.quick-explain-btn,
+.history-select-btn {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #002147;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.05);
+  font-family: var(--font-main);
+  user-select: none;
+}
+
+.quick-explain-btn:hover,
+.history-select-btn:hover {
+  background: #002147;
+  color: #ffffff;
+  border-color: #002147;
   font-weight: 700;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 33, 71, 0.16);
+}
+
+.history-select-btn.active-history-btn {
+  background: #002147;
+  color: #ffffff;
+  border-color: #002147;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.22);
 }
 
 .search-form-card {
@@ -4570,6 +4670,7 @@ code, pre, kbd, samp,
 .hdr-tools-dropdown {
   position: relative;
   display: inline-flex;
+  z-index: 1002;
 }
 
 /* Trigger pill button */
@@ -4614,12 +4715,14 @@ code, pre, kbd, samp,
   flex-direction: column;
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
+  right: 0;
+  left: auto;
   min-width: 260px;
+  max-width: calc(100vw - 24px);
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.16);
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.18);
   z-index: 10005;
   overflow: hidden;
   padding: 6px 0;

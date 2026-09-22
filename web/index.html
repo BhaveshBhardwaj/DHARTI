@@ -107,13 +107,13 @@
           <!-- Compact quick-tools dropdown -->
           <div class="hdr-tools-dropdown" id="hdr-tools-dropdown">
             <button class="hdr-tools-trigger" id="btn-hdr-tools"
-              onclick="if(window.toggleToolsMenu) window.toggleToolsMenu(); else { const m = document.getElementById('hdr-tools-menu'); const o = m.classList.toggle('open'); this.setAttribute('aria-expanded', o); }"
+              onclick="event.stopPropagation(); if(window.toggleToolsMenu) window.toggleToolsMenu(); else { const m = document.getElementById('hdr-tools-menu'); const o = m.classList.toggle('open'); this.setAttribute('aria-expanded', o); }"
               aria-haspopup="true" aria-expanded="false" title="Quick Tools: Award Calculator, Kisan Seva Kendra, Live Connect">
               <span>🛠️</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
             </button>
             <div class="hdr-tools-menu" id="hdr-tools-menu" role="menu">
               <button class="hdr-tools-item" role="menuitem"
-                onclick="if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
+                onclick="event.stopPropagation(); if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
                 title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
                 <span class="hdr-tool-icon">🧮</span>
                 <div class="hdr-tool-text">
@@ -122,7 +122,7 @@
                 </div>
               </button>
               <button class="hdr-tools-item" role="menuitem"
-                onclick="if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
+                onclick="event.stopPropagation(); if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
                 title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
                 <span class="hdr-tool-icon">🌾</span>
                 <div class="hdr-tool-text">
@@ -131,7 +131,7 @@
                 </div>
               </button>
               <button class="hdr-tools-item" role="menuitem"
-                onclick="if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
+                onclick="event.stopPropagation(); if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
                 title="External APIs, Google Drive &amp; Cloud Database Connectors">
                 <span class="hdr-tool-icon">⚙️</span>
                 <div class="hdr-tool-text">
@@ -204,11 +204,11 @@
         </p>
         
         <!-- Quick Select National Expressways -->
-        <div class="quick-select-label" style="font-size: 0.74rem; font-weight: 700; color: #ff9933; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">
+        <div class="quick-select-label">
           त्वरित चयन / Quick Select National Corridors:
         </div>
         <div class="quick-select-bar">
-          <button class="quick-proj-btn" data-pid="NHAI-NE7-PKG-04">Bengaluru-Chennai (NE-7)</button>
+          <button class="quick-proj-btn active-proj-btn" data-pid="NHAI-NE7-PKG-04">Bengaluru-Chennai (NE-7)</button>
           <button class="quick-proj-btn" data-pid="NHAI-NE4-PKG-17">Delhi-Mumbai (NE-4)</button>
           <button class="quick-proj-btn" data-pid="NHAI-NE5-PKG-05">Delhi-Amritsar-Katra (NE-5)</button>
           <button class="quick-proj-btn" data-pid="NHAI-NH319B-PKG-06">Varanasi-Ranchi-Kolkata (NH-319B)</button>
@@ -701,6 +701,9 @@
           <div class="kpi-header">Continuous Frontage (PCI)</div>
           <div class="kpi-value text-primary" id="kpi-pci-val">41.67%</div>
           <div class="kpi-sub" id="kpi-frontage-km">5.0 km Max Run</div>
+          <div class="kpi-progress-track" style="margin-top: 6px; height: 5px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+            <div id="pci-metric-progress-bar" style="height: 100%; width: 41.67%; background: linear-gradient(90deg, #2563eb, #10b981); transition: width 0.4s ease; border-radius: 3px;"></div>
+          </div>
         </div>
 
         <div class="kpi-card">
@@ -1344,7 +1347,7 @@
     <!-- TAB 6: EXECUTIVE MIS REPORT -->
     <section id="panel-mis" class="tab-content-panel">
       <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-        <button id="btn-print-mis" class="btn-action btn-primary">
+        <button id="btn-print-mis" class="btn-action btn-primary" onclick="window.print();">
           Print / Export Official MIS Dossier
         </button>
       </div>
@@ -1495,7 +1498,10 @@
           <h3 class="calc-title">⚖️ RFCTLARR Section 23/3G Statutory Award & Solatium Calculator</h3>
           <span class="calc-subtitle">Authoritative First Schedule Computation & Solatium Determination</span>
         </div>
-        <div class="calc-hdr-right">
+        <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="if(window.awardCalculator) window.awardCalculator.close();" style="padding: 6px 14px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: #002147; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; gap: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back to Dashboard / वापस जाएं</span>
+          </button>
           <button class="btn-action btn-secondary" id="btn-print-award-dossier" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ Export PDF</button>
           <button class="proof-btn-close" id="btn-close-calc-modal" onclick="if(window.awardCalculator) window.awardCalculator.close();">&times;</button>
         </div>
@@ -1616,8 +1622,11 @@
               </div>
             </div>
 
-            <div class="calc-actions-row">
-              <button class="btn-action btn-primary" id="btn-push-calc-pfms" style="width: 100%; padding: 10px; font-weight: 700;">
+            <div class="calc-actions-row" style="display: flex; gap: 10px; margin-top: 12px;">
+              <button type="button" class="btn-action btn-secondary" onclick="if(window.awardCalculator) window.awardCalculator.close();" style="flex: 1; padding: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                <span>← Back to Dashboard</span>
+              </button>
+              <button class="btn-action btn-primary" id="btn-push-calc-pfms" style="flex: 2; padding: 10px; font-weight: 700;">
                 💳 Push to PFMS DBT Batch Schedule
               </button>
             </div>
@@ -1636,7 +1645,10 @@
           <h3 class="calc-title">🌾 किसान सेवा एवं भूमि अधिग्रहण पारदर्शिता पोर्टल</h3>
           <span class="calc-subtitle">Citizen & Landowner Self-Service: Transparent Award Status, Hissa Residual Land & Grievance Desk</span>
         </div>
-        <div class="calc-hdr-right">
+        <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="if(window.kisanPortal) window.kisanPortal.close();" style="padding: 6px 14px; font-size: 0.8rem; font-weight: 700; background: #e2e8f0; color: #002147; border: 1px solid #cbd5e1; display: inline-flex; align-items: center; gap: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back to Dashboard / वापस जाएं</span>
+          </button>
           <button class="btn-action btn-secondary" id="btn-print-residual-cert" style="padding: 6px 12px; font-size: 0.78rem;">🖨️ अवशेष भूमि प्रमाण-पत्र (PDF)</button>
           <button class="proof-btn-close" id="btn-close-kisan-modal" onclick="if(window.kisanPortal) window.kisanPortal.close();">&times;</button>
         </div>
@@ -1650,7 +1662,7 @@
             <input type="text" id="kisan-search-survey-input" class="kisan-search-input" placeholder="खसरा / सर्वे नंबर दर्ज करें (e.g. 118/2A, 116/1, 117/3B)..." value="118/2A">
             <button class="btn-action btn-primary" id="btn-kisan-search">सत्यापन करें / Search</button>
           </div>
-          <div class="kisan-quick-pills-row">
+          <div class="kisan-quick-pills-row kisan-survey-pills-bar">
             <span style="font-size: 0.74rem; font-weight: 700; color: #475569;">त्वरित चयन (Quick Select):</span>
             <button class="kisan-survey-quick-pill" data-survey="118/2A">Sy 118/2A (High Court Stay)</button>
             <button class="kisan-survey-quick-pill" data-survey="116/1">Sy 116/1 (Ready & Paid)</button>
@@ -1784,7 +1796,12 @@
             <span style="font-size: 0.76rem; color: #94a3b8;">Manage Live API Keys, Google Drive Webhook, and PostGIS Neon Database</span>
           </div>
         </div>
-        <button class="calc-modal-close" onclick="window.closeLiveConnectModal();" title="Close" aria-label="Close Modal">&times;</button>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="window.closeLiveConnectModal();" style="padding: 5px 12px; font-size: 0.78rem; font-weight: 700; background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); display: inline-flex; align-items: center; gap: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back</span>
+          </button>
+          <button class="calc-modal-close" onclick="window.closeLiveConnectModal();" title="Close" aria-label="Close Modal">&times;</button>
+        </div>
       </div>
 
       <div class="calc-modal-body" style="padding: 18px;">
@@ -1853,10 +1870,10 @@
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
-            <button type="button" class="btn-action btn-secondary" onclick="window.app.closeLiveConnectModal();">
-              Cancel
+            <button type="button" class="btn-action btn-secondary" onclick="window.closeLiveConnectModal();" style="display: inline-flex; align-items: center; gap: 4px; font-weight: 600;">
+              ← Back to Dashboard / वापस जाएं
             </button>
-            <button type="submit" class="btn-action btn-primary" style="font-weight: 700; padding: 8px 20px;">
+            <button type="submit" id="btn-save-live-config" class="btn-action btn-primary" style="font-weight: 700; padding: 8px 20px;">
               💾 Save & Apply Credentials
             </button>
           </div>
@@ -1894,8 +1911,8 @@
   <!-- Test Runner Glue -->
   <script>
     class TestRunnerGlue {
-      constructor() {
-        this.sandbox = window.app.sandbox;
+      get sandbox() {
+        return (window.app && window.app.sandbox) ? window.app.sandbox : (window.TestSandbox ? new window.TestSandbox() : null);
       }
 
       getTargetId() {
@@ -1905,83 +1922,107 @@
 
       runMultiAgencyAudit() {
         const targetId = this.getTargetId();
+        if (!this.sandbox) return;
         const res = this.sandbox.runMultiAgencyCheck(targetId);
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = `Multi-Agency Exceptions Detected on P-${targetId} (eCourts & RoR)`;
-          bodyEl.innerHTML = res.contradictions.length > 0 
-            ? `<ul>${res.contradictions.map(c => `<li><b>${c.code}:</b> ${c.message}</li>`).join('')}</ul>`
-            : `<p class="text-success">Zero contradictions detected. All records match authoritative registries.</p>`;
+          if (titleEl) titleEl.textContent = `Multi-Agency Exceptions Detected on P-${targetId} (eCourts & RoR)`;
+          if (bodyEl) {
+            bodyEl.innerHTML = res.contradictions && res.contradictions.length > 0 
+              ? `<ul>${res.contradictions.map(c => `<li><b>${c.code}:</b> ${c.message}</li>`).join('')}</ul>`
+              : `<p class="text-success">Zero contradictions detected. All records match authoritative registries.</p>`;
+          }
         }
-        window.app.showNotification(`Multi-agency audit flagged ${res.contradictions.length} exceptions on P-${targetId}.`, "warning");
-        window.app.selectParcel(targetId);
+        if (window.app && window.app.showNotification) {
+          window.app.showNotification(`Multi-agency audit flagged ${res.contradictions ? res.contradictions.length : 0} exceptions on P-${targetId}.`, "warning");
+          window.app.selectParcel(targetId);
+        }
       }
 
       runSIAAudit() {
+        if (!this.sandbox) return;
         const res = this.sandbox.runSIAInclusionAudit();
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = "INVARIANT-4 VIOLATION: No Family Invisible Circuit Breaker Engaged";
-          bodyEl.innerHTML = `
-            <p>SIA Household Census contains <b>${res.missingVulnerable.length} vulnerable families</b> with zero Section 23 award mapping:</p>
-            <ul>${res.missingVulnerable.map(h => `<li><b>${h.head}</b> (${h.category}) - ${h.count} members [Livelihood: Landless]</li>`).join('')}</ul>
-            <p style="margin-top: 8px;"><b>Statutory Enforcement:</b> Section 19 final acquisition declaration is blocked until supplementary rehabilitation award is formulated.</p>
-          `;
+          if (titleEl) titleEl.textContent = "INVARIANT-4 VIOLATION: No Family Invisible Circuit Breaker Engaged";
+          if (bodyEl) {
+            bodyEl.innerHTML = `
+              <p>SIA Household Census contains <b>${res.missingVulnerable.length} vulnerable families</b> with zero Section 23 award mapping:</p>
+              <ul>${res.missingVulnerable.map(h => `<li><b>${h.head}</b> (${h.category}) - ${h.count} members [Livelihood: Landless]</li>`).join('')}</ul>
+              <p style="margin-top: 8px;"><b>Statutory Enforcement:</b> Section 19 final acquisition declaration is blocked until supplementary rehabilitation award is formulated.</p>
+            `;
+          }
         }
-        window.app.showNotification(`SIA Circuit Breaker Engaged: ${res.missingVulnerable.length} vulnerable families protected.`, "danger");
+        if (window.app && window.app.showNotification) {
+          window.app.showNotification(`SIA Circuit Breaker Engaged: ${res.missingVulnerable.length} vulnerable families protected.`, "danger");
+        }
       }
 
       testPrematureHandover() {
         const targetId = this.getTargetId();
+        if (!this.sandbox) return;
         const res = this.sandbox.attemptPrematureHandover(targetId);
         const alertBox = document.getElementById("sandbox-invariant-alert");
         const titleEl = document.getElementById("sandbox-alert-title");
         const bodyEl = document.getElementById("sandbox-alert-body");
         if (alertBox) {
           alertBox.style.display = "block";
-          titleEl.textContent = res.title || `Handover Attempt for P-${targetId}`;
-          bodyEl.innerHTML = `<p>${res.reason || res.message}</p><p style="margin-top: 6px;"><b>Evidence Defense:</b> Invariant engine enforcement verified.</p>`;
+          if (titleEl) titleEl.textContent = res.title || `Handover Attempt for P-${targetId}`;
+          if (bodyEl) bodyEl.innerHTML = `<p>${res.reason || res.message}</p><p style="margin-top: 6px;"><b>Evidence Defense:</b> Invariant engine enforcement verified.</p>`;
         }
-        window.app.showNotification(res.title || res.message, res.success ? "success" : "danger");
-        window.app.selectParcel(targetId);
+        if (window.app && window.app.showNotification) {
+          window.app.showNotification(res.title || res.message, res.success ? "success" : "danger");
+          window.app.selectParcel(targetId);
+        }
       }
 
       vacateStayAndRefresh() {
         const targetId = this.getTargetId();
+        if (!this.sandbox) return;
         this.sandbox.vacateCourtStay(targetId);
-        window.app.updateUI();
-        window.app.selectParcel(targetId);
-        window.app.showNotification(`Judicial stay vacated for P-${targetId} under Section 3H(4) deposit.`, "success");
+        if (window.app) {
+          window.app.updateUI();
+          window.app.selectParcel(targetId);
+          window.app.showNotification(`Judicial stay vacated for P-${targetId} under Section 3H(4) deposit.`, "success");
+        }
         const alertBox = document.getElementById("sandbox-invariant-alert");
         if (alertBox) alertBox.style.display = "none";
       }
 
       disburseCompensationAndRefresh() {
         const targetId = this.getTargetId();
+        if (!this.sandbox) return;
         this.sandbox.reconcilePFMSPayment(targetId);
-        window.app.updateUI();
-        window.app.selectParcel(targetId);
-        window.app.showNotification(`PFMS Bank settlement confirmed for P-${targetId}!`, "success");
+        if (window.app) {
+          window.app.updateUI();
+          window.app.selectParcel(targetId);
+          window.app.showNotification(`PFMS Bank settlement confirmed for P-${targetId}!`, "success");
+        }
       }
 
       completePossessionAndRefresh() {
         const targetId = this.getTargetId();
+        if (!this.sandbox) return;
         this.sandbox.confirmFieldPossession(targetId);
-        window.app.updateUI();
-        window.app.selectParcel(targetId);
-        const pci = PCIEngine.computePCI(window.dataStore.parcels, window.dataStore.project.alignment_length_km);
-        window.app.showNotification(`Field Panchnama Certified! Parcel P-${targetId} is Ready. Corridor PCI jumped to ${pci.pci}%!`, "success");
+        if (window.app) {
+          window.app.updateUI();
+          window.app.selectParcel(targetId);
+          const pci = (window.PCIEngine && window.dataStore) ? PCIEngine.computePCI(window.dataStore.parcels, window.dataStore.project.alignment_length_km) : { pci: 83.3 };
+          window.app.showNotification(`Field Panchnama Certified! Parcel P-${targetId} is Ready. Corridor PCI jumped to ${pci.pci}%!`, "success");
+        }
       }
 
       async runFullWalkthroughDemo() {
-        window.app.switchTab("sandbox");
-        window.app.showNotification("Starting SIH 26016 4-Minute Demo Walkthrough...", "info");
+        if (window.app) {
+          window.app.switchTab("sandbox");
+          window.app.showNotification("Starting SIH 26016 4-Minute Demo Walkthrough...", "info");
+        }
         await new Promise(r => setTimeout(r, 1000));
 
         this.runMultiAgencyAudit();
@@ -1999,13 +2040,14 @@
         this.completePossessionAndRefresh();
         await new Promise(r => setTimeout(r, 1000));
 
-        window.app.switchTab("cockpit");
-        window.app.showNotification("Demo Walkthrough Completed: 10.0 km continuous frontage achieved!", "success");
+        if (window.app) {
+          window.app.switchTab("cockpit");
+          window.app.showNotification("Demo Walkthrough Completed: 10.0 km continuous frontage achieved!", "success");
+        }
       }
     }
 
     window.testRunner = new TestRunnerGlue();
-    window.projectTracker = new ProjectTracker();
   </script>
 </body>
 </html>
