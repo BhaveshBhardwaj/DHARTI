@@ -186,6 +186,7 @@ class NicciAssistant {
     this.isSpeaking = false;
     this.isListening = false;
     this.userName = sessionStorage.getItem('dharti_nicci_username') || '';
+    this.hasGreeted = false;
 
     // Language: default to Indian English
     this.currentLang = sessionStorage.getItem('dharti_nicci_lang') || 'en-IN';
@@ -375,7 +376,7 @@ class NicciAssistant {
     this.bindEvents();
 
     if (this.userName) {
-      this.renderInitialGreeting();
+      this.renderInitialGreeting(false);
     }
   }
 
@@ -476,7 +477,7 @@ class NicciAssistant {
     // Refresh greeting if chat is open
     if (this.userName && this.messagesEl) {
       this.messagesEl.innerHTML = '';
-      this.renderInitialGreeting();
+      this.renderInitialGreeting(this.isOpen);
     }
   }
 
@@ -489,11 +490,11 @@ class NicciAssistant {
 
     document.getElementById('nicci-splash-view').classList.add('hidden');
     document.getElementById('nicci-chat-view').classList.remove('hidden');
-    this.renderInitialGreeting();
+    this.renderInitialGreeting(true);
   }
 
   /* ── Initial Greeting ── */
-  renderInitialGreeting() {
+  renderInitialGreeting(shouldSpeak = false) {
     if (!this.messagesEl || this.messagesEl.children.length > 0) return;
 
     const cfg  = this.langCfg;
@@ -535,7 +536,8 @@ class NicciAssistant {
 
     this.scrollToBottom();
 
-    if (this.ttsEnabled) {
+    if (this.ttsEnabled && shouldSpeak && this.isOpen) {
+      this.hasGreeted = true;
       this.speak(cfg.greeting(this.userName));
     }
   }
@@ -550,8 +552,13 @@ class NicciAssistant {
       if (!this.userName) {
         const ni = document.getElementById('nicci-user-name-input');
         if (ni) ni.focus();
-      } else if (this.inputEl) {
-        this.inputEl.focus();
+      } else {
+        if (this.inputEl) this.inputEl.focus();
+        // Speak greeting only on entering if not yet greeted
+        if (!this.hasGreeted && this.ttsEnabled) {
+          this.hasGreeted = true;
+          this.speak(this.langCfg.greeting(this.userName));
+        }
       }
     } else {
       drawer.classList.add('hidden');

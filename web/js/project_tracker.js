@@ -1143,8 +1143,8 @@ class ProjectTracker {
 
       this.showTrackerAlert("INVARIANT-3 UNLOCKED! Stay order resolved via Section 3H(4) Escrow. Continuous Frontage upgraded to 100.0%. Contractor paving train deployable end-to-end without interruption!", "success");
 
-      // Also voice speak if Nicci Assistant is available
-      if (window.nicciAssistant && window.nicciAssistant.ttsEnabled && typeof window.nicciAssistant.speak === "function") {
+      // Only voice speak if Nicci Assistant is open by the user
+      if (window.nicciAssistant && window.nicciAssistant.isOpen && window.nicciAssistant.ttsEnabled && typeof window.nicciAssistant.speak === "function") {
         window.nicciAssistant.speak("Continuous Frontage Bottleneck Unlocked! Physical Continuity Index is now one hundred percent. Contractor paving machinery can deploy end to end.");
       }
     } else {
