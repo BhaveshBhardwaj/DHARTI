@@ -119,14 +119,41 @@ class ProjectTracker {
     this.autocompleteEl.querySelectorAll(".autocomplete-item").forEach(item => {
       item.addEventListener("click", () => {
         const pid = item.getAttribute("data-pid");
-        const found = this.projectsData.find(p => p.project_id === pid);
-        if (found) {
-          this.populateSearchInputs(found);
-          this.displayProject(found);
-          this.autocompleteEl.classList.add("hidden");
-        }
+        this.selectProjectById(pid);
+        this.autocompleteEl.classList.add("hidden");
       });
     });
+  }
+
+  selectProjectById(pId) {
+    if (!pId) return;
+
+    // 1. Immediately update visual active states on all quick-proj-btn pills
+    document.querySelectorAll(".quick-proj-btn").forEach(b => {
+      const isMatch = b.getAttribute("data-pid") === pId;
+      b.classList.toggle("active-proj-btn", isMatch);
+      b.classList.toggle("active", isMatch);
+    });
+
+    // 2. Ensure projects data is loaded
+    if (!this.projectsData || this.projectsData.length === 0) {
+      if (window.DHARTI_LIVE_EVIDENCE && Array.isArray(window.DHARTI_LIVE_EVIDENCE.projects)) {
+        this.projectsData = window.DHARTI_LIVE_EVIDENCE.projects;
+      }
+    }
+
+    // 3. Find project in projectsData
+    let found = (this.projectsData || []).find(p => p.project_id === pId);
+
+    // 4. Fallback search in live evidence
+    if (!found && window.DHARTI_LIVE_EVIDENCE && Array.isArray(window.DHARTI_LIVE_EVIDENCE.projects)) {
+      found = window.DHARTI_LIVE_EVIDENCE.projects.find(p => p.project_id === pId);
+    }
+
+    if (found) {
+      this.populateSearchInputs(found);
+      this.displayProject(found);
+    }
   }
 
   bindEvents() {
@@ -134,13 +161,7 @@ class ProjectTracker {
     document.querySelectorAll(".quick-proj-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         const pId = e.currentTarget.getAttribute("data-pid");
-        const found = this.projectsData.find(p => p.project_id === pId);
-        if (found) {
-          document.querySelectorAll(".quick-proj-btn").forEach(b => b.classList.remove("active-proj-btn"));
-          e.currentTarget.classList.add("active-proj-btn");
-          this.populateSearchInputs(found);
-          this.displayProject(found);
-        }
+        this.selectProjectById(pId);
       });
     });
 
@@ -150,11 +171,7 @@ class ProjectTracker {
       projSelect.addEventListener("change", (e) => {
         const pid = e.target.value;
         if (pid && pid !== "CUSTOM") {
-          const found = this.projectsData.find(p => p.project_id === pid);
-          if (found) {
-            this.populateSearchInputs(found);
-            this.displayProject(found);
-          }
+          this.selectProjectById(pid);
         }
       });
     }
@@ -580,7 +597,21 @@ class ProjectTracker {
   }
 
   displayProject(p) {
+    if (!p) return;
     this.currentProject = p;
+
+    // Synchronize quick-proj-btn pills across the UI
+    document.querySelectorAll(".quick-proj-btn").forEach(btn => {
+      const isMatch = btn.getAttribute("data-pid") === p.project_id;
+      btn.classList.toggle("active-proj-btn", isMatch);
+      btn.classList.toggle("active", isMatch);
+    });
+
+    // Synchronize Project Dropdown
+    const projSelect = document.getElementById("search-project-select");
+    if (projSelect && projSelect.value !== p.project_id) {
+      projSelect.value = p.project_id;
+    }
 
     // Header values
     this.setHtml("res-proj-title", p.project_name + ' <span class="badge-gov-highway">' + p.highway_no + '</span>');
@@ -796,3 +827,20 @@ class ProjectTracker {
 }
 
 window.ProjectTracker = ProjectTracker;
+
+window.selectQuickCorridor = function(pid) {
+  if (window.projectTracker && typeof window.projectTracker.selectProjectById === "function") {
+    window.projectTracker.selectProjectById(pid);
+  } else {
+    document.querySelectorAll(".quick-proj-btn").forEach(b => {
+      const isMatch = b.getAttribute("data-pid") === pid;
+      b.classList.toggle("active-proj-btn", isMatch);
+      b.classList.toggle("active", isMatch);
+    });
+    const projSelect = document.getElementById("search-project-select");
+    if (projSelect) {
+      projSelect.value = pid;
+      projSelect.dispatchEvent(new Event("change"));
+    }
+  }
+};
