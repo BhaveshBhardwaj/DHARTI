@@ -35,7 +35,7 @@
 
     // Also show mobile installation banner if on small screen
     const mobileBanner = document.getElementById('pwa-mobile-banner');
-    if (mobileBanner && !sessionStorage.getItem('dharti_pwa_dismissed')) {
+    if (mobileBanner && !sessionStorage.getItem('dharti_pwa_dismissed') && window.innerWidth <= 768) {
       mobileBanner.style.display = 'flex';
     }
   });

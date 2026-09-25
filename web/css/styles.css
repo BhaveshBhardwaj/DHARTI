@@ -1259,6 +1259,510 @@ code, pre, kbd, samp,
   box-shadow: 0 2px 6px rgba(0, 33, 71, 0.22);
 }
 
+/* ==========================================================================
+   THE BROKEN HIGHWAY: PHYSICAL CONTINUITY (PCI) & BOTTLENECK RIBBON
+   ========================================================================== */
+.corridor-highway-ribbon-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #ea580c;
+  border-radius: var(--radius-md);
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.ribbon-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ribbon-hdr-left {
+  flex: 1;
+  min-width: 260px;
+}
+
+.ribbon-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.ribbon-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 6px #2563eb;
+  animation: pulse-dot 1.5s infinite;
+}
+
+.ribbon-title {
+  margin: 2px 0 3px 0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #002147;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+}
+
+.ribbon-subtitle {
+  margin: 0;
+  font-size: 0.77rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ribbon-hdr-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ribbon-pci-badge-box {
+  background: #002147;
+  border: 2px solid #ff9933;
+  border-radius: 8px;
+  padding: 8px 18px;
+  text-align: center;
+  min-width: 140px;
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.2);
+}
+
+.ribbon-pci-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #93c5fd;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ribbon-pci-val {
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: #ff9933;
+  font-family: var(--font-mono);
+  line-height: 1.1;
+  transition: all 0.4s ease;
+}
+
+.ribbon-pci-val.unlocked {
+  color: #10b981 !important;
+  text-shadow: 0 0 14px rgba(16, 185, 129, 0.6);
+}
+
+.ribbon-pci-status {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #f87171;
+  margin-top: 2px;
+}
+
+.ribbon-pci-status.unlocked {
+  color: #4ade80 !important;
+}
+
+/* 4-Tile Telemetry Grid */
+.ribbon-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 12px 24px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ribbon-metric-tile {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.ribbon-tile-alert {
+  border-left: 4px solid #ef4444;
+  background: #fef2f2;
+}
+
+.ribbon-tile-alert.unlocked {
+  border-left: 4px solid #10b981 !important;
+  background: #f0fdf4 !important;
+}
+
+.ribbon-m-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.ribbon-m-val {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ribbon-tile-alert .ribbon-m-val {
+  color: #b91c1c;
+}
+
+.ribbon-tile-alert.unlocked .ribbon-m-val {
+  color: #15803d !important;
+}
+
+.ribbon-m-sub {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+/* The Highway Ribbon Visual Container */
+.highway-ribbon-container {
+  padding: 16px 24px;
+  background: #ffffff;
+}
+
+.highway-milestone-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
+.milestone-highlight {
+  color: #dc2626 !important;
+  font-weight: 900 !important;
+}
+
+.milestone-highlight.unlocked {
+  color: #16a34a !important;
+}
+
+/* Realistic Asphalt Tarmac Strip */
+.highway-tarmac-strip {
+  height: 82px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 50%, #1e293b 100%);
+  border-radius: 10px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7), 0 4px 14px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4px 0;
+  border: 2px solid #334155;
+}
+
+.highway-shoulder-line {
+  height: 3px;
+  background: #ffffff;
+  opacity: 0.9;
+  margin: 0 6px;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+}
+
+.highway-segments-track {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  margin: 0 6px;
+}
+
+.highway-seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Paved Continuous Segment */
+.highway-seg-paved {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%);
+}
+
+.seg-center-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #fbbf24 0, #fbbf24 18px, transparent 18px, transparent 36px);
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+.seg-badge-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid #10b981;
+  color: #6ee7b7;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.highway-traffic-marker {
+  position: absolute;
+  top: 10px;
+  font-size: 0.95rem;
+  right: 14px;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  animation: traffic-drift 6s ease-in-out infinite alternate;
+}
+
+@keyframes traffic-drift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-24px); }
+}
+
+/* The Fracture Gap Segment */
+.highway-seg-fracture {
+  background: linear-gradient(135deg, #7f1d1d 0%, #450a0a 100%);
+  border-left: 3px dashed #ef4444;
+  border-right: 3px dashed #ef4444;
+  box-shadow: inset 0 0 16px rgba(239, 68, 68, 0.6);
+  cursor: pointer;
+}
+
+.fracture-crack-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.45) 0, rgba(0, 0, 0, 0.45) 8px, rgba(239, 68, 68, 0.25) 8px, rgba(239, 68, 68, 0.25) 16px);
+  opacity: 0.8;
+}
+
+.hazard-barricades {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #f59e0b;
+}
+
+.hazard-beacon {
+  font-size: 1rem;
+  animation: beacon-blink 1s infinite alternate;
+}
+
+@keyframes beacon-blink {
+  0% { opacity: 0.3; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+.hazard-stripes {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #fbbf24;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.fracture-tag {
+  position: absolute;
+  bottom: 8px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.4px;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+/* Isolated Segment */
+.highway-seg-isolated {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.85) 100%);
+  opacity: 0.75;
+}
+
+.isolated-notice {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: rgba(234, 88, 12, 0.25);
+  border: 1px solid #ea580c;
+  color: #fdba74;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+/* UNLOCKED STATE (When Invariant-3 Unlock is Simulated) */
+.highway-seg-fracture.unlocked-paved {
+  background: linear-gradient(180deg, #064e3b 0%, #022c22 100%) !important;
+  border-left: 2px solid #10b981 !important;
+  border-right: 2px solid #10b981 !important;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5) !important;
+}
+
+.highway-seg-fracture.unlocked-paved .fracture-crack-overlay {
+  display: none !important;
+}
+
+.highway-seg-fracture.unlocked-paved .hazard-barricades {
+  background: rgba(16, 185, 129, 0.3) !important;
+  border-color: #10b981 !important;
+}
+
+.highway-seg-fracture.unlocked-paved .hazard-stripes {
+  color: #a7f3d0 !important;
+}
+
+.highway-seg-fracture.unlocked-paved .fracture-tag {
+  background: #15803d !important;
+}
+
+.highway-seg-isolated.unlocked-connected {
+  opacity: 1 !important;
+}
+
+.highway-seg-isolated.unlocked-connected .isolated-notice {
+  background: rgba(16, 185, 129, 0.25) !important;
+  border-color: #10b981 !important;
+  color: #6ee7b7 !important;
+}
+
+/* Actions Toolbar */
+.highway-actions-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-ribbon-primary {
+  background: linear-gradient(135deg, #ff9933 0%, #ea580c 100%);
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.btn-ribbon-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+  background: linear-gradient(135deg, #f97316 0%, #c2410c 100%);
+}
+
+.btn-ribbon-primary.is-unlocked {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3) !important;
+}
+
+.btn-ribbon-secondary {
+  background: #f1f5f9;
+  color: #002147;
+  border: 1px solid #cbd5e1;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.btn-ribbon-secondary:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #002147;
+}
+
+.ribbon-latency-tag {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-left: auto;
+}
+
+.ribbon-latency-tag strong {
+  color: #002147;
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 900px) {
+  .ribbon-metrics-row {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .ribbon-metrics-row {
+    grid-template-columns: 1fr !important;
+  }
+  .ribbon-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ribbon-pci-badge-box {
+    width: 100%;
+  }
+  .highway-actions-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ribbon-latency-tag {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
 .search-form-card {
   background: #ffffff;
   border: 1px solid #cbd5e1;

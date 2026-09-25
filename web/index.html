@@ -224,6 +224,120 @@
         </div>
       </div>
 
+      <!-- THE BROKEN HIGHWAY: PHYSICAL CONTINUITY & BOTTLENECK RIBBON (PCI DIAGNOSTIC STRIP) -->
+      <div id="corridor-highway-ribbon-card" class="corridor-highway-ribbon-card">
+        <!-- Header Row -->
+        <div class="ribbon-card-header">
+          <div class="ribbon-hdr-left">
+            <div class="ribbon-badge-tag">
+              <span class="ribbon-badge-dot"></span>
+              <span>INVARIANT-3 CONTINUOUS FRONTAGE ANALYZER (PCI)</span>
+            </div>
+            <h3 class="ribbon-title" id="ribbon-corridor-title">
+              🛣️ Bengaluru-Chennai Expressway (NE-7) • Physical Corridor Strip
+            </h3>
+            <p class="ribbon-subtitle" id="ribbon-corridor-sub">
+              Direct telemetry from Bhoomi Rashi Cadastral Vectors &amp; High Court Stays • Total Chainage: 0.0 Km to 12.0 Km
+            </p>
+          </div>
+          <div class="ribbon-hdr-right">
+            <div class="ribbon-pci-badge-box">
+              <div class="ribbon-pci-label">PHYSICAL CONTINUITY (PCI)</div>
+              <div class="ribbon-pci-val" id="ribbon-pci-display">41.7%</div>
+              <div class="ribbon-pci-status" id="ribbon-pci-status-text">⚠️ Frontage Severed at Km 5.0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Metrics Grid -->
+        <div class="ribbon-metrics-row">
+          <div class="ribbon-metric-tile">
+            <span class="ribbon-m-label">Continuous Frontage</span>
+            <strong class="ribbon-m-val" id="ribbon-m-frontage">5.00 Km / 12.00 Km</strong>
+            <span class="ribbon-m-sub" id="ribbon-m-frontage-sub">P-101 to P-102 contiguous</span>
+          </div>
+          <div class="ribbon-metric-tile ribbon-tile-alert" id="ribbon-tile-bottleneck">
+            <span class="ribbon-m-label">Critical Bottleneck</span>
+            <strong class="ribbon-m-val" id="ribbon-m-bottleneck">Parcel P-118 (Km 5.0 - 6.5)</strong>
+            <span class="ribbon-m-sub" id="ribbon-m-bottleneck-sub">WP 4021/2023 High Court Injunction</span>
+          </div>
+          <div class="ribbon-metric-tile">
+            <span class="ribbon-m-label">Compensation Locked</span>
+            <strong class="ribbon-m-val" id="ribbon-m-compensation">₹4.50 Cr Frozen</strong>
+            <span class="ribbon-m-sub" id="ribbon-m-compensation-sub">Section 3H(4) Escrow Required</span>
+          </div>
+          <div class="ribbon-metric-tile">
+            <span class="ribbon-m-label">Monthly Delay Liability</span>
+            <strong class="ribbon-m-val" id="ribbon-m-delay">₹18.4 Cr / month</strong>
+            <span class="ribbon-m-sub" id="ribbon-m-delay-sub">Contractor Idling &amp; Escalation</span>
+          </div>
+        </div>
+
+        <!-- THE PHYSICAL ASPHALT HIGHWAY RIBBON -->
+        <div class="highway-ribbon-container">
+          <!-- Milestone markers -->
+          <div class="highway-milestone-bar" id="highway-milestones">
+            <span>Km 0.0 (Start)</span>
+            <span>Km 3.0</span>
+            <span class="milestone-highlight" id="milestone-severance-1">Km 5.0 (Severance)</span>
+            <span class="milestone-highlight" id="milestone-severance-2">Km 6.5</span>
+            <span>Km 9.0</span>
+            <span>Km 12.0 (End)</span>
+          </div>
+
+          <!-- Asphalt Road Ribbon -->
+          <div class="highway-tarmac-strip" id="highway-tarmac-strip">
+            <div class="highway-shoulder-line top-shoulder"></div>
+            
+            <!-- Highway Segments Grid -->
+            <div class="highway-segments-track" id="highway-segments-track">
+              <!-- Segment 1: Acquired Paved (41.7%) -->
+              <div class="highway-seg highway-seg-paved" id="highway-seg-1" style="flex: 41.7;" title="Km 0.0 - 5.0: Possessed &amp; Handed Over">
+                <div class="seg-center-line"></div>
+                <div class="seg-badge-pill" id="seg-1-badge">✓ 0.0 - 5.0 Km (Paved)</div>
+                <div class="highway-traffic-marker" id="seg-1-traffic" title="Traffic Clear">🚗 🚚 💨</div>
+              </div>
+
+              <!-- Segment 2: The Fracture Gap (12.5%) -->
+              <div class="highway-seg highway-seg-fracture" id="highway-seg-gap" style="flex: 12.5;" title="Km 5.0 - 6.5: Injunction Imposed on P-118">
+                <div class="fracture-crack-overlay" id="fracture-crack-overlay"></div>
+                <div class="hazard-barricades" id="hazard-barricades">
+                  <span class="hazard-beacon">🚨</span>
+                  <span class="hazard-stripes">🚧 BLOCKED 🚧</span>
+                </div>
+                <div class="fracture-tag" id="fracture-tag">P-118 SEVERED</div>
+              </div>
+
+              <!-- Segment 3: Isolated Stretch (45.8%) -->
+              <div class="highway-seg highway-seg-isolated" id="highway-seg-3" style="flex: 45.8;" title="Km 6.5 - 12.0: Paved but Inaccessible to Equipment">
+                <div class="seg-center-line"></div>
+                <div class="seg-badge-pill" id="seg-3-badge">6.5 - 12.0 Km (Isolated Island)</div>
+                <div class="isolated-notice" id="isolated-notice">⚠️ Machinery Blocked</div>
+              </div>
+            </div>
+
+            <div class="highway-shoulder-line bottom-shoulder"></div>
+          </div>
+
+          <!-- Simulation & Action Toolbar -->
+          <div class="highway-actions-toolbar">
+            <button id="btn-ribbon-simulate" class="btn-ribbon-primary" onclick="window.toggleRibbonSimulation()">
+              <span id="ribbon-btn-icon">⚡</span>
+              <span id="ribbon-btn-text">Simulate Injunction Vacation &amp; Continuous Frontage Unlock</span>
+            </button>
+            <button class="btn-ribbon-secondary" id="btn-ribbon-proof" onclick="window.openRibbonDocumentProof()">
+              <span>📜 Inspect P-118 Court Order</span>
+            </button>
+            <button class="btn-ribbon-secondary" onclick="window.switchRibbonGis()">
+              <span>🗺️ Track on Cadastral GIS Map</span>
+            </button>
+            <span class="ribbon-latency-tag">
+              ⚡ Evaluated in <strong>0.014 ms</strong> via C++ Invariant-3 Interval Merging Engine
+            </span>
+          </div>
+        </div>
+      </div>
+
       <!-- Search & Input Form Card -->
       <div class="search-form-card">
         <h3 style="font-size: 1rem; color: #002147; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
