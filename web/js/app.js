@@ -233,7 +233,10 @@ class AppController {
 
     if (tabId === "cockpit") {
       if (this.mapView && this.mapView.map) {
-        setTimeout(() => this.mapView.map.invalidateSize(), 200);
+        setTimeout(() => {
+          this.mapView.map.invalidateSize();
+          this.mapView.fitCorridorBounds();
+        }, 200);
       }
       if (window.dashboardCharts) {
         setTimeout(() => window.dashboardCharts.resize(), 200);
@@ -547,13 +550,13 @@ class AppController {
     `).join("");
   }
 
-  selectParcel(parcelId) {
+  selectParcel(parcelId, openPopup = false) {
     this.selectedParcelId = parcelId;
     this.renderSelectedParcelDrawer();
     this.renderParcelTable(window.dataStore.parcels);
     this.renderCorridorStrip(window.dataStore.parcels, window.dataStore.project.alignment_length_km);
     if (this.mapView) {
-      this.mapView.highlightParcel(parcelId);
+      this.mapView.highlightParcel(parcelId, openPopup);
     }
   }
 
@@ -1199,17 +1202,17 @@ if (typeof window !== "undefined") {
         }
       }
 
-      // 2. Invalidate Leaflet canvas size to prevent tile gaps & select litigated parcel
+      // 2. Invalidate Leaflet canvas size to prevent tile gaps & fit full wide corridor view (zoom 13)
       if (window.app && window.app.mapView && window.app.mapView.map) {
         window.app.mapView.map.invalidateSize();
+        window.app.mapView.fitCorridorBounds();
         if (targetParcelId) {
-          window.app.selectParcel(targetParcelId);
-          window.app.mapView.highlightParcel(targetParcelId);
+          window.app.selectParcel(targetParcelId, false);
         }
       }
 
       if (window.app && window.app.showNotification) {
-        window.app.showNotification("🗺️ Navigated to Interactive GIS Map — Parcel 118/2A Litigated Boundary Highlighted", "info");
+        window.app.showNotification("🗺️ Interactive GIS Corridor Map (12.0 Km Alignment) — Click Parcel or Callout to View Details", "info");
       }
     }, 220);
   };

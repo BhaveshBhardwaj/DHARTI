@@ -3893,9 +3893,144 @@ code, pre, kbd, samp,
   margin-bottom: 0 !important;
 }
 
-.leaflet-control-layers-base input[type="radio"] {
-  accent-color: #002147 !important;
+/* ==========================================================================
+   LEAFLET GIS INTERACTIVE PARCEL CALLOUT & POPUP (Official Government Theme)
+   ========================================================================== */
+.gis-parcel-interactive-callout.leaflet-tooltip {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-top: 3px solid #ff9933 !important; /* Indian Tricolor Saffron */
+  border-left: 3px solid #002147 !important; /* Indian Ashoka Navy */
+  border-radius: 6px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.22) !important;
   cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.gis-parcel-interactive-callout.leaflet-tooltip::before {
+  border-top-color: #002147 !important;
+}
+
+.gis-parcel-callout-pill {
+  padding: 6px 11px;
+  cursor: pointer;
+  transition: background 0.15s ease-out;
+}
+
+.gis-parcel-callout-pill:hover {
+  background: #f8fafc;
+}
+
+.callout-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #002147;
+  white-space: nowrap;
+}
+
+.callout-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.8);
+  animation: radarLivePulse 1.5s infinite;
+  flex-shrink: 0;
+}
+
+.callout-stay-badge {
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #b91c1c;
+  font-size: 0.60rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+
+.callout-click-prompt {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #002147;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gis-parcel-callout-pill:hover .callout-click-prompt {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Map Popup Card styling */
+.map-popup-card {
+  font-family: inherit;
+  font-size: 0.78rem;
+  color: #0f172a;
+  max-width: 290px;
+}
+
+.map-popup-card .popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #ff9933;
+}
+
+.map-popup-card .popup-title {
+  font-weight: 800;
+  color: #002147;
+  font-size: 0.86rem;
+}
+
+.map-popup-card .popup-badge {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+}
+
+.map-popup-card .popup-body p {
+  margin: 3px 0;
+  line-height: 1.35;
+}
+
+.map-popup-card .popup-alert-danger {
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #b91c1c;
+  padding: 5px 8px;
+  border-radius: 5px;
+  margin: 6px 0;
+  font-size: 0.70rem;
+}
+
+.map-popup-card .popup-action-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 5px 10px;
+  background: #002147;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.map-popup-card .popup-action-btn:hover {
+  background: #003366;
 }
 
 /* ==========================================================================
