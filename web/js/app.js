@@ -1244,26 +1244,98 @@ if (typeof window !== "undefined") {
     }, 3200);
   };
 
-  window.toggleMapCanvasFullscreen = function() {
+  window.toggleMapCanvasFullscreen = function(forceState) {
     const mapCard = document.getElementById("map-canvas")?.closest(".panel-card");
     if (!mapCard) return;
 
-    mapCard.classList.toggle("map-card-expanded-fullscreen");
-    const isFullscreen = mapCard.classList.contains("map-card-expanded-fullscreen");
+    const isFsElement = document.fullscreenElement === mapCard || document.webkitFullscreenElement === mapCard;
+    const shouldEnter = typeof forceState === "boolean" 
+      ? forceState 
+      : (!isFsElement && !mapCard.classList.contains("map-card-expanded-fullscreen"));
+
+    const updateUI = (active) => {
+      const btn = document.getElementById("btn-toggle-map-fullscreen");
+      if (btn) {
+        btn.innerHTML = active 
+          ? "<span>✕</span> <span>Exit Fullscreen (Esc)</span>" 
+          : "<span>⛶</span> <span>Fullscreen Map</span>";
+        btn.style.background = active ? "#ff9933" : "#ffffff";
+        btn.style.borderColor = active ? "#d97706" : "#002147";
+        btn.style.color = "#002147";
+      }
+      if (active) {
+        document.body.classList.add("map-fullscreen-active");
+        mapCard.classList.add("map-card-expanded-fullscreen");
+      } else {
+        document.body.classList.remove("map-fullscreen-active");
+        mapCard.classList.remove("map-card-expanded-fullscreen");
+      }
+      if (window.app && window.app.mapView && window.app.mapView.map) {
+        setTimeout(() => {
+          window.app.mapView.map.invalidateSize();
+          window.app.mapView.fitCorridorBounds();
+        }, 180);
+      }
+    };
+
+    if (shouldEnter) {
+      // 1. Trigger native browser tab fullscreen
+      if (mapCard.requestFullscreen) {
+        mapCard.requestFullscreen().then(() => {
+          updateUI(true);
+        }).catch(err => {
+          console.warn("Native fullscreen blocked, using fixed zero-scroll overlay:", err);
+          updateUI(true);
+        });
+      } else if (mapCard.webkitRequestFullscreen) {
+        mapCard.webkitRequestFullscreen();
+        updateUI(true);
+      } else {
+        updateUI(true);
+      }
+    } else {
+      // 2. Exit native browser tab fullscreen
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+      updateUI(false);
+    }
+  };
+
+  // Sync button and body locks when user presses Esc or changes fullscreen natively
+  const onMapFsChange = () => {
+    const mapCard = document.getElementById("map-canvas")?.closest(".panel-card");
+    if (!mapCard) return;
+    const isFs = document.fullscreenElement === mapCard || document.webkitFullscreenElement === mapCard;
     const btn = document.getElementById("btn-toggle-map-fullscreen");
     if (btn) {
-      btn.innerHTML = isFullscreen 
-        ? "<span>✕</span> <span>Exit Fullscreen</span>" 
+      btn.innerHTML = isFs 
+        ? "<span>✕</span> <span>Exit Fullscreen (Esc)</span>" 
         : "<span>⛶</span> <span>Fullscreen Map</span>";
+      btn.style.background = isFs ? "#ff9933" : "#ffffff";
+      btn.style.borderColor = isFs ? "#d97706" : "#002147";
+      btn.style.color = "#002147";
     }
-
+    if (isFs) {
+      document.body.classList.add("map-fullscreen-active");
+      mapCard.classList.add("map-card-expanded-fullscreen");
+    } else {
+      document.body.classList.remove("map-fullscreen-active");
+      mapCard.classList.remove("map-card-expanded-fullscreen");
+    }
     if (window.app && window.app.mapView && window.app.mapView.map) {
       setTimeout(() => {
         window.app.mapView.map.invalidateSize();
         window.app.mapView.fitCorridorBounds();
-      }, 250);
+      }, 180);
     }
   };
+  document.addEventListener("fullscreenchange", onMapFsChange);
+  document.addEventListener("webkitfullscreenchange", onMapFsChange);
 
   window.app = new AppController();
   window.addEventListener("DOMContentLoaded", () => window.app.init());
