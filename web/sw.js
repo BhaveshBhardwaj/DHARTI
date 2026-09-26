@@ -1,13 +1,14 @@
 /**
  * DHARTI - Service Worker for Mobile PWA & Offline Evidentiary Demonstration
- * Version: 1.0.0 (v0.18.0)
+ * Version: 0.32.17
  *
  * Strategies:
- * 1. Static Assets: Cache-first with background revalidation.
- * 2. Real-time API & Live Data: Network-first with cache fallback.
+ * 1. Network-first with cache fallback for all HTML, CSS, JS, and live data.
+ *    Ensures fresh, updated code is served immediately when connected.
+ * 2. Offline fallback to cache when disconnected.
  */
 
-const CACHE_NAME = 'dharti-vault-v3.0.0';
+const CACHE_NAME = 'dharti-vault-v0.32.17';
 
 const PRECACHE_URLS = [
   './',
@@ -47,7 +48,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activate Event: Clean up stale caches
+// Activate Event: Clean up stale caches & claim clients immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -63,7 +64,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch Event: Network-first for dynamic data, Cache-first for shell
+// Fetch Event: Network-first for everything to eliminate stale cache regressions
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
@@ -72,37 +73,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for live JSON data
-  if (url.pathname.endsWith('.json') || url.pathname.includes('/data/')) {
-    event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-          }
-          return networkResponse;
-        })
-        .catch(() => {
-          console.warn('[DHARTI SW] Serving cached fallback for:', url.pathname);
-          return caches.match(event.request);
-        })
-    );
-    return;
-  }
-
-  // Cache-first with background network fetch for UI Shell and assets
+  // Network-first with cache fallback
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
+    fetch(event.request)
+      .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
         }
         return networkResponse;
-      }).catch(() => null);
-
-      return cachedResponse || fetchPromise;
-    })
+      })
+      .catch(() => {
+        console.warn('[DHARTI SW] Serving cached fallback for:', url.pathname);
+        return caches.match(event.request);
+      })
   );
 });

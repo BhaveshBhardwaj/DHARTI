@@ -7,12 +7,14 @@
 (function () {
   let deferredPrompt = null;
 
-  // 1. Register Service Worker
+  // 1. Register Service Worker with instant update checking
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./service-worker.js')
         .then((reg) => {
           console.log('[DHARTI PWA] Service Worker successfully registered. Scope:', reg.scope);
+          // Always check for latest updates on load
+          reg.update();
         })
         .catch((err) => {
           console.warn('[DHARTI PWA] Service Worker registration failed:', err);
