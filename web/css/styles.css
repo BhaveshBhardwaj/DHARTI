@@ -133,35 +133,53 @@ code, pre, kbd, samp,
 
 /* Header & Top Bar */
 .gov-top-bar {
-  background: linear-gradient(180deg, #001f3f 0%, #001f3f 100%) !important;
-  background-color: #001f3f !important;
+  background: #001f3f !important;
   color: #f1f5f9 !important;
-  -webkit-text-fill-color: #f1f5f9 !important;
-  padding: 4px 32px;
-  font-size: 0.76rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  forced-color-adjust: none;
-  filter: none !important;
+  padding: 4px 24px !important;
+  font-size: 0.76rem !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 
-.gov-emblem-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-  color: #e2e8f0;
-  -webkit-text-fill-color: #e2e8f0;
+.gov-top-bar .gov-emblem-badge {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.76rem !important;
 }
 
-/* Force ALL text inside the top bar emblem row to be white regardless of inline styles or dark mode */
-.gov-top-bar .gov-emblem-badge span,
-.gov-top-bar .gov-emblem-badge a {
-  color: #f1f5f9 !important;
-  -webkit-text-fill-color: #f1f5f9 !important;
+.gov-top-bar .gov-emblem-badge .gov-top-bharat {
+  color: #ff9933 !important;
+  -webkit-text-fill-color: #ff9933 !important;
+  font-weight: 700 !important;
+}
+
+.gov-top-bar .gov-emblem-badge .gov-top-india {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+}
+
+.gov-top-bar .gov-emblem-badge .gov-top-sep {
+  color: rgba(255, 255, 255, 0.4) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.gov-top-bar .gov-emblem-badge .gov-top-ministry {
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+  font-weight: 500 !important;
 }
 
 .gov-accessibility-links {
@@ -10372,7 +10390,7 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   flex-wrap: wrap;
 }
 
-.gov-emblem-badge {
+.gov-modal-header-badge {
   font-size: 0.68rem;
   font-weight: 800;
   color: #002147;
