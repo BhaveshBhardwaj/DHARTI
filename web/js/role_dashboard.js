@@ -654,7 +654,27 @@ class RoleDashboardManager {
             </div>
           </div>
 
-          <!-- Quick Role Switcher Chips -->
+          <!-- Quick Navigation Shortcuts: Money Flow Animation & Visual Charts -->
+          <div class="role-banner-shortcuts">
+            <button type="button" class="role-shortcut-btn role-shortcut-money" onclick="window.scrollToDashboardSection('animated-money-flow-section')" title="Jump to Animated Money Flow ('Where Did ₹800 Crore Go?')">
+              <span class="role-shortcut-icon">🌊</span>
+              <div class="role-shortcut-body">
+                <span class="role-shortcut-title">Money Flow Animation</span>
+                <span class="role-shortcut-hint">₹800 Cr PFMS Pipeline &darr;</span>
+              </div>
+            </button>
+            <button type="button" class="role-shortcut-btn role-shortcut-charts" onclick="window.scrollToDashboardSection('dashboard-charts-section')" title="Jump to Visual Intelligence & Analytics Suite">
+              <span class="role-shortcut-icon">📊</span>
+              <div class="role-shortcut-body">
+                <span class="role-shortcut-title">Charts &amp; Visuals</span>
+                <span class="role-shortcut-hint">Visual Intelligence Suite &darr;</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Role Switcher Chips -->
+        <div class="role-banner-switcher-row">
           <div class="role-quick-switcher">
             <span class="quick-switch-label">स्विच भूमिका / Switch Role:</span>
             <div class="role-chips-group">
@@ -840,3 +860,19 @@ class RoleDashboardManager {
 
 window.RoleDashboardManager = RoleDashboardManager;
 window.roleDashboard = new RoleDashboardManager();
+
+window.scrollToDashboardSection = function(sectionId) {
+  if (window.app && typeof window.app.switchTab === 'function') {
+    window.app.switchTab('cockpit');
+  }
+  setTimeout(function() {
+    var el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('section-highlight-pulse');
+      setTimeout(function() {
+        el.classList.remove('section-highlight-pulse');
+      }, 2500);
+    }
+  }, 200);
+};

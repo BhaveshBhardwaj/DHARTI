@@ -4637,11 +4637,95 @@ code, pre, kbd, samp,
   color: #cbd5e1;
 }
 
-.role-quick-switcher {
+/* Quick Navigation Shortcuts inside Role Command Banner */
+.role-banner-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.role-shortcut-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid transparent;
+  background: #ffffff;
+  text-align: left;
+}
+
+.role-shortcut-money {
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-color: #86efac;
+  color: #065f46;
+}
+
+.role-shortcut-money:hover {
+  background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);
+  border-color: #10b981;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.role-shortcut-charts {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.role-shortcut-charts:hover {
+  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+
+.role-shortcut-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.role-shortcut-body {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
+}
+
+.role-shortcut-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+}
+
+.role-shortcut-hint {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+.role-banner-switcher-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.role-quick-switcher {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .quick-switch-label {
