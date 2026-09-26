@@ -339,7 +339,11 @@ const NICCI_VOICE_PREFS = {
   'en-IN': [
     v => (v.lang === 'en-IN' || v.lang === 'en_IN') && /natural|neerja|heera|veena|raveena|google/i.test(v.name),
     v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
-    v => v.lang.startsWith('en') && /google|natural|india/i.test(v.name),
+    v => /india|neerja|heera|ravi|veena|raveena|kavya/i.test(v.name),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && /natural|google/i.test(v.name),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN'),
+    v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|natural|sonia|hazel/i.test(v.name),
+    v => (v.lang === 'en-GB' || v.lang === 'en_GB'),
     v => v.lang.startsWith('en'),
     v => true,
   ],
