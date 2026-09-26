@@ -10120,4 +10120,46 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07) !important;
 }
 
+/* ==========================================================================
+   LIVE CONNECT MODAL HEADER - High-Contrast GoI Executive Header
+   ========================================================================== */
+#live-connect-modal .calc-modal-header,
+.calc-modal-header.dark-header {
+  background: linear-gradient(135deg, #002147 0%, #003366 100%) !important;
+  border-top: 4px solid #ff9933 !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  padding: 16px 20px !important;
+}
+
+#live-connect-modal .calc-modal-header h3,
+#live-connect-modal .calc-modal-header .calc-title,
+.calc-modal-header.dark-header h3 {
+  color: #ffffff !important;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+  margin: 0 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+}
+
+#live-connect-modal .calc-modal-header .modal-hdr-subtitle,
+#live-connect-modal .calc-modal-header span:not(.calc-modal-close) {
+  color: #f1f5f9 !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+}
+
+#live-connect-modal .calc-modal-header .calc-modal-close {
+  color: #ffffff !important;
+  opacity: 0.9 !important;
+  font-size: 1.6rem !important;
+  transition: all 0.2s ease !important;
+}
+
+#live-connect-modal .calc-modal-header .calc-modal-close:hover {
+  color: #fbbf24 !important;
+  opacity: 1 !important;
+}
+
+
 

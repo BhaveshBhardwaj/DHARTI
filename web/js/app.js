@@ -935,7 +935,8 @@ class AppController {
     const badgeMap = {
       "DATA_GOV_IN": "badge-status-datagov",
       "GDRIVE_WEBHOOK": "badge-status-gdrive",
-      "NEON_DB": "badge-status-neon"
+      "NEON_DB": "badge-status-neon",
+      "CUSTOM_API": "badge-status-custom-api"
     };
     const badgeId = badgeMap[serviceName];
     const badge = badgeId ? document.getElementById(badgeId) : null;
