@@ -18,8 +18,7 @@ const DEFAULT_TRANSLATIONS = {
     role_ministry: "Central Ministry / MoRTH",
     role_state: "State Revenue Department (Karnataka)",
     role_piu: "Project Director (NHAI PIU)",
-    role_auditor: "CAG / Statutory Auditor",
-    tab_tracker: "🏛️ Project Search & Live Tracking (परियोजना खोज)",
+    tab_tracker: "🏛️ Project Search & Live Tracking",
     tab_explain: "💡 Explanatory Query & AI Diagnosis",
     tab_history: "⏱️ Bitemporal History & Datasets",
     tab_cockpit: "Executive Cockpit & GIS Map",
@@ -125,7 +124,11 @@ const DEFAULT_TRANSLATIONS = {
 
 class I18nManager {
   constructor() {
-    this.currentLang = localStorage.getItem("dharti_lang") || "en";
+    // Automatically while loading it opens in English, not Hindi (as requested)
+    this.currentLang = "en";
+    try {
+      localStorage.setItem("dharti_lang", "en");
+    } catch (e) {}
     this.fontScale = parseFloat(localStorage.getItem("dharti_font_scale")) || 1.0;
     this.translations = DEFAULT_TRANSLATIONS;
   }
@@ -258,7 +261,8 @@ class I18nManager {
       { sel: '.nav-tab-btn[data-tab="mis"] span', en: '📑 Executive MIS Report', hi: '📑 कार्यकारी MIS रिपोर्ट' },
 
       // Hero Banner & Quick Select
-      { sel: '.quick-select-label', en: 'त्वरित चयन / Quick Select National Corridors:', hi: 'त्वरित चयन / राष्ट्रीय गलियारे:' },
+      { sel: '.tracker-hero-title span:last-child', en: 'National Project Search & Evidentiary Vault', hi: 'राष्ट्रीय राजमार्ग एवं आधारभूत संरचना परियोजना ट्रैकर | National Project Search & Evidentiary Vault' },
+      { sel: '.quick-select-label', en: 'Quick Select National Corridors:', hi: 'त्वरित चयन / राष्ट्रीय गलियारे:' },
       { sel: '.quick-proj-btn[data-pid="NHAI-NE7-PKG-04"]', en: 'Bengaluru-Chennai (NE-7)', hi: 'बेंगलुरु-चेन्नई (NE-7)' },
       { sel: '.quick-proj-btn[data-pid="NHAI-NE4-PKG-17"]', en: 'Delhi-Mumbai (NE-4)', hi: 'दिल्ली-मुंबई (NE-4)' },
       { sel: '.quick-proj-btn[data-pid="NHAI-NE5-PKG-05"]', en: 'Delhi-Amritsar-Katra (NE-5)', hi: 'दिल्ली-अमृतसर-कटरा (NE-5)' },
