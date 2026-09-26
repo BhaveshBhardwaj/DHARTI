@@ -2502,5 +2502,197 @@
 
     window.testRunner = new TestRunnerGlue();
   </script>
+
+  <!-- ===================================================================
+       CITIZEN CORNER — Unified End-User Portal
+       Floating bottom-right trigger + full-overlay drawer
+  =================================================================== -->
+
+  <!-- Floating trigger button -->
+  <button id="btn-citizen-corner-float" class="citizen-corner-float-btn" onclick="window.openCitizenCorner()" aria-label="Citizen Corner — Kisan Self-Service Portal">
+    <div class="citizen-float-icon-wrap">
+      <span class="citizen-float-icon">👤</span>
+    </div>
+    <div class="citizen-float-text">
+      <div class="citizen-float-title">नागरिक / CITIZEN CORNER</div>
+      <div class="citizen-float-sub">Status · Compensation · Grievance · NyayaBot</div>
+    </div>
+    <span class="citizen-float-arrow">→</span>
+  </button>
+
+  <!-- Full Overlay Modal -->
+  <div id="citizen-corner-modal" class="citizen-modal-overlay hidden" onclick="if(event.target===this) window.closeCitizenCorner();">
+    <div class="citizen-modal-dialog">
+
+      <!-- Header -->
+      <div class="citizen-modal-header">
+        <div class="citizen-hdr-left">
+          <span class="citizen-hdr-badge">🇮🇳 DIGITAL INDIA | MoRTH Land Acquisition Citizen Portal</span>
+          <h2 class="citizen-hdr-title">👤 नागरिक एवं किसान सेवा केंद्र</h2>
+          <p class="citizen-hdr-sub">Citizen &amp; Landowner Self-Service — Compensation Status · Grievance · NyayaBot · WhatsApp Bot · Award Calculator</p>
+        </div>
+        <button class="citizen-hdr-close" onclick="window.closeCitizenCorner()" title="Close">&times;</button>
+      </div>
+
+      <!-- Quick Feature Cards Row -->
+      <div class="citizen-feature-grid">
+
+        <!-- Card 1: Compensation Status -->
+        <button class="citizen-feat-card" onclick="window.closeCitizenCorner(); if(window.kisanPortal) window.kisanPortal.open();">
+          <div class="citizen-feat-icon" style="background: #eff6ff; color: #1d4ed8;">💰</div>
+          <div class="citizen-feat-body">
+            <div class="citizen-feat-title">मेरा मुआवजा स्थिति</div>
+            <div class="citizen-feat-sub">Compensation · PFMS DBT · Escrow</div>
+          </div>
+          <span class="citizen-feat-pill pill-blue">Kisan Portal ↗</span>
+        </button>
+
+        <!-- Card 2: Grievance -->
+        <button class="citizen-feat-card" onclick="window.closeCitizenCorner(); if(window.kisanPortal) window.kisanPortal.open('118/2A');">
+          <div class="citizen-feat-icon" style="background: #fef2f2; color: #dc2626;">📋</div>
+          <div class="citizen-feat-body">
+            <div class="citizen-feat-title">शिकायत दर्ज करें</div>
+            <div class="citizen-feat-sub">CALA Grievance · 15-day SLA · Docket</div>
+          </div>
+          <span class="citizen-feat-pill pill-red">Grievance Desk ↗</span>
+        </button>
+
+        <!-- Card 3: WhatsApp Bot -->
+        <button class="citizen-feat-card" onclick="window.closeCitizenCorner(); if(window.whatsappKisanBot) window.whatsappKisanBot.toggleModal();">
+          <div class="citizen-feat-icon" style="background: #f0fdf4; color: #15803d;">📱</div>
+          <div class="citizen-feat-body">
+            <div class="citizen-feat-title">WhatsApp किसान बॉट</div>
+            <div class="citizen-feat-sub">Hindi Voice · 1-tap PFMS Lookup</div>
+          </div>
+          <span class="citizen-feat-pill pill-green">WhatsApp ↗</span>
+        </button>
+
+        <!-- Card 4: Award Calculator -->
+        <button class="citizen-feat-card" onclick="window.closeCitizenCorner(); if(window.awardCalculator) window.awardCalculator.open();">
+          <div class="citizen-feat-icon" style="background: #fefce8; color: #ca8a04;">🧮</div>
+          <div class="citizen-feat-body">
+            <div class="citizen-feat-title">मुआवजा कैलकुलेटर</div>
+            <div class="citizen-feat-sub">RFCTLARR Sec 23/3G · Solatium · Interest</div>
+          </div>
+          <span class="citizen-feat-pill pill-yellow">Calculate ↗</span>
+        </button>
+
+        <!-- Card 5: NyayaBot / NICCI Legal AI -->
+        <button class="citizen-feat-card" onclick="window.closeCitizenCorner(); const n=document.getElementById('nicci-chat-widget'); if(n) n.classList.toggle('nicci-hidden'); else if(window.nicci) window.nicci.toggle();">
+          <div class="citizen-feat-icon" style="background: #f0f4ff; color: #4f46e5;">⚖️</div>
+          <div class="citizen-feat-body">
+            <div class="citizen-feat-title">NyayaBot / NICCI AI</div>
+            <div class="citizen-feat-sub">Legal Help · Hindi · Land Rights Query</div>
+          </div>
+          <span class="citizen-feat-pill pill-indigo">Ask AI ↗</span>
+        </button>
+
+        <!-- Card 6: Survey / Parcel Lookup -->
+        <button class="citizen-feat-card" onclick="window.closeCitizenCorner(); if(window.navigateToGisMap) window.navigateToGisMap(118);">
+          <div class="citizen-feat-icon" style="background: #fff7ed; color: #ea580c;">🗺️</div>
+          <div class="citizen-feat-body">
+            <div class="citizen-feat-title">मेरा खसरा / GIS Map</div>
+            <div class="citizen-feat-sub">Survey Parcel · PostGIS Cadastral View</div>
+          </div>
+          <span class="citizen-feat-pill pill-orange">View Map ↗</span>
+        </button>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="citizen-section-divider">
+        <span>📋 अपना मुआवजा स्थिति खोजें / Search Your Compensation Status</span>
+      </div>
+
+      <!-- Inline Parcel Search + Live Status Display -->
+      <div class="citizen-search-block">
+        <div class="citizen-search-row">
+          <span style="font-size:1.2rem;">🔍</span>
+          <input id="cc-survey-input" type="text" class="citizen-search-input" placeholder="खसरा / Survey No. डालें (जैसे 118/2A, 116/1, 117/3B)..." value="118/2A">
+          <button class="citizen-search-btn" onclick="window.ccLookup()">सत्यापन / Search</button>
+        </div>
+        <div class="citizen-quick-pills">
+          <span class="citizen-qs-label">त्वरित चयन:</span>
+          <button class="citizen-qs-pill" onclick="document.getElementById('cc-survey-input').value='118/2A'; window.ccLookup();">Sy 118/2A — Court Stay</button>
+          <button class="citizen-qs-pill" onclick="document.getElementById('cc-survey-input').value='116/1'; window.ccLookup();">Sy 116/1 — Paid &amp; Clear</button>
+          <button class="citizen-qs-pill" onclick="document.getElementById('cc-survey-input').value='117/3B'; window.ccLookup();">Sy 117/3B — Sec 3E Award</button>
+          <button class="citizen-qs-pill" onclick="document.getElementById('cc-survey-input').value='119/1'; window.ccLookup();">Sy 119/1 — Fully Vested</button>
+        </div>
+
+        <!-- Live status result box -->
+        <div id="cc-result-box" class="citizen-result-box">
+          <div class="cc-result-inner">
+            <div class="cc-res-header">
+              <span id="cc-res-survey" class="cc-res-survey-no">Survey No. 118/2A</span>
+              <span id="cc-res-status-badge" class="cc-status-badge cc-badge-stay">⚠️ न्यायालय स्थगन / Court Stay</span>
+            </div>
+            <div class="cc-res-grid">
+              <div class="cc-res-kv"><span>खातेदार / Owner:</span><strong id="cc-res-owner">Ramesh Kumar / Suresh Kumar</strong></div>
+              <div class="cc-res-kv"><span>गाँव / Village:</span><strong id="cc-res-village">Kundana, Devanahalli (KA)</strong></div>
+              <div class="cc-res-kv"><span>अधिग्रहित रकबा:</span><strong id="cc-res-area">0.50 Ha · ULPIN: 29010041800118</strong></div>
+              <div class="cc-res-kv"><span>स्वीकृत मुआवजा:</span><strong id="cc-res-amount" style="color:#059669; font-size:1.05rem;">₹ 4.50 Crore</strong></div>
+              <div class="cc-res-kv"><span>PFMS भुगतान:</span><strong id="cc-res-pfms">Secured in District Court Escrow</strong></div>
+              <div class="cc-res-kv"><span>उच्च न्यायालय केस:</span><strong id="cc-res-court" style="color:#dc2626;">WP 4021/2023 — Injunction Pending</strong></div>
+            </div>
+            <div id="cc-res-alert" class="cc-res-alert-strip">
+              ⚠️ <strong>ध्यान दें:</strong> आपकी राशि धारा 3H(4) के तहत District Court Escrow में सुरक्षित जमा है। High Court में विचाराधीन मामले का निर्णय होने के बाद PFMS के माध्यम से सीधे बैंक खाते में DBT होगा।
+            </div>
+            <div class="cc-res-footer-btns">
+              <button class="cc-action-btn cc-btn-green" onclick="window.closeCitizenCorner(); if(window.whatsappKisanBot) window.whatsappKisanBot.toggleModal();">📱 WhatsApp बॉट से पूछें</button>
+              <button class="cc-action-btn cc-btn-navy" onclick="window.closeCitizenCorner(); if(window.kisanPortal) window.kisanPortal.open(document.getElementById('cc-survey-input').value);">📋 पूरा दॉसियर देखें</button>
+              <button class="cc-action-btn cc-btn-amber" onclick="window.closeCitizenCorner(); if(window.awardCalculator) window.awardCalculator.open();">🧮 मुआवजा गणना</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom info strip -->
+      <div class="citizen-footer-strip">
+        <span>🔒 Secured by MoRTH DHARTI — RFC 6234 SHA-256 Cryptographic Evidence Chain</span>
+        <span style="margin-left: auto; opacity:0.75;">Helpline: 1800-111-818 (टोल फ्री)</span>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ─── CITIZEN CORNER JS ───────────────────────────────────────────
+    const CC_PARCELS = {
+      "118/2A": { owner:"Ramesh Kumar / Suresh Kumar (Co-heirs)", village:"Kundana, Devanahalli (KA)", area:"0.50 Ha · ULPIN: 29010041800118", amount:"₹ 4.50 Crore", pfms:"Secured in District Court Escrow (3H(4))", court:"WP 4021/2023 — High Court Injunction Active", stage:"InjunctionImposed", alert:"आपकी राशि Section 3H(4) Escrow में सुरक्षित है। High Court निर्णय के बाद DBT होगा।", badgeCls:"cc-badge-stay", badgeTxt:"⚠️ Court Stay Active" },
+      "116/1":  { owner:"Krishnappa Gowda", village:"Kundana, Devanahalli (KA)", area:"0.70 Ha · ULPIN: 29010041800101", amount:"₹ 4.20 Crore", pfms:"PFMS DBT Complete — UTR: SBIN42624589", court:"No Dispute — Title Clear", stage:"ConstructionReady", alert:"आपका मुआवजा सफलतापूर्वक बैंक खाते में जमा हो चुका है। कोई विवाद नहीं है।", badgeCls:"cc-badge-clear", badgeTxt:"✅ Paid & Clear" },
+      "117/3B": { owner:"Muniswamy (Field Claimant)", village:"Devanahalli, Bengaluru Rural (KA)", area:"0.45 Ha · ULPIN: 29010041800102", amount:"₹ 3.75 Crore", pfms:"Treasury Queue — UTR Pending", court:"Sec 3E Award Issued — No Stay", stage:"AwardDetermined", alert:"धारा 3E के तहत अवार्ड जारी हो चुका है। भुगतान PFMS के माध्यम से प्रक्रियाधीन है।", badgeCls:"cc-badge-pending", badgeTxt:"🕐 Award Issued — Payment Pending" },
+      "119/1":  { owner:"Siddappa H.", village:"Kundana, Devanahalli (KA)", area:"0.30 Ha · ULPIN: 29010041800104", amount:"₹ 2.80 Crore", pfms:"PFMS DBT Complete — UTR: SBIN42624791", court:"Land Vested — Title Transferred", stage:"TitleVested", alert:"भूमि शासकीय स्वामित्व में आ चुकी है। आपका पूर्ण मुआवजा जमा हो चुका है।", badgeCls:"cc-badge-clear", badgeTxt:"✅ Fully Vested & Paid" },
+      "120/4":  { owner:"Thimmaiah K.", village:"Kundana, Devanahalli (KA)", area:"0.20 Ha · ULPIN: 29010041800105", amount:"₹ 1.95 Crore", pfms:"Treasury PFMS Queue — DBT Initiated", court:"No Dispute", stage:"CompensationQueued", alert:"आपका भुगतान PFMS Treasury Queue में है। 3-5 कार्यदिवस में DBT होगा।", badgeCls:"cc-badge-pending", badgeTxt:"🕐 Payment In Queue" }
+    };
+
+    window.openCitizenCorner = function() {
+      const m = document.getElementById("citizen-corner-modal");
+      if (m) { m.classList.remove("hidden"); document.body.style.overflow = "hidden"; }
+      window.ccLookup();
+    };
+    window.closeCitizenCorner = function() {
+      const m = document.getElementById("citizen-corner-modal");
+      if (m) { m.classList.add("hidden"); document.body.style.overflow = ""; }
+    };
+
+    window.ccLookup = function() {
+      const raw = (document.getElementById("cc-survey-input")?.value || "118/2A").trim().replace(/^Sy\s*/i, "");
+      const key = Object.keys(CC_PARCELS).find(k => k.toLowerCase() === raw.toLowerCase()) || "118/2A";
+      const d = CC_PARCELS[key];
+      const set = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+      set("cc-res-survey", "Survey No. " + key);
+      set("cc-res-owner", d.owner);
+      set("cc-res-village", d.village);
+      set("cc-res-area", d.area);
+      set("cc-res-amount", d.amount);
+      set("cc-res-pfms", d.pfms);
+      set("cc-res-court", d.court);
+      set("cc-res-alert", "ℹ️ <strong>स्थिति:</strong> " + d.alert);
+      const badge = document.getElementById("cc-res-status-badge");
+      if (badge) { badge.className = "cc-status-badge " + d.badgeCls; badge.textContent = d.badgeTxt; }
+    };
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") window.closeCitizenCorner(); });
+  </script>
 </body>
 </html>
