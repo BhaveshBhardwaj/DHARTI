@@ -914,8 +914,8 @@
             <button id="btn-money-flow-pause" class="btn-flow-action" onclick="window.moneyFlowEngine.togglePause()">
               ⏸ Pause Flow
             </button>
-            <button id="btn-money-flow-speed" class="btn-flow-action" onclick="window.moneyFlowEngine.setSpeed(window.moneyFlowEngine.speed === 1.0 ? 2.0 : 1.0); this.textContent = window.moneyFlowEngine.speed === 1.0 ? '⚡ 1x Normal' : '⚡ 2x Fast';">
-              ⚡ 1x Normal
+            <button id="btn-money-flow-speed" class="btn-flow-action" onclick="window.moneyFlowEngine.cycleSpeed()">
+              ⚡ 1.0x Normal
             </button>
             <button id="btn-money-flow-vacate" class="btn-flow-action btn-flow-vacate" onclick="window.moneyFlowEngine.vacateLitigationHold()">
               ⚡ Dissolve Injunction & Release ₹40 Cr

@@ -72,13 +72,16 @@ class MoneyFlowEngine {
     const w = this.width;
     const h = this.height;
 
-    // 4 Column Layout: X positions
-    const col1X = 60;
-    const col2X = w * 0.32;
-    const col3X = w * 0.62;
-    const col4X = w * 0.88;
+    // Guaranteed safe margins so cards and pills are never cut off at canvas edges
+    const nodeW = 154;
+    const leftMargin = nodeW / 2 + 20; // ~97px from left edge
+    const rightMargin = nodeW / 2 + 20; // ~97px from right edge
+    const col1X = leftMargin;
+    const col4X = w - rightMargin;
+    const col2X = col1X + (col4X - col1X) * 0.33;
+    const col3X = col1X + (col4X - col1X) * 0.67;
 
-    // Nodes definition
+    // Nodes definition with balanced vertical distribution
     this.nodes = [
       // Col 1: Allocation
       {
@@ -86,7 +89,7 @@ class MoneyFlowEngine {
         name: "₹800 Cr Allocated",
         sub: "Central Capex Budget",
         x: col1X,
-        y: h * 0.45,
+        y: h * 0.46,
         val: 800,
         color: "#1e3a8a",
         type: "source"
@@ -97,7 +100,7 @@ class MoneyFlowEngine {
         name: "₹540 Cr Sanctioned",
         sub: "Ministry Approved",
         x: col2X,
-        y: h * 0.32,
+        y: h * 0.30,
         val: 540,
         color: "#2563eb",
         type: "intermediate"
@@ -107,7 +110,7 @@ class MoneyFlowEngine {
         name: "₹260 Cr Unallocated",
         sub: "Contingency Reserve",
         x: col2X,
-        y: h * 0.78,
+        y: h * 0.74,
         val: 260,
         color: "#64748b",
         type: "reserve"
@@ -118,7 +121,7 @@ class MoneyFlowEngine {
         name: "₹420 Cr Disbursed",
         sub: "PFMS Treasury Release",
         x: col3X,
-        y: h * 0.24,
+        y: h * 0.22,
         val: 420,
         color: "#059669",
         type: "intermediate"
@@ -128,7 +131,7 @@ class MoneyFlowEngine {
         name: "₹120 Cr Pending",
         sub: "Awaiting Milestone",
         x: col3X,
-        y: h * 0.52,
+        y: h * 0.54,
         val: 120,
         color: "#d97706",
         type: "pending"
@@ -139,7 +142,7 @@ class MoneyFlowEngine {
         name: this.isStayVacated ? "₹420 Cr Landowners" : "₹380 Cr Landowners",
         sub: this.isStayVacated ? "✓ 100% DBT Complete" : "✓ Direct DBT Cleared",
         x: col4X,
-        y: h * 0.18,
+        y: h * 0.16,
         val: this.isStayVacated ? 420 : 380,
         color: "#16a34a",
         type: "success"
@@ -199,11 +202,12 @@ class MoneyFlowEngine {
 
     this.particles.push({
       x: startNode.x,
-      y: startNode.y + (Math.random() * 20 - 10),
+      y: startNode.y + (Math.random() * 12 - 6),
       currentSegment: 0,
       targetBranch: targetBranch,
       progress: 0,
-      speed: (0.007 + Math.random() * 0.005) * this.speed,
+      // Professional, calm velocity calibrated for government executive review (~6 seconds per traversal)
+      speed: (0.0022 + Math.random() * 0.0008) * this.speed,
       color: pColor,
       size: pSize,
       isStuck: false,
@@ -216,6 +220,17 @@ class MoneyFlowEngine {
   updateParticles() {
     const getNode = (id) => this.nodes.find(n => n.id === id);
 
+    // Exact cubic Bezier matching ctx.bezierCurveTo(cpX, y0, cpX, y1, x1, y1)
+    const cubicBezier = (p0, p1, p2, p3, t) => {
+      const invT = 1 - t;
+      return (
+        invT * invT * invT * p0 +
+        3 * invT * invT * t * p1 +
+        3 * invT * t * t * p2 +
+        t * t * t * p3
+      );
+    };
+
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
 
@@ -223,14 +238,14 @@ class MoneyFlowEngine {
         p.stuckTime += 1;
         // Jiggle slightly in the litigation queue
         if (this.isStayVacated) {
-          // If stay was vacated, unstick and flush to reached
+          // If stay was vacated, unstick and flush smoothly to reached
           p.isStuck = false;
           p.targetBranch = "reached";
           p.color = "#10b981";
-          p.speed = 0.015 * this.speed;
+          p.speed = 0.004 * this.speed;
         } else {
-          // Fade out oldest stuck particles if backlog gets too dense (> 120 particles)
-          if (p.stuckTime > 400 && this.particles.length > 90) {
+          // Keep a realistic queue of ~25 stuck particles without cluttering
+          if (p.stuckTime > 300 && this.particles.filter(pt => pt.isStuck).length > 25) {
             this.particles.splice(i, 1);
           }
           continue;
@@ -241,11 +256,9 @@ class MoneyFlowEngine {
 
       // Calculate path according to targetBranch
       let startPt = getNode("allocated");
-      let midPt = getNode("sanctioned");
       let endPt = null;
 
       if (p.targetBranch === "unallocated") {
-        midPt = getNode("unallocated");
         endPt = getNode("unallocated");
       } else if (p.targetBranch === "pending") {
         endPt = getNode("pending");
@@ -255,30 +268,30 @@ class MoneyFlowEngine {
         endPt = getNode("litigation");
       }
 
-      // 3-Stage Bézier interpolation
+      // 3-Stage Exact Bézier interpolation
       if (p.progress <= 0.4) {
-        // Allocated -> Sanctioned (or Unallocated)
+        // Stage 1: Allocated -> Sanctioned (or Unallocated)
         const localT = p.progress / 0.4;
         const target = (p.targetBranch === "unallocated") ? getNode("unallocated") : getNode("sanctioned");
         const cpX = (startPt.x + target.x) / 2;
-        p.x = (1 - localT) * (1 - localT) * startPt.x + 2 * (1 - localT) * localT * cpX + localT * localT * target.x;
-        p.y = (1 - localT) * (1 - localT) * startPt.y + 2 * (1 - localT) * localT * startPt.y + localT * localT * target.y;
+        p.x = cubicBezier(startPt.x, cpX, cpX, target.x, localT);
+        p.y = cubicBezier(startPt.y, startPt.y, target.y, target.y, localT);
       } else if (p.progress <= 0.7 && p.targetBranch !== "unallocated") {
-        // Sanctioned -> Disbursed (or Pending)
+        // Stage 2: Sanctioned -> Disbursed (or Pending)
         const localT = (p.progress - 0.4) / 0.3;
         const target = (p.targetBranch === "pending") ? getNode("pending") : getNode("disbursed");
         const fromNode = getNode("sanctioned");
         const cpX = (fromNode.x + target.x) / 2;
-        p.x = (1 - localT) * (1 - localT) * fromNode.x + 2 * (1 - localT) * localT * cpX + localT * localT * target.x;
-        p.y = (1 - localT) * (1 - localT) * fromNode.y + 2 * (1 - localT) * localT * fromNode.y + localT * localT * target.y;
+        p.x = cubicBezier(fromNode.x, cpX, cpX, target.x, localT);
+        p.y = cubicBezier(fromNode.y, fromNode.y, target.y, target.y, localT);
       } else if (p.targetBranch !== "unallocated" && p.targetBranch !== "pending") {
-        // Disbursed -> Final (Reached or Litigation)
+        // Stage 3: Disbursed -> Final (Reached or Litigation)
         const localT = (p.progress - 0.7) / 0.3;
         const fromNode = getNode("disbursed");
         const target = (p.targetBranch === "litigation") ? getNode("litigation") : getNode("reached");
         const cpX = (fromNode.x + target.x) / 2;
-        p.x = (1 - localT) * (1 - localT) * fromNode.x + 2 * (1 - localT) * localT * cpX + localT * localT * target.x;
-        p.y = (1 - localT) * (1 - localT) * fromNode.y + 2 * (1 - localT) * localT * fromNode.y + localT * localT * target.y;
+        p.x = cubicBezier(fromNode.x, cpX, cpX, target.x, localT);
+        p.y = cubicBezier(fromNode.y, fromNode.y, target.y, target.y, localT);
       }
 
       // Check for completion or litigation bottleneck trap
@@ -297,8 +310,8 @@ class MoneyFlowEngine {
     }
 
     // Limit maximum alive particles
-    if (this.particles.length > 250) {
-      this.particles.splice(0, 10);
+    if (this.particles.length > 70) {
+      this.particles.splice(0, 5);
     }
   }
 
@@ -414,7 +427,8 @@ class MoneyFlowEngine {
 
   animate() {
     if (this.isRunning) {
-      if (Math.random() < 0.6) {
+      // Spawn at a calm, dignified cadence suited for executive presentation (~1 particle every 5 frames)
+      if (Math.random() < 0.20 && this.particles.length < 50) {
         this.spawnParticle();
       }
       this.updateParticles();
@@ -439,6 +453,22 @@ class MoneyFlowEngine {
 
   setSpeed(multiplier) {
     this.speed = multiplier;
+  }
+
+  cycleSpeed() {
+    if (this.speed === 1.0) {
+      this.speed = 1.5;
+    } else if (this.speed === 1.5) {
+      this.speed = 0.5;
+    } else {
+      this.speed = 1.0;
+    }
+    const btn = document.getElementById("btn-money-flow-speed");
+    if (btn) {
+      if (this.speed === 1.0) btn.innerHTML = "⚡ 1.0x Normal";
+      else if (this.speed === 1.5) btn.innerHTML = "⚡ 1.5x Fast";
+      else btn.innerHTML = "⚡ 0.5x Slow Walk";
+    }
   }
 
   vacateLitigationHold() {
