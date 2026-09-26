@@ -265,14 +265,14 @@ int main(int argc, char* argv[]) {
         else if (arg == "--test-quarantine") { run_parivesh = true; simulate_anomaly = true; }
         else if (arg == "--poll") { run_poll = true; }
         else if (arg == "--poll-once") { run_poll_once = true; }
-        else if (arg == "--poll-national-projects") { run_poll_national = true; }
+        else if (arg == "--poll-national-projects" || arg == "--poll-national" || arg == "--export-json") { run_poll_national = true; }
         else if (arg == "--interval-hours" && i + 1 < argc) { interval_secs = std::stoi(argv[++i]) * 3600; }
         else if (arg == "--interval-mins" && i + 1 < argc) { interval_secs = std::stoi(argv[++i]) * 60; }
         else if (arg == "--interval-secs" && i + 1 < argc) { interval_secs = std::stoi(argv[++i]); }
         else if (arg == "--search" && i + 1 < argc) { do_search = true; search_query = argv[++i]; }
         else if (arg == "--explain" && i + 1 < argc) { do_explain = true; explain_query = argv[++i]; }
         else if (arg == "--show-proof" && i + 1 < argc) { do_proof = true; proof_id = argv[++i]; }
-        else if (arg == "--list-portals") { do_list_portals = true; }
+        else if (arg == "--list-portals" || arg == "--test-connections") { do_list_portals = true; }
         else if (arg == "--scrape-all") {
             do_scrape_all = true;
             if (i + 1 < argc && argv[i + 1][0] != '-') scrape_all_corridor = argv[++i];
