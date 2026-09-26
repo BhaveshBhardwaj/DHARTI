@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light; /* Block OS/Chrome dark mode from overriding any colors */
   --page-font-scale: 1;
   --base-font-size: 15px;
   --page-zoom: 1;
