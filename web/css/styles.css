@@ -7330,7 +7330,8 @@ html.lang-hi h4 {
 .whatsapp-float-btn {
   position: fixed;
   bottom: 24px;
-  right: 24px;
+  left: 24px;
+  right: auto;
   z-index: 2500;
   background: #25D366;
   border: none;
