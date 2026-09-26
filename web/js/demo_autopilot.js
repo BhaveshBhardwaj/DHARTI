@@ -359,24 +359,26 @@ class DemoAutopilotManager {
     const voices = window.speechSynthesis.getVoices();
     if (!voices || voices.length === 0) return null;
 
+    const isFemale = v => /\b(female|neerja|heera|veena|raveena|swara|kalpana|shruti|pallavi|aarohi|harpreet|raavi|kavya|zira|hazel|sonia|aria|jenny)\b/i.test(v.name);
+    const isMale = v => /\b(male|ravi|mohan|valluvar|hemant|madhur|manohar|prabhat|david|mark|george|guy)\b/i.test(v.name);
+
     const matchers = [
-      // Primary: Indian English natural/neural voices (Microsoft Neerja, Heera, Ravi, Google English India)
-      v => (v.lang === "en-IN" || v.lang === "en_IN") && /natural|neerja|heera|veena|raveena|google/i.test(v.name),
-      v => (v.lang === "en-IN" || v.lang === "en_IN"),
-      v => v.lang.startsWith("en") && /india|neerja|heera|ravi|veena|raveena/i.test(v.name),
-      // Fallback: Hindi natural voice
-      v => (v.lang === "hi-IN" || v.lang === "hi_IN") && /natural|google|swara|kalpana/i.test(v.name),
-      v => (v.lang === "hi-IN" || v.lang === "hi_IN" || v.lang === "hi"),
-      // Fallback: British English female (close phonetic cadence to Indian English)
-      v => (v.lang === "en-GB" || v.lang === "en_GB") && /female|natural|sonia|hazel/i.test(v.name),
-      v => (v.lang === "en-GB" || v.lang === "en_GB"),
+      // Primary: Indian English female voices (Microsoft Neerja, Heera, Veena, Raveena)
+      v => (v.lang === "en-IN" || v.lang === "en_IN") && isFemale(v),
+      v => (v.lang === "en-IN" || v.lang === "en_IN") && !isMale(v),
+      // Fallback: Hindi female voice (Swara, Kalpana)
+      v => (v.lang === "hi-IN" || v.lang === "hi_IN") && isFemale(v),
+      // Fallback: British/US English female (close phonetic cadence, natural female)
+      v => (v.lang === "en-GB" || v.lang === "en_GB" || v.lang === "en-US") && isFemale(v),
+      v => isFemale(v),
+      v => !isMale(v),
     ];
 
     for (const test of matchers) {
       const found = voices.find(test);
       if (found) return found;
     }
-    return voices[0] || null;
+    return voices.find(isFemale) || voices.find(v => !isMale(v)) || voices[0] || null;
   }
 
   /* ── Speech Synthesis Output ── */

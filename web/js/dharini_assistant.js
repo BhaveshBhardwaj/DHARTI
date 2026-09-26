@@ -713,49 +713,81 @@ function phoneticNormalize(text, lang) {
   return clean.replace(/\s+/g, ' ').trim();
 }
 
+/* ─── Voice helpers: strict gender filtering ─────────────── */
+const MALE_VOICE_REGEX = /\b(male|mohan|valluvar|hemant|madhur|manohar|ravi|prabhat|david|mark|george|guy|stefan|richard|james|gagan|niranjan|midhun|bashkar)\b/i;
+const FEMALE_VOICE_REGEX = /\b(female|shruti|chitra|swara|kalpana|ananya|pallavi|saranya|aarohi|harpreet|raavi|neerja|heera|veena|raveena|kavya|geetha|priya|zira|hazel|susan|catherine|jenny|aria|sonia)\b/i;
+
+function isMaleVoice(v) {
+  if (!v || !v.name) return false;
+  return MALE_VOICE_REGEX.test(v.name);
+}
+
+function isFemaleVoice(v) {
+  if (!v || !v.name) return false;
+  return FEMALE_VOICE_REGEX.test(v.name) || /female/i.test(v.name);
+}
+
 /* ─── Voice preference per language (ordered by preference) ─────────────── */
 const NICCI_VOICE_PREFS = {
   'en-IN': [
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && /natural|neerja|heera|veena|raveena|google/i.test(v.name),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
-    v => /india|neerja|heera|ravi|veena|raveena|kavya/i.test(v.name),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && /natural|google/i.test(v.name),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN'),
-    v => (v.lang === 'en-GB' || v.lang === 'en_GB') && /female|natural|sonia|hazel/i.test(v.name),
-    v => (v.lang === 'en-GB' || v.lang === 'en_GB'),
-    v => v.lang.startsWith('en'),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && !isMaleVoice(v),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
+    v => v.lang.startsWith('en') && isFemaleVoice(v),
+    v => isFemaleVoice(v),
+    v => !isMaleVoice(v),
     v => true,
   ],
   'hi-IN': [
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && /natural|swara|kalpana|hemant|google/i.test(v.name),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN' || v.lang === 'hi'),
-    v => v.lang.startsWith('hi'),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && isFemaleVoice(v),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && !isMaleVoice(v),
+    v => /hi-IN|hi_IN|hi\b/i.test(v.lang),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => isFemaleVoice(v),
+    v => !isMaleVoice(v),
     v => true,
   ],
   'pa-IN': [
-    v => /pa-IN|pa_IN|pa/i.test(v.lang),
-    v => /punjabi/i.test(v.name),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN'),
-    v => v.lang.startsWith('en'),
+    v => (/pa-IN|pa_IN|pa\b/i.test(v.lang) || /punjabi/i.test(v.name)) && isFemaleVoice(v),
+    v => (/pa-IN|pa_IN|pa\b/i.test(v.lang) || /punjabi/i.test(v.name)) && !isMaleVoice(v),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => isFemaleVoice(v),
+    v => !isMaleVoice(v),
     v => true,
   ],
   'ta-IN': [
-    v => /ta-IN|ta_IN|ta/i.test(v.lang),
-    v => /tamil|pallavi/i.test(v.name),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
+    v => /ta-IN|ta_IN|ta\b/i.test(v.lang) && isFemaleVoice(v),
+    v => /ta-IN|ta_IN|ta\b/i.test(v.lang) && !isMaleVoice(v),
+    v => /ta-IN|ta_IN|ta\b/i.test(v.lang),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => isFemaleVoice(v),
+    v => !isMaleVoice(v),
     v => true,
   ],
   'mr-IN': [
-    v => /mr-IN|mr_IN|mr/i.test(v.lang),
-    v => /marathi|aarohi/i.test(v.name),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN'),
+    v => /mr-IN|mr_IN|mr\b/i.test(v.lang) && isFemaleVoice(v),
+    v => /mr-IN|mr_IN|mr\b/i.test(v.lang) && !isMaleVoice(v),
+    v => /mr-IN|mr_IN|mr\b/i.test(v.lang),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => isFemaleVoice(v),
+    v => !isMaleVoice(v),
     v => true,
   ],
   'te-IN': [
-    v => /te-IN|te_IN|te/i.test(v.lang),
-    v => /telugu|chitra/i.test(v.name),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
+    // 1. Primary priority: Telugu female voices (Microsoft Shruti, Chitra, Geetha, Kavya)
+    v => /te-IN|te_IN|te\b/i.test(v.lang) && isFemaleVoice(v),
+    // 2. Telugu voice that is NOT explicitly male (strictly excludes Microsoft Mohan)
+    v => /te-IN|te_IN|te\b/i.test(v.lang) && !isMaleVoice(v),
+    // 3. Any Telugu voice (pitch-shift to 1.34 if only male voice exists)
+    v => /te-IN|te_IN|te\b/i.test(v.lang),
+    // 4. Indian English/Hindi female voice
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
+    // 5. Any system female voice
+    v => isFemaleVoice(v),
+    // 6. Any non-male voice
+    v => !isMaleVoice(v),
     v => true,
   ],
 };
@@ -808,7 +840,10 @@ class NicciAssistant {
       const v = this.allVoices.find(test);
       if (v) { this.selectedVoice = v; return; }
     }
-    this.selectedVoice = this.allVoices[0] || null;
+    const anyFemale = this.allVoices.find(isFemaleVoice);
+    if (anyFemale) { this.selectedVoice = anyFemale; return; }
+    const nonMale = this.allVoices.find(v => !isMaleVoice(v));
+    this.selectedVoice = nonMale || this.allVoices[0] || null;
   }
 
   /* ── STT init ── */
@@ -1475,10 +1510,21 @@ class NicciAssistant {
 
     const utt = new SpeechSynthesisUtterance(clean);
 
-    // ── Indian-English and other Indian-language specific settings ──
+    // ── Female Voice & Pitch Calibration ──
+    let targetPitch = 1.08;
+    if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
+      // If forced to use a male voice because no female voice is installed on OS,
+      // pitch-shift it into a natural feminine register (1.34)
+      targetPitch = 1.34;
+    } else if (this.selectedVoice && isFemaleVoice(this.selectedVoice)) {
+      targetPitch = 1.06;
+    } else {
+      targetPitch = 1.18;
+    }
+
     utt.lang  = this.currentLang;
     utt.rate  = (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) ? 0.94 : 0.92;
-    utt.pitch = 1.05;
+    utt.pitch = targetPitch;
 
     if (this.selectedVoice) utt.voice = this.selectedVoice;
 
