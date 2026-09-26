@@ -297,9 +297,9 @@ class AppController {
 
     let metricsHtml = "";
     if (resp.metrics) {
-      metricsHtml = `<div class="dharini-metrics-chips" style="margin: 14px 0; display: flex; flex-wrap: wrap; gap: 8px;">`;
+      metricsHtml = `<div class="dharini-metrics-chips" style="margin: 14px 0 18px 0; display: flex; flex-wrap: wrap; gap: 8px;">`;
       for (const [k, v] of Object.entries(resp.metrics)) {
-        metricsHtml += `<span class="dharini-metric-tag" style="background:#e0e7ff; color:#3730a3; padding:6px 12px; border-radius:16px; font-size:0.8rem; font-weight:700;"><strong>${k.replace(/_/g, ' ').toUpperCase()}:</strong> ${v}</span>`;
+        metricsHtml += `<span class="dharini-metric-tag" style="background: #ffffff; color: #002147; border: 1.5px solid #002147; padding: 5px 12px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.06); letter-spacing: 0.3px;"><span style="color: #475569; font-weight: 600;">${k.replace(/_/g, ' ').toUpperCase()}:</span> ${v}</span>`;
       }
       metricsHtml += `</div>`;
     }
@@ -317,55 +317,56 @@ class AppController {
     });
 
     container.innerHTML = `
-      <div class="gov-card" style="border-left: 5px solid #002147; padding: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+      <div class="gov-card" style="background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%); border: 1.5px solid #cbd5e1; border-top: 4px solid #002147; border-radius: 6px; padding: 22px 24px; box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 14px; flex-wrap: wrap; gap: 12px;">
           <div>
-            <span class="status-badge-gov bg-gov-info">${resp.category}</span>
-            <h3 style="font-size: 1.2rem; color: #002147; font-weight: 800; margin-top: 6px;">${resp.title}</h3>
+            <span class="status-badge-gov" style="background: #002147; color: #fbbf24; border: 1.5px solid #d97706; padding: 4px 10px; border-radius: 4px; font-size: 0.70rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.15);">${resp.category}</span>
+            <h3 style="font-size: 1.25rem; color: #002147; font-weight: 700; margin-top: 6px; letter-spacing: -0.015em; line-height: 1.3;">${resp.title}</h3>
           </div>
-          <button id="btn-ask-dharini-direct" type="button" class="btn-gov-warning" style="background: #0062cc; color: #ffffff; padding: 8px 16px; border-radius: 4px; font-weight: 700; cursor: pointer; border: none; box-shadow: 0 2px 6px rgba(0,98,204,0.3);">
-            👩‍💼 Ask NICCI AI (Voice Speech)
+          <button id="btn-ask-dharini-direct" type="button" class="btn-action btn-secondary" style="background: #002147; color: #ffffff; padding: 8px 18px; border-radius: 4px; font-weight: 700; font-size: 0.82rem; cursor: pointer; border: 1.5px solid #002147; box-shadow: 0 2px 6px rgba(0, 33, 71, 0.2); display: inline-flex; align-items: center; gap: 6px;">
+            🗣️ Ask NICCI AI (Voice Speech)
           </button>
         </div>
 
-        <div style="font-size: 0.95rem; line-height: 1.6; color: #1e293b; background: #f8fafc; padding: 16px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 16px;">
-          <strong>Executive Statutory Verdict:</strong> ${resp.direct_answer}
+        <div style="font-size: 0.90rem; line-height: 1.55; color: #1e293b; background: #ffffff; padding: 16px 18px; border-radius: 4px; border: 1.5px solid #cbd5e1; border-left: 5px solid #002147; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.04);">
+          <strong style="color: #002147; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; font-size: 0.82rem; display: block; margin-bottom: 4px;">Executive Statutory Verdict:</strong>
+          ${resp.direct_answer}
         </div>
 
         ${metricsHtml}
 
-        <div style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;">
+        <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-left: 5px solid #d97706; padding: 12px 18px; border-radius: 4px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 1.2rem;">⚖️</span>
-          <div style="font-size: 0.85rem; color: #92400e;">
-            <strong>Statutory Authority & Act References:</strong> ${resp.statutory_authority}
+          <div style="font-size: 0.84rem; color: #92400e; font-weight: 500;">
+            <strong style="font-weight: 700;">Statutory Authority &amp; Act References:</strong> ${resp.statutory_authority}
           </div>
         </div>
 
         <!-- Geo-Location & Frontage Preview -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 18px;">
-          <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px;">
-            <div style="font-size: 0.85rem; font-weight: 700; color: #002147; margin-bottom: 8px;">📍 GPS Geotagged Field Verification</div>
+          <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-top: 4px solid #002147; border-radius: 6px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(0, 33, 71, 0.04);">
+            <div style="font-size: 0.90rem; font-weight: 700; color: #002147; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">📍 GPS Geotagged Field Verification</div>
             <div style="font-size: 0.82rem; color: #475569; line-height: 1.6;">
-              <div>Latitude/Longitude: <strong class="text-mono text-purple">${loc.latitude}° N, ${loc.longitude}° E</strong></div>
-              <div>Corridor Chainage: <strong>Km ${loc.chainage_start_km} to Km ${loc.chainage_end_km}</strong></div>
-              <div>DGPS Precision: <strong>±1.2m (WGS84 High-Precision Fix)</strong></div>
+              <div>Latitude/Longitude: <strong class="text-mono" style="color: #002147; font-family: var(--font-mono); font-weight: 700;">${loc.latitude}° N, ${loc.longitude}° E</strong></div>
+              <div>Corridor Chainage: <strong style="color: #002147; font-weight: 700;">Km ${loc.chainage_start_km} to Km ${loc.chainage_end_km}</strong></div>
+              <div>DGPS Precision: <strong style="color: #002147; font-weight: 700;">±1.2m (WGS84 High-Precision Fix)</strong></div>
             </div>
-            <button id="btn-view-proof-from-explain" type="button" class="btn-gov-primary" style="margin-top: 12px; width: 100%; font-size: 0.78rem; padding: 6px 12px;">
-              📜 Open Certified Document Proof & Geotag
+            <button id="btn-view-proof-from-explain" type="button" class="btn-action btn-primary" style="margin-top: 14px; width: 100%; font-size: 0.80rem; font-weight: 700; padding: 8px 14px; background: #002147; color: #ffffff; border: 1.5px solid #002147; border-radius: 4px; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.15);">
+              📜 Open Certified Document Proof &amp; Geotag
             </button>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14px;">
-            <div style="font-size: 0.85rem; font-weight: 700; color: #002147; margin-bottom: 8px;">📋 Actionable CALA Remediation Checklist</div>
-            <ul style="font-size: 0.82rem; color: #334155; padding-left: 16px; line-height: 1.5;">
+          <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-top: 4px solid #002147; border-radius: 6px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(0, 33, 71, 0.04);">
+            <div style="font-size: 0.90rem; font-weight: 700; color: #002147; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">📋 Actionable CALA Remediation Checklist</div>
+            <ul style="font-size: 0.82rem; color: #334155; padding-left: 16px; line-height: 1.55;">
               ${stepsHtml}
             </ul>
           </div>
         </div>
 
-        <div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px;">Authoritative Evidence Vault References:</div>
-          <ul style="font-size: 0.8rem; color: #475569; line-height: 1.5; padding-left: 18px;">
+        <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 14px 18px;">
+          <div style="font-size: 0.74rem; font-weight: 700; color: #002147; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">Authoritative Evidence Vault References:</div>
+          <ul style="font-size: 0.80rem; color: #475569; line-height: 1.55; padding-left: 18px;">
             ${citationsHtml}
           </ul>
         </div>
@@ -412,18 +413,18 @@ class AppController {
     historyItems.forEach((h) => {
       rowsHtml += `
         <tr class="history-table-row">
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0;"><span class="history-ver-badge" style="background:#e0e7ff; color:#3730a3; padding:4px 8px; border-radius:4px; font-weight:700;">${h.version_id}</span></td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-family:monospace; font-weight:700; color:#002147;">${h.event_type}</td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size:0.85rem;">${h.summary}</td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-family:monospace; font-size:0.75rem;">
-            <div><strong>Prior:</strong> ${h.prior_value}</div>
-            <div style="color:#16a34a; font-weight:700;"><strong>New:</strong> ${h.new_value}</div>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0;"><span class="history-ver-badge" style="background:#f1f5f9; color:#002147; border:1px solid #cbd5e1; padding:3px 8px; border-radius:4px; font-weight:700; font-family:var(--font-mono); font-size:0.80rem;">${h.version_id}</span></td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-family:var(--font-mono); font-weight:700; font-size:0.78rem; color:#002147;"><span style="background:#f8fafc; border:1px solid #cbd5e1; padding:2px 7px; border-radius:4px;">${h.event_type}</span></td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-size:0.84rem; color:#1e293b; line-height:1.45;">${h.summary}</td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-family:var(--font-mono); font-size:0.76rem; line-height:1.5;">
+            <div><span style="color:#64748b;">Prior:</span> <span style="color:#0f172a; font-weight:600;">${h.prior_value}</span></div>
+            <div><span style="color:#16a34a; font-weight:700;">New:</span> <span style="color:#166534; font-weight:700;">${h.new_value}</span></div>
           </td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size:0.8rem;">${h.recorded_by}</td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-family:monospace; font-size:0.78rem;">${h.valid_time.replace("T", " ").replace("Z", "")}</td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-family:monospace; font-size:0.78rem;">${h.transaction_time.replace("T", " ").replace("Z", "")}</td>
-          <td style="padding: 10px 12px; border-bottom: 1px solid #e2e8f0;">
-            <a href="https://drive.google.com/file/d/${h.drive_file_id}/view?usp=drivesdk" target="_blank" style="color:#4338ca; font-weight:700; text-decoration:none; font-size:0.8rem;">
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-size:0.82rem; color:#002147; font-weight:600;">${h.recorded_by}</td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-family:var(--font-mono); font-size:0.76rem; color:#334155;">${h.valid_time.replace("T", " ").replace("Z", "")}</td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-family:var(--font-mono); font-size:0.76rem; color:#334155;">${h.transaction_time.replace("T", " ").replace("Z", "")}</td>
+          <td style="padding: 12px 14px; border-bottom: 1px solid #e2e8f0;">
+            <a href="https://drive.google.com/file/d/${h.drive_file_id}/view?usp=drivesdk" target="_blank" style="background:#ffffff; border:1.5px solid #002147; color:#002147; padding:4px 10px; border-radius:4px; font-weight:700; text-decoration:none; font-size:0.76rem; display:inline-flex; align-items:center; gap:4px; box-shadow:0 1px 2px rgba(0,33,71,0.06);">
               📁 Vault ↗
             </a>
           </td>
@@ -432,33 +433,33 @@ class AppController {
     });
 
     container.innerHTML = `
-      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+      <div style="background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%); border: 1.5px solid #cbd5e1; border-top: 4px solid #002147; border-radius: 6px; padding: 22px 24px; box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 12px; flex-wrap: wrap; gap: 10px;">
           <div>
-            <h3 style="font-size: 1.15rem; color: #002147; font-weight: 800; margin-bottom: 4px;">
-              ${proj.project_name} <span class="badge-gov-highway">${proj.highway_no}</span>
+            <h3 style="font-size: 1.25rem; color: #002147; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.015em;">
+              ${proj.project_name} <span class="badge-gov-highway" style="background:#002147; color:#fbbf24; border:1.5px solid #d97706; padding:2px 8px; border-radius:4px; font-size:0.72rem; font-weight:700; text-transform:uppercase; margin-left:8px;">${proj.highway_no}</span>
             </h3>
-            <div style="font-size: 0.8rem; color: #475569;">
-              State: <strong>${proj.state_name || proj.state}</strong> | District: <strong>${proj.district}</strong> | Alignment: <strong>${proj.corridor_length_km || 12.0} km</strong>
+            <div style="font-size: 0.82rem; color: #475569; font-weight: 500;">
+              State: <strong style="color: #002147; font-weight: 700;">${proj.state_name || proj.state}</strong> | District: <strong style="color: #002147; font-weight: 700;">${proj.district}</strong> | Alignment: <strong style="color: #002147; font-weight: 700;">${proj.corridor_length_km || 12.0} km</strong>
             </div>
           </div>
-          <span class="history-ledger-badge" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 6px 12px; border-radius: 16px; font-weight: 700; font-size: 0.8rem;">
+          <span class="history-ledger-badge" style="background: #002147; color: #10b981; border: 1.5px solid #059669; padding: 6px 14px; border-radius: 4px; font-weight: 700; font-size: 0.78rem; box-shadow: 0 1px 3px rgba(0, 33, 71, 0.15); letter-spacing: 0.3px;">
             ✓ Bitemporal Audit Integrity 100%
           </span>
         </div>
 
-        <div class="table-responsive">
-          <table class="history-diff-table" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+        <div class="table-responsive" style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);">
+          <table class="history-diff-table custom-table" style="width: 100%; border-collapse: collapse; font-size: 0.84rem;">
             <thead>
-              <tr style="background: #f1f5f9; text-align: left;">
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Version</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Event Envelope</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Summary of State Change</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Side-by-Side Delta (Prior vs New)</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Authorized By</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Valid Time (Tv)</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Transaction Time (Tt)</th>
-                <th style="padding: 10px 12px; border-bottom: 2px solid #cbd5e1;">Google Drive</th>
+              <tr style="background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%); text-align: left;">
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Version</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Event Envelope</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Summary of State Change</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Side-by-Side Delta (Prior vs New)</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Authorized By</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Valid Time (Tv)</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Transaction Time (Tt)</th>
+                <th style="padding: 12px 14px; border-bottom: 2px solid #cbd5e1; color: #002147; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Google Drive</th>
               </tr>
             </thead>
             <tbody>

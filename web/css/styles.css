@@ -837,20 +837,43 @@ code, pre, kbd, samp,
   background: var(--primary-subtle) !important;
 }
 
-/* Badges */
+/* Badges (Pic 1 Government Format) */
 .status-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 0.72rem;
+  border-radius: 4px;
+  font-size: 0.70rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: 1px solid transparent;
 }
 
-.badge-ConstructionReady { background: var(--success-subtle); color: var(--success); border: 1px solid var(--success-border); }
-.badge-PossessionConfirmed { background: var(--info-subtle); color: var(--info); border: 1px solid var(--info-border); }
-.badge-InjunctionImposed { background: var(--danger-subtle); color: var(--danger); border: 1px solid var(--danger-border); }
-.badge-AwardDeclared { background: var(--warning-subtle); color: var(--warning); border: 1px solid var(--warning-border); }
+.badge-ConstructionReady, .status-ready {
+  background: #f0fdf4 !important;
+  color: #166534 !important;
+  border-color: #bbf7d0 !important;
+}
+
+.badge-PossessionConfirmed, .status-warning {
+  background: #fffbeb !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+
+.badge-InjunctionImposed, .status-danger {
+  background: #fff5f5 !important;
+  color: #991b1b !important;
+  border-color: #fecaca !important;
+}
+
+.badge-AwardDeclared {
+  background: #eff6ff !important;
+  color: #1e40af !important;
+  border-color: #bfdbfe !important;
+}
 
 /* Inspector Drawer */
 .inspector-card {
@@ -935,27 +958,66 @@ code, pre, kbd, samp,
 }
 
 .btn-action {
-  padding: 9px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
   cursor: pointer;
-  border: none;
+  border: 1.5px solid transparent;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  font-family: var(--font-main);
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.08);
 }
 
-.btn-primary { background: var(--primary); color: #ffffff; }
-.btn-primary:hover { background: var(--primary-hover); }
-.btn-danger { background: var(--danger); color: #ffffff; }
-.btn-danger:hover { background: #b91c1c; }
-.btn-success { background: var(--success); color: #ffffff; }
-.btn-success:hover { background: #047857; }
-.btn-secondary { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border-medium); }
-.btn-secondary:hover { background: #cbd5e1; }
+.btn-primary {
+  background: #002147;
+  color: #ffffff;
+  border-color: #002147;
+}
+.btn-primary:hover {
+  background: #0d3b66;
+  border-color: #0d3b66;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 33, 71, 0.2);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #002147;
+  border: 1.5px solid #002147;
+}
+.btn-secondary:hover {
+  background: #002147;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 33, 71, 0.18);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  color: #ffffff;
+  border: 1.5px solid #7f1d1d;
+}
+.btn-danger:hover {
+  background: #7f1d1d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(127, 29, 29, 0.35);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  color: #ffffff;
+  border: 1.5px solid #14532d;
+}
+.btn-success:hover {
+  background: #14532d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(20, 83, 45, 0.35);
+}
 
 /* Invariant Violation Modal / Callout */
 .invariant-callout-box {
@@ -7406,8 +7468,6 @@ code, pre, kbd, samp,
 .cadastral-inventory-card,
 .dossier-card,
 .sandbox-control-card,
-.sandbox-action-card,
-.inspector-card,
 .sandbox-log-card,
 .pci-calculator-card,
 .pci-breakdown-card,
@@ -7418,12 +7478,13 @@ code, pre, kbd, samp,
 .ingestion-card,
 .file-preview-card,
 .wkt-synthesizer-card,
-.mis-report-container {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  border-top: 3.5px solid #002147 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+.mis-report-container,
+.sim-subpanel {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: 4px solid #002147 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07) !important;
   padding: 22px 24px !important;
   margin-bottom: 24px !important;
   transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease !important;
@@ -7484,7 +7545,7 @@ h4, .h4, .guidance-card h4, .inspector-card h4, .mis-section h4 {
   font-family: var(--font-main) !important;
 }
 
-/* 2. Card Header Polishing with Saffron Accent & High-Contrast Title */
+/* 2. Executive Card Header Bar (Pic 1 Government Standard) */
 .panel-title-bar,
 .gov-card-header,
 .cockpit-card-header,
@@ -7492,13 +7553,12 @@ h4, .h4, .guidance-card h4, .inspector-card h4, .mis-section h4 {
   display: flex !important;
   justify-content: space-between !important;
   align-items: center !important;
-  margin: -22px -24px 18px -24px !important;
-  padding: 15px 24px !important;
-  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
-  border-bottom: 2px solid #cbd5e1 !important;
-  border-top: 3px solid #ff9933 !important; /* Indian Tricolor Saffron accent */
-  border-top-left-radius: 9px !important;
-  border-top-right-radius: 9px !important;
+  margin: 0 0 18px 0 !important;
+  padding: 0 0 14px 0 !important;
+  background: transparent !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  border-top: none !important;
+  border-radius: 0 !important;
 }
 
 .panel-title-bar h2,
@@ -7518,17 +7578,27 @@ h4, .h4, .guidance-card h4, .inspector-card h4, .mis-section h4 {
   font-family: var(--font-main) !important;
 }
 
-/* 3. Inner Sub-Cards & Grouping Blocks */
+/* 3. Executive Inner Sub-Cards & Grouping Blocks (Pic 1 White Cards) */
 .guidance-card,
 .inspector-card,
 .sandbox-action-card,
 .mis-kpi-card {
-  background: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  border-left: 4px solid #002147 !important;
-  border-radius: 0 !important;
-  padding: 16px 18px !important;
-  box-shadow: none !important;
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: 4px solid #002147 !important;
+  border-radius: 6px !important;
+  padding: 18px 20px !important;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+.guidance-card:hover,
+.inspector-card:hover,
+.sandbox-action-card:hover,
+.mis-kpi-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.12) !important;
+  border-top-color: #d97706 !important;
 }
 
 /* KPI cards follow their own GoI card rule */
@@ -7590,35 +7660,40 @@ h4, .h4, .guidance-card h4, .inspector-card h4, .mis-section h4 {
   line-height: 1.6 !important;
 }
 
-/* 6. Highly Legible Data Tables Within Cards */
+/* 6. Highly Legible Data Tables Within Cards (Pic 1 Government Standard) */
 .data-table,
 .cadastral-table,
 .mis-data-table,
 .mis-audit-table,
 .mis-meta-table,
+.custom-table,
+.history-diff-table,
 .table {
   width: 100% !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 8px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 6px !important;
   overflow: hidden !important;
-  font-size: 0.88rem !important;
+  font-size: 0.84rem !important;
+  background: #ffffff !important;
 }
 
 .data-table th,
 .cadastral-table th,
 .mis-data-table th,
 .mis-audit-table th,
+.custom-table th,
+.history-diff-table th,
 .table th {
-  background: #f1f5f9 !important;
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
   color: #002147 !important;
-  font-weight: 800 !important;
-  font-size: 0.78rem !important;
-  padding: 11px 14px !important;
+  font-weight: 700 !important;
+  font-size: 0.74rem !important;
+  padding: 12px 14px !important;
   border-bottom: 2px solid #cbd5e1 !important;
   text-align: left !important;
-  letter-spacing: 0.4px !important;
+  letter-spacing: 0.5px !important;
   text-transform: uppercase !important;
 }
 
@@ -7626,23 +7701,29 @@ h4, .h4, .guidance-card h4, .inspector-card h4, .mis-section h4 {
 .cadastral-table td,
 .mis-data-table td,
 .mis-audit-table td,
+.custom-table td,
+.history-diff-table td,
 .table td {
-  padding: 11px 14px !important;
+  padding: 12px 14px !important;
   border-bottom: 1px solid #e2e8f0 !important;
   color: #1e293b !important;
-  font-size: 0.88rem !important;
+  font-size: 0.84rem !important;
   line-height: 1.5 !important;
 }
 
 .data-table tr:nth-child(even) td,
 .cadastral-table tr:nth-child(even) td,
 .mis-data-table tr:nth-child(even) td,
+.custom-table tr:nth-child(even) td,
+.history-diff-table tr:nth-child(even) td,
 .table tr:nth-child(even) td {
   background: #f8fafc !important;
 }
 
 .data-table tr:hover td,
 .cadastral-table tr:hover td,
+.custom-table tr:hover td,
+.history-diff-table tr:hover td,
 .table tr:hover td {
   background: #eff6ff !important;
 }
@@ -9798,4 +9879,161 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ==========================================================================
+   UNIFIED EXECUTIVE GoI PORTAL THEME (PICS 2, 3, 4, 5 BENCHMARK TO PIC 1)
+   - Matches Pic 1: Monitoring Dashboard Role Command Banner & Executive Styling
+   - High-Contrast Ashoka Navy (#002147), Crisp Borders (#cbd5e1), 6px Radius
+   ========================================================================== */
+
+/* Pic 2: Interactive Manual Testing Sandbox */
+#panel-sandbox {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: 4px solid #002147 !important;
+  border-radius: 6px !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07) !important;
+}
+
+#panel-sandbox .panel-title-bar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin: 0 0 18px 0 !important;
+  padding: 0 0 14px 0 !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  border-top: none !important;
+  background: transparent !important;
+}
+
+#panel-sandbox .panel-title {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #002147 !important;
+  letter-spacing: -0.018em !important;
+  margin: 0 !important;
+}
+
+#panel-sandbox .sandbox-action-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 16px !important;
+  margin: 16px 0 24px 0 !important;
+}
+
+#panel-sandbox .sandbox-action-card {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: 4px solid #002147 !important;
+  border-radius: 6px !important;
+  padding: 18px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.05) !important;
+  transition: all 0.2s ease !important;
+}
+
+#panel-sandbox .sandbox-action-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.12) !important;
+  border-top-color: #d97706 !important;
+}
+
+#panel-sandbox .sandbox-step-num {
+  font-size: 0.70rem !important;
+  font-weight: 700 !important;
+  color: #002147 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  margin-bottom: 4px !important;
+  display: inline-block !important;
+}
+
+#panel-sandbox .sandbox-title {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #002147 !important;
+  margin: 4px 0 8px 0 !important;
+  line-height: 1.3 !important;
+}
+
+#panel-sandbox .sandbox-desc {
+  font-size: 0.84rem !important;
+  font-weight: 400 !important;
+  color: #334155 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 16px !important;
+}
+
+/* Pic 3: Corridor Parcel Inventory Table */
+#panel-cockpit .panel-card {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: 4px solid #002147 !important;
+  border-radius: 6px !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07) !important;
+}
+
+#panel-cockpit .panel-card .panel-title-bar {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin: 0 0 18px 0 !important;
+  padding: 0 0 14px 0 !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  border-top: none !important;
+  background: transparent !important;
+}
+
+#panel-cockpit .data-table-wrapper {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+}
+
+#panel-cockpit .custom-table code {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  padding: 3px 8px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: #002147 !important;
+}
+
+/* Pic 4: Bitemporal Audit Timeline Table */
+#history-timeline-view-container .history-diff-table th {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  color: #002147 !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+  padding: 12px 14px !important;
+}
+
+#history-timeline-view-container .history-diff-table td {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  font-size: 0.84rem !important;
+  color: #1e293b !important;
+}
+
+/* Pic 5: Explanatory Result Container & Decision Support */
+#explanatory-result-container .gov-card {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%) !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-top: 4px solid #002147 !important;
+  border-radius: 6px !important;
+  padding: 22px 24px !important;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07) !important;
+}
+
 
