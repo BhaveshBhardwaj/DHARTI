@@ -1,0 +1,152 @@
+[
+  {
+    "docket_id": "REQ-2026-NHAI-6974",
+    "project_name": "Test Corridor Expressway",
+    "requiring_body": "National Highways Authority of India (NHAI)",
+    "sponsoring_ministry": "Ministry of Road Transport & Highways (MoRTH)",
+    "highway_no": "NH-TEST",
+    "state": "National",
+    "districts": "All Districts",
+    "alignment_length_km": 25.0,
+    "target_area_ha": 100.0,
+    "target_area_sqm": 1000000.0,
+    "budget_cr": 850.0,
+    "purpose": "High-Speed Access Controlled Highway",
+    "status": "GATE_1_PARIVESH_SCRUTINY",
+    "current_gate": 1,
+    "gates": {
+      "gate_1": {
+        "name": "Requisition Scrutiny & Parivesh Eco-Check",
+        "status": "IN_PROGRESS",
+        "officer": "DoLR Scrutiny Cell",
+        "timestamp": "2026-09-26"
+      },
+      "gate_2": {
+        "name": "SIA Exemption & Sec 11/3A Preliminary Notice",
+        "status": "PENDING",
+        "officer": "District Collector",
+        "timestamp": null
+      },
+      "gate_3": {
+        "name": "Joint Measurement Survey (JMS) & Concordance",
+        "status": "PENDING",
+        "officer": "CALA & SLAO",
+        "timestamp": null
+      },
+      "gate_4": {
+        "name": "Section 19/3D Declaration & Section 23 Award",
+        "status": "PENDING",
+        "officer": "Competent Authority",
+        "timestamp": null
+      },
+      "gate_5": {
+        "name": "Direct PFMS Compensation & Field Possession",
+        "status": "PENDING",
+        "officer": "Project Director",
+        "timestamp": null
+      }
+    },
+    "sha256": "0bd07cbc2eb63d0a7c721535c60c3f38391f17d4825c0d3dab4e6520f8e3b45f",
+    "submitted_date": "2026-09-26"
+  },
+  {
+    "docket_id": "REQ-2026-NHAI-0941",
+    "project_name": "Varanasi-Ranchi-Kolkata Expressway (NH-319B) Pkg-03",
+    "requiring_body": "National Highways Authority of India (NHAI PIU Sasaram)",
+    "sponsoring_ministry": "Ministry of Road Transport & Highways (MoRTH)",
+    "highway_no": "NH-319B",
+    "state": "Bihar / Jharkhand",
+    "districts": "Kaimur, Rohtas, Aurangabad",
+    "alignment_length_km": 54.2,
+    "target_area_ha": 142.5,
+    "target_area_sqm": 1425000,
+    "budget_cr": 1250.0,
+    "purpose": "Greenfield 6-lane Access-Controlled Economic Corridor",
+    "status": "GATE_3_JMS_IN_PROGRESS",
+    "current_gate": 3,
+    "gates": {
+      "gate_1": {
+        "name": "Requisition Scrutiny & Parivesh Eco-Check",
+        "status": "APPROVED",
+        "officer": "DoLR Scrutiny Cell",
+        "timestamp": "2026-08-14"
+      },
+      "gate_2": {
+        "name": "SIA Exemption & Sec 11/3A Preliminary Notice",
+        "status": "APPROVED",
+        "officer": "Collector Rohtas",
+        "timestamp": "2026-08-28"
+      },
+      "gate_3": {
+        "name": "Joint Measurement Survey (JMS) & Concordance",
+        "status": "IN_PROGRESS",
+        "officer": "CALA & SLAO Sasaram",
+        "timestamp": "2026-09-15"
+      },
+      "gate_4": {
+        "name": "Section 19/3D Declaration & Section 23 Award",
+        "status": "PENDING",
+        "officer": "CALA / District Magistrate",
+        "timestamp": null
+      },
+      "gate_5": {
+        "name": "Direct PFMS Compensation & Field Possession",
+        "status": "PENDING",
+        "officer": "NHAI Project Director",
+        "timestamp": null
+      }
+    },
+    "sha256": "4b8e21a97d8f45a167098e9184b2c12a76201e5df98b04a3721e89f02c4618a2",
+    "submitted_date": "2026-08-10"
+  },
+  {
+    "docket_id": "REQ-2026-DFCC-0218",
+    "project_name": "Western Dedicated Freight Corridor (Dadri-JNPT Feeder Siding)",
+    "requiring_body": "Dedicated Freight Corridor Corporation of India (DFCCIL)",
+    "sponsoring_ministry": "Ministry of Railways",
+    "highway_no": "WDFC-SIDING-04",
+    "state": "Gujarat",
+    "districts": "Vadodara, Bharuch",
+    "alignment_length_km": 18.5,
+    "target_area_ha": 65.2,
+    "target_area_sqm": 652000,
+    "budget_cr": 580.0,
+    "purpose": "Heavy-Haul Rail Freight Logistics & Multi-Modal Siding",
+    "status": "GATE_2_SIA_NOTICE",
+    "current_gate": 2,
+    "gates": {
+      "gate_1": {
+        "name": "Requisition Scrutiny & Parivesh Eco-Check",
+        "status": "APPROVED",
+        "officer": "Railway Board & DoLR",
+        "timestamp": "2026-09-02"
+      },
+      "gate_2": {
+        "name": "SIA Exemption & Sec 11/3A Preliminary Notice",
+        "status": "IN_PROGRESS",
+        "officer": "Collector Bharuch",
+        "timestamp": "2026-09-18"
+      },
+      "gate_3": {
+        "name": "Joint Measurement Survey (JMS) & Concordance",
+        "status": "PENDING",
+        "officer": "SLAO Bharuch",
+        "timestamp": null
+      },
+      "gate_4": {
+        "name": "Section 19/3D Declaration & Section 23 Award",
+        "status": "PENDING",
+        "officer": "CALA",
+        "timestamp": null
+      },
+      "gate_5": {
+        "name": "Direct PFMS Compensation & Field Possession",
+        "status": "PENDING",
+        "officer": "DFCCIL Chief Project Manager",
+        "timestamp": null
+      }
+    },
+    "sha256": "89f3a14b7e8d25c61a9084e27189c45b63201e5df98b04a3721e89f02c4618a3",
+    "submitted_date": "2026-08-28"
+  }
+]

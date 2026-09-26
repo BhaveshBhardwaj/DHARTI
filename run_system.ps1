@@ -44,15 +44,19 @@ if (-not $BackendOnly) {
     $isListening = Get-NetTCPConnection -LocalPort $Port -ErrorAction SilentlyContinue
 
     if ($isListening) {
-        Write-Host "  --> Web UI server is already active on http://localhost:$Port" -ForegroundColor Green
+        Write-Host "  --> Web UI & REST server is already active on http://localhost:$Port" -ForegroundColor Green
     } else {
-        Write-Host "  --> Starting local static web server in web/ directory..." -ForegroundColor Yellow
-        $WebDir = Join-Path $PSScriptRoot "web"
+        Write-Host "  --> Starting DHARTI Integrated REST API & Web UI Server (Port: $Port)..." -ForegroundColor Yellow
+        $ServerScript = Join-Path $PSScriptRoot "scripts\dharti_api_server.py"
         $pyBin = if (Get-Command py -ErrorAction SilentlyContinue) { "py" } elseif (Get-Command python -ErrorAction SilentlyContinue) { "python" } elseif (Get-Command python3 -ErrorAction SilentlyContinue) { "python3" } else { $null }
 
-        if ($pyBin) {
+        if ($pyBin -and (Test-Path $ServerScript)) {
+            Start-Process powershell -ArgumentList "-WindowStyle", "Hidden", "-Command", "& '$pyBin' '$ServerScript' $Port"
+        } elseif ($pyBin) {
+            $WebDir = Join-Path $PSScriptRoot "web"
             Start-Process powershell -ArgumentList "-WindowStyle", "Hidden", "-Command", "Set-Location '$WebDir'; & '$pyBin' -m http.server $Port"
         } else {
+            $WebDir = Join-Path $PSScriptRoot "web"
             Start-Process powershell -ArgumentList "-WindowStyle", "Hidden", "-Command", "Set-Location '$WebDir'; npx -y serve -l $Port ."
         }
         Start-Sleep -Seconds 1

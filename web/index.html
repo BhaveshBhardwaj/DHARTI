@@ -39,7 +39,7 @@
   </script>
 
   <!-- Light Theme Design System -->
-  <link rel="stylesheet" href="css/styles.css?v=0.32.36">
+  <link rel="stylesheet" href="css/styles.css?v=0.32.37">
 </head>
 <body>
 
@@ -137,7 +137,7 @@
                   <span class="hdr-tools-badge-icon">🛠️</span>
                   <span>STATUTORY TOOLS &amp; CITIZEN PORTALS</span>
                 </div>
-                <span class="hdr-tools-badge-count">3 Modules</span>
+                <span class="hdr-tools-badge-count">4 Modules</span>
               </div>
               <div class="hdr-tools-cards-list">
                 <button class="hdr-tools-card-item" role="menuitem"
@@ -173,6 +173,22 @@
                 </button>
 
                 <button class="hdr-tools-card-item" role="menuitem"
+                  onclick="event.stopPropagation(); if(window.toggleToolsMenu) window.toggleToolsMenu(false); if(window.openProposalGateway) window.openProposalGateway('scrutiny');"
+                  title="e-Adhigrahan: National Proposal Requisition &amp; 5-Gate Scrutiny Gateway">
+                  <div class="hdr-tool-icon-box icon-proposal" style="background: #e0f2fe; color: #0284c7; border: 1.5px solid #7dd3fc; border-radius: 6px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                    <span>🏛️</span>
+                  </div>
+                  <div class="hdr-tool-details">
+                    <div class="hdr-tool-top-row">
+                      <span class="hdr-tool-name">e-Adhigrahan Portal</span>
+                      <span class="hdr-tool-pill pill-statutory">PS 26016 Core</span>
+                    </div>
+                    <div class="hdr-tool-sub">Online Proposal Requisition &amp; 5-Gate Digital Scrutiny Workflow</div>
+                    <div class="hdr-tool-action">Open Proposal Gateway ↗</div>
+                  </div>
+                </button>
+
+                <button class="hdr-tools-card-item" role="menuitem"
                   onclick="event.stopPropagation(); if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
                   title="External APIs, Google Drive &amp; Cloud Database Connectors">
                   <div class="hdr-tool-icon-box icon-connect">
@@ -190,6 +206,12 @@
               </div>
             </div>
           </div>
+
+          <button id="btn-demo-autopilot" class="btn-action" onclick="if(window.startDemoAutopilot) window.startDemoAutopilot();"
+            style="background: linear-gradient(135deg, #ff9933 0%, #ea580c 100%); color: #002147; font-weight: 800; font-size: 0.80rem; padding: 6px 12px; border-radius: 4px; border: 1.5px solid #002147; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25); cursor: pointer;"
+            title="Start 4-Minute Autonomous Grand Finale Walkthrough with Voice Narration">
+            <span>▶</span><span>4-Min Demo Auto-Pilot</span>
+          </button>
 
           <div class="status-pill-live status-drive">
             <span class="status-dot dot-drive"></span>
@@ -813,6 +835,9 @@
             <span class="stepper-section-sub">Interactive Decision Flow: Click any stage to inspect regulatory gateways &amp; decision tools</span>
           </div>
           <div class="stepper-actions-quick">
+            <button class="stepper-quick-btn" onclick="if(window.openProposalGateway) window.openProposalGateway('scrutiny');" title="e-Adhigrahan Proposal Requisition &amp; 5-Gate Scrutiny">
+              Proposal Gateway
+            </button>
             <button class="stepper-quick-btn" onclick="if(window.awardCalculator) window.awardCalculator.open();" title="Launch Statutory Award &amp; Solatium Calculator">
               Award Calculator
             </button>
@@ -823,7 +848,7 @@
         </div>
 
         <div class="lifecycle-stepper-container">
-          <div class="stepper-step completed" onclick="if(window.app) window.app.switchTab('project-tracker');" title="Stage 1: Requisition &amp; Alignment DPR">
+          <div class="stepper-step completed" onclick="if(window.openProposalGateway) window.openProposalGateway('scrutiny');" title="Stage 1: Requisition &amp; Alignment DPR (e-Adhigrahan Gateway)">
             <div class="step-circle">1</div>
             <div class="step-info">
               <span class="step-title">Requisition &amp; DPR</span>
@@ -2214,6 +2239,136 @@
     </div>
   </div>
 
+  <!-- MODAL 3B: e-ADHIGRAHAN PROPOSAL REQUISITION & 5-GATE SCRUTINY GATEWAY -->
+  <div id="proposal-gateway-modal" class="calc-modal-overlay hidden" style="display: none;" onclick="if(event.target === this) window.closeProposalGateway();">
+    <div class="calc-modal-container" style="max-width: 960px; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="calc-modal-header dark-header" style="background: linear-gradient(135deg, #002147 0%, #003366 100%); border-top: 4px solid #ff9933; border-bottom: 1.5px solid #cbd5e1; padding: 14px 20px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 6px; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.3); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">🏛️</div>
+          <div>
+            <h3 class="modal-hdr-title" style="margin: 0; color: #ffffff !important; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em; text-shadow: 0 1px 3px rgba(0,0,0,0.45);">e-Adhigrahan: National Proposal Requisition &amp; Statutory Clearance Gateway</h3>
+            <span class="modal-hdr-subtitle" style="font-size: 0.80rem; color: #f1f5f9 !important; font-weight: 500;">End-to-End Proposal Submission &amp; 5-Gate Digital Scrutiny Workflow (RFCTLARR 2013 / PS 26016)</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="btn-action btn-secondary" onclick="window.closeProposalGateway();" style="padding: 6px 14px; font-size: 0.80rem; font-weight: 700; background: rgba(255,255,255,0.18); color: #ffffff; border: 1.5px solid rgba(255,255,255,0.4); display: inline-flex; align-items: center; gap: 4px; border-radius: 4px;" title="Return to DHARTI Dashboard">
+            <span>←</span><span>Back</span>
+          </button>
+          <button class="calc-modal-close" onclick="window.closeProposalGateway();" title="Close" aria-label="Close Modal" style="color: #ffffff !important; font-size: 1.6rem; opacity: 0.9;">&times;</button>
+        </div>
+      </div>
+
+      <!-- Segmented Sub-tab Switcher -->
+      <div style="background: #f1f5f9; border-bottom: 1.5px solid #cbd5e1; padding: 8px 20px; display: flex; gap: 10px;">
+        <button type="button" class="prop-subtab-btn active" data-prop-subtab="scrutiny" onclick="window.proposalGateway.switchSubtab('scrutiny')" style="padding: 6px 16px; font-size: 0.82rem; font-weight: 700; border-radius: 4px; cursor: pointer; border: 1.5px solid #002147; background: #002147; color: #ffffff;">
+          📋 5-Gate Statutory Scrutiny Pipeline
+        </button>
+        <button type="button" class="prop-subtab-btn" data-prop-subtab="submit" onclick="window.proposalGateway.switchSubtab('submit')" style="padding: 6px 16px; font-size: 0.82rem; font-weight: 700; border-radius: 4px; cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #002147;">
+          📤 Submit New Requisition Proposal
+        </button>
+      </div>
+
+      <div class="calc-modal-body" style="padding: 20px; overflow-y: auto; flex: 1;">
+        <!-- PANEL 1: 5-GATE SCRUTINY PIPELINE -->
+        <div id="prop-panel-scrutiny" class="prop-subtab-panel active">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <div>
+              <h4 style="margin: 0; color: #002147; font-size: 1.0rem; font-weight: 700;">Active Requisition Dockets in Statutory Pipeline</h4>
+              <span style="font-size: 0.78rem; color: #64748b;">DoLR / District Collector quasi-judicial approvals and multi-gate concordance tracking</span>
+            </div>
+            <button type="button" class="btn-action btn-secondary" onclick="window.proposalGateway.switchSubtab('submit')" style="font-size: 0.78rem; font-weight: 700;">
+              + New Proposal
+            </button>
+          </div>
+          <div id="proposals-cards-container">
+            <!-- Dynamically populated by ProposalGatewayManager -->
+          </div>
+        </div>
+
+        <!-- PANEL 2: SUBMIT REQUISITION FORM -->
+        <div id="prop-panel-submit" class="prop-subtab-panel" style="display: none;">
+          <form id="form-submit-proposal" onsubmit="window.proposalGateway.handleFormSubmit(event)">
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-top: 3.5px solid #002147; border-radius: 6px; padding: 18px; margin-bottom: 14px;">
+              <h4 style="margin: 0 0 12px 0; color: #002147; font-size: 0.95rem; font-weight: 700;">1. Project Authority &amp; Alignment Details</h4>
+              <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Project Name / Corridor Title</label>
+                  <input type="text" id="prop-project-name" class="calc-input-text" required placeholder="e.g. Varanasi-Ranchi-Kolkata Expressway Package-03">
+                </div>
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Highway / Corridor Code</label>
+                  <input type="text" id="prop-highway-no" class="calc-input-text" required placeholder="e.g. NH-319B">
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Requiring Body Agency</label>
+                  <select id="prop-requiring-body" class="calc-select-input">
+                    <option value="National Highways Authority of India (NHAI)">National Highways Authority of India (NHAI)</option>
+                    <option value="Dedicated Freight Corridor Corporation (DFCCIL)">Dedicated Freight Corridor Corporation (DFCCIL)</option>
+                    <option value="Ministry of Railways">Ministry of Railways</option>
+                    <option value="State Public Works Department (PWD)">State Public Works Department (PWD)</option>
+                    <option value="National Thermal Power Corporation (NTPC Solar)">NTPC / Solar Power Parks</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Sponsoring Apex Ministry</label>
+                  <select id="prop-ministry" class="calc-select-input">
+                    <option value="Ministry of Road Transport & Highways (MoRTH)">Ministry of Road Transport & Highways (MoRTH)</option>
+                    <option value="Ministry of Railways">Ministry of Railways</option>
+                    <option value="Ministry of Rural Development (DoLR)">Ministry of Rural Development (DoLR)</option>
+                    <option value="Ministry of Power & Renewable Energy">Ministry of Power & Renewable Energy</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-top: 3.5px solid #002147; border-radius: 6px; padding: 18px; margin-bottom: 14px;">
+              <h4 style="margin: 0 0 12px 0; color: #002147; font-size: 0.95rem; font-weight: 700;">2. Geographic Scope, Cadastral Area &amp; Budget</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">State(s)</label>
+                  <input type="text" id="prop-state" class="calc-input-text" required placeholder="e.g. Bihar / Jharkhand">
+                </div>
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Acquisition Districts &amp; Taluks</label>
+                  <input type="text" id="prop-districts" class="calc-input-text" required placeholder="e.g. Kaimur, Rohtas, Aurangabad">
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Alignment Length (Km)</label>
+                  <input type="number" step="0.1" id="prop-length-km" class="calc-input-text" required placeholder="e.g. 54.2">
+                </div>
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Target Acquisition Area (Hectares)</label>
+                  <input type="number" step="0.1" id="prop-area-ha" class="calc-input-text" required placeholder="e.g. 142.5">
+                </div>
+                <div>
+                  <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Estimated Budget (₹ Crores)</label>
+                  <input type="number" step="0.1" id="prop-budget-cr" class="calc-input-text" required placeholder="e.g. 1250.0">
+                </div>
+              </div>
+              <div>
+                <label class="calc-label" style="font-size: 0.76rem; font-weight: 600; color: #334155;">Acquisition Purpose / Public Interest Justification</label>
+                <input type="text" id="prop-purpose" class="calc-input-text" required placeholder="e.g. Greenfield 6-lane Access-Controlled Economic Corridor under Bharatmala Pariyojana">
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" class="btn-action btn-secondary" onclick="window.proposalGateway.switchSubtab('scrutiny')" style="font-weight: 600;">
+                Cancel
+              </button>
+              <button type="submit" class="btn-action btn-primary" style="font-weight: 700; padding: 10px 24px;">
+                📤 Register Requisition Docket &amp; Begin Scrutiny
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 4: ROLE / OFFICER SWITCHER MODAL -->
   <div id="role-switcher-modal" class="calc-modal-overlay hidden" aria-modal="true" role="dialog" onclick="if(event.target === this && window.closeRolePanel) window.closeRolePanel();">
     <div class="calc-modal-dialog role-modal-dialog">
@@ -2388,29 +2543,31 @@
   <script src="assets/chartjs/chart.umd.min.js"></script>
 
   <!-- Application Modules -->
-  <script src="js/data_store.js?v=0.32.36"></script>
-  <script src="js/pci_engine.js?v=0.32.36"></script>
-  <script src="js/map_view.js?v=0.32.36"></script>
-  <script src="js/dashboard_charts.js?v=0.32.36"></script>
-  <script src="js/test_sandbox.js?v=0.32.36"></script>
-  <script src="js/mis_reports.js?v=0.32.36"></script>
-  <script src="js/document_proof_modal.js?v=0.32.36"></script>
-  <script src="js/explanatory_engine.js?v=0.32.36"></script>
-  <script src="js/dharini_assistant.js?v=0.32.36"></script>
-  <script src="data/live_scraped_evidence.js?v=0.32.36"></script>
-  <script src="js/project_tracker.js?v=0.32.36"></script>
-  <script src="js/nav_mode_controller.js?v=0.32.36"></script>
-  <script src="js/role_dashboard.js?v=0.32.36"></script>
-  <script src="js/i18n.js?v=0.32.36"></script>
-  <script src="js/award_calculator.js?v=0.32.36"></script>
-  <script src="js/kisan_portal.js?v=0.32.36"></script>
-  <script src="js/money_flow.js?v=0.32.36"></script>
-  <script src="js/evidence_timeline.js?v=0.32.36"></script>
-  <script src="js/whatsapp_bot.js?v=0.32.36"></script>
-  <script src="js/gis_radar_widget.js?v=0.32.36"></script>
-  <script src="js/live_data_connector.js?v=0.32.36"></script>
-  <script src="js/app.js?v=0.32.36"></script>
-  <script src="js/pwa_installer.js?v=0.32.36"></script>
+  <script src="js/data_store.js?v=0.32.37"></script>
+  <script src="js/pci_engine.js?v=0.32.37"></script>
+  <script src="js/map_view.js?v=0.32.37"></script>
+  <script src="js/dashboard_charts.js?v=0.32.37"></script>
+  <script src="js/test_sandbox.js?v=0.32.37"></script>
+  <script src="js/mis_reports.js?v=0.32.37"></script>
+  <script src="js/document_proof_modal.js?v=0.32.37"></script>
+  <script src="js/explanatory_engine.js?v=0.32.37"></script>
+  <script src="js/dharini_assistant.js?v=0.32.37"></script>
+  <script src="data/live_scraped_evidence.js?v=0.32.37"></script>
+  <script src="js/project_tracker.js?v=0.32.37"></script>
+  <script src="js/nav_mode_controller.js?v=0.32.37"></script>
+  <script src="js/role_dashboard.js?v=0.32.37"></script>
+  <script src="js/i18n.js?v=0.32.37"></script>
+  <script src="js/award_calculator.js?v=0.32.37"></script>
+  <script src="js/kisan_portal.js?v=0.32.37"></script>
+  <script src="js/money_flow.js?v=0.32.37"></script>
+  <script src="js/evidence_timeline.js?v=0.32.37"></script>
+  <script src="js/whatsapp_bot.js?v=0.32.37"></script>
+  <script src="js/gis_radar_widget.js?v=0.32.37"></script>
+  <script src="js/live_data_connector.js?v=0.32.37"></script>
+  <script src="js/proposal_gateway.js?v=0.32.37"></script>
+  <script src="js/demo_autopilot.js?v=0.32.37"></script>
+  <script src="js/app.js?v=0.32.37"></script>
+  <script src="js/pwa_installer.js?v=0.32.37"></script>
 
   <!-- Test Runner Glue -->
   <script>

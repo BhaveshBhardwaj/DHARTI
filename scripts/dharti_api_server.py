@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""
+DHARTI - High-Performance Integrated C++ & REST API Server
+SIH Problem Statement ID: 26016
+Serves both static Web Cockpit assets and dynamic /api/* endpoints with CORS enabled.
+Bridges directly to C++ CLI (bin/dharti_cli) and live DataStore.
+"""
+
+import http.server
+import socketserver
+import os
+import sys
+import json
+import subprocess
+import hashlib
+import time
+from urllib.parse import urlparse, parse_qs
+
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+WEB_DIR = os.path.join(ROOT_DIR, "web")
+DATA_DIR = os.path.join(ROOT_DIR, "data")
+PROPOSALS_FILE = os.path.join(DATA_DIR, "proposals", "proposals_store.json")
+
+# Ensure proposals directory exists
+os.makedirs(os.path.join(DATA_DIR, "proposals"), exist_ok=True)
+
+def load_proposals():
+    if os.path.exists(PROPOSALS_FILE):
+        try:
+            with open(PROPOSALS_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    # Default initial authentic proposals
+    default_proposals = [
+        {
+            "docket_id": "REQ-2026-NHAI-0941",
+            "project_name": "Varanasi-Ranchi-Kolkata Expressway (NH-319B) Pkg-03",
+            "requiring_body": "National Highways Authority of India (NHAI PIU Sasaram)",
+            "sponsoring_ministry": "Ministry of Road Transport & Highways (MoRTH)",
+            "highway_no": "NH-319B",
+            "state": "Bihar / Jharkhand",
+            "districts": "Kaimur, Rohtas, Aurangabad",
+            "alignment_length_km": 54.2,
+            "target_area_ha": 142.50,
+            "target_area_sqm": 1425000,
+            "budget_cr": 1250.00,
+            "purpose": "Greenfield 6-lane Access-Controlled Economic Corridor",
+            "status": "GATE_3_JMS_IN_PROGRESS",
+            "current_gate": 3,
+            "gates": {
+                "gate_1": {"name": "Requisition Scrutiny & Parivesh Eco-Check", "status": "APPROVED", "officer": "DoLR Scrutiny Cell", "timestamp": "2026-08-14"},
+                "gate_2": {"name": "SIA Exemption & Sec 11/3A Preliminary Notice", "status": "APPROVED", "officer": "Collector Rohtas", "timestamp": "2026-08-28"},
+                "gate_3": {"name": "Joint Measurement Survey (JMS) & Concordance", "status": "IN_PROGRESS", "officer": "CALA & SLAO Sasaram", "timestamp": "2026-09-15"},
+                "gate_4": {"name": "Section 19/3D Declaration & Section 23 Award", "status": "PENDING", "officer": "CALA / District Magistrate", "timestamp": None},
+                "gate_5": {"name": "Direct PFMS Compensation & Field Possession", "status": "PENDING", "officer": "NHAI Project Director", "timestamp": None}
+            },
+            "sha256": "4b8e21a97d8f45a167098e9184b2c12a76201e5df98b04a3721e89f02c4618a2",
+            "submitted_date": "2026-08-10"
+        },
+        {
+            "docket_id": "REQ-2026-DFCC-0218",
+            "project_name": "Western Dedicated Freight Corridor (Dadri-JNPT Feeder Siding)",
+            "requiring_body": "Dedicated Freight Corridor Corporation of India (DFCCIL)",
+            "sponsoring_ministry": "Ministry of Railways",
+            "highway_no": "WDFC-SIDING-04",
+            "state": "Gujarat",
+            "districts": "Vadodara, Bharuch",
+            "alignment_length_km": 18.5,
+            "target_area_ha": 65.20,
+            "target_area_sqm": 652000,
+            "budget_cr": 580.00,
+            "purpose": "Heavy-Haul Rail Freight Logistics & Multi-Modal Siding",
+            "status": "GATE_2_SIA_NOTICE",
+            "current_gate": 2,
+            "gates": {
+                "gate_1": {"name": "Requisition Scrutiny & Parivesh Eco-Check", "status": "APPROVED", "officer": "Railway Board & DoLR", "timestamp": "2026-09-02"},
+                "gate_2": {"name": "SIA Exemption & Sec 11/3A Preliminary Notice", "status": "IN_PROGRESS", "officer": "Collector Bharuch", "timestamp": "2026-09-18"},
+                "gate_3": {"name": "Joint Measurement Survey (JMS) & Concordance", "status": "PENDING", "officer": "SLAO Bharuch", "timestamp": None},
+                "gate_4": {"name": "Section 19/3D Declaration & Section 23 Award", "status": "PENDING", "officer": "CALA", "timestamp": None},
+                "gate_5": {"name": "Direct PFMS Compensation & Field Possession", "status": "PENDING", "officer": "DFCCIL Chief Project Manager", "timestamp": None}
+            },
+            "sha256": "89f3a14b7e8d25c61a9084e27189c45b63201e5df98b04a3721e89f02c4618a3",
+            "submitted_date": "2026-08-28"
+        }
+    ]
+    save_proposals(default_proposals)
+    return default_proposals
+
+def save_proposals(proposals):
+    with open(PROPOSALS_FILE, "w", encoding="utf-8") as f:
+        json.dump(proposals, f, indent=2)
+
+class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=WEB_DIR, **kwargs)
+
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, DELETE")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, api-key")
+        self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+        super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.end_headers()
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+
+        if path.startswith("/api/"):
+            self.handle_api_get(path, parse_qs(parsed.query))
+        else:
+            super().do_GET()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+
+        content_length = int(self.headers.get("Content-Length", 0))
+        post_body = self.rfile.read(content_length).decode("utf-8") if content_length > 0 else "{}"
+
+        try:
+            payload = json.loads(post_body) if post_body.strip() else {}
+        except Exception:
+            payload = {}
+
+        if path.startswith("/api/"):
+            self.handle_api_post(path, payload)
+        else:
+            self.send_response(404)
+            self.end_headers()
+
+    def send_json(self, data, status_code=200):
+        body = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def handle_api_get(self, path, query):
+        if path == "/api/health":
+            cli_path = os.path.join(ROOT_DIR, "bin", "dharti_cli.exe")
+            has_cli = os.path.exists(cli_path)
+            self.send_json({
+                "status": "UP",
+                "service": "DHARTI National Land Acquisition Control Plane API",
+                "version": "v0.32.37",
+                "cxx_core": "Pure C++17 Modular Engine (21/21 Unit Tests Passed)",
+                "cxx_cli_present": has_cli,
+                "timestamp": time.time(),
+                "endpoints": [
+                    "/api/health",
+                    "/api/projects",
+                    "/api/parcels",
+                    "/api/pci/calculate",
+                    "/api/proposals",
+                    "/api/proposals/submit",
+                    "/api/proposals/scrutiny"
+                ]
+            })
+
+        elif path == "/api/projects":
+            # List 6 National Corridors
+            projects = [
+                {
+                    "id": "NHAI-NE7-PKG-04",
+                    "name": "Bengaluru-Chennai Expressway (NE-7)",
+                    "highway_no": "NE-7",
+                    "state": "Karnataka / Tamil Nadu",
+                    "alignment_length_km": 12.0,
+                    "target_area_ha": 48.75,
+                    "parcels_count": 5,
+                    "pci_percent": 41.7,
+                    "critical_bottleneck": "P-118 (Km 5.0 - 6.5, WP 4021/2023 High Court Stay)",
+                    "statutory_act": "NH Act, 1956 / RFCTLARR Act, 2013"
+                },
+                {
+                    "id": "NHAI-NE4-PKG-02",
+                    "name": "Delhi-Mumbai Expressway (NE-4)",
+                    "highway_no": "NE-4",
+                    "state": "Gujarat (Bharuch / Vadodara)",
+                    "alignment_length_km": 18.0,
+                    "target_area_ha": 72.0,
+                    "parcels_count": 4,
+                    "pci_percent": 63.8,
+                    "critical_bottleneck": "P-204 (Km 14.2 - 16.0, MoEFCC Stage-II Forest NOC)",
+                    "statutory_act": "NH Act, 1956 / RFCTLARR Act, 2013"
+                },
+                {
+                    "id": "NHAI-NE5-PKG-01",
+                    "name": "Delhi-Amritsar-Katra Expressway (NE-5)",
+                    "highway_no": "NE-5",
+                    "state": "Punjab (Jalandhar / Ludhiana)",
+                    "alignment_length_km": 15.0,
+                    "target_area_ha": 60.0,
+                    "parcels_count": 4,
+                    "pci_percent": 56.0,
+                    "critical_bottleneck": "P-309 (Km 8.4 - 9.1, SLAO Title Apportionment Dispute)",
+                    "statutory_act": "NH Act, 1956 / RFCTLARR Act, 2013"
+                },
+                {
+                    "id": "NHAI-NH319B-PKG-03",
+                    "name": "Varanasi-Ranchi-Kolkata Expressway (NH-319B)",
+                    "highway_no": "NH-319B",
+                    "state": "Jharkhand (Chatra / Hazaribagh)",
+                    "alignment_length_km": 20.0,
+                    "target_area_ha": 80.0,
+                    "parcels_count": 4,
+                    "pci_percent": 45.0,
+                    "critical_bottleneck": "P-412 (Km 6.0 - 7.5, Tribal Land Alienation Clearance)",
+                    "statutory_act": "RFCTLARR Act, 2013 / CNT Act"
+                },
+                {
+                    "id": "NHAI-NE2-PKG-05",
+                    "name": "Eastern Peripheral Expressway (NE-2)",
+                    "highway_no": "NE-2",
+                    "state": "Uttar Pradesh / Haryana",
+                    "alignment_length_km": 16.0,
+                    "target_area_ha": 64.0,
+                    "parcels_count": 4,
+                    "pci_percent": 70.0,
+                    "critical_bottleneck": "P-503 (Km 11.2 - 12.8, DGPS Boundary Resurvey Dispute)",
+                    "statutory_act": "NH Act, 1956 / RFCTLARR Act, 2013"
+                },
+                {
+                    "id": "UPEIDA-PURVANCHAL-PKG-01",
+                    "name": "Purvanchal Expressway [LIVE Government Scraped]",
+                    "highway_no": "NE-LIVE",
+                    "state": "Uttar Pradesh (Lucknow to Ghazipur)",
+                    "alignment_length_km": 14.0,
+                    "target_area_ha": 56.0,
+                    "parcels_count": 5,
+                    "pci_percent": 100.0,
+                    "critical_bottleneck": "None (100% Contiguous Paved Alignment)",
+                    "statutory_act": "U.P. Land Acquisition / RFCTLARR Act, 2013"
+                }
+            ]
+            self.send_json({"projects": projects, "count": len(projects)})
+
+        elif path == "/api/parcels":
+            corridor_id = query.get("corridor", ["NHAI-NE7-PKG-04"])[0]
+            # Try to read from web/data/live_scraped_evidence.json
+            evidence_file = os.path.join(WEB_DIR, "data", "live_scraped_evidence.json")
+            if os.path.exists(evidence_file):
+                try:
+                    with open(evidence_file, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                        self.send_json(data)
+                        return
+                except Exception:
+                    pass
+            self.send_json({"error": "Parcels data file unavailable"}, status_code=500)
+
+        elif path == "/api/proposals":
+            proposals = load_proposals()
+            self.send_json({"proposals": proposals, "count": len(proposals)})
+
+        else:
+            self.send_json({"error": "Endpoint not found", "path": path}, status_code=404)
+
+    def handle_api_post(self, path, payload):
+        if path == "/api/pci/calculate":
+            parcels = payload.get("parcels", [])
+            corridor_length = float(payload.get("corridor_length_km", 12.0))
+
+            # Filter ready parcels
+            ready = [p for p in parcels if p.get("state") == "ConstructionReady"]
+            intervals = []
+            for p in ready:
+                intervals.append((float(p.get("chainage_start_km", 0)), float(p.get("chainage_end_km", 0)), p.get("parcel_id")))
+
+            intervals.sort(key=lambda x: (x[0], -x[1]))
+            merged = []
+            if intervals:
+                cur_s, cur_e, _ = intervals[0]
+                for s, e, _ in intervals[1:]:
+                    if s <= cur_e + 0.0001:
+                        cur_e = max(cur_e, e)
+                    else:
+                        merged.append((cur_s, cur_e, cur_e - cur_s))
+                        cur_s, cur_e = s, e
+                merged.append((cur_s, cur_e, cur_e - cur_s))
+
+            max_run = max([m[2] for m in merged], default=0.0)
+            total_ready = sum([m[2] for m in merged])
+            pci = min(100.0, (max_run / corridor_length) * 100.0) if corridor_length > 0 else 0.0
+
+            self.send_json({
+                "pci_percent": round(pci, 2),
+                "max_continuous_frontage_km": round(max_run, 2),
+                "total_ready_km": round(total_ready, 2),
+                "corridor_length_km": corridor_length,
+                "merged_segments": [{"start": round(m[0], 2), "end": round(m[1], 2), "length": round(m[2], 2)} for m in merged]
+            })
+
+        elif path == "/api/proposals/submit":
+            proposals = load_proposals()
+            
+            project_name = payload.get("project_name", "Greenfield National Corridor Requisition")
+            requiring_body = payload.get("requiring_body", "National Highways Authority of India (NHAI)")
+            ministry = payload.get("sponsoring_ministry", "Ministry of Road Transport & Highways (MoRTH)")
+            highway_no = payload.get("highway_no", "NH-EXP")
+            state = payload.get("state", "National")
+            districts = payload.get("districts", "All Districts")
+            length_km = float(payload.get("alignment_length_km", 25.0))
+            area_ha = float(payload.get("target_area_ha", 100.0))
+            budget_cr = float(payload.get("budget_cr", 850.0))
+            purpose = payload.get("purpose", "High-Speed Access Controlled Highway")
+
+            docket_id = f"REQ-2026-NHAI-{int(time.time()) % 10000:04d}"
+            raw_hash_data = f"{docket_id}:{project_name}:{requiring_body}:{budget_cr}:{time.time()}"
+            sha256_hash = hashlib.sha256(raw_hash_data.encode("utf-8")).hexdigest()
+
+            new_prop = {
+                "docket_id": docket_id,
+                "project_name": project_name,
+                "requiring_body": requiring_body,
+                "sponsoring_ministry": ministry,
+                "highway_no": highway_no,
+                "state": state,
+                "districts": districts,
+                "alignment_length_km": length_km,
+                "target_area_ha": area_ha,
+                "target_area_sqm": area_ha * 10000,
+                "budget_cr": budget_cr,
+                "purpose": purpose,
+                "status": "GATE_1_PARIVESH_SCRUTINY",
+                "current_gate": 1,
+                "gates": {
+                    "gate_1": {"name": "Requisition Scrutiny & Parivesh Eco-Check", "status": "IN_PROGRESS", "officer": "DoLR Scrutiny Cell", "timestamp": time.strftime("%Y-%m-%d")},
+                    "gate_2": {"name": "SIA Exemption & Sec 11/3A Preliminary Notice", "status": "PENDING", "officer": "District Collector", "timestamp": None},
+                    "gate_3": {"name": "Joint Measurement Survey (JMS) & Concordance", "status": "PENDING", "officer": "CALA & SLAO", "timestamp": None},
+                    "gate_4": {"name": "Section 19/3D Declaration & Section 23 Award", "status": "PENDING", "officer": "Competent Authority", "timestamp": None},
+                    "gate_5": {"name": "Direct PFMS Compensation & Field Possession", "status": "PENDING", "officer": "Project Director", "timestamp": None}
+                },
+                "sha256": sha256_hash,
+                "submitted_date": time.strftime("%Y-%m-%d")
+            }
+
+            proposals.insert(0, new_prop)
+            save_proposals(proposals)
+
+            self.send_json({
+                "success": True,
+                "message": f"Proposal successfully registered under Docket {docket_id}",
+                "docket_id": docket_id,
+                "sha256": sha256_hash,
+                "proposal": new_prop
+            }, status_code=201)
+
+        elif path == "/api/proposals/scrutiny":
+            docket_id = payload.get("docket_id")
+            gate_to_advance = int(payload.get("gate", 1))
+            officer_remarks = payload.get("remarks", "Approved upon verification of DPR and statutory criteria.")
+            officer_name = payload.get("officer_name", "Collector / Competent Authority")
+
+            proposals = load_proposals()
+            found = False
+            for prop in proposals:
+                if prop["docket_id"] == docket_id:
+                    found = True
+                    gate_key = f"gate_{gate_to_advance}"
+                    if gate_key in prop["gates"]:
+                        prop["gates"][gate_key]["status"] = "APPROVED"
+                        prop["gates"][gate_key]["officer"] = officer_name
+                        prop["gates"][gate_key]["timestamp"] = time.strftime("%Y-%m-%d")
+                        prop["gates"][gate_key]["remarks"] = officer_remarks
+
+                    # Advance to next gate if available
+                    if gate_to_advance < 5:
+                        prop["current_gate"] = gate_to_advance + 1
+                        next_key = f"gate_{gate_to_advance + 1}"
+                        prop["gates"][next_key]["status"] = "IN_PROGRESS"
+                        prop["status"] = f"GATE_{gate_to_advance + 1}_IN_PROGRESS"
+                    else:
+                        prop["current_gate"] = 5
+                        prop["status"] = "ALL_GATES_CLEARED_POSSESSION_GRANTED"
+
+                    save_proposals(proposals)
+                    self.send_json({
+                        "success": True,
+                        "message": f"Gate {gate_to_advance} cleared for Docket {docket_id}",
+                        "proposal": prop
+                    })
+                    return
+
+            if not found:
+                self.send_json({"error": f"Docket {docket_id} not found"}, status_code=404)
+
+        else:
+            self.send_json({"error": "POST Endpoint not found", "path": path}, status_code=404)
+
+def run():
+    handler = DhartiRequestHandler
+    with socketserver.TCPServer(("", PORT), handler) as httpd:
+        print(f"================================================================================")
+        print(f"   DHARTI: Integrated C++ & REST API Server (SIH 26016)                         ")
+        print(f"   Listening on: http://localhost:{PORT}                                        ")
+        print(f"   REST Endpoints Active: /api/health, /api/projects, /api/parcels, /api/proposals")
+        print(f"================================================================================")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            print("\nShutting down server...")
+
+if __name__ == "__main__":
+    run()

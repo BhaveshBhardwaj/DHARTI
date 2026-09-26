@@ -10161,5 +10161,32 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   opacity: 1 !important;
 }
 
+/* ==========================================================================
+   e-ADHIGRAHAN PROPOSAL GATEWAY & DEMO AUTO-PILOT STYLING
+   ========================================================================== */
+.prop-subtab-btn {
+  transition: all 0.2s ease;
+}
+.prop-subtab-btn:hover {
+  opacity: 0.9;
+}
+.prop-subtab-btn.active {
+  border-color: #002147 !important;
+  background: #002147 !important;
+  color: #ffffff !important;
+}
+
+@keyframes slideUpHud {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+
 
 

@@ -49,6 +49,9 @@ class AppController {
     if (window.gisRadarWidget) {
       window.gisRadarWidget.init();
     }
+    if (window.proposalGateway) {
+      window.proposalGateway.init();
+    }
   }
 
   bindEvents() {
