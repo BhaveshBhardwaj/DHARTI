@@ -8814,22 +8814,22 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
    CITIZEN CORNER v2 — Hub & Spoke (Floating button + Bottom Sheet)
    ========================================================================== */
 
-/* Floating trigger - Royal Indigo / Digital India Civic Palette (High Pop, Zero Clash) */
+/* Floating trigger - Vibrant Ocean Teal / Electric Cyan Civic Palette (High Pop, Zero Clash) */
 .citizen-corner-float-btn {
   position: fixed;
   bottom: 84px;
   right: 20px;
   z-index: 2450;
-  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #0284c7 100%);
   border: 2px solid #ffffff;
-  border-top: 3.5px solid #c7d2fe;
+  border-top: 3.5px solid #a5f3fc;
   border-radius: 36px;
   padding: 8px 18px 8px 10px;
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.42), 0 3px 10px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 8px 28px rgba(8, 145, 178, 0.45), 0 3px 10px rgba(0, 0, 0, 0.16);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   color: #ffffff;
   outline: none;
@@ -8841,22 +8841,22 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 }
 .citizen-corner-float-btn:hover {
   transform: translateY(-3px) scale(1.03);
-  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 50%, #6d28d9 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0e7490 50%, #0369a1 100%);
   border-color: #ffffff;
-  box-shadow: 0 14px 36px rgba(79, 70, 229, 0.55), 0 4px 14px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 14px 36px rgba(8, 145, 178, 0.58), 0 4px 14px rgba(0, 0, 0, 0.24);
 }
 .citizen-float-icon-wrap {
   width: 42px; height: 42px; border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #c7d2fe;
+  border: 2px solid #a5f3fc;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  color: #4f46e5;
+  color: #0891b2;
 }
 .citizen-float-text { display: flex; flex-direction: column; align-items: flex-start; }
-.citizen-float-title { font-size: 0.88rem; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,0.20); }
-.citizen-float-sub   { font-size: 0.70rem; color: #e0e7ff; font-weight: 700; margin-top: 1px; }
+.citizen-float-title { font-size: 0.88rem; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,0.22); }
+.citizen-float-sub   { font-size: 0.70rem; color: #cffafe; font-weight: 700; margin-top: 1px; }
 .citizen-float-arrow { font-size: 1.2rem; color: #ffffff; font-weight: 900; transition: transform 0.18s; }
 .citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(4px); color: #fde047; }
 
