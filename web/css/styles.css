@@ -3003,7 +3003,7 @@ code, pre, kbd, samp,
 .nicci-widget-container {
   position: fixed;
   bottom: 18px;
-  right: 18px;
+  right: 20px;
   z-index: 9900;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -3026,11 +3026,11 @@ code, pre, kbd, samp,
 .nicci-speech-callout {
   background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
   color: #ffffff;
-  padding: 8px 18px;
-  border-radius: 24px;
-  font-size: 0.84rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   box-shadow: 0 4px 14px rgba(30, 64, 175, 0.42);
   position: relative;
   white-space: nowrap;
@@ -7596,8 +7596,8 @@ html.lang-hi h4 {
    ========================================================================== */
 .whatsapp-float-btn {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  bottom: 18px;
+  left: 20px;
   right: auto;
   z-index: 2500;
   background: #25D366;
@@ -8192,7 +8192,7 @@ html.lang-hi h4 {
 /* 1. Persistent Floating Center GIS Trigger Button (Enlarged Fullscreen Option) */
 .gis-radar-float-btn {
   position: fixed;
-  bottom: 22px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2400;
@@ -8817,19 +8817,19 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 /* Floating trigger - Luminous High-Pop Palette */
 .citizen-corner-float-btn {
   position: fixed;
-  bottom: 104px;
-  right: 18px;
+  bottom: 84px;
+  right: 20px;
   z-index: 2450;
   background: linear-gradient(135deg, #ffffff 0%, #f8fafc 55%, #eff6ff 100%);
   border: 2px solid #002147;
-  border-left: 5px solid #ff9933;
-  border-radius: 36px;
-  padding: 9px 18px 9px 10px;
+  border-left: 4.5px solid #ff9933;
+  border-radius: 28px;
+  padding: 6px 14px 6px 8px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 8px 30px rgba(0, 33, 71, 0.28), 0 3px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.24), 0 2px 8px rgba(0, 0, 0, 0.10);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   color: #002147;
   outline: none;
@@ -8840,25 +8840,25 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   to   { transform: translateY(0);    opacity: 1; }
 }
 .citizen-corner-float-btn:hover {
-  transform: translateY(-3px) scale(1.02);
+  transform: translateY(-2px) scale(1.02);
   background: #ffffff;
   border-color: #1d4ed8;
   border-left-color: #f97316;
-  box-shadow: 0 14px 38px rgba(0, 33, 71, 0.35), 0 4px 14px rgba(255, 153, 51, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 33, 71, 0.32), 0 4px 12px rgba(255, 153, 51, 0.30);
 }
 .citizen-float-icon-wrap {
-  width: 40px; height: 40px; border-radius: 50%;
+  width: 34px; height: 34px; border-radius: 50%;
   background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
   border: 2px solid #3b82f6;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.25rem; flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+  font-size: 1.1rem; flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(59, 130, 246, 0.22);
 }
 .citizen-float-text { display: flex; flex-direction: column; align-items: flex-start; }
-.citizen-float-title { font-size: 0.85rem; font-weight: 900; color: #002147; letter-spacing: 0.4px; }
-.citizen-float-sub   { font-size: 0.68rem; color: #1e40af; font-weight: 700; margin-top: 1px; }
-.citizen-float-arrow { font-size: 1.15rem; color: #ff9933; font-weight: 900; transition: transform 0.18s; }
-.citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(4px); color: #ea580c; }
+.citizen-float-title { font-size: 0.80rem; font-weight: 900; color: #002147; letter-spacing: 0.3px; line-height: 1.2; }
+.citizen-float-sub   { font-size: 0.64rem; color: #1e40af; font-weight: 700; margin-top: 1px; }
+.citizen-float-arrow { font-size: 1.05rem; color: #ff9933; font-weight: 900; transition: transform 0.18s; }
+.citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(3px); color: #ea580c; }
 
 /* Overlay */
 .cc-overlay {
