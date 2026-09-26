@@ -7758,56 +7758,42 @@ html.lang-hi h4 {
   100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
 }
 
-/* 2. Hero Spotlight Showcase Card on Tab 0 */
+/* 2. Hero Spotlight Showcase Card on Tab 0 (Official Government Light Palette) */
 .gis-spotlight-hero-card {
   display: flex;
   align-items: center;
   gap: 20px;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-  color: #ffffff;
-  border: 2px solid #3b82f6;
-  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #002147;
+  border-top: 3px solid #ff9933; /* Indian Tricolor Saffron accent */
+  border-radius: 8px;
   padding: 18px 22px;
   margin-bottom: 22px;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25), 0 0 20px rgba(59, 130, 246, 0.2);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.08);
+  transition: all 0.25s ease-out;
   position: relative;
   overflow: hidden;
 }
 
-.gis-spotlight-hero-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-  transform: skewX(-25deg);
-  transition: all 0.75s ease;
-}
-
-.gis-spotlight-hero-card:hover::before {
-  left: 200%;
-}
-
 .gis-spotlight-hero-card:hover {
-  transform: translateY(-3px);
-  border-color: #60a5fa;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.35), 0 0 28px rgba(59, 130, 246, 0.35);
+  transform: translateY(-2px);
+  border-color: #002147;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.14);
 }
 
 .gis-spotlight-visual-preview {
   flex-shrink: 0;
   width: 140px;
   height: 95px;
-  background: #020617;
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.04);
 }
 
 .gis-mini-radar-grid {
@@ -7815,8 +7801,8 @@ html.lang-hi h4 {
   height: 100%;
   position: relative;
   background-image: 
-    linear-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+    linear-gradient(#e2e8f0 1px, transparent 1px),
+    linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
   background-size: 14px 14px;
 }
 
@@ -7826,7 +7812,7 @@ html.lang-hi h4 {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: conic-gradient(from 0deg at 50% 50%, rgba(59, 130, 246, 0.3) 0deg, transparent 60deg);
+  background: conic-gradient(from 0deg at 50% 50%, rgba(0, 33, 71, 0.15) 0deg, transparent 65deg);
   animation: radarRotate 3.5s linear infinite;
 }
 
@@ -7841,9 +7827,8 @@ html.lang-hi h4 {
   left: 6px;
   font-size: 0.58rem;
   font-weight: 800;
-  color: #38bdf8;
-  letter-spacing: 0.5px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  color: #002147;
+  letter-spacing: 0.4px;
 }
 
 .gis-preview-pin {
@@ -7858,14 +7843,14 @@ html.lang-hi h4 {
 .pin-clear {
   bottom: 8px;
   left: 6px;
-  background: rgba(16, 185, 129, 0.85);
+  background: #15803d;
   color: #ffffff;
 }
 
 .pin-litigated {
   top: 36px;
   left: 12px;
-  background: rgba(239, 68, 68, 0.9);
+  background: #dc2626;
   color: #ffffff;
   animation: pinBlink 1.2s infinite;
 }
@@ -7873,7 +7858,7 @@ html.lang-hi h4 {
 .pin-island {
   bottom: 8px;
   right: 6px;
-  background: rgba(245, 158, 11, 0.85);
+  background: #d97706;
   color: #ffffff;
 }
 
@@ -7898,30 +7883,31 @@ html.lang-hi h4 {
 .gis-live-pulse-dot {
   width: 8px;
   height: 8px;
-  background: #10b981;
+  background: #15803d;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.7);
   animation: liveRadarDot 1.8s infinite;
 }
 
 @keyframes liveRadarDot {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.8); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(21, 128, 61, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
 }
 
 .gis-spotlight-badge {
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.6px;
-  color: #60a5fa;
+  color: #002147;
   text-transform: uppercase;
 }
 
 .gis-spotlight-pill-30s {
-  background: #f59e0b;
-  color: #0f172a;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
   font-size: 0.65rem;
   font-weight: 800;
   padding: 2px 7px;
@@ -7931,14 +7917,14 @@ html.lang-hi h4 {
 .gis-spotlight-title {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #002147;
   margin: 0 0 6px 0;
   line-height: 1.35;
 }
 
 .gis-spotlight-desc {
   font-size: 0.78rem;
-  color: #cbd5e1;
+  color: #334155;
   margin: 0 0 10px 0;
   line-height: 1.45;
 }
@@ -7951,9 +7937,9 @@ html.lang-hi h4 {
 }
 
 .gis-chip {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #e2e8f0;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
   font-size: 0.70rem;
   font-weight: 600;
   padding: 3px 8px;
@@ -7961,16 +7947,16 @@ html.lang-hi h4 {
 }
 
 .gis-chip.chip-danger {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(239, 68, 68, 0.5);
-  color: #fca5a5;
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
   font-weight: 700;
 }
 
 .gis-chip.chip-highlight {
-  background: rgba(59, 130, 246, 0.25);
-  border-color: #3b82f6;
-  color: #93c5fd;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
   font-weight: 700;
 }
 
@@ -7983,10 +7969,10 @@ html.lang-hi h4 {
 }
 
 .btn-gis-spotlight-launch {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: #002147;
   color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 10px 18px;
   font-size: 0.85rem;
   font-weight: 800;
@@ -7994,15 +7980,15 @@ html.lang-hi h4 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.25);
   transition: all 0.2s;
   white-space: nowrap;
 }
 
 .btn-gis-spotlight-launch:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: #003366;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.55);
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.35);
 }
 
 .btn-gis-arrow {
@@ -8016,12 +8002,13 @@ html.lang-hi h4 {
 
 .gis-spotlight-subtext {
   font-size: 0.65rem;
-  color: #94a3b8;
+  color: #64748b;
   white-space: nowrap;
 }
 
 /* ==========================================================================
    FEATURE: PERSISTENT FLOATING GIS RADAR BUTTON & INTERACTIVE HUD MODAL
+   (Official Government Theme: Crisp White, Indian Navy & Tricolor Saffron)
    ========================================================================== */
 
 /* 1. Persistent Floating Center GIS Trigger Button */
@@ -8031,32 +8018,32 @@ html.lang-hi h4 {
   left: 50%;
   transform: translateX(-50%);
   z-index: 2400;
-  background: linear-gradient(135deg, #0a192f 0%, #1e3a8a 100%);
-  border: 2px solid #3b82f6;
+  background: #ffffff;
+  border: 2px solid #002147;
   border-radius: 30px;
   padding: 6px 16px 6px 10px;
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(10, 25, 47, 0.45), 0 0 16px rgba(59, 130, 246, 0.35);
+  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.22);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  color: #ffffff;
+  color: #002147;
   outline: none;
 }
 
 .gis-radar-float-btn:hover {
   transform: translateX(-50%) translateY(-3px);
-  box-shadow: 0 12px 30px rgba(10, 25, 47, 0.6), 0 0 24px rgba(59, 130, 246, 0.55);
-  border-color: #60a5fa;
+  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.32);
+  background: #f8fafc;
 }
 
 .gis-radar-scan-icon {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #020617;
-  border: 1.5px solid #60a5fa;
+  background: #f0f4f8;
+  border: 1.5px solid #002147;
   position: relative;
   display: flex;
   align-items: center;
@@ -8071,7 +8058,7 @@ html.lang-hi h4 {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: conic-gradient(from 0deg at 50% 50%, rgba(59, 130, 246, 0.65) 0deg, transparent 65deg);
+  background: conic-gradient(from 0deg at 50% 50%, rgba(0, 33, 71, 0.25) 0deg, transparent 65deg);
   animation: radarFloatSpin 3s linear infinite;
 }
 
@@ -8100,6 +8087,7 @@ html.lang-hi h4 {
   gap: 6px;
   font-size: 0.82rem;
   font-weight: 800;
+  color: #002147;
   letter-spacing: 0.4px;
 }
 
@@ -8107,20 +8095,21 @@ html.lang-hi h4 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
+  background: #15803d;
+  box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.8);
   animation: radarLivePulse 1.8s infinite;
 }
 
 @keyframes radarLivePulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.8); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(21, 128, 61, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
 }
 
 .gis-radar-badge-stay {
-  background: #dc2626;
-  color: #ffffff;
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #b91c1c;
   font-size: 0.62rem;
   font-weight: 800;
   padding: 1px 5px;
@@ -8130,8 +8119,9 @@ html.lang-hi h4 {
 }
 
 .gis-radar-badge-clear {
-  background: #16a34a;
-  color: #ffffff;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #15803d;
   font-size: 0.62rem;
   font-weight: 800;
   padding: 1px 5px;
@@ -8145,13 +8135,13 @@ html.lang-hi h4 {
 
 .gis-radar-btn-sub {
   font-size: 0.68rem;
-  color: #93c5fd;
+  color: #475569;
   font-weight: 600;
 }
 
 .gis-radar-btn-chevron {
   font-size: 0.95rem;
-  color: #bfdbfe;
+  color: #002147;
   font-weight: 800;
   transition: transform 0.2s;
 }
@@ -8160,12 +8150,12 @@ html.lang-hi h4 {
   transform: translateY(-2px);
 }
 
-/* 2. Interactive GIS HUD Modal Overlay */
+/* 2. Interactive GIS HUD Modal Overlay (Official Government Theme) */
 .gis-radar-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(4px);
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
   z-index: 2600;
   display: flex;
   align-items: center;
@@ -8180,13 +8170,13 @@ html.lang-hi h4 {
 }
 
 .gis-radar-dialog {
-  background: #0f172a;
-  border: 2px solid #3b82f6;
-  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
   width: 100%;
   max-width: 580px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(59, 130, 246, 0.3);
-  color: #ffffff;
+  box-shadow: 0 16px 40px rgba(0, 33, 71, 0.22);
+  color: #0f172a;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -8200,8 +8190,8 @@ html.lang-hi h4 {
 
 .gis-radar-header {
   padding: 14px 18px;
-  background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
-  border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+  background: linear-gradient(90deg, #002147 0%, #003366 100%);
+  border-bottom: 2px solid #ff9933; /* Indian Tricolor Saffron accent */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8225,7 +8215,7 @@ html.lang-hi h4 {
 
 .gis-radar-hdr-sub {
   font-size: 0.68rem;
-  color: #94a3b8;
+  color: #e2e8f0;
 }
 
 .gis-radar-close-btn {
@@ -8233,18 +8223,20 @@ html.lang-hi h4 {
   border: none;
   font-size: 1.4rem;
   line-height: 1;
-  color: #94a3b8;
+  color: #ffffff;
+  opacity: 0.85;
   cursor: pointer;
   padding: 0 4px;
-  transition: color 0.15s;
+  transition: opacity 0.15s;
 }
 
 .gis-radar-close-btn:hover {
-  color: #ffffff;
+  opacity: 1;
 }
 
 .gis-radar-body {
   padding: 16px 18px;
+  background: #f8fafc;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -8254,8 +8246,8 @@ html.lang-hi h4 {
 
 /* Linear Radar Track inside HUD */
 .gis-hud-corridor-box {
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 10px 14px;
 }
@@ -8265,7 +8257,8 @@ html.lang-hi h4 {
   justify-content: space-between;
   align-items: center;
   font-size: 0.70rem;
-  color: #cbd5e1;
+  color: #334155;
+  font-weight: 700;
   margin-bottom: 6px;
 }
 
@@ -8274,7 +8267,7 @@ html.lang-hi h4 {
   height: 28px;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid #475569;
+  border: 1px solid #cbd5e1;
 }
 
 .gis-hud-strip-seg {
@@ -8297,7 +8290,7 @@ html.lang-hi h4 {
 }
 
 .seg-isolated {
-  background: #b45309;
+  background: #d97706;
 }
 
 @keyframes staySegFlash {
@@ -8306,10 +8299,10 @@ html.lang-hi h4 {
 }
 
 .gis-hud-section-label {
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.6px;
-  color: #94a3b8;
+  letter-spacing: 0.5px;
+  color: #002147;
   text-transform: uppercase;
 }
 
@@ -8320,9 +8313,9 @@ html.lang-hi h4 {
 }
 
 .gis-hud-chip {
-  background: #1e293b;
-  border: 1px solid #475569;
-  color: #e2e8f0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
   border-radius: 6px;
   padding: 6px 12px;
   font-size: 0.74rem;
@@ -8335,13 +8328,15 @@ html.lang-hi h4 {
 }
 
 .gis-hud-chip:hover {
-  background: #334155;
+  background: #f1f5f9;
+  border-color: #002147;
 }
 
 .gis-hud-chip.chip-active {
-  border-color: #3b82f6;
-  background: #1e3a8a;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+  border-color: #002147;
+  background: #002147;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.2);
 }
 
 .chip-dot {
@@ -8350,13 +8345,13 @@ html.lang-hi h4 {
   border-radius: 50%;
 }
 
-.chip-stay .chip-dot { background: #ef4444; }
-.chip-clear .chip-dot { background: #22c55e; }
-.chip-isolated .chip-dot { background: #f59e0b; }
+.chip-stay .chip-dot { background: #dc2626; }
+.chip-clear .chip-dot { background: #16a34a; }
+.chip-isolated .chip-dot { background: #d97706; }
 
 .gis-hud-parcel-card {
-  background: #1e293b;
-  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   padding: 14px 16px;
 }
@@ -8372,13 +8367,14 @@ html.lang-hi h4 {
 .gis-hud-p-title {
   font-size: 0.90rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #002147;
   margin: 0 0 2px 0;
 }
 
 .gis-hud-chainage {
   font-size: 0.70rem;
-  color: #94a3b8;
+  color: #64748b;
+  font-weight: 600;
 }
 
 .gis-hud-badge {
@@ -8390,26 +8386,26 @@ html.lang-hi h4 {
 }
 
 .gis-hud-badge.badge-danger {
-  background: rgba(239, 68, 68, 0.25);
-  border: 1px solid #ef4444;
-  color: #fca5a5;
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #b91c1c;
 }
 
 .gis-hud-badge.badge-success {
-  background: rgba(34, 197, 94, 0.25);
-  border: 1px solid #22c55e;
-  color: #86efac;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #15803d;
 }
 
 .gis-hud-badge.badge-warning {
-  background: rgba(245, 158, 11, 0.25);
-  border: 1px solid #f59e0b;
-  color: #fde68a;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  color: #92400e;
 }
 
 .gis-hud-summary {
   font-size: 0.76rem;
-  color: #cbd5e1;
+  color: #334155;
   line-height: 1.45;
   margin: 0 0 12px 0;
 }
@@ -8421,8 +8417,8 @@ html.lang-hi h4 {
 }
 
 .gis-hud-m-box {
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 6px;
   padding: 8px 10px;
 }
@@ -8430,15 +8426,15 @@ html.lang-hi h4 {
 .gis-hud-m-box .m-label {
   display: block;
   font-size: 0.62rem;
-  color: #94a3b8;
-  font-weight: 600;
+  color: #64748b;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .gis-hud-m-box .m-val {
   display: block;
   font-size: 0.74rem;
-  color: #ffffff;
+  color: #0f172a;
   font-weight: 700;
   margin-top: 2px;
   white-space: nowrap;
@@ -8446,8 +8442,8 @@ html.lang-hi h4 {
 
 .gis-radar-footer {
   padding: 12px 18px;
-  background: #0f172a;
-  border-top: 1px solid #1e293b;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -8461,9 +8457,9 @@ html.lang-hi h4 {
 }
 
 .btn-gis-hud-tool {
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #475569;
+  background: #ffffff;
+  color: #002147;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
   padding: 7px 12px;
   font-size: 0.74rem;
@@ -8476,22 +8472,22 @@ html.lang-hi h4 {
 }
 
 .btn-gis-hud-tool:hover {
-  background: #334155;
-  color: #ffffff;
+  background: #e2e8f0;
+  border-color: #002147;
 }
 
 .btn-tool-sim {
   border-color: #f59e0b;
-  color: #fbbf24;
+  color: #b45309;
 }
 
 .btn-tool-sim:hover {
-  background: #b45309;
-  color: #ffffff;
+  background: #fef3c7;
+  color: #78350f;
 }
 
 .btn-gis-hud-launch {
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: #002147;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -8502,25 +8498,26 @@ html.lang-hi h4 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.25);
   transition: all 0.2s;
 }
 
 .btn-gis-hud-launch:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  background: #003366;
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.35);
 }
 
 /* 4. Target Map Container Highlight Pulse */
 @keyframes mapSpotlightGlow {
-  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
-  50% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0.25); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(0, 33, 71, 0.7); }
+  50% { box-shadow: 0 0 0 14px rgba(0, 33, 71, 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 33, 71, 0); }
 }
 
 .gis-card-spotlight-pulse {
   animation: mapSpotlightGlow 1.8s ease-out 2;
-  border-color: #2563eb !important;
+  border-color: #002147 !important;
 }
 
 /* Mobile responsive adjustments */
