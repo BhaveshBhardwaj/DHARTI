@@ -578,12 +578,49 @@ code, pre, kbd, samp,
 
 .nav-tab-btn.active {
   color: #002147;
-  border-bottom: 2.5px solid #ff9933;
+  border-bottom: 3px solid #ff9933;
   background: #ffffff;
   font-weight: 800;
-  border-top: 1px solid #e2e8f0;
-  border-left: 1px solid #e2e8f0;
-  border-right: 1px solid #e2e8f0;
+  border-top: 1.5px solid #cbd5e1;
+  border-left: 1.5px solid #cbd5e1;
+  border-right: 1.5px solid #cbd5e1;
+}
+
+/* Flagship Policy Simulation Tab (Prominent Width & Authoritative Outline) */
+.nav-tab-btn[data-tab="simulation-hub"] {
+  min-width: 215px !important;
+  padding: 8px 24px !important;
+  justify-content: center;
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.2px;
+  border-top: 2px solid #94a3b8 !important;
+  border-left: 2px solid #94a3b8 !important;
+  border-right: 2px solid #94a3b8 !important;
+  border-bottom: 2.5px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  border-radius: 6px 6px 0 0 !important;
+  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.08);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.nav-tab-btn[data-tab="simulation-hub"]:hover {
+  border-color: #002147 !important;
+  background: #f8fafc !important;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 33, 71, 0.14);
+}
+
+.nav-tab-btn[data-tab="simulation-hub"].active {
+  color: #002147 !important;
+  min-width: 225px !important;
+  padding: 8px 28px !important;
+  border-top: 3px solid #002147 !important;
+  border-left: 2.5px solid #002147 !important;
+  border-right: 2.5px solid #002147 !important;
+  border-bottom: 4px solid #ff9933 !important;
+  background: #ffffff !important;
+  box-shadow: 0 -3px 12px rgba(0, 33, 71, 0.14), 0 4px 12px rgba(255, 153, 51, 0.25) !important;
 }
 
 /* Layout Container */
