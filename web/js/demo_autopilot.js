@@ -26,24 +26,18 @@ class DemoAutopilotManager {
     // 8 Flagship Priority Features: Core technical engines, statutory tools, and citizen touchpoints
     this.features = [
       {
-        id: "feat-ribbon",
-        tag: "01 · Corridor Continuity",
-        title: "\"The Broken Highway\" Ribbon",
-        desc: "Road Animation: Km 5.0 Gap & 1-Click Paving Unlock",
-        icon: "🚧",
+        id: "feat-live-connect",
+        tag: "01 · Cloud & Custom Ingestion",
+        title: "Custom Data & Live Connect",
+        desc: "Federated 15 Portals, Drive Vault & Custom API",
+        icon: "⚙️",
         action: () => {
           this.closeModal();
           setTimeout(() => {
-            if (window.app) window.app.switchTab("cockpit");
-            const ribbon = document.getElementById("corridor-highway-ribbon-card");
-            if (ribbon) {
-              ribbon.scrollIntoView({ behavior: "smooth", block: "center" });
-              ribbon.classList.add("section-highlight-pulse");
-              setTimeout(() => ribbon.classList.remove("section-highlight-pulse"), 2500);
-              const btn = document.getElementById("btn-ribbon-simulate");
-              if (btn && btn.textContent.includes("Simulate") && typeof window.toggleRibbonSimulation === "function") {
-                window.toggleRibbonSimulation();
-              }
+            if (typeof window.openLiveConnectModal === "function") {
+              window.openLiveConnectModal();
+            } else if (window.app && typeof window.app.openLiveConnectModal === "function") {
+              window.app.openLiveConnectModal();
             }
           }, 120);
         }
