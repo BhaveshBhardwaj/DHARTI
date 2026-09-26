@@ -254,43 +254,30 @@
         </div>
       </div>
 
-      <!-- HIGH-IMPACT EVALUATOR SPOTLIGHT CARD: INTERACTIVE GIS CADASTRAL MAP -->
-      <div class="gis-spotlight-hero-card" onclick="window.navigateToGisMap(118)" title="Click to view interactive GIS Cadastral Map">
-        <div class="gis-spotlight-visual-preview">
-          <div class="gis-mini-radar-grid">
-            <span class="gis-radar-sweep"></span>
-            <div class="gis-preview-tag">EPSG:4326 PostGIS</div>
-            <div class="gis-preview-pin pin-litigated" title="Sy 118/2A Stay">🔒 Km 5.0 (WP 4021)</div>
-            <div class="gis-preview-pin pin-clear" title="Sy 101 Cleared">✓ Km 0-5 Paved</div>
-            <div class="gis-preview-pin pin-island" title="Sy 187 Isolated">🚧 Km 6.5-12 Island</div>
-          </div>
-        </div>
-        <div class="gis-spotlight-content">
-          <div class="gis-spotlight-badge-row">
+      <!-- COMPACT EVALUATOR SPOTLIGHT STRIP: INTERACTIVE GIS CADASTRAL MAP SHORTCUT -->
+      <div class="gis-spotlight-hero-card gis-spotlight-compact" onclick="window.navigateToGisMap(118)" title="Click to view interactive GIS Cadastral Map">
+        <div class="gis-spotlight-compact-left">
+          <div class="gis-spotlight-icon-badge">
             <span class="gis-live-pulse-dot"></span>
-            <span class="gis-spotlight-badge" data-i18n="gis_spotlight_badge">SHOWCASE COMPONENT • INTERACTIVE GIS CADASTRAL MAP</span>
-            <span class="gis-spotlight-pill-30s">⚡ 30-Sec Evaluator Tour</span>
+            <span class="gis-spotlight-mini-icon">🗺️</span>
           </div>
-          <h3 class="gis-spotlight-title" data-i18n="gis_spotlight_title">
-            🗺️ Live 12.0 Km Corridor Cadastral Alignment &amp; High Court Stay Map
-          </h3>
-          <p class="gis-spotlight-desc" data-i18n="gis_spotlight_desc">
-            Directly inspect Bhoomi Rashi cadastral polygons, RoW centerlines, high-resolution satellite imagery, and the ex-parte High Court injunction severance point at Km 5.0 halting highway paving.
-          </p>
-          <div class="gis-spotlight-chips">
-            <span class="gis-chip">📍 6 Reconciled Parcels</span>
-            <span class="gis-chip chip-danger">⚠️ Sy 118/2A WP 4021/2023 Injunction</span>
-            <span class="gis-chip">🛰️ ESRI World Imagery Overlay</span>
-            <span class="gis-chip">📏 Linear Corridor Strip</span>
-            <span class="gis-chip chip-highlight">Click to Inspect &rarr;</span>
+          <div class="gis-spotlight-text-group">
+            <div class="gis-spotlight-headline-line">
+              <strong class="gis-spotlight-title" data-i18n="gis_spotlight_title">Live 12.0 Km Corridor Cadastral Alignment &amp; High Court Stay Map</strong>
+              <span class="gis-spotlight-pill-30s">⚡ 30-Sec Tour</span>
+              <span class="gis-chip chip-danger">⚠️ Sy 118/2A Stay (Km 5.0)</span>
+              <span class="gis-chip">📍 6 Parcels</span>
+            </div>
+            <p class="gis-spotlight-desc" data-i18n="gis_spotlight_desc">
+              Directly inspect Bhoomi Rashi cadastral polygons, RoW centerlines, satellite imagery &amp; ex-parte High Court injunction at Km 5.0.
+            </p>
           </div>
         </div>
-        <div class="gis-spotlight-cta-col">
-          <button class="btn-gis-spotlight-launch" onclick="event.stopPropagation(); window.navigateToGisMap(118);">
-            <span>🚀 Explore Interactive Map</span>
+        <div class="gis-spotlight-compact-right">
+          <button class="btn-gis-spotlight-launch btn-gis-compact" onclick="event.stopPropagation(); window.navigateToGisMap(118);">
+            <span>🚀 Explore Map</span>
             <span class="btn-gis-arrow">&rarr;</span>
           </button>
-          <span class="gis-spotlight-subtext">Instant Redirection • Auto-focus on Litigated Parcel</span>
         </div>
       </div>
 
@@ -1089,8 +1076,13 @@
         <div>
           <div class="panel-card">
             <div class="panel-title-bar">
-              <h2 class="panel-title">Interactive Cadastral GIS Alignment Map</h2>
-              <span class="text-muted text-sm">CRS: EPSG:4326 | Bhoomi Cadastral Vectors</span>
+              <div>
+                <h2 class="panel-title">Interactive Cadastral GIS Alignment Map</h2>
+                <span class="text-muted text-sm">CRS: EPSG:4326 | Bhoomi Cadastral Vectors</span>
+              </div>
+              <button class="btn-action btn-secondary btn-sm" id="btn-toggle-map-fullscreen" onclick="window.toggleMapCanvasFullscreen()" title="Toggle Fullscreen Map View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #ffffff; border: 1.5px solid #002147; color: #002147;">
+                <span>⛶</span> <span>Fullscreen Map</span>
+              </button>
             </div>
             
             <div id="map-canvas"></div>
@@ -2364,6 +2356,7 @@
   <script src="js/money_flow.js?v=1.0.0"></script>
   <script src="js/evidence_timeline.js?v=1.0.0"></script>
   <script src="js/whatsapp_bot.js?v=1.0.0"></script>
+  <script src="js/gis_radar_widget.js?v=1.0.0"></script>
   <script src="js/live_data_connector.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.8.3"></script>
   <script src="js/pwa_installer.js?v=2.6.0"></script>
@@ -2509,25 +2502,5 @@
 
     window.testRunner = new TestRunnerGlue();
   </script>
-
-  <!-- EVALUATOR 30-SEC FAST TOUR: FLOATING GIS MAP SPOTLIGHT BANNER -->
-  <aside id="gis-map-fast-prompt" class="gis-fast-prompt-banner" style="display: none;" aria-label="GIS Map Tour Banner">
-    <div class="prompt-icon-box">🗺️</div>
-    <div class="prompt-text-box">
-      <div class="prompt-header-row">
-        <span class="prompt-badge">⚡ 30-SEC EVALUATOR TOUR</span>
-        <button class="prompt-close-btn" onclick="window.dismissGisPrompt()" title="Dismiss">&times;</button>
-      </div>
-      <h4 class="prompt-title">Explore Core Interactive GIS Cadastral Map</h4>
-      <p class="prompt-desc">Direct satellite imagery, survey boundaries &amp; live High Court injunction stay overlay across 12.0 Km corridor.</p>
-      <div class="prompt-actions">
-        <button class="btn-prompt-launch" onclick="window.navigateToGisMap(118)">
-          <span>🚀 Launch GIS Map &amp; Parcels</span>
-          <span class="prompt-btn-arrow">&rarr;</span>
-        </button>
-        <button class="btn-prompt-dismiss" onclick="window.dismissGisPrompt()">Maybe Later</button>
-      </div>
-    </div>
-  </aside>
 </body>
 </html>

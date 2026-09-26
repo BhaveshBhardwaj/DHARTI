@@ -351,16 +351,51 @@ class MapView {
         const style = this.getStyleForRole(p, this.currentRole);
         const polygon = L.polygon(latLngs, style).addTo(this.map);
 
-        // Tooltip & Popup tailored to role
-        polygon.bindTooltip(`<b>Parcel ${p.parcel_id} (Sy ${p.survey_number})</b><br>${p.state} [${this.currentRole.toUpperCase()}]`, {
-          sticky: true,
-          className: "custom-map-tooltip"
-        });
+        // Interactive Callout Tooltip tailored to role and dispute status
+        const isStay = p.parcel_id === 118 || p.court_stay;
+        if (isStay) {
+          const calloutHtml = `
+            <div class="gis-parcel-callout-pill" onclick="window.app.mapView.openParcelPopup(${p.parcel_id})">
+              <div class="callout-pill-row">
+                <span class="callout-pulse-dot"></span>
+                <span>Parcel P-${p.parcel_id} (Sy ${p.survey_number}/${p.sub_division})</span>
+                <span class="callout-stay-badge">Stay Active</span>
+              </div>
+              <div class="callout-click-prompt">
+                <span>👆 Click here to view parcel information &rarr;</span>
+              </div>
+            </div>
+          `;
+          polygon.bindTooltip(calloutHtml, {
+            permanent: true,
+            direction: "top",
+            className: "gis-parcel-interactive-callout",
+            interactive: true,
+            offset: [0, -10]
+          });
+        } else {
+          polygon.bindTooltip(`<b>Parcel ${p.parcel_id} (Sy ${p.survey_number})</b><br>${p.state}<br><span style="color: #002147; font-weight: 700; font-size: 0.65rem;">👆 Click to view information &rarr;</span>`, {
+            sticky: true,
+            className: "custom-map-tooltip"
+          });
+        }
 
         polygon.bindPopup(this.getPopupForRole(p, this.currentRole));
 
         polygon.on('click', () => {
-          window.app.selectParcel(p.parcel_id);
+          window.app.selectParcel(p.parcel_id, true);
+        });
+
+        polygon.on('popupopen', () => {
+          if (polygon.getTooltip()) {
+            polygon.closeTooltip();
+          }
+        });
+
+        polygon.on('popupclose', () => {
+          if (isStay && polygon.getTooltip()) {
+            polygon.openTooltip();
+          }
         });
 
         this.parcelLayers[p.parcel_id] = polygon;
@@ -369,33 +404,60 @@ class MapView {
 
     if (alignmentPoints.length > 1) {
       this.alignmentLine = L.polyline(alignmentPoints, {
-        color: "#4f46e5",
-        weight: 4,
+        color: "#002147",
+        weight: 3.5,
         dashArray: "8, 6",
         opacity: 0.8
       }).addTo(this.map);
     }
 
+    this.fitCorridorBounds();
+  }
+
+  fitCorridorBounds() {
+    if (!this.map) return;
+    const parcels = window.dataStore.parcels;
+    const bounds = L.latLngBounds([]);
+    parcels.forEach(p => {
+      const latLngs = this.parseWKT(p.boundary_wkt);
+      latLngs.forEach(pt => bounds.extend(pt));
+    });
     if (bounds.isValid()) {
-      this.map.fitBounds(bounds, { padding: [30, 30] });
+      this.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+    } else {
+      this.map.setView([13.245, 77.737], 13);
     }
   }
 
-  highlightParcel(parcelId) {
+  highlightParcel(parcelId, openPopup = false) {
     Object.keys(this.parcelLayers).forEach(id => {
       const layer = this.parcelLayers[id];
       const p = window.dataStore.parcels.find(x => x.parcel_id === parseInt(id));
       if (parseInt(id) === parcelId) {
         layer.setStyle({
           weight: 4,
-          color: "#4338ca",
+          color: "#002147",
           fillOpacity: 0.85
         });
-        layer.openPopup();
+        if (openPopup) {
+          layer.openPopup();
+        } else {
+          layer.closePopup();
+        }
       } else if (p) {
         layer.setStyle(this.getStyleForRole(p, this.currentRole));
       }
     });
+  }
+
+  openParcelPopup(parcelId) {
+    const layer = this.parcelLayers[parcelId];
+    if (layer) {
+      if (window.app) {
+        window.app.selectParcel(parcelId, true);
+      }
+      layer.openPopup();
+    }
   }
 }
 
