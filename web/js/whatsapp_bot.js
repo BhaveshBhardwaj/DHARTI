@@ -100,6 +100,8 @@ class WhatsAppKisanBot {
       const input = document.getElementById("whatsapp-input-field");
       if (input) setTimeout(() => input.focus(), 200);
     } else {
+      // Always kill any active voice call when modal is dismissed
+      if (this.isCallActive) this.endVoiceCall();
       modal.classList.add("hidden");
     }
   }
