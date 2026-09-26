@@ -133,14 +133,18 @@ code, pre, kbd, samp,
 
 /* Header & Top Bar */
 .gov-top-bar {
-  background: #001f3f !important;
+  background: linear-gradient(180deg, #001f3f 0%, #001f3f 100%) !important;
+  background-color: #001f3f !important;
   color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
   padding: 4px 32px;
   font-size: 0.76rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  forced-color-adjust: none;
+  filter: none !important;
 }
 
 .gov-emblem-badge {
@@ -150,12 +154,14 @@ code, pre, kbd, samp,
   font-weight: 600;
   letter-spacing: 0.3px;
   color: #e2e8f0;
+  -webkit-text-fill-color: #e2e8f0;
 }
 
-/* Force ALL text inside the top bar emblem row to be white regardless of inline styles */
+/* Force ALL text inside the top bar emblem row to be white regardless of inline styles or dark mode */
 .gov-top-bar .gov-emblem-badge span,
 .gov-top-bar .gov-emblem-badge a {
   color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
 }
 
 .gov-accessibility-links {
