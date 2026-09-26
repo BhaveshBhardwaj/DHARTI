@@ -578,12 +578,49 @@ code, pre, kbd, samp,
 
 .nav-tab-btn.active {
   color: #002147;
-  border-bottom: 2.5px solid #ff9933;
+  border-bottom: 3px solid #ff9933;
   background: #ffffff;
   font-weight: 800;
-  border-top: 1px solid #e2e8f0;
-  border-left: 1px solid #e2e8f0;
-  border-right: 1px solid #e2e8f0;
+  border-top: 1.5px solid #cbd5e1;
+  border-left: 1.5px solid #cbd5e1;
+  border-right: 1.5px solid #cbd5e1;
+}
+
+/* Flagship Policy Simulation Tab (Prominent Width & Authoritative Outline) */
+.nav-tab-btn[data-tab="simulation-hub"] {
+  min-width: 215px !important;
+  padding: 8px 24px !important;
+  justify-content: center;
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.2px;
+  border-top: 2px solid #94a3b8 !important;
+  border-left: 2px solid #94a3b8 !important;
+  border-right: 2px solid #94a3b8 !important;
+  border-bottom: 2.5px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  border-radius: 6px 6px 0 0 !important;
+  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.08);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.nav-tab-btn[data-tab="simulation-hub"]:hover {
+  border-color: #002147 !important;
+  background: #f8fafc !important;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 33, 71, 0.14);
+}
+
+.nav-tab-btn[data-tab="simulation-hub"].active {
+  color: #002147 !important;
+  min-width: 225px !important;
+  padding: 8px 28px !important;
+  border-top: 3px solid #002147 !important;
+  border-left: 2.5px solid #002147 !important;
+  border-right: 2.5px solid #002147 !important;
+  border-bottom: 4px solid #ff9933 !important;
+  background: #ffffff !important;
+  box-shadow: 0 -3px 12px rgba(0, 33, 71, 0.14), 0 4px 12px rgba(255, 153, 51, 0.25) !important;
 }
 
 /* Layout Container */
@@ -4649,65 +4686,94 @@ code, pre, kbd, samp,
 .role-shortcut-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 10px;
+  gap: 12px;
+  padding: 10px 18px;
+  min-height: 54px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  border: 1.5px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.08), 0 1px 2px rgba(0, 33, 71, 0.04);
+  border: 1.5px solid #cbd5e1;
   background: #ffffff;
   text-align: left;
+  position: relative;
 }
 
-.role-shortcut-money {
-  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-  border-color: #86efac;
-  color: #065f46;
-}
-
-.role-shortcut-money:hover {
-  background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);
-  border-color: #10b981;
+.role-shortcut-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.12);
+  border-color: #002147;
+  background: #f8fafc;
 }
 
-.role-shortcut-charts {
-  background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
-  border-color: #93c5fd;
-  color: #1e40af;
+/* Icon Box inside Tile */
+.role-shortcut-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
 
-.role-shortcut-charts:hover {
-  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
-  border-color: #3b82f6;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+.role-shortcut-money .role-shortcut-icon-box {
+  background: #002147;
+  color: #fbbf24; /* Ashoka gold */
+  box-shadow: 0 2px 4px rgba(0, 33, 71, 0.25);
 }
 
-.role-shortcut-icon {
-  font-size: 1.35rem;
-  line-height: 1;
+.role-shortcut-charts .role-shortcut-icon-box {
+  background: #002147;
+  color: #60a5fa; /* Executive azure */
+  box-shadow: 0 2px 4px rgba(0, 33, 71, 0.25);
+}
+
+.role-shortcut-btn:hover .role-shortcut-icon-box {
+  transform: scale(1.08);
 }
 
 .role-shortcut-body {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .role-shortcut-title {
-  font-size: 0.82rem;
+  font-size: 0.88rem;
   font-weight: 800;
+  color: #002147;
   letter-spacing: -0.2px;
   line-height: 1.25;
 }
 
 .role-shortcut-hint {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  opacity: 0.85;
-  margin-top: 1px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.role-shortcut-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-left: 6px;
+  transition: all 0.2s ease;
+}
+
+.role-shortcut-btn:hover .role-shortcut-badge {
+  background: #002147;
+  color: #ffffff;
+  transform: translateY(1px);
 }
 
 .role-banner-switcher-row {
