@@ -8818,8 +8818,8 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 /* 1. Floating Trigger Button */
 .citizen-corner-float-btn {
   position: fixed;
-  bottom: 22px;
-  right: 22px;
+  bottom: 104px;
+  right: 18px;
   z-index: 2450;
   background: linear-gradient(135deg, #002147 0%, #003d82 100%);
   border: 2px solid #ff9933;
