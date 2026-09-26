@@ -693,14 +693,20 @@ class RoleDashboardManager {
           <div class="role-quick-switcher">
             <span class="quick-switch-label">स्विच भूमिका / Switch Role:</span>
             <div class="role-chips-group">
-              ${allRoles.map(r => `
+              ${allRoles.map(r => {
+                let displayName = r.name.split('/')[0].trim();
+                if (displayName.toUpperCase() === r.abbr.toUpperCase()) {
+                  displayName = r.name.includes('/') ? r.name.split('/')[1].trim() : r.name;
+                }
+                return `
                 <button type="button" class="role-chip-btn ${r.id === role.id ? 'active-role-chip' : ''}" 
                         onclick="window.roleDashboard.switchRole('${r.id}')"
                         title="${r.fullTitle}">
                   <span class="chip-tag-abbr">${r.abbr}</span>
-                  <span>${r.name.split('/')[0].trim()}</span>
+                  <span class="chip-label-text">${displayName}</span>
                 </button>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
           </div>
         </div>

@@ -4585,49 +4585,52 @@ code, pre, kbd, samp,
    ========================================================================== */
 
 .role-command-banner {
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #002147;
-  border-radius: 4px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+  border: 1.5px solid #cbd5e1;
+  border-top: 4px solid #002147;
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.07);
 }
 
 .role-banner-top-row {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 18px;
+  margin-bottom: 16px;
 }
 
 .role-banner-identity {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
+  flex: 1;
+  min-width: 320px;
 }
 
 .role-avatar-seal {
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
   background: #002147;
-  border: 1.5px solid #d97706;
+  border: 2px solid #d97706;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.25);
 }
 
 .role-seal-abbr {
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .role-pulse-dot {
@@ -4637,44 +4640,53 @@ code, pre, kbd, samp,
 .role-official-title {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.12rem;
+  gap: 12px;
+  font-size: 1.25rem;
   font-weight: 800;
   color: #002147;
   flex-wrap: wrap;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 
 .role-mandate-pill {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
-  background: #f1f5f9;
+  letter-spacing: 0.4px;
+  background: #ffffff;
   color: #002147;
-  border: 1px solid #cbd5e1;
+  border: 1.5px solid #002147;
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.08);
 }
 
 .role-officer-meta {
-  font-size: 0.78rem;
-  color: #475569;
-  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #334155;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
+}
+
+.role-officer-meta strong {
+  color: #002147;
+  font-weight: 800;
 }
 
 .meta-sep {
-  color: #cbd5e1;
+  color: #94a3b8;
+  font-weight: 700;
 }
 
 /* Quick Navigation Shortcuts inside Role Command Banner */
 .role-banner-shortcuts {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: stretch;
+  gap: 14px;
   flex-shrink: 0;
   margin-left: auto;
 }
@@ -4682,33 +4694,49 @@ code, pre, kbd, samp,
 .role-shortcut-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  min-height: 48px;
-  border-radius: 4px;
+  gap: 14px;
+  padding: 12px 18px;
+  min-height: 64px;
+  min-width: 235px;
+  border-radius: 6px;
   cursor: pointer;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
   text-align: left;
   position: relative;
-  transition: border-color 0.15s ease, background 0.15s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 8px rgba(0, 33, 71, 0.15);
 }
 
-.role-shortcut-btn:hover {
-  border-color: #002147;
-  background: #f8fafc;
-  transform: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+.role-shortcut-money {
+  background: linear-gradient(135deg, #002147 0%, #0d3b66 100%);
+  border: 1.5px solid #001733;
+  color: #ffffff;
+}
+
+.role-shortcut-money:hover {
+  background: linear-gradient(135deg, #001733 0%, #002147 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.3);
+  border-color: #fbbf24;
+}
+
+.role-shortcut-charts {
+  background: linear-gradient(135deg, #0f3460 0%, #162447 100%);
+  border: 1.5px solid #0a192f;
+  color: #ffffff;
+}
+
+.role-shortcut-charts:hover {
+  background: linear-gradient(135deg, #0a192f 0%, #0f3460 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 52, 96, 0.3);
+  border-color: #93c5fd;
 }
 
 /* Icon Box inside Tile */
 .role-shortcut-icon-box {
-  width: 32px;
-  height: 32px;
-  border-radius: 3px;
-  background: #002147;
-  color: #ffffff;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4716,13 +4744,15 @@ code, pre, kbd, samp,
 }
 
 .role-shortcut-money .role-shortcut-icon-box {
-  background: #002147;
-  color: #fbbf24; /* Ashoka gold */
+  background: rgba(251, 191, 36, 0.2);
+  border: 1.5px solid #fbbf24;
+  color: #fbbf24;
 }
 
 .role-shortcut-charts .role-shortcut-icon-box {
-  background: #002147;
-  color: #93c5fd; /* Executive azure */
+  background: rgba(147, 197, 253, 0.2);
+  border: 1.5px solid #93c5fd;
+  color: #93c5fd;
 }
 
 .role-shortcut-body {
@@ -4732,93 +4762,111 @@ code, pre, kbd, samp,
 }
 
 .role-shortcut-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: #002147;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #ffffff;
   letter-spacing: -0.2px;
   line-height: 1.25;
 }
 
 .role-shortcut-hint {
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: #64748b;
-  margin-top: 1px;
+  margin-top: 2px;
+}
+
+.role-shortcut-money .role-shortcut-hint {
+  color: #fde68a;
+}
+
+.role-shortcut-charts .role-shortcut-hint {
+  color: #bfdbfe;
 }
 
 .role-shortcut-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.85rem;
   font-weight: 800;
-  margin-left: 4px;
+  margin-left: auto;
+}
+
+.role-shortcut-money .role-shortcut-badge {
+  color: #fbbf24;
+}
+
+.role-shortcut-charts .role-shortcut-badge {
+  color: #93c5fd;
 }
 
 .role-banner-switcher-row {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  margin-top: 6px;
-  margin-bottom: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #e2e8f0;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
 .role-quick-switcher {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
 .quick-switch-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #002147;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .role-chips-group {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .role-chip-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #334155;
-  font-size: 0.76rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 3px;
+  gap: 7px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #1e293b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 4px;
   cursor: pointer;
   transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .role-chip-btn:hover {
-  background: #f1f5f9;
-  border-color: #94a3b8;
+  background: #e2e8f0;
+  border-color: #002147;
   color: #002147;
 }
 
 .chip-tag-abbr {
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 1px 4px;
-  border-radius: 2px;
-  background: #f1f5f9;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
   color: #002147;
 }
 
@@ -4826,7 +4874,8 @@ code, pre, kbd, samp,
   background: #002147 !important;
   color: #ffffff !important;
   border-color: #002147 !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.25) !important;
 }
 
 .active-role-chip .chip-tag-abbr {
@@ -4834,20 +4883,25 @@ code, pre, kbd, samp,
   color: #ffffff;
 }
 
+.active-role-chip .chip-label-text {
+  color: #ffffff;
+}
+
 /* Role Advisory Alert Bar — GoI Official Notification Strip */
 .role-advisory-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 14px;
-  border-radius: 3px;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  margin-bottom: 12px;
-  border: 1px solid #cbd5e1;
-  border-left: 4px solid #475569;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #475569;
   background: #f8fafc;
   color: #0f172a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .role-advisory-bar.alert-warning {
@@ -4858,7 +4912,7 @@ code, pre, kbd, samp,
 }
 
 .role-advisory-bar.alert-danger {
-  background: #fef2f2;
+  background: #fff5f5;
   border-color: #fecaca;
   border-left-color: #b91c1c;
   color: #7f1d1d;
@@ -4872,12 +4926,12 @@ code, pre, kbd, samp,
 }
 
 .advisory-badge-label {
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 2px;
+  padding: 3px 8px;
+  border-radius: 3px;
   background: #b91c1c;
   color: #ffffff;
   flex-shrink: 0;
@@ -4899,50 +4953,54 @@ code, pre, kbd, samp,
 .role-quick-actions-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding-top: 10px;
-  border-top: 1px solid #d1d5db;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
 .quick-actions-title {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #475569;
+  color: #002147;
   flex-shrink: 0;
   white-space: nowrap;
 }
 
 .quick-actions-buttons {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .btn-role-action {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: 1.5px solid #002147;
   color: #002147;
-  padding: 5px 12px;
-  border-radius: 3px;
-  font-size: 0.76rem;
+  padding: 7px 16px;
+  border-radius: 4px;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: all 0.15s ease;
   font-family: inherit;
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.06);
 }
 
 .btn-role-action:hover {
   background: #002147;
   color: #ffffff;
   border-color: #002147;
-  transform: none;
-  box-shadow: none;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 33, 71, 0.18);
 }
 
 /* Role Dossier Box in Inspector Drawer */
