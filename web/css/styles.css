@@ -7732,6 +7732,478 @@ html.lang-hi h4 {
   background: #075E54;
 }
 
+/* ==========================================================================
+   FEATURE: 30-SEC EVALUATOR GIS MAP FAST-TOUR & SPOTLIGHT SHOWCASE
+   ========================================================================== */
+
+/* 1. Navigation Tab Pulsing Badge */
+.nav-pulse-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+  animation: navBadgePulse 2s infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes navBadgePulse {
+  0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+  100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+/* 2. Hero Spotlight Showcase Card on Tab 0 */
+.gis-spotlight-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #ffffff;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25), 0 0 20px rgba(59, 130, 246, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.gis-spotlight-hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-25deg);
+  transition: all 0.75s ease;
+}
+
+.gis-spotlight-hero-card:hover::before {
+  left: 200%;
+}
+
+.gis-spotlight-hero-card:hover {
+  transform: translateY(-3px);
+  border-color: #60a5fa;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.35), 0 0 28px rgba(59, 130, 246, 0.35);
+}
+
+.gis-spotlight-visual-preview {
+  flex-shrink: 0;
+  width: 140px;
+  height: 95px;
+  background: #020617;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+.gis-mini-radar-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.gis-radar-sweep {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(59, 130, 246, 0.3) 0deg, transparent 60deg);
+  animation: radarRotate 3.5s linear infinite;
+}
+
+@keyframes radarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gis-preview-tag {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.gis-preview-pin {
+  position: absolute;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.pin-clear {
+  bottom: 8px;
+  left: 6px;
+  background: rgba(16, 185, 129, 0.85);
+  color: #ffffff;
+}
+
+.pin-litigated {
+  top: 36px;
+  left: 12px;
+  background: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
+  animation: pinBlink 1.2s infinite;
+}
+
+.pin-island {
+  bottom: 8px;
+  right: 6px;
+  background: rgba(245, 158, 11, 0.85);
+  color: #ffffff;
+}
+
+@keyframes pinBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(0.95); }
+}
+
+.gis-spotlight-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.gis-spotlight-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.gis-live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: liveRadarDot 1.8s infinite;
+}
+
+@keyframes liveRadarDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.gis-spotlight-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #60a5fa;
+  text-transform: uppercase;
+}
+
+.gis-spotlight-pill-30s {
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+
+.gis-spotlight-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+
+.gis-spotlight-desc {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin: 0 0 10px 0;
+  line-height: 1.45;
+}
+
+.gis-spotlight-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gis-chip {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: 0.70rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.gis-chip.chip-danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.gis-chip.chip-highlight {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: #3b82f6;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.gis-spotlight-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-gis-spotlight-launch {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-gis-spotlight-launch:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.55);
+}
+
+.btn-gis-arrow {
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.btn-gis-spotlight-launch:hover .btn-gis-arrow {
+  transform: translateX(4px);
+}
+
+.gis-spotlight-subtext {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+/* 3. Floating 30-Sec Fast Tour Popup Banner */
+.gis-fast-prompt-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  z-index: 2400;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.28), 0 0 20px rgba(37, 99, 235, 0.15);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 480px;
+  width: 90%;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gis-fast-prompt-banner.prompt-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.gis-fast-prompt-banner.prompt-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(30px);
+  pointer-events: none;
+}
+
+.prompt-icon-box {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+  background: #eff6ff;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #bfdbfe;
+}
+
+.prompt-text-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.prompt-badge {
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.4px;
+}
+
+.prompt-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color 0.15s;
+}
+
+.prompt-close-btn:hover {
+  color: #0f172a;
+}
+
+.prompt-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.prompt-desc {
+  font-size: 0.74rem;
+  color: #475569;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-prompt-launch {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-prompt-launch:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.prompt-btn-arrow {
+  font-size: 0.9rem;
+}
+
+.btn-prompt-dismiss {
+  background: transparent;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-prompt-dismiss:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* 4. Target Map Container Highlight Pulse */
+@keyframes mapSpotlightGlow {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+  50% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.gis-card-spotlight-pulse {
+  animation: mapSpotlightGlow 1.8s ease-out 2;
+  border-color: #2563eb !important;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .gis-spotlight-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gis-spotlight-visual-preview {
+    width: 100%;
+    height: 70px;
+  }
+  .gis-spotlight-cta-col {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .btn-gis-spotlight-launch {
+    width: 100%;
+    justify-content: center;
+  }
+  .gis-fast-prompt-banner {
+    bottom: 84px;
+    left: 16px;
+    right: 16px;
+    transform: translateY(30px);
+    width: auto;
+    max-width: none;
+  }
+  .gis-fast-prompt-banner.prompt-visible {
+    transform: translateY(0);
+  }
+}
+
 
 
 

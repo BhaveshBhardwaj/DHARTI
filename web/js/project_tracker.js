@@ -1451,6 +1451,10 @@ window.openRibbonDocumentProof = function() {
 };
 
 window.switchRibbonGis = function() {
-  const mapTab = document.querySelector('.nav-tab-btn[data-tab="cockpit"]');
-  if (mapTab) mapTab.click();
+  if (typeof window.navigateToGisMap === "function") {
+    window.navigateToGisMap(118);
+  } else {
+    const mapTab = document.querySelector('.nav-tab-btn[data-tab="cockpit"]');
+    if (mapTab) mapTab.click();
+  }
 };

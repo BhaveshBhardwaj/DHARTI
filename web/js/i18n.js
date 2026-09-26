@@ -58,7 +58,10 @@ const DEFAULT_TRANSLATIONS = {
     btn_reconcile_pfms: "Reconcile PFMS Bank Disbursement",
     btn_complete_possession: "Confirm Field Handover → Recalculate PCI",
     footer_managed: "Portal Content Managed by: National Highways Authority of India (NHAI), New Delhi",
-    footer_hosting: "Hosting: Neon Cloud PostgreSQL & Google Drive Immutable Vault"
+    footer_hosting: "Hosting: Neon Cloud PostgreSQL & Google Drive Immutable Vault",
+    gis_spotlight_badge: "SHOWCASE COMPONENT • INTERACTIVE GIS CADASTRAL MAP",
+    gis_spotlight_title: "🗺️ Live 12.0 Km Corridor Cadastral Alignment & High Court Stay Map",
+    gis_spotlight_desc: "Directly inspect Bhoomi Rashi cadastral polygons, RoW centerlines, high-resolution satellite imagery, and the ex-parte High Court injunction severance point at Km 5.0 halting highway paving."
   },
   hi: {
     gov_india: "भारत सरकार",
@@ -113,7 +116,10 @@ const DEFAULT_TRANSLATIONS = {
     btn_reconcile_pfms: "PFMS बैंक संवितरण समाधान करें",
     btn_complete_possession: "क्षेत्रीय कब्जा प्रमाणित करें एवं PCI पुनर्गणना करें",
     footer_managed: "पोर्टल सामग्री प्रबंधन: भारतीय राष्ट्रीय राजमार्ग प्राधिकरण (NHAI), नई दिल्ली",
-    footer_hosting: "मेजबानी: नियॉन क्लाउड पोस्टग्रेएसक्यूएल एवं गूगल ड्राइव अभेद्य वॉल्ट"
+    footer_hosting: "मेजबानी: नियॉन क्लाउड पोस्टग्रेएसक्यूएल एवं गूगल ड्राइव अभेद्य वॉल्ट",
+    gis_spotlight_badge: "मुख्य प्रदर्शन • इंटरैक्टिव भूकर GIS मानचित्र",
+    gis_spotlight_title: "🗺️ लाइव 12.0 किमी गलियारा भूकर संरेखण एवं उच्च न्यायालय स्थगन मानचित्र",
+    gis_spotlight_desc: "भूमि राशि भूकर बहुभुज, RoW मध्यरेखा, उपग्रह इमेजरी, एवं किमी 5.0 पर राजमार्ग निर्माण रोकने वाले उच्च न्यायालय स्थगन व्यवधान का सीधा निरीक्षण करें।"
   }
 };
 
