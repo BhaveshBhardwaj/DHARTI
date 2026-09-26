@@ -632,49 +632,51 @@ code, pre, kbd, samp,
 .kpi-card {
   background: #ffffff;
   padding: 14px 16px;
-  border-radius: 0;
-  border: 1px solid #d1d5db;
-  border-left: 4px solid #002147;
-  box-shadow: none;
-  transition: border-left-color 0.2s ease;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #002147;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-top-color 0.15s ease;
 }
 
 .kpi-card:hover {
-  border-left-color: #ff9933;
+  border-top-color: #d97706;
   transform: none;
-  box-shadow: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
 .kpi-header {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   color: #475569;
   margin-bottom: 6px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #f1f5f9;
   padding-bottom: 4px;
 }
 
 .kpi-value {
-  font-size: 1.5rem;
-  font-weight: 900;
+  font-size: 1.55rem;
+  font-weight: 800;
   color: #002147;
-  letter-spacing: -0.5px;
-  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: -0.02em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 
 .kpi-sub {
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   color: #64748b;
   margin-top: 5px;
   line-height: 1.35;
 }
 
-.text-primary { color: var(--primary); }
-.text-success { color: var(--success); }
-.text-warning { color: var(--warning); }
-.text-danger { color: var(--danger); }
+.text-primary { color: #002147 !important; }
+.text-success { color: #15803d !important; }
+.text-warning { color: #b45309 !important; }
+.text-danger { color: #b91c1c !important; }
 
 /* Tab Content Panels */
 .tab-content-panel {
@@ -4585,12 +4587,11 @@ code, pre, kbd, samp,
 .role-command-banner {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-left: 5px solid #2563eb;
-  border-radius: var(--radius-md);
+  border-top: 3px solid #002147;
+  border-radius: 4px;
   padding: 16px 20px;
   margin-bottom: 20px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .role-banner-top-row {
@@ -4609,58 +4610,56 @@ code, pre, kbd, samp,
 }
 
 .role-avatar-seal {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background: #002147;
+  border: 1.5px solid #d97706;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   flex-shrink: 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.role-seal-abbr {
+  color: #ffffff;
+  font-weight: 800;
 }
 
 .role-pulse-dot {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  animation: pulse-ring 2s infinite;
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.95); opacity: 1; }
-  50% { transform: scale(1.2); opacity: 0.7; }
-  100% { transform: scale(0.95); opacity: 1; }
+  display: none;
 }
 
 .role-official-title {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #002147;
   flex-wrap: wrap;
 }
 
 .role-mandate-pill {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: 3px;
   text-transform: uppercase;
   letter-spacing: 0.3px;
+  background: #f1f5f9;
+  color: #002147;
+  border: 1px solid #cbd5e1;
 }
 
 .role-officer-meta {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #475569;
-  margin-top: 3px;
+  margin-top: 4px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -4675,7 +4674,7 @@ code, pre, kbd, samp,
 .role-banner-shortcuts {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
   margin-left: auto;
 }
@@ -4683,52 +4682,47 @@ code, pre, kbd, samp,
 .role-shortcut-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 18px;
-  min-height: 54px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 8px 14px;
+  min-height: 48px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.08), 0 1px 2px rgba(0, 33, 71, 0.04);
-  border: 1.5px solid #cbd5e1;
+  border: 1px solid #cbd5e1;
   background: #ffffff;
   text-align: left;
   position: relative;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .role-shortcut-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.12);
   border-color: #002147;
   background: #f8fafc;
+  transform: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 /* Icon Box inside Tile */
 .role-shortcut-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: #002147;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
 }
 
 .role-shortcut-money .role-shortcut-icon-box {
   background: #002147;
   color: #fbbf24; /* Ashoka gold */
-  box-shadow: 0 2px 4px rgba(0, 33, 71, 0.25);
 }
 
 .role-shortcut-charts .role-shortcut-icon-box {
   background: #002147;
-  color: #60a5fa; /* Executive azure */
-  box-shadow: 0 2px 4px rgba(0, 33, 71, 0.25);
-}
-
-.role-shortcut-btn:hover .role-shortcut-icon-box {
-  transform: scale(1.08);
+  color: #93c5fd; /* Executive azure */
 }
 
 .role-shortcut-body {
@@ -4738,39 +4732,32 @@ code, pre, kbd, samp,
 }
 
 .role-shortcut-title {
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: 0.84rem;
+  font-weight: 700;
   color: #002147;
   letter-spacing: -0.2px;
   line-height: 1.25;
 }
 
 .role-shortcut-hint {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #64748b;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .role-shortcut-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: #f1f5f9;
   color: #475569;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  margin-left: 6px;
-  transition: all 0.2s ease;
-}
-
-.role-shortcut-btn:hover .role-shortcut-badge {
-  background: #002147;
-  color: #ffffff;
-  transform: translateY(1px);
+  margin-left: 4px;
 }
 
 .role-banner-switcher-row {
@@ -4780,7 +4767,7 @@ code, pre, kbd, samp,
   margin-top: 6px;
   margin-bottom: 12px;
   padding-top: 10px;
-  border-top: 1px dashed #e2e8f0;
+  border-top: 1px solid #e2e8f0;
 }
 
 .role-quick-switcher {
@@ -4794,8 +4781,9 @@ code, pre, kbd, samp,
 .quick-switch-label {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #64748b;
+  color: #475569;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .role-chips-group {
@@ -4807,14 +4795,14 @@ code, pre, kbd, samp,
 .role-chip-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: #f8fafc;
+  gap: 6px;
+  background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #334155;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 16px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 3px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -4822,62 +4810,85 @@ code, pre, kbd, samp,
 .role-chip-btn:hover {
   background: #f1f5f9;
   border-color: #94a3b8;
-  transform: translateY(-1px);
+  color: #002147;
+}
+
+.chip-tag-abbr {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #f1f5f9;
+  color: #002147;
 }
 
 .active-role-chip {
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: #002147 !important;
+  color: #ffffff !important;
+  border-color: #002147 !important;
+  font-weight: 700 !important;
+}
+
+.active-role-chip .chip-tag-abbr {
+  background: #d97706;
+  color: #ffffff;
 }
 
 /* Role Advisory Alert Bar — GoI Official Notification Strip */
 .role-advisory-bar {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
-  padding: 10px 16px;
-  border-radius: 0;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  margin-bottom: 10px;
+  padding: 9px 14px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
   border-left: 4px solid #475569;
-  border-top: 1px solid #d1d5db;
-  border-bottom: 1px solid #d1d5db;
-  border-right: 1px solid #d1d5db;
   background: #f8fafc;
   color: #0f172a;
 }
 
 .role-advisory-bar.alert-warning {
   background: #fffdf5;
-  border-left-color: #c2410c;
-  color: #431407;
-  border-top-color: #fca5a5;
-  border-bottom-color: #fca5a5;
-  border-right-color: #fca5a5;
+  border-color: #fed7aa;
+  border-left-color: #d97706;
+  color: #7c2d12;
 }
 
 .role-advisory-bar.alert-danger {
-  background: #fff9f9;
+  background: #fef2f2;
+  border-color: #fecaca;
   border-left-color: #b91c1c;
   color: #7f1d1d;
-  border-top-color: #fca5a5;
-  border-bottom-color: #fca5a5;
-  border-right-color: #fca5a5;
 }
 
 .role-advisory-bar.alert-info {
-  background: #f7fafe;
-  border-left-color: #002147;
-  color: #0c1f3d;
-  border-top-color: #bfdbfe;
-  border-bottom-color: #bfdbfe;
-  border-right-color: #bfdbfe;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left-color: #166534;
+  color: #14532d;
 }
 
-.advisory-icon {
-  font-size: 1rem;
+.advisory-badge-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: #b91c1c;
+  color: #ffffff;
   flex-shrink: 0;
-  margin-top: 2px;
+}
+
+.role-advisory-bar.alert-warning .advisory-badge-label {
+  background: #d97706;
+}
+
+.role-advisory-bar.alert-info .advisory-badge-label {
+  background: #166534;
 }
 
 .advisory-content {
@@ -4915,14 +4926,14 @@ code, pre, kbd, samp,
   align-items: center;
   gap: 5px;
   background: #ffffff;
-  border: 1px solid #6b7280;
+  border: 1px solid #cbd5e1;
   color: #002147;
-  padding: 4px 12px;
-  border-radius: 2px;
+  padding: 5px 12px;
+  border-radius: 3px;
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   font-family: inherit;
 }
 
@@ -6390,51 +6401,46 @@ code, pre, kbd, samp,
 }
 
 .stepper-quick-btn {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-medium);
-  font-size: 0.73rem;
+  background: #ffffff;
+  border: 1px solid #002147;
+  font-size: 0.74rem;
   font-weight: 700;
   color: #002147;
-  padding: 4px 10px;
-  border-radius: 4px;
+  padding: 5px 12px;
+  border-radius: 3px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .stepper-quick-btn:hover {
-  background: #e0e7ff;
-  color: #3730a3;
-  border-color: #c7d2fe;
+  background: #002147;
+  color: #ffffff;
 }
 
 .lifecycle-stepper-container {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 6px;
-  overflow-x: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
   padding: 4px 0;
 }
 
 .stepper-step {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   background: #ffffff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #cbd5e1;
   border-top: 3px solid #94a3b8;
-  border-radius: 0;
+  border-radius: 4px;
   cursor: pointer;
-  transition: border-top-color 0.2s ease;
-  min-width: 170px;
-  flex: 1;
+  transition: border-top-color 0.15s ease, background 0.15s ease;
+  min-width: 0;
 }
 
 .stepper-step:hover {
   border-top-color: #002147;
-  border-color: #002147;
-  border-top-width: 3px;
+  border-color: #94a3b8;
   transform: none;
   box-shadow: none;
 }
@@ -6443,31 +6449,32 @@ code, pre, kbd, samp,
   border-top-color: #002147;
   border-top-width: 3px;
   background: #ffffff;
-  border-color: #9ca3af;
+  border-color: #cbd5e1;
 }
 
 .stepper-step.current {
-  border-top-color: #ff9933;
+  border-top-color: #d97706;
   border-top-width: 3px;
-  background: #fffdf8;
-  border-color: #d1d5db;
+  background: #fffdf9;
+  border-color: #cbd5e1;
   box-shadow: none;
 }
 
 .step-circle {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: #e2e8f0;
-  border: 2px solid #94a3b8;
-  color: #475569;
-  font-size: 0.75rem;
-  font-weight: 900;
+  background: #f1f5f9;
+  border: 1px solid #94a3b8;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: inherit;
+  margin-top: 2px;
 }
 
 .stepper-step.completed .step-circle {
@@ -6477,8 +6484,8 @@ code, pre, kbd, samp,
 }
 
 .stepper-step.current .step-circle {
-  background: #ff9933;
-  border-color: #e07b00;
+  background: #d97706;
+  border-color: #d97706;
   color: #ffffff;
 }
 
@@ -6490,66 +6497,60 @@ code, pre, kbd, samp,
 }
 
 .step-title {
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: #002147;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.25;
 }
 
 .step-sub {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: #64748b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.2;
+  margin-top: 2px;
+  margin-bottom: 6px;
 }
 
 .step-badge {
-  font-size: 0.62rem;
-  font-weight: 800;
+  align-self: flex-start;
+  font-size: 0.64rem;
+  font-weight: 700;
   padding: 2px 6px;
   border-radius: 2px;
   white-space: nowrap;
   border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .badge-cleared {
-  background: #f1f5f9;
-  color: #002147;
-  border-color: #002147;
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
 }
 
 .badge-flagged {
-  background: #fff7ed;
-  color: #7c2d12;
-  border-color: #c2410c;
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
 }
 
 .badge-calc {
   background: #f8fafc;
   color: #002147;
-  border-color: #475569;
+  border-color: #cbd5e1;
 }
 
 .badge-ready {
-  background: #f1f5f9;
-  color: #0c4a6e;
-  border-color: #0369a1;
+  background: #eff6ff;
+  color: #1e40af;
+  border-color: #bfdbfe;
 }
 
 .stepper-connector {
-  width: 14px;
-  min-width: 14px;
-  height: 2px;
-  background: #cbd5e1;
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-
-.stepper-connector.active-connector {
-  background: #002147;
+  display: none;
 }
 
 /* ==========================================================================
@@ -7454,14 +7455,15 @@ h4, .h4, .guidance-card h4, .inspector-card h4, .mis-section h4 {
   box-shadow: none !important;
 }
 
-/* KPI cards follow their own GoI register-style rule (no override needed) */
+/* KPI cards follow their own GoI card rule */
 .kpi-card {
   background: #ffffff !important;
-  border: 1px solid #d1d5db !important;
-  border-left: 4px solid #002147 !important;
-  border-radius: 0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-top: 3px solid #002147 !important;
+  border-left: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
   padding: 14px 16px !important;
-  box-shadow: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 .guidance-card h3,
