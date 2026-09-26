@@ -28,6 +28,9 @@ class AppController {
     if (window.dashboardCharts) {
       window.dashboardCharts.init();
     }
+    if (window.navModeController) {
+      window.navModeController.init();
+    }
     if (window.awardCalculator) {
       window.awardCalculator.init();
     }

@@ -20,6 +20,9 @@ const NICCI_LANGUAGES = {
   'en-IN': {
     label: 'English',
     flag:  '🇮🇳',
+    langPrompt: '1. Select Your Language / भाषा चुनें',
+    namePrompt: '2. Officer Name & Designation',
+    splashSubtitle: 'National Land Acquisition & Infrastructure Control Plane AI',
     greeting: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
     welcome1: (name) => `Namaskaar ${name}`,
     welcome2: () => `This is <strong>NICCI</strong>, your digital assistant for any query related to Open Government Data and the DHARTI National Land Acquisition Control Plane.`,
@@ -33,13 +36,16 @@ const NICCI_LANGUAGES = {
       { q: 'Search corridors in Gujarat and Punjab',         label: '🔍 Search Corridors (NE-4, NE-5)' },
     ],
     voiceOn:  'Voice narration activated. I will speak my answers aloud.',
-    namePlaceholder: 'Your name',
-    startBtn: 'Start',
+    namePlaceholder: 'e.g. Collector Sharma / Executive Engineer',
+    startBtn: 'Start Assistant →',
   },
   'hi-IN': {
     label: 'हिन्दी',
     flag:  '🇮🇳',
-    greeting: (name) => `नमस्कार ${name}! मैं NICCI हूँ, DHARTI भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
+    langPrompt: '1. भाषा का चयन करें (Choose Language)',
+    namePrompt: '2. अधिकारी का नाम एवं पद दर्ज करें',
+    splashSubtitle: 'राष्ट्रीय भूमि अधिग्रहण एवं आधारभूत संरचना नियंत्रण कक्ष AI',
+    greeting: (name) => `नमस्कार ${name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मैं <strong>NICCI</strong> हूँ, DHARTI राष्ट्रीय भूमि अधिग्रहण नियंत्रण केन्द्र की डिजिटल सहायक।`,
     welcome3: () => `आज मैं आपकी किस विषय में मदद कर सकती हूँ?`,
@@ -52,13 +58,16 @@ const NICCI_LANGUAGES = {
       { q: 'गुजरात और पंजाब में कॉरिडोर खोजें',           label: '🔍 कॉरिडोर खोज' },
     ],
     voiceOn:  'वॉइस नैरेशन सक्रिय। मैं अपने उत्तर बोलकर दूँगी।',
-    namePlaceholder: 'आपका नाम',
-    startBtn: 'शुरू करें',
+    namePlaceholder: 'उदा. कलेक्टर शर्मा / अधिशासी अभियंता',
+    startBtn: 'सहायक शुरू करें →',
   },
   'pa-IN': {
     label: 'ਪੰਜਾਬੀ',
     flag:  '🇮🇳',
-    greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਮੈਂ NICCI ਹਾਂ, DHARTI ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
+    langPrompt: '1. ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ (Choose Language)',
+    namePrompt: '2. ਅਧਿਕਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਅਹੁਦਾ ਦਰਜ ਕਰੋ',
+    splashSubtitle: 'ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ',
+    greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਮੈਂ ਨਿੱਕੀ ਹਾਂ, ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
     welcome1: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}`,
     welcome2: () => `ਮੈਂ <strong>NICCI</strong> ਹਾਂ, DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ।`,
     welcome3: () => `ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ?`,
@@ -71,13 +80,16 @@ const NICCI_LANGUAGES = {
       { q: 'ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ',       label: '🔍 ਕੌਰੀਡੋਰ ਖੋਜ' },
     ],
     voiceOn:  'ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ। ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ।',
-    namePlaceholder: 'ਤੁਹਾਡਾ ਨਾਮ',
-    startBtn: 'ਸ਼ੁਰੂ ਕਰੋ',
+    namePlaceholder: 'ਜਿਵੇਂ ਕੁਲੈਕਟਰ ਸ਼ਰਮਾ / ਕਾਰਜਕਾਰੀ ਇੰਜੀਨੀਅਰ',
+    startBtn: 'ਸਹਾਇਕ ਸ਼ੁਰੂ ਕਰੋ →',
   },
   'ta-IN': {
     label: 'தமிழ்',
     flag:  '🇮🇳',
-    greeting: (name) => `வணக்கம் ${name}! நான் NICCI, DHARTI நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர். உங்களுக்கு எப்படி உதவலாம்?`,
+    langPrompt: '1. மொழியைத் தேர்ந்தெடுக்கவும்',
+    namePrompt: '2. அதிகாரி பெயர் மற்றும் பதவியை உள்ளிடவும்',
+    splashSubtitle: 'தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையம் AI',
+    greeting: (name) => `வணக்கம் ${name}! நான் நிக்கி, தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர். உங்களுக்கு எப்படி உதவலாம்?`,
     welcome1: (name) => `வணக்கம் ${name}`,
     welcome2: () => `நான் <strong>NICCI</strong>, DHARTI தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் டிஜிட்டல் உதவியாளர்.`,
     welcome3: () => `இன்று நான் உங்களுக்கு எவ்வாறு உதவலாம்?`,
@@ -90,13 +102,16 @@ const NICCI_LANGUAGES = {
       { q: 'குஜராத் மற்றும் பஞ்சாபில் நெடுஞ்சாலை தேடு',          label: '🔍 நெடுஞ்சாலை தேடல்' },
     ],
     voiceOn:  'குரல் இயக்கப்பட்டது. நான் பதில்களை சத்தமாகச் சொல்வேன்.',
-    namePlaceholder: 'உங்கள் பெயர்',
-    startBtn: 'தொடங்கு',
+    namePlaceholder: 'எ.கா. ஆட்சியர் சர்மா / நிர்வாக பொறியாளர்',
+    startBtn: 'உதவியாளரைத் தொடங்கு →',
   },
   'mr-IN': {
     label: 'मराठी',
     flag:  '🇮🇳',
-    greeting: (name) => `नमस्कार ${name}! मी NICCI आहे, DHARTI भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
+    langPrompt: '1. भाषा निवडा (Choose Language)',
+    namePrompt: '2. अधिकाऱ्याचे नाव व पद प्रविष्ट करा',
+    splashSubtitle: 'राष्ट्रीय भूमी संपादन नियंत्रण केंद्र AI सहाय्यक',
+    greeting: (name) => `नमस्कार ${name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मी <strong>NICCI</strong> आहे, DHARTI राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक.`,
     welcome3: () => `आज मी तुमची कोणत्या विषयावर मदत करू?`,
@@ -109,13 +124,16 @@ const NICCI_LANGUAGES = {
       { q: 'गुजरात आणि पंजाबमधील कॉरिडॉर शोधा',          label: '🔍 कॉरिडॉर शोध' },
     ],
     voiceOn:  'व्हॉइस नॅरेशन सुरू. मी माझ्या उत्तरे बोलेन.',
-    namePlaceholder: 'तुमचे नाव',
-    startBtn: 'सुरू करा',
+    namePlaceholder: 'उदा. जिल्हाधिकारी शर्मा / कार्यकारी अभियंता',
+    startBtn: 'सहाय्यक सुरू करा →',
   },
   'te-IN': {
     label: 'తెలుగు',
     flag:  '🇮🇳',
-    greeting: (name) => `నమస్కారం ${name}! నేను NICCI, DHARTI భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలు. మీకు ఎలా సహాయపడగలను?`,
+    langPrompt: '1. మీ భాషను ఎంచుకోండి (Choose Language)',
+    namePrompt: '2. అధికారి పేరు మరియు హోదా నమోదు చేయండి',
+    splashSubtitle: 'జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం AI సహాయకురాలు',
+    greeting: (name) => `నమస్కారం ${name}! నేను నిక్కి, ధర్తి జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను. మీకు ఎలా సహాయపడగలను?`,
     welcome1: (name) => `నమస్కారం ${name}`,
     welcome2: () => `నేను <strong>NICCI</strong>, DHARTI జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను.`,
     welcome3: () => `ఈ రోజు నేను మీకు ఎలా సహాయపడగలను?`,
@@ -128,51 +146,142 @@ const NICCI_LANGUAGES = {
       { q: 'గుజరాత్ మరియు పంజాబ్‌లో కారిడార్లు వెతకండి', label: '🔍 కారిడార్ శోధన' },
     ],
     voiceOn:  'వాయిస్ నేరేషన్ ప్రారంభమైంది. నేను సమాధానాలు పోలుస్తాను.',
-    namePlaceholder: 'మీ పేరు',
-    startBtn: 'ప్రారంభించు',
+    namePlaceholder: 'ఉదా. కలెక్టర్ శర్మ / ఎగ్జిక్యూటివ్ ఇంజనీర్',
+    startBtn: 'సహాయకురాలిని ప్రారంభించు →',
   },
 };
+
+/* ─── Phonetic Normalization for Natural Speech across Indian Languages ────── */
+function phoneticNormalize(text, lang) {
+  if (!text) return '';
+  let clean = text
+    .replace(/[*_#`[\]()]/g, ' ')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/<[^>]*>/g, ' ');
+
+  if (lang === 'hi-IN') {
+    clean = clean
+      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 करोड़ रुपये')
+      .replace(/₹\s*([\d.]+)\s*(L|lakh)?/gi, '$1 लाख रुपये')
+      .replace(/₹/g, 'रुपये ')
+      .replace(/Ha\b/gi, 'हेक्टेयर')
+      .replace(/km\b/gi, 'किलोमीटर')
+      .replace(/\bNE-7\b/gi, 'एन ई सात एक्सप्रेसवे')
+      .replace(/\bNE-4\b/gi, 'एन ई चार')
+      .replace(/\bNE-5\b/gi, 'एन ई पांच')
+      .replace(/\bNE-2\b/gi, 'एन ई दो')
+      .replace(/\bNH-319B\b/gi, 'एन एच 319 बी')
+      .replace(/\bNHAI\b/gi, 'एन एच ए आई')
+      .replace(/\bPCI\b/gi, 'पी सी आई')
+      .replace(/\bMoRTH\b/gi, 'सड़क परिवहन मंत्रालय')
+      .replace(/\bNICCI\b/gi, 'निक़्क़ी')
+      .replace(/\bDHARTI\b/gi, 'धरती')
+      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'रिट याचिका संख्या $1 बटा $2')
+      .replace(/\bP-118\b/gi, 'पार्सल पी 118')
+      .replace(/\bP-(\d+)\b/gi, 'पार्सल पी $1')
+      .replace(/\bRFCTLARR\b/gi, 'भूमि अधिग्रहण कानून')
+      .replace(/\bDGPS\b/gi, 'डी जी पी एस')
+      .replace(/\bCALA\b/gi, 'सक्षम प्राधिकारी काला');
+  } else if (lang === 'pa-IN') {
+    clean = clean
+      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 ਕਰੋੜ ਰੁਪਏ')
+      .replace(/₹/g, 'ਰੁਪਏ ')
+      .replace(/km\b/gi, 'ਕਿਲੋਮੀਟਰ')
+      .replace(/\bNE-7\b/gi, 'ਐਨ ਈ 7')
+      .replace(/\bNICCI\b/gi, 'ਨਿੱਕੀ')
+      .replace(/\bDHARTI\b/gi, 'ਧਰਤੀ')
+      .replace(/\bPCI\b/gi, 'ਪੀ ਸੀ ਆਈ');
+  } else if (lang === 'ta-IN') {
+    clean = clean
+      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 கோடி ரூபாய்')
+      .replace(/₹/g, 'ரூபாய் ')
+      .replace(/km\b/gi, 'கிலோமீட்டர்')
+      .replace(/\bNE-7\b/gi, 'என் இ 7')
+      .replace(/\bNICCI\b/gi, 'நிக்கி')
+      .replace(/\bDHARTI\b/gi, 'தர்த்தி')
+      .replace(/\bPCI\b/gi, 'பி சி ஐ');
+  } else if (lang === 'mr-IN') {
+    clean = clean
+      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 कोटी रुपये')
+      .replace(/₹/g, 'रुपये ')
+      .replace(/km\b/gi, 'किलोमीटर')
+      .replace(/\bNE-7\b/gi, 'एन ई 7')
+      .replace(/\bNICCI\b/gi, 'निक्की')
+      .replace(/\bDHARTI\b/gi, 'धरती')
+      .replace(/\bPCI\b/gi, 'पी सी आय');
+  } else if (lang === 'te-IN') {
+    clean = clean
+      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 కోట్ల రూపాయలు')
+      .replace(/₹/g, 'రూపాయలు ')
+      .replace(/km\b/gi, 'కిలోమీటర్లు')
+      .replace(/\bNE-7\b/gi, 'ఎన్ ఈ 7')
+      .replace(/\bNICCI\b/gi, 'నిక్కి')
+      .replace(/\bDHARTI\b/gi, 'ధర్తి')
+      .replace(/\bPCI\b/gi, 'పి సి ఐ');
+  } else {
+    // Default en-IN
+    clean = clean
+      .replace(/₹\s*([\d.]+)\s*Cr\b/gi, '$1 crore rupees')
+      .replace(/₹\s*([\d.]+)\s*L\b/gi, '$1 lakh rupees')
+      .replace(/₹/g, 'rupees ')
+      .replace(/\bNE-7\b/gi, 'N. E. 7 expressway')
+      .replace(/\bNE-4\b/gi, 'N. E. 4 expressway')
+      .replace(/\bNE-5\b/gi, 'N. E. 5 expressway')
+      .replace(/\bNE-2\b/gi, 'N. E. 2 expressway')
+      .replace(/\bNH-319B\b/gi, 'National Highway 319 B')
+      .replace(/\bNHAI\b/gi, 'N H A I')
+      .replace(/\bPCI\b/gi, 'P. C. I. Physical Contiguity Index')
+      .replace(/\bNICCI\b/gi, 'Nick-ee')
+      .replace(/\bDHARTI\b/gi, 'Dhar-tee')
+      .replace(/\bRFCTLARR\b/gi, 'R. F. C. T. L. A. R. R. Act')
+      .replace(/\bDGPS\b/gi, 'D. G. P. S.')
+      .replace(/\bHa\b/gi, 'hectares')
+      .replace(/\bkm\b/gi, 'kilometers')
+      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'Writ Petition $1 of $2')
+      .replace(/\bP-118\b/gi, 'Parcel P one eighteen');
+  }
+  return clean.replace(/\s+/g, ' ').trim();
+}
 
 /* ─── Voice preference per language (ordered by preference) ─────────────── */
 const NICCI_VOICE_PREFS = {
   'en-IN': [
-    // Chrome/Edge Indian-English voices
-    v => v.lang === 'en-IN' && /female|woman|heera|veena|raveena|neerja/i.test(v.name),
-    v => v.lang === 'en-IN',
-    // fallback: any English + prefer Google voices (Chrome) which sound less robotic
-    v => v.lang.startsWith('en') && /google/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && /natural|neerja|heera|veena|raveena|google/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
+    v => v.lang.startsWith('en') && /google|natural|india/i.test(v.name),
     v => v.lang.startsWith('en'),
     v => true,
   ],
   'hi-IN': [
-    v => v.lang === 'hi-IN',
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && /natural|swara|kalpana|hemant|google/i.test(v.name),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN' || v.lang === 'hi'),
     v => v.lang.startsWith('hi'),
-    v => v.lang === 'en-IN',
-    v => v.lang.startsWith('en'),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
     v => true,
   ],
   'pa-IN': [
-    v => v.lang === 'pa-IN' || v.lang === 'pa',
-    v => v.lang === 'hi-IN', // closest fallback
+    v => /pa-IN|pa_IN|pa/i.test(v.lang),
+    v => /punjabi/i.test(v.name),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN'),
     v => v.lang.startsWith('en'),
     v => true,
   ],
   'ta-IN': [
-    v => v.lang === 'ta-IN' || v.lang.startsWith('ta'),
-    v => v.lang === 'en-IN',
-    v => v.lang.startsWith('en'),
+    v => /ta-IN|ta_IN|ta/i.test(v.lang),
+    v => /tamil|pallavi/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
     v => true,
   ],
   'mr-IN': [
-    v => v.lang === 'mr-IN' || v.lang.startsWith('mr'),
-    v => v.lang === 'hi-IN',
-    v => v.lang.startsWith('en'),
+    v => /mr-IN|mr_IN|mr/i.test(v.lang),
+    v => /marathi|aarohi/i.test(v.name),
+    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN'),
     v => true,
   ],
   'te-IN': [
-    v => v.lang === 'te-IN' || v.lang.startsWith('te'),
-    v => v.lang === 'en-IN',
-    v => v.lang.startsWith('en'),
+    v => /te-IN|te_IN|te/i.test(v.lang),
+    v => /telugu|chitra/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN'),
     v => true,
   ],
 };
@@ -292,12 +401,32 @@ class NicciAssistant {
               <img src="assets/emblem_of_india.svg" alt="Emblem of India" class="nicci-white-emblem">
             </div>
             <h2 class="nicci-splash-title">NIC Chat Interface (NICCI)</h2>
-            <p class="nicci-splash-subtitle">National Land Acquisition &amp; Infrastructure Control Plane AI</p>
+            <p class="nicci-splash-subtitle" id="nicci-splash-subtitle">${cfg.splashSubtitle || 'National Land Acquisition & Infrastructure Control Plane AI'}</p>
             <div class="nicci-splash-avatar-box">
               <div class="nicci-splash-avatar-glow"></div>
               <img src="assets/nicci_avatar.jpg" alt="NICCI" class="nicci-splash-avatar-img">
             </div>
+
+            <!-- STEP 1: Select Language First -->
+            <div class="nicci-splash-lang-section">
+              <div class="nicci-splash-step-label" id="nicci-splash-lang-label">
+                <span>🌐</span> <span>${cfg.langPrompt || '1. Select Language / भाषा चुनें'}</span>
+              </div>
+              <div class="nicci-splash-lang-grid" id="nicci-splash-lang-grid">
+                ${Object.entries(NICCI_LANGUAGES).map(([code, c]) => `
+                  <button type="button" class="nicci-splash-lang-btn ${code === this.currentLang ? 'active' : ''}" data-lang="${code}">
+                    <span class="nicci-lang-flag">${c.flag}</span>
+                    <span class="nicci-lang-name">${c.label}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- STEP 2: Enter Name in Chosen Language -->
             <div class="nicci-splash-form">
+              <div class="nicci-splash-step-label" id="nicci-splash-name-label">
+                <span>👤</span> <span>${cfg.namePrompt || '2. Officer Name & Designation'}</span>
+              </div>
               <input type="text" id="nicci-user-name-input" class="nicci-splash-input"
                 placeholder="${cfg.namePlaceholder}" value="${this.userName || ''}" autocomplete="off">
               <button id="nicci-btn-start" class="nicci-btn-start">${cfg.startBtn}</button>
@@ -425,7 +554,19 @@ class NicciAssistant {
     const micBtn = document.getElementById('nicci-btn-mic');
     if (micBtn) micBtn.addEventListener('click', () => this.toggleMicrophone());
 
-    // ── Language selector ──
+    // ── Splash Screen Language Selector Buttons ──
+    const splashLangBtns = document.querySelectorAll('.nicci-splash-lang-btn');
+    splashLangBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = btn.getAttribute('data-lang');
+        if (lang) {
+          this.switchLanguage(lang);
+        }
+      });
+    });
+
+    // ── Toolbar Language selector ──
     const langSel = document.getElementById('nicci-lang-select');
     if (langSel) {
       langSel.addEventListener('change', (e) => {
@@ -451,6 +592,7 @@ class NicciAssistant {
     if (!NICCI_LANGUAGES[lang]) return;
     this.currentLang = lang;
     sessionStorage.setItem('dharti_nicci_lang', lang);
+    localStorage.setItem('dharti_nicci_lang', lang);
 
     // Update voice
     this._pickVoiceForLang(lang);
@@ -460,15 +602,31 @@ class NicciAssistant {
       this.recognition.lang = lang;
     }
 
-    // Update input placeholder
     const cfg = this.langCfg;
-    if (this.inputEl) this.inputEl.placeholder = cfg.placeholder;
 
-    // Update splash form texts
+    // Update splash labels, title and placeholder dynamically
+    const splashSub = document.getElementById('nicci-splash-subtitle');
+    if (splashSub) splashSub.textContent = cfg.splashSubtitle;
+    const splashLangLbl = document.getElementById('nicci-splash-lang-label');
+    if (splashLangLbl) splashLangLbl.innerHTML = `<span>🌐</span> <span>${cfg.langPrompt}</span>`;
+    const splashNameLbl = document.getElementById('nicci-splash-name-label');
+    if (splashNameLbl) splashNameLbl.innerHTML = `<span>👤</span> <span>${cfg.namePrompt}</span>`;
     const nameInp = document.getElementById('nicci-user-name-input');
     if (nameInp) nameInp.placeholder = cfg.namePlaceholder;
     const startBtn = document.getElementById('nicci-btn-start');
     if (startBtn) startBtn.textContent = cfg.startBtn;
+
+    // Update active highlight on splash buttons
+    document.querySelectorAll('.nicci-splash-lang-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+
+    // Synchronize toolbar dropdown
+    const langSel = document.getElementById('nicci-lang-select');
+    if (langSel && langSel.value !== lang) langSel.value = lang;
+
+    // Update input placeholder
+    if (this.inputEl) this.inputEl.placeholder = cfg.placeholder;
 
     // Cancel any ongoing speech
     if (this.speechSynth) this.speechSynth.cancel();
@@ -783,23 +941,18 @@ class NicciAssistant {
 
   /* ── TTS speak ── */
   speak(text) {
-    if (!this.speechSynth) return;
+    if (!this.speechSynth || !text) return;
     this.speechSynth.cancel();
 
-    // Clean markdown / symbols from spoken text
-    const clean = text
-      .replace(/[*_#`[\]()]/g, '')
-      .replace(/https?:\/\/\S+/g, '')
-      .replace(/₹/g, 'rupees')
-      .replace(/Ha\b/g, 'hectares')
-      .replace(/km\b/g, 'kilometers')
-      .replace(/<[^>]*>/g, ''); // strip any HTML tags
+    // Phonetic normalization for natural pronunciation across languages
+    const clean = phoneticNormalize(text, this.currentLang);
+    if (!clean) return;
 
     const utt = new SpeechSynthesisUtterance(clean);
 
     // ── Indian-English and other Indian-language specific settings ──
-    utt.lang  = this.currentLang;          // key fix: set correct BCP-47 tag
-    utt.rate  = this.currentLang === 'en-IN' ? 0.92 : 0.95;  // slightly slower = more natural
+    utt.lang  = this.currentLang;
+    utt.rate  = (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) ? 0.94 : 0.92;
     utt.pitch = 1.05;
 
     if (this.selectedVoice) utt.voice = this.selectedVoice;
