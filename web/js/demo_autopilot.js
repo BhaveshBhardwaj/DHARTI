@@ -27,20 +27,20 @@ class DemoAutopilotManager {
     this.sections = [
       {
         id: "statutory",
-        title: "Statutory Governance & Regulatory Clearance",
-        badge: "🏛️ STATUTORY REGULATION",
+        title: "Statutory & Regulatory",
+        badge: "STATUTORY",
         badgeClass: "badge-pillar-statutory"
       },
       {
         id: "spatial",
-        title: "Spatial, Financial & Audit Projections",
-        badge: "🗺️ SPATIAL & TREASURY",
+        title: "Spatial, Finance & Audit",
+        badge: "SPATIAL & TREASURY",
         badgeClass: "badge-pillar-spatial"
       },
       {
         id: "citizen",
-        title: "Citizen Transparency, Farmer Welfare & AI",
-        badge: "🌾 CITIZEN TRANSPARENCY",
+        title: "Citizen & AI",
+        badge: "CITIZEN",
         badgeClass: "badge-pillar-citizen"
       }
     ];
@@ -665,18 +665,10 @@ class DemoAutopilotManager {
         <!-- Official Government Header (Clean White / Pure GoI Styling) -->
         <div class="gov-modal-header">
           <div class="gov-modal-hdr-left">
-            <div class="gov-modal-emblem-row">
-              <span class="gov-emblem-badge">🇮🇳 भारत सरकार · GOVERNMENT OF INDIA</span>
-              <span class="gov-emblem-sep">•</span>
-              <span class="gov-emblem-sub">ग्रामीण विकास मंत्रालय | MINISTRY OF RURAL DEVELOPMENT</span>
-            </div>
             <h3 class="gov-modal-title">
               <span>राष्ट्रीय भूमि अधिग्रहण नियंत्रण प्रणाली · त्वरित नेविगेटर</span>
-              <span class="gov-modal-title-en">DHARTI National Platform · Priority Feature Navigator</span>
+              <span class="gov-modal-title-en">DHARTI · Priority Feature Navigator</span>
             </h3>
-            <p class="gov-modal-desc">
-              Direct executive fast-track across RFCTLARR 2013 statutory gateways, cadastral GIS demarcation, public financial conduits, and citizen touchpoints.
-            </p>
           </div>
           <div class="gov-modal-hdr-right">
             <button class="gov-modal-close-btn" onclick="window.closeDemoAutopilotModal()" title="Close Navigator">✕</button>
@@ -692,7 +684,6 @@ class DemoAutopilotManager {
                 <div class="navigator-section-hdr">
                   <span class="navigator-section-badge ${sec.badgeClass}">${sec.badge}</span>
                   <span class="navigator-section-title">${sec.title}</span>
-                  <span class="navigator-section-count">${secFeatures.length} Modules</span>
                 </div>
                 <div class="demo-modal-grid">
                   ${secFeatures.map((f) => `
