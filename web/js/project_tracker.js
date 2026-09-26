@@ -980,13 +980,13 @@ class ProjectTracker {
         ],
         segments: [
           { type: "paved", flex: 57.2, label: "✓ 0.0 - 14.2 Km (Paved)", traffic: true },
-          { type: "gap", flex: 7.3, label: "P-204 FOREST CUT", reason: "Stage-II Clearance In-Progress" },
-          { type: "isolated", flex: 35.5, label: "16.0 - 24.8 Km (Isolated Island)", notice: "⚠️ Pavers Inaccessible" }
+          { type: "gap", flex: 10.0, label: "P-204 FOREST CUT", reason: "Stage-II Clearance In-Progress" },
+          { type: "isolated", flex: 32.8, label: "16.0 - 24.8 Km (Isolated Island)", notice: "⚠️ Pavers Inaccessible" }
         ],
         segmentsHi: [
           { type: "paved", flex: 57.2, label: "✓ 0.0 - 14.2 किमी (पक्की सड़क)", traffic: true },
-          { type: "gap", flex: 7.3, label: "P-204 वन बाधा", reason: "चरण-II वन अनापत्ति जारी" },
-          { type: "isolated", flex: 35.5, label: "16.0 - 24.8 किमी (अलग-थलग खंड)", notice: "⚠️ पेवर्स अगम्य" }
+          { type: "gap", flex: 10.0, label: "P-204 वन बाधा", reason: "चरण-II वन अनापत्ति जारी" },
+          { type: "isolated", flex: 32.8, label: "16.0 - 24.8 किमी (अलग-थलग खंड)", notice: "⚠️ पेवर्स अगम्य" }
         ]
       };
     } else if (pid === "NHAI-NE5-PKG-05") {
@@ -1028,13 +1028,13 @@ class ProjectTracker {
         ],
         segments: [
           { type: "paved", flex: 45.4, label: "✓ 0.0 - 8.4 Km (Paved)", traffic: true },
-          { type: "gap", flex: 3.8, label: "P-309 DISPUTE", reason: "Section 3G Hearing" },
-          { type: "isolated", flex: 50.8, label: "9.1 - 18.5 Km (Isolated Island)", notice: "⚠️ Unconnected" }
+          { type: "gap", flex: 10.0, label: "P-309 DISPUTE", reason: "Section 3G Hearing" },
+          { type: "isolated", flex: 44.6, label: "9.1 - 18.5 Km (Isolated Island)", notice: "⚠️ Unconnected" }
         ],
         segmentsHi: [
           { type: "paved", flex: 45.4, label: "✓ 0.0 - 8.4 किमी (पक्की सड़क)", traffic: true },
-          { type: "gap", flex: 3.8, label: "P-309 विवाद", reason: "धारा 3G सुनवाई" },
-          { type: "isolated", flex: 50.8, label: "9.1 - 18.5 किमी (अलग-थलग खंड)", notice: "⚠️ असंबद्ध" }
+          { type: "gap", flex: 10.0, label: "P-309 विवाद", reason: "धारा 3G सुनवाई" },
+          { type: "isolated", flex: 44.6, label: "9.1 - 18.5 किमी (अलग-थलग खंड)", notice: "⚠️ असंबद्ध" }
         ]
       };
     } else if (pid === "NHAI-NH319B-PKG-06") {
@@ -1074,13 +1074,13 @@ class ProjectTracker {
         ],
         segments: [
           { type: "paved", flex: 37.0, label: "✓ 0.0 - 6.0 Km (Paved)", traffic: true },
-          { type: "gap", flex: 9.3, label: "P-412 TENANCY", reason: "Tribal Land Verification" },
-          { type: "isolated", flex: 53.7, label: "7.5 - 16.2 Km (Isolated Island)", notice: "⚠️ Equipment Blocked" }
+          { type: "gap", flex: 10.5, label: "P-412 TENANCY", reason: "Tribal Land Verification" },
+          { type: "isolated", flex: 52.5, label: "7.5 - 16.2 Km (Isolated Island)", notice: "⚠️ Equipment Blocked" }
         ],
         segmentsHi: [
           { type: "paved", flex: 37.0, label: "✓ 0.0 - 6.0 किमी (पक्की सड़क)", traffic: true },
-          { type: "gap", flex: 9.3, label: "P-412 काश्तकारी", reason: "जनजातीय भूमि सत्यापन" },
-          { type: "isolated", flex: 53.7, label: "7.5 - 16.2 किमी (अलग-थलग खंड)", notice: "⚠️ उपकरण अवरुद्ध" }
+          { type: "gap", flex: 10.5, label: "P-412 काश्तकारी", reason: "जनजातीय भूमि सत्यापन" },
+          { type: "isolated", flex: 52.5, label: "7.5 - 16.2 किमी (अलग-थलग खंड)", notice: "⚠️ उपकरण अवरुद्ध" }
         ]
       };
     } else if (pid === "NHAI-NE2-PKG-02") {
@@ -1122,13 +1122,13 @@ class ProjectTracker {
         ],
         segments: [
           { type: "paved", flex: 50.9, label: "✓ 0.0 - 11.2 Km (Paved)", traffic: true },
-          { type: "gap", flex: 7.3, label: "P-503 DGPS GAP", reason: "Boundary Alignment Correction" },
-          { type: "isolated", flex: 41.8, label: "12.8 - 22.0 Km (Isolated Island)", notice: "⚠️ Blocked" }
+          { type: "gap", flex: 10.0, label: "P-503 DGPS GAP", reason: "Boundary Alignment Correction" },
+          { type: "isolated", flex: 39.1, label: "12.8 - 22.0 Km (Isolated Island)", notice: "⚠️ Blocked" }
         ],
         segmentsHi: [
           { type: "paved", flex: 50.9, label: "✓ 0.0 - 11.2 किमी (पक्की सड़क)", traffic: true },
-          { type: "gap", flex: 7.3, label: "P-503 DGPS अंतर", reason: "सीमा संरेखण सुधार" },
-          { type: "isolated", flex: 41.8, label: "12.8 - 22.0 किमी (अलग-थलग खंड)", notice: "⚠️ अवरुद्ध" }
+          { type: "gap", flex: 10.0, label: "P-503 DGPS अंतर", reason: "सीमा संरेखण सुधार" },
+          { type: "isolated", flex: 39.1, label: "12.8 - 22.0 किमी (अलग-थलग खंड)", notice: "⚠️ अवरुद्ध" }
         ]
       };
     } else if (pid === "NHAI-PURVANCHAL-PKG03") {
@@ -1248,7 +1248,7 @@ class ProjectTracker {
           `;
         } else if (seg.type === "gap") {
           return `
-            <div class="highway-seg highway-seg-fracture" id="highway-seg-gap" style="flex: ${seg.flex};" title="${seg.reason}">
+            <div class="highway-seg highway-seg-fracture" id="highway-seg-gap" style="flex: ${Math.max(seg.flex, 10)}; min-width: 125px;" title="${seg.reason}">
               <div class="fracture-crack-overlay"></div>
               <div class="hazard-barricades">
                 <span class="hazard-beacon">🚨</span>

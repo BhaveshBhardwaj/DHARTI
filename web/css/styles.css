@@ -1564,6 +1564,8 @@ code, pre, kbd, samp,
   border-right: 4px dashed #ef4444;
   box-shadow: inset 0 0 24px rgba(239, 68, 68, 0.7);
   cursor: pointer;
+  min-width: 125px !important;
+  flex-shrink: 0 !important;
 }
 
 .fracture-crack-overlay {
@@ -1578,42 +1580,45 @@ code, pre, kbd, samp,
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(0, 0, 0, 0.8);
-  padding: 6px 14px;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 4px 10px;
   border-radius: 6px;
   border: 1.5px solid #f59e0b;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  max-width: 95%;
 }
 
 .hazard-beacon {
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   animation: beacon-blink 1s infinite alternate;
 }
 
 @keyframes beacon-blink {
   0% { opacity: 0.3; transform: scale(0.9); }
-  100% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1.2); }
 }
 
 .hazard-stripes {
-  font-size: 0.82rem;
+  font-size: clamp(0.72rem, 1vw, 0.80rem);
   font-weight: 900;
   color: #fbbf24;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 
 .fracture-tag {
   position: absolute;
-  bottom: 12px;
+  bottom: 8px;
   background: #dc2626;
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.70rem;
   font-weight: 900;
-  padding: 3px 8px;
+  padding: 2px 8px;
   border-radius: 4px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   z-index: 2;
   white-space: nowrap;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
@@ -8061,6 +8066,15 @@ html.lang-hi h4 {
 
 .wa-action-icon:hover {
   opacity: 1;
+}
+
+.wa-action-icon.wa-call-active {
+  background: #10b981;
+  color: #ffffff;
+  padding: 3px 6px;
+  border-radius: 50%;
+  animation: pulse-install 1s infinite alternate;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
 }
 
 .whatsapp-chat-body {
