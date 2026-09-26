@@ -6472,19 +6472,19 @@ code, pre, kbd, samp,
 }
 
 /* ==========================================================================
-   NAVIGATION VIEW MODE BAR & CORRIDOR LIFECYCLE AUDIT (v0.29.2)
-   Executive Light-Slate & Ashoka Blue Theme (Clean, High Contrast, Zero Dark Void)
+   NAVIGATION VIEW MODE BAR & CORRIDOR LIFECYCLE AUDIT (v0.29.3)
+   Appealing Executive Light-Azure & Royal Navy Theme (Luminous & Distinct)
    ========================================================================== */
 .dharti-nav-mode-bar {
-  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
-  border-top: 1px solid #e2e8f0;
-  border-bottom: 2.5px solid #002147;
-  padding: 10px 24px;
-  color: #1e293b;
+  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 45%, #eff6ff 100%);
+  border-top: 1.5px solid #bfdbfe;
+  border-bottom: 2.5px solid #1d4ed8;
+  padding: 11px 24px;
+  color: #1e3a8a;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.05);
+  gap: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 12px rgba(29, 78, 216, 0.08);
   position: relative;
   z-index: 990;
 }
@@ -6501,11 +6501,12 @@ code, pre, kbd, samp,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.80rem;
+  font-size: 0.82rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: #002147;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .nav-mode-pills {
@@ -6515,9 +6516,9 @@ code, pre, kbd, samp,
 }
 
 .nav-mode-pill {
-  background: #ffffff;
-  color: #334155;
-  border: 1.5px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e40af;
+  border: 1.5px solid #93c5fd;
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 0.78rem;
@@ -6528,30 +6529,35 @@ code, pre, kbd, samp,
   align-items: center;
   gap: 6px;
   user-select: none;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 4px rgba(30, 64, 175, 0.07);
 }
 
 .nav-mode-pill:hover {
-  background: #e2e8f0;
-  border-color: #002147;
-  color: #002147;
+  background: #ffffff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
   transform: translateY(-1px);
 }
 
 .nav-mode-pill.active {
-  background: #002147;
+  background: linear-gradient(135deg, #002147 0%, #1d4ed8 100%);
   color: #ffffff;
   font-weight: 800;
   border-color: #002147;
-  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.22);
+  box-shadow: 0 3px 12px rgba(0, 33, 71, 0.28);
   transform: scale(1.02);
+}
+
+.nav-mode-pill.active span:first-child {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
 }
 
 /* Corridor Lifecycle Audit Bar — Crisp White Executive Card */
 .corridor-lifecycle-strip,
 .sih-pitch-tour-strip {
   background: #ffffff;
-  border: 1.5px solid #cbd5e1;
+  border: 1.5px solid #93c5fd;
   border-left: 5px solid #ff9933;
   border-radius: 10px;
   padding: 10px 18px;
@@ -6560,7 +6566,7 @@ code, pre, kbd, samp,
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.06);
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.08);
   animation: fadeIn 0.25s ease-in;
 }
 
@@ -6577,7 +6583,7 @@ code, pre, kbd, samp,
 }
 
 .tour-badge {
-  background: #002147;
+  background: linear-gradient(135deg, #002147 0%, #1e40af 100%);
   color: #ffffff;
   font-weight: 900;
   font-size: 0.70rem;
@@ -6589,6 +6595,7 @@ code, pre, kbd, samp,
   flex-shrink: 0;
   letter-spacing: 0.5px;
   border: 1px solid #ff9933;
+  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.2);
 }
 
 .tour-pulse {
@@ -6630,9 +6637,9 @@ code, pre, kbd, samp,
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1.5px solid #cbd5e1;
-  background: #f8fafc;
-  color: #475569;
+  border: 1.5px solid #bfdbfe;
+  background: #f0f7ff;
+  color: #1e40af;
   font-weight: 800;
   font-size: 0.78rem;
   cursor: pointer;
@@ -6643,16 +6650,17 @@ code, pre, kbd, samp,
 }
 
 .tour-step-btn:hover {
-  border-color: #002147;
-  color: #002147;
+  border-color: #2563eb;
+  background: #e0f2fe;
+  color: #1d4ed8;
 }
 
 .tour-step-btn.active {
-  background: #ff9933;
-  color: #002147;
-  border-color: #ea580c;
+  background: linear-gradient(135deg, #ff9933 0%, #ea580c 100%);
+  color: #ffffff;
+  border-color: #c2410c;
   transform: scale(1.15);
-  box-shadow: 0 0 10px rgba(255, 153, 51, 0.45);
+  box-shadow: 0 0 10px rgba(255, 153, 51, 0.5);
 }
 
 .tour-step-btn.passed {
@@ -6663,8 +6671,8 @@ code, pre, kbd, samp,
 
 .tour-step-line {
   width: 14px;
-  height: 2px;
-  background: #cbd5e1;
+  height: 2.5px;
+  background: #bfdbfe;
 }
 
 .tour-strip-right {
@@ -6674,9 +6682,9 @@ code, pre, kbd, samp,
 }
 
 .btn-tour-nav {
-  background: #f1f5f9;
-  color: #1e293b;
-  border: 1.5px solid #cbd5e1;
+  background: #f0f7ff;
+  color: #1e3a8a;
+  border: 1.5px solid #bfdbfe;
   border-radius: 6px;
   padding: 5px 12px;
   font-size: 0.75rem;
@@ -6686,9 +6694,9 @@ code, pre, kbd, samp,
 }
 
 .btn-tour-nav:hover:not(:disabled) {
-  background: #e2e8f0;
-  border-color: #002147;
-  color: #002147;
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
 }
 
 .btn-tour-nav:disabled {
@@ -6697,7 +6705,7 @@ code, pre, kbd, samp,
 }
 
 .btn-tour-auto {
-  background: #002147;
+  background: linear-gradient(135deg, #002147 0%, #1e40af 100%);
   color: #ffffff;
   border: 1px solid #002147;
   border-radius: 6px;
@@ -6706,23 +6714,12 @@ code, pre, kbd, samp,
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.25);
 }
 
 .btn-tour-auto:hover {
-  background: #0a3568;
+  background: linear-gradient(135deg, #0a3568 0%, #2563eb 100%);
   transform: scale(1.02);
-}
-  padding: 5px 14px;
-  font-size: 0.76rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-tour-auto:hover {
-  background: #f59e0b;
-  transform: scale(1.03);
 }
 
 /* ==========================================================================
