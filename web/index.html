@@ -1083,9 +1083,14 @@
                 <h2 class="panel-title">Interactive Cadastral GIS Alignment Map</h2>
                 <span class="text-muted text-sm">CRS: EPSG:4326 | Bhoomi Cadastral Vectors</span>
               </div>
-              <button class="btn-action btn-secondary btn-sm" id="btn-toggle-map-fullscreen" onclick="window.toggleMapCanvasFullscreen()" title="Toggle Fullscreen Map View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #ffffff; border: 1.5px solid #002147; color: #002147;">
-                <span>⛶</span> <span>Fullscreen Map</span>
-              </button>
+              <div style="display: inline-flex; align-items: center; gap: 8px;">
+                <button class="btn-action btn-secondary btn-sm" id="btn-toggle-all-india-map" onclick="if(window.app && window.app.mapView){ window.app.mapView.toggleAllIndiaView(); }" title="Toggle between All-India National Corridors and Corridor Cadastral View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #fff7ed; border: 1.5px solid #ea580c; color: #9a3412;">
+                  <span>🇮🇳</span> <span id="btn-header-view-all-text">View All Projects (All-India)</span>
+                </button>
+                <button class="btn-action btn-secondary btn-sm" id="btn-toggle-map-fullscreen" onclick="window.toggleMapCanvasFullscreen()" title="Toggle Fullscreen Map View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #ffffff; border: 1.5px solid #002147; color: #002147;">
+                  <span>⛶</span> <span>Fullscreen Map</span>
+                </button>
+              </div>
             </div>
             
             <div id="map-canvas"></div>

@@ -69,6 +69,99 @@ const ROLE_MAP_CONFIGS = {
   }
 };
 
+const NATIONAL_PROJECTS_REGISTRY = [
+  {
+    id: "NHAI-NE7-PKG-04",
+    name: "Bengaluru-Chennai Expressway (NE-7)",
+    code: "NE-7",
+    package: "Package IV (Devanahalli - Hosakote)",
+    state: "Karnataka",
+    district: "Bengaluru Rural",
+    lat: 13.2450,
+    lng: 77.7370,
+    lengthKm: 12.0,
+    parcelsCount: 6,
+    pci: "41.7%",
+    status: "Active Acquisition",
+    color: "#dc2626"
+  },
+  {
+    id: "NHAI-NE4-PKG-17",
+    name: "Delhi-Mumbai Expressway (NE-4)",
+    code: "NE-4",
+    package: "Package 17 (Vadodara - Kim Section)",
+    state: "Gujarat",
+    district: "Bharuch",
+    lat: 21.7150,
+    lng: 73.0100,
+    lengthKm: 45.0,
+    parcelsCount: 4,
+    pci: "88.9%",
+    status: "Near Completion",
+    color: "#059669"
+  },
+  {
+    id: "NHAI-NE5-PKG-05",
+    name: "Delhi-Amritsar-Katra Expressway (NE-5)",
+    code: "NE-5",
+    package: "Package 5 (Phillaur Section)",
+    state: "Punjab",
+    district: "Jalandhar",
+    lat: 31.0264,
+    lng: 75.7820,
+    lengthKm: 25.0,
+    parcelsCount: 3,
+    pci: "24.0%",
+    status: "Critical Bottleneck",
+    color: "#dc2626"
+  },
+  {
+    id: "NHAI-NH319B-PKG-06",
+    name: "Varanasi-Ranchi-Kolkata Expressway (NH-319B)",
+    code: "NH-319B",
+    package: "Package 6 (Chatra / Hunterganj Section)",
+    state: "Jharkhand",
+    district: "Chatra",
+    lat: 24.3412,
+    lng: 84.9621,
+    lengthKm: 32.0,
+    parcelsCount: 3,
+    pci: "65.6%",
+    status: "Active Possession",
+    color: "#2563eb"
+  },
+  {
+    id: "NHAI-NE2-PKG-02",
+    name: "Eastern Peripheral Expressway (NH-NE-II)",
+    code: "NE-2",
+    package: "Package 2 (Kundli-Ghaziabad-Palwal)",
+    state: "Uttar Pradesh",
+    district: "Ghaziabad",
+    lat: 28.6692,
+    lng: 77.4538,
+    lengthKm: 28.0,
+    parcelsCount: 2,
+    pci: "100.0%",
+    status: "Fully Handed Over",
+    color: "#16a34a"
+  },
+  {
+    id: "NHAI-PURVANCHAL-PKG03",
+    name: "Purvanchal Expressway (UPEIDA)",
+    code: "UPEIDA",
+    package: "Package 3 (Sultanpur / Kadipur)",
+    state: "Uttar Pradesh",
+    district: "Sultanpur",
+    lat: 26.2650,
+    lng: 82.0500,
+    lengthKm: 25.0,
+    parcelsCount: 5,
+    pci: "85.0%",
+    status: "Award Distributed",
+    color: "#d97706"
+  }
+];
+
 class MapView {
   constructor(mapContainerId) {
     this.mapContainerId = mapContainerId;
@@ -77,6 +170,10 @@ class MapView {
     this.alignmentLine = null;
     this.currentRole = "piu";
     this.legendControl = null;
+    this.allIndiaControl = null;
+    this.nationalMarkersLayer = null;
+    this.isAllIndiaView = false;
+    this.ZOOM_THRESHOLD = 8;
   }
 
   init() {
@@ -116,11 +213,324 @@ class MapView {
     };
     L.control.layers(baseLayers, null, { position: 'topright' }).addTo(this.map);
 
+    // National Projects Layer Group (attached to map when zoomed out)
+    this.nationalMarkersLayer = L.layerGroup();
+
     // Create and attach Dynamic Role-Aware Legend Control
     this.createLegendControl();
 
+    // Create and attach In-Map "View All National Projects (All-India)" Control
+    this.createAllIndiaControl();
+
+    // Bind zoomend listener for automatic switching between National Overview and Corridor Detail
+    this.bindZoomListener();
+
     // Render Parcels
     this.renderParcels();
+  }
+
+  bindZoomListener() {
+    if (!this.map) return;
+    this.map.on('zoomend', () => {
+      this.handleZoomLevelChange();
+    });
+  }
+
+  handleZoomLevelChange() {
+    if (!this.map) return;
+    const currentZoom = this.map.getZoom();
+    if (currentZoom <= this.ZOOM_THRESHOLD) {
+      if (!this.isAllIndiaView) {
+        this.switchToAllIndiaMode(false);
+      }
+    } else {
+      if (this.isAllIndiaView) {
+        this.switchToCorridorMode();
+      }
+    }
+  }
+
+  createAllIndiaControl() {
+    this.allIndiaControl = L.control({ position: 'topleft' });
+    this.allIndiaControl.onAdd = () => {
+      const div = L.DomUtil.create('div', 'leaflet-bar map-all-india-control-wrap');
+      div.innerHTML = `
+        <button type="button" class="btn-map-all-india" id="btn-map-view-all" title="View All National Expressways Across India">
+          <span class="btn-map-icon">🇮🇳</span>
+          <span class="btn-map-text">View All Projects (All-India)</span>
+        </button>
+      `;
+      L.DomEvent.disableClickPropagation(div);
+      L.DomEvent.disableScrollPropagation(div);
+      div.querySelector('button').addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        this.toggleAllIndiaView();
+      });
+      return div;
+    };
+    this.allIndiaControl.addTo(this.map);
+  }
+
+  toggleAllIndiaView() {
+    if (this.isAllIndiaView || (this.map && this.map.getZoom() <= this.ZOOM_THRESHOLD)) {
+      this.focusCurrentCorridor();
+    } else {
+      this.showAllIndiaOverview();
+    }
+  }
+
+  showAllIndiaOverview() {
+    if (!this.map) return;
+    this.switchToAllIndiaMode(true);
+  }
+
+  focusCurrentCorridor() {
+    this.switchToCorridorMode();
+    this.fitCorridorBounds(true);
+  }
+
+  switchToAllIndiaMode(shouldFly = true) {
+    this.isAllIndiaView = true;
+
+    // Hide parcel polygons and alignment polyline
+    Object.values(this.parcelLayers).forEach(layer => {
+      if (this.map && this.map.hasLayer(layer)) {
+        this.map.removeLayer(layer);
+      }
+    });
+    if (this.alignmentLine && this.map && this.map.hasLayer(this.alignmentLine)) {
+      this.map.removeLayer(this.alignmentLine);
+    }
+
+    // Render & display all national project markers
+    this.renderNationalProjectMarkers();
+    if (this.map && !this.map.hasLayer(this.nationalMarkersLayer)) {
+      this.nationalMarkersLayer.addTo(this.map);
+    }
+
+    // Update buttons & legend
+    this.updateAllIndiaButtonUI(true);
+    this.updateLegendForAllIndia();
+
+    // Fly to India Overview bounds if requested
+    if (shouldFly && this.map) {
+      this.map.flyTo([22.8, 79.5], 5, { duration: 1.4 });
+    }
+  }
+
+  switchToCorridorMode() {
+    this.isAllIndiaView = false;
+
+    // Remove national markers layer
+    if (this.map && this.map.hasLayer(this.nationalMarkersLayer)) {
+      this.map.removeLayer(this.nationalMarkersLayer);
+    }
+
+    // Re-add parcel polygons and alignment polyline
+    Object.values(this.parcelLayers).forEach(layer => {
+      if (this.map && !this.map.hasLayer(layer)) {
+        layer.addTo(this.map);
+      }
+    });
+    if (this.alignmentLine && this.map && !this.map.hasLayer(this.alignmentLine)) {
+      this.alignmentLine.addTo(this.map);
+    }
+
+    // Update buttons & restore role legend
+    this.updateAllIndiaButtonUI(false);
+    this.updateLegend(this.currentRole);
+  }
+
+  updateAllIndiaButtonUI(isAllIndia) {
+    const inMapBtn = document.getElementById('btn-map-view-all');
+    const headerBtnText = document.getElementById('btn-header-view-all-text');
+    const headerBtn = document.getElementById('btn-toggle-all-india-map');
+
+    const currPid = window.dataStore && window.dataStore.project ? window.dataStore.project.project_id : "NE-7";
+    const currCode = currPid.includes("NE7") ? "NE-7 (Karnataka)" : (currPid.includes("NE4") ? "NE-4 (Gujarat)" : (currPid.includes("NE5") ? "NE-5 (Punjab)" : (currPid.includes("319B") ? "NH-319B" : (currPid.includes("NE2") ? "NE-2" : "Current Corridor"))));
+
+    if (inMapBtn) {
+      inMapBtn.classList.toggle('in-all-india-mode', isAllIndia);
+      const textSpan = inMapBtn.querySelector('.btn-map-text');
+      if (textSpan) {
+        textSpan.textContent = isAllIndia ? `🎯 Focus ${currCode}` : "View All Projects (All-India)";
+      }
+    }
+
+    if (headerBtnText) {
+      headerBtnText.textContent = isAllIndia ? `🎯 Focus ${currCode}` : "View All Projects (All-India)";
+    }
+    if (headerBtn) {
+      if (isAllIndia) {
+        headerBtn.style.background = "#f0fdf4";
+        headerBtn.style.borderColor = "#16a34a";
+        headerBtn.style.color = "#166534";
+      } else {
+        headerBtn.style.background = "#fff7ed";
+        headerBtn.style.borderColor = "#ea580c";
+        headerBtn.style.color = "#9a3412";
+      }
+    }
+  }
+
+  getNationalProjectsList() {
+    const list = JSON.parse(JSON.stringify(NATIONAL_PROJECTS_REGISTRY));
+
+    // Dynamically incorporate any custom scraped projects
+    if (window.DHARTI_LIVE_EVIDENCE && Array.isArray(window.DHARTI_LIVE_EVIDENCE.projects)) {
+      window.DHARTI_LIVE_EVIDENCE.projects.forEach(p => {
+        if (!list.some(x => x.id === p.project_id) && p.geolocation) {
+          list.push({
+            id: p.project_id,
+            name: p.project_name,
+            code: p.highway_no || "NHAI",
+            package: `${p.district || ''} Section`,
+            state: p.state_name || p.state || "India",
+            district: p.district || "",
+            lat: p.geolocation.latitude,
+            lng: p.geolocation.longitude,
+            lengthKm: p.corridor_length_km || 15.0,
+            parcelsCount: (p.parcels && p.parcels.length) || 3,
+            pci: (p.pci_current ? (p.pci_current * 100).toFixed(1) + "%" : "50.0%"),
+            status: p.clearance_status || "In Progress",
+            color: "#ea580c"
+          });
+        }
+      });
+    }
+
+    return list;
+  }
+
+  renderNationalProjectMarkers() {
+    if (!this.nationalMarkersLayer) return;
+    this.nationalMarkersLayer.clearLayers();
+
+    const projects = this.getNationalProjectsList();
+    const currentPid = window.dataStore && window.dataStore.project ? window.dataStore.project.project_id : "NHAI-NE7-PKG-04";
+
+    projects.forEach(proj => {
+      const isActive = proj.id === currentPid;
+      const markerHtml = `
+        <div class="national-project-pin ${isActive ? 'is-active-project' : ''}" data-pid="${proj.id}" style="--beacon-color: ${proj.color || '#dc2626'};">
+          <div class="pin-beacon-pulse"></div>
+          <div class="pin-beacon-core"></div>
+          <div class="pin-card-pill">
+            <div class="pin-card-top">
+              <span class="pin-highway-code">${proj.code}</span>
+              <span class="pin-state-badge">${proj.state}</span>
+            </div>
+            <div class="pin-proj-name" title="${proj.name}">${proj.name}</div>
+            <div class="pin-meta-row">
+              <span>📏 ${proj.lengthKm} km</span>
+              <span class="pin-pci-badge">${proj.pci}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const icon = L.divIcon({
+        className: 'custom-national-marker-container',
+        html: markerHtml,
+        iconSize: [160, 48],
+        iconAnchor: [12, 12]
+      });
+
+      const marker = L.marker([proj.lat, proj.lng], { icon: icon });
+
+      // Rich popup for each national project
+      const popupHtml = `
+        <div class="map-popup-card national-overview-popup">
+          <div class="popup-header" style="border-bottom: 2px solid ${proj.color || '#ff9933'};">
+            <div>
+              <span class="popup-badge" style="background: #002147; color: #ffffff; font-weight: 800; margin-right: 4px;">${proj.code}</span>
+              <span class="popup-badge" style="background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa;">${proj.state}</span>
+            </div>
+            <span class="popup-badge ${isActive ? 'badge-ConstructionReady' : ''}" style="font-weight: 800;">${isActive ? 'CURRENT CORRIDOR' : proj.status}</span>
+          </div>
+          <div class="popup-body">
+            <h4 style="margin: 4px 0 6px 0; font-size: 0.88rem; color: #002147; font-weight: 800;">${proj.name}</h4>
+            <p><b>Section/Package:</b> ${proj.package}</p>
+            <p><b>District / Jurisdiction:</b> ${proj.district}, ${proj.state}</p>
+            <p><b>Alignment Length:</b> ${proj.lengthKm} km (${proj.parcelsCount} Cadastral Parcels)</p>
+            <p><b>Continuous Frontage (PCI):</b> <strong style="color: ${proj.pci === '100.0%' ? '#059669' : '#dc2626'};">${proj.pci}</strong></p>
+          </div>
+          <button type="button" class="popup-action-btn btn-focus-corridor-action" onclick="if(window.app && window.app.mapView){ window.app.mapView.selectAndZoomProject('${proj.id}'); }" style="background: #002147; color: #ffffff; width: 100%; padding: 8px; margin-top: 6px; border-radius: 6px; font-weight: 700; cursor: pointer; border: none; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <span>🔍 Zoom into Corridor & Cadastral Parcels &rarr;</span>
+          </button>
+        </div>
+      `;
+
+      marker.bindPopup(popupHtml, { maxWidth: 320, offset: [0, -10] });
+
+      // Direct click on marker zooms into project
+      marker.on('click', (e) => {
+        if (e && e.originalEvent) {
+          L.DomEvent.stopPropagation(e.originalEvent);
+        }
+        this.selectAndZoomProject(proj.id);
+      });
+
+      this.nationalMarkersLayer.addLayer(marker);
+    });
+  }
+
+  selectAndZoomProject(projectId) {
+    // 1. Switch project across platform
+    if (window.selectQuickCorridor) {
+      window.selectQuickCorridor(projectId);
+    } else if (window.dataStore && typeof window.dataStore.loadCorridor === "function") {
+      window.dataStore.loadCorridor(projectId);
+      if (window.app && typeof window.app.updateUI === "function") {
+        window.app.updateUI();
+      }
+    }
+
+    // 2. Mark not in all-India view
+    this.isAllIndiaView = false;
+
+    // 3. Render parcels for this corridor
+    this.renderParcels();
+
+    // 4. Smoothly fly to the corridor's bounding box
+    this.fitCorridorBounds(true);
+  }
+
+  updateLegendForAllIndia() {
+    const box = document.getElementById('map-role-legend-box');
+    if (!box) return;
+
+    box.innerHTML = `
+      <div class="role-legend-header">
+        <div class="role-legend-title">
+          <span>🇮🇳 All-India National Corridors</span>
+        </div>
+        <span class="role-legend-badge" style="background: #fff7ed; color: #ea580c; border: 1px solid #ea580c40;">
+          OVERVIEW
+        </span>
+      </div>
+      <div style="font-size: 0.68rem; color: #64748b; margin-bottom: 6px;">
+        Macro Strategic Land Acquisition Network
+      </div>
+      <div class="role-legend-items">
+        <div class="role-legend-item">
+          <span class="role-legend-swatch" style="background: #059669; border-radius: 50%;"></span>
+          <span>High PCI (>80% Handed Over)</span>
+        </div>
+        <div class="role-legend-item">
+          <span class="role-legend-swatch" style="background: #d97706; border-radius: 50%;"></span>
+          <span>Moderate PCI (Award/Possession)</span>
+        </div>
+        <div class="role-legend-item">
+          <span class="role-legend-swatch" style="background: #dc2626; border-radius: 50%;"></span>
+          <span>Bottleneck / Sec 3H Judicial Stay</span>
+        </div>
+      </div>
+      <div class="role-legend-footer" style="cursor: pointer; color: #002147; font-weight: 700;" onclick="if(window.app && window.app.mapView){ window.app.mapView.focusCurrentCorridor(); }">
+        <span>🎯 Click to Zoom into Current Corridor &rarr;</span>
+      </div>
+    `;
   }
 
   createLegendControl() {
@@ -137,7 +547,9 @@ class MapView {
   setRole(roleId) {
     if (!ROLE_MAP_CONFIGS[roleId]) return;
     this.currentRole = roleId;
-    this.updateLegend(roleId);
+    if (!this.isAllIndiaView) {
+      this.updateLegend(roleId);
+    }
     this.renderParcels();
   }
 
@@ -338,6 +750,7 @@ class MapView {
     this.parcelLayers = {};
     if (this.alignmentLine) this.map.removeLayer(this.alignmentLine);
 
+    const isZoomedOut = this.isAllIndiaView || (this.map.getZoom() <= this.ZOOM_THRESHOLD);
     const parcels = window.dataStore.parcels;
     const bounds = L.latLngBounds([]);
     const alignmentPoints = [];
@@ -349,7 +762,12 @@ class MapView {
         alignmentPoints.push(latLngs[0]);
 
         const style = this.getStyleForRole(p, this.currentRole);
-        const polygon = L.polygon(latLngs, style).addTo(this.map);
+        const polygon = L.polygon(latLngs, style);
+
+        // Only attach parcel polygon to map if we are in corridor detail mode
+        if (!isZoomedOut) {
+          polygon.addTo(this.map);
+        }
 
         // Interactive Callout Tooltip tailored to role and dispute status
         const isStay = p.parcel_id === 118 || p.court_stay;
@@ -427,13 +845,26 @@ class MapView {
         weight: 3.5,
         dashArray: "8, 6",
         opacity: 0.8
-      }).addTo(this.map);
+      });
+      if (!isZoomedOut) {
+        this.alignmentLine.addTo(this.map);
+      }
     }
 
-    this.fitCorridorBounds();
+    if (isZoomedOut) {
+      this.renderNationalProjectMarkers();
+      if (!this.map.hasLayer(this.nationalMarkersLayer)) {
+        this.nationalMarkersLayer.addTo(this.map);
+      }
+    } else {
+      if (this.nationalMarkersLayer && this.map.hasLayer(this.nationalMarkersLayer)) {
+        this.map.removeLayer(this.nationalMarkersLayer);
+      }
+      this.fitCorridorBounds(false);
+    }
   }
 
-  fitCorridorBounds() {
+  fitCorridorBounds(fly = true) {
     if (!this.map) return;
     const parcels = window.dataStore.parcels;
     const bounds = L.latLngBounds([]);
@@ -442,9 +873,17 @@ class MapView {
       latLngs.forEach(pt => bounds.extend(pt));
     });
     if (bounds.isValid()) {
-      this.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      if (fly) {
+        this.map.flyToBounds(bounds, { padding: [50, 50], maxZoom: 13, duration: 1.4 });
+      } else {
+        this.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
+      }
     } else {
-      this.map.setView([13.245, 77.737], 13);
+      if (fly) {
+        this.map.flyTo([13.245, 77.737], 13, { duration: 1.4 });
+      } else {
+        this.map.setView([13.245, 77.737], 13);
+      }
     }
   }
 

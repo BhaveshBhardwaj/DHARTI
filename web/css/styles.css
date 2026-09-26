@@ -4050,6 +4050,192 @@ code, pre, kbd, samp,
 }
 
 /* ==========================================================================
+   ALL-INDIA NATIONAL CORRIDORS GIS OVERVIEW & PULSING PIN MARKERS
+   ========================================================================== */
+.custom-national-marker-container {
+  overflow: visible !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.national-project-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transform: translate(-10px, -10px);
+  user-select: none;
+}
+
+.pin-beacon-pulse {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--beacon-color, #dc2626);
+  opacity: 0.6;
+  animation: beaconPulse 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  pointer-events: none;
+}
+
+.pin-beacon-core {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--beacon-color, #dc2626);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.national-project-pin:hover .pin-beacon-core {
+  transform: scale(1.3);
+  box-shadow: 0 0 12px var(--beacon-color, #dc2626);
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(2.2);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(3.0);
+    opacity: 0;
+  }
+}
+
+.pin-card-pill {
+  position: relative;
+  z-index: 3;
+  background: #ffffff;
+  border: 1.5px solid #002147;
+  border-left: 3.5px solid var(--beacon-color, #dc2626);
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.25);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  pointer-events: auto;
+}
+
+.national-project-pin:hover .pin-card-pill {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 33, 71, 0.35);
+  border-color: #ff9933;
+}
+
+.national-project-pin.is-active-project .pin-card-pill {
+  border-color: #002147;
+  background: #f0fdf4;
+  border-left: 4px solid #16a34a;
+  box-shadow: 0 0 0 2px #86efac, 0 4px 14px rgba(22, 163, 74, 0.3);
+}
+
+.pin-card-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+
+.pin-highway-code {
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: #002147;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.pin-state-badge {
+  font-weight: 700;
+  font-size: 0.62rem;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.pin-proj-name {
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: #0f172a;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pin-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 0.65rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.pin-pci-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+/* In-Map All-India Control Button */
+.map-all-india-control-wrap {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  margin-top: 10px !important;
+  margin-left: 10px !important;
+}
+
+.btn-map-all-india {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #002147 0%, #0d3b66 100%);
+  color: #ffffff !important;
+  border: 1.5px solid #ff9933;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-map-all-india:hover {
+  background: linear-gradient(135deg, #ff9933 0%, #ea580c 100%);
+  color: #ffffff !important;
+  border-color: #002147;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+}
+
+.btn-map-all-india.in-all-india-mode {
+  background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  border-color: #34d399;
+}
+
+.btn-map-all-india .btn-map-icon {
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
    FEDERATED MULTI-SOURCE SCRAPER HUB (15 PORTALS)
    ========================================================================== */
 .scraper-hub-card {
