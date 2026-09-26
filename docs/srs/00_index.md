@@ -31,6 +31,7 @@ This specification is organized into modular chapters, each detailing a specific
 | **[14](14_grand_finale_multi_corridor_and_universal_ingestion.md)** | [Grand Finale Multi-Corridor GIS & Universal Ingestion](14_grand_finale_multi_corridor_and_universal_ingestion.md) | Multi-state real administrative records across 5 national expressways, dynamic Leaflet geodetic boundary re-centering (`map.fitBounds`), and universal custom CSV/JSON polygon synthesizer. |
 | **[15](15_real_world_data_and_scraper_pipeline.md)** | [Real-World Scraper Pipeline & Universal Cadastral Data Ingestion](15_real_world_data_and_scraper_pipeline.md) | End-to-end scraper pipeline converting raw government portal text/tables into structured cadastral entities with WGS84 polygon WKTs and SHA-256 provenance. |
 | **[16](16_universal_real_data_feature_harmonization.md)** | [Universal Real Data Harmonization Across Features](16_universal_real_data_feature_harmonization.md) | Universal binding of authentic scraped government records across all 9 primary features, analytical engines, and citizen tools. |
+| **[17](17_broken_highway_pci_ribbon_and_officer_ui.md)** | [PCI Visual Ribbon & Officer-First Interface](17_broken_highway_pci_ribbon_and_officer_ui.md) | Physical asphalt corridor continuity ribbon (124px) with fracture gap diagnostics, 1-click frontage unlock simulator, streamlined officer role modal, and non-intrusive multi-lingual NICCI voice synthesis. |
 
 ---
 
@@ -47,3 +48,4 @@ This specification is organized into modular chapters, each detailing a specific
 | **1.6.0** | 2026-09-19 | Antigravity AI / Shubhi Dixit | Added Chapter 12 (FR-VI-01 to FR-VI-06): Real-Time Multi-Dimensional Visual Analytics Suite with 100% offline Chart.js bundle and reactive DataStore integration. |
 | **1.7.0** | 2026-09-19 | Antigravity AI / Shubhi Dixit | Added Chapter 13: RFCTLARR Statutory Award Calculator & Kisan Seva Citizen Portal. |
 | **1.8.0** | 2026-09-19 | Antigravity AI / Shubhi Dixit | Added Chapter 14: Grand Finale Multi-Corridor GIS Ingestion & Universal Dataset Synthesizer. |
+| **1.9.0** | 2026-09-25 | Antigravity AI / Shubhi Dixit | Added Chapter 17: Physical Corridor Continuity (PCI) Asphalt Ribbon, 1-Click Frontage Simulator, Officer Persona Modal Refinement, and Non-Intrusive Multi-Language NICCI AI Assistant. |
