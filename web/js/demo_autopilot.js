@@ -87,8 +87,8 @@ class DemoAutopilotManager {
       {
         id: "step-6",
         title: "e-Adhigrahan Proposal Requisition & 5-Gate Scrutiny",
-        subtitle: "PS 26016 Core: Online requisition submission & multi-gate clearance workflow",
-        narration: "Fulfilling Requirement One of Problem Statement 26016: Requiring bodies submit digital land requisitions that advance through five strict statutory scrutiny gates, from Parivesh environmental clearance to physical possession.",
+        subtitle: "Online Requisition Submission & 5-Gate Statutory Clearance Workflow",
+        narration: "For statutory land acquisition management: Requiring bodies submit digital land requisitions that advance through five strict statutory scrutiny gates, from Parivesh environmental clearance to physical possession.",
         action: () => {
           if (typeof window.closeAwardCalculator === "function") window.closeAwardCalculator();
           if (typeof window.openProposalGateway === "function") {
@@ -355,9 +355,9 @@ class DemoAutopilotManager {
           <div class="calc-hdr-left">
             <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
               <span class="proof-badge-official" style="background: rgba(255,153,51,0.22); color: #fed7aa; border: 1px solid rgba(255,153,51,0.45); font-weight: 800; font-size: 0.72rem;">
-                🇮🇳 SIH GRAND FINALE · PROBLEM STATEMENT ID 26016
+                🇮🇳 NATIONAL LAND ACQUISITION CONTROL PLANE
               </span>
-              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">4-MINUTE AUTONOMOUS JURY PITCH</span>
+              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">4-MINUTE AUTONOMOUS EXECUTIVE TOUR</span>
             </div>
             <h3 class="calc-title" style="color: #ffffff; font-size: 1.25rem; font-weight: 800; margin: 0;">
               🎬 Grand Finale Evaluation Tour &amp; Auto-Pilot
