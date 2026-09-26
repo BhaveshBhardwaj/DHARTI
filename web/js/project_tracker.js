@@ -279,6 +279,8 @@ class ProjectTracker {
     const container = document.getElementById("portal-grid-container");
     if (!container || !this.portalsData || this.portalsData.length === 0) return;
 
+    const isHindi = document.documentElement.lang === 'hi' || (window.i18n && window.i18n.currentLang === 'hi');
+
     const filtered = this.activePortalCategory === "ALL" 
       ? this.portalsData 
       : this.portalsData.filter(p => p.category === this.activePortalCategory);
@@ -298,13 +300,13 @@ class ProjectTracker {
             </span>
           </div>
           <div class="portal-ministry-text">
-            <strong>Agency:</strong> ${portal.ministry}
+            <strong>${isHindi ? "एजेंसी:" : "Agency:"}</strong> ${portal.ministry}
           </div>
           <div class="portal-statute-box">
-            <strong>Statute:</strong> ${portal.statutory_basis}
+            <strong>${isHindi ? "संविधि:" : "Statute:"}</strong> ${portal.statutory_basis}
           </div>
           <div style="font-size: 0.68rem; color: #475569; margin-bottom: 8px;">
-            <strong>Data Ingested:</strong> ${portal.data_extracted}
+            <strong>${isHindi ? "डेटा अंतर्ग्रहण:" : "Data Ingested:"}</strong> ${portal.data_extracted}
           </div>
         </div>
 
@@ -314,7 +316,7 @@ class ProjectTracker {
             <span>${portal.health_status} (${portal.latency_ms.toFixed(1)}ms)</span>
           </span>
           <button class="btn-portal-scrape" onclick="window.projectTracker.triggerSinglePortalScrape('${portal.portal_id}')">
-            ⚡ Scrape Target
+            ${isHindi ? "⚡ स्क्रैप चलाएं" : "⚡ Scrape Target"}
           </button>
         </div>
       </div>
@@ -613,10 +615,12 @@ class ProjectTracker {
       projSelect.value = p.project_id;
     }
 
+    const isHindi = document.documentElement.lang === 'hi' || (window.i18n && window.i18n.currentLang === 'hi');
+
     // Header values
     this.setHtml("res-proj-title", p.project_name + ' <span class="badge-gov-highway">' + p.highway_no + '</span>');
     this.setText("res-proj-id", p.project_id);
-    this.setText("res-proj-jurisdiction", p.district + ", " + (p.state_name || p.state) + " (Taluk: " + p.taluk + ")");
+    this.setText("res-proj-jurisdiction", p.district + ", " + (p.state_name || p.state) + " (" + (isHindi ? "तालुका: " : "Taluk: ") + p.taluk + ")");
     this.setText("res-last-poll-time", p.last_retrieved_utc + " UTC");
 
     // Clearance Card
@@ -625,13 +629,13 @@ class ProjectTracker {
       fcBadge.className = "status-badge-gov";
       if (p.clearance_status === "APPROVED") {
         fcBadge.classList.add("bg-gov-success");
-        fcBadge.innerText = "✓ APPROVED / EC-FC GRANTED";
+        fcBadge.innerText = isHindi ? "✓ स्वीकृत / पर्यावरण एवं वन अनापत्ति प्रदत्त" : "✓ APPROVED / EC-FC GRANTED";
       } else if (p.clearance_status === "UNDER_PROCESS") {
         fcBadge.classList.add("bg-gov-warning");
-        fcBadge.innerText = "⏳ UNDER PROCESS (STAGE-1)";
+        fcBadge.innerText = isHindi ? "⏳ प्रक्रियाधीन (प्रथम चरण)" : "⏳ UNDER PROCESS (STAGE-1)";
       } else {
         fcBadge.classList.add("bg-gov-danger");
-        fcBadge.innerText = "✕ QUARANTINED / REJECTED";
+        fcBadge.innerText = isHindi ? "✕ संगरोधित / अस्वीकृत" : "✕ QUARANTINED / REJECTED";
       }
     }
 
@@ -651,15 +655,15 @@ class ProjectTracker {
       gzBadge.className = "status-badge-gov";
       if (p.gazette_type === "3D") {
         gzBadge.classList.add("bg-gov-success");
-        gzBadge.innerText = "✓ SECTION 3D (VESTED IN GOVT)";
+        gzBadge.innerText = isHindi ? "✓ धारा 3D (सरकार में निहित)" : "✓ SECTION 3D (VESTED IN GOVT)";
       } else {
         gzBadge.classList.add("bg-gov-info");
-        gzBadge.innerText = "ℹ SECTION 3A (INTENTION NOTIFIED)";
+        gzBadge.innerText = isHindi ? "ℹ धारा 3A (अधिग्रहण की मंशा अधिसूचित)" : "ℹ SECTION 3A (INTENTION NOTIFIED)";
       }
     }
 
     this.setText("res-gz-number", p.gazette_no);
-    this.setText("res-gz-type", "Section " + p.gazette_type + " Notification");
+    this.setText("res-gz-type", isHindi ? "धारा " + p.gazette_type + " राजपत्र अधिसूचना (स्वामित्व निहित)" : "Section " + p.gazette_type + " Notification");
     this.setText("res-gz-area", p.acquired_area_ha.toFixed(2) + " Ha");
     this.setText("res-gz-sha256", p.gz_sha256);
     this.setText("res-gz-drive-id", p.gz_drive_file_id);
@@ -675,7 +679,7 @@ class ProjectTracker {
       this.setText("res-geotag-coords", `${g.latitude.toFixed(4)}° N, ${g.longitude.toFixed(4)}° E`);
       this.setText("res-geotag-accuracy", `±${g.gps_accuracy_meters}m (DGPS / GNSS)`);
       this.setText("res-geotag-surveyor", g.surveyor_officer);
-      this.setText("res-geotag-chainage", `Km ${g.chainage_start_km} to Km ${g.chainage_end_km}`);
+      this.setText("res-geotag-chainage", isHindi ? `किमी ${g.chainage_start_km} से किमी ${g.chainage_end_km}` : `Km ${g.chainage_start_km} to Km ${g.chainage_end_km}`);
     }
 
     // 7-Rule Evidence Gate Status Card
@@ -686,16 +690,16 @@ class ProjectTracker {
         gateStatus.innerHTML = 
           '<div class="gate-icon">✓</div>' +
           '<div>' +
-            '<strong>7-RULE EVIDENCE GATE: AUTO ACCEPTED</strong>' +
-            '<p>Conforms to all 7 deterministic evidence rules. SHA-256 matches immutable Google Drive object. Canonical Event emitted and recorded in Neon DB control plane.</p>' +
+            '<strong>' + (isHindi ? '7-नियम साक्ष्य गेट: स्वतः स्वीकृत' : '7-RULE EVIDENCE GATE: AUTO ACCEPTED') + '</strong>' +
+            '<p>' + (isHindi ? 'सभी 7 नियतात्मक साक्ष्य नियमों के अनुरूप। SHA-256 अपरिवर्तनीय गूगल ड्राइव ऑब्जेक्ट से मेल खाता है। विहित इवेंट उत्सर्जित एवं नियॉन डीबी कंट्रोल प्लेन में दर्ज।' : 'Conforms to all 7 deterministic evidence rules. SHA-256 matches immutable Google Drive object. Canonical Event emitted and recorded in Neon DB control plane.') + '</p>' +
           '</div>';
       } else {
         gateStatus.className = "gate-result-banner gate-quarantined";
         gateStatus.innerHTML = 
           '<div class="gate-icon">⚠️</div>' +
           '<div>' +
-            '<strong>7-RULE EVIDENCE GATE: QUARANTINED (CIRCUIT BREAKER)</strong>' +
-            '<p>Contradiction or anomalous area jump detected! Ingestion blocked from updating canonical project state. Incident trapped in Neon DB exceptions table for Human-in-the-Loop review.</p>' +
+            '<strong>' + (isHindi ? '7-नियम साक्ष्य गेट: संगरोधित / क्वारंटाइन (सर्किट ब्रेकर)' : '7-RULE EVIDENCE GATE: QUARANTINED (CIRCUIT BREAKER)') + '</strong>' +
+            '<p>' + (isHindi ? 'विसंगति अथवा असामान्य क्षेत्रफल उछाल का पता चला! विहित स्थिति को अद्यतन करने से रोका गया। मानवीय समीक्षा हेतु नियॉन डीबी अपवाद तालिका में अवरुद्ध।' : 'Contradiction or anomalous area jump detected! Ingestion blocked from updating canonical project state. Incident trapped in Neon DB exceptions table for Human-in-the-Loop review.') + '</p>' +
           '</div>';
       }
     }
@@ -727,9 +731,11 @@ class ProjectTracker {
     const historyContainer = document.getElementById("res-bitemporal-history");
     if (!historyContainer) return;
 
+    const isHindi = document.documentElement.lang === 'hi' || (window.i18n && window.i18n.currentLang === 'hi');
+
     const historyItems = p.history || [];
     if (historyItems.length === 0) {
-      historyContainer.innerHTML = `<p style="color: #64748b; font-size: 0.85rem; padding: 12px;">No prior revisions recorded. Current version is baseline.</p>`;
+      historyContainer.innerHTML = `<p style="color: #64748b; font-size: 0.85rem; padding: 12px;">${isHindi ? "कोई पूर्व संशोधन दर्ज नहीं। वर्तमान संस्करण आधारभूत है।" : "No prior revisions recorded. Current version is baseline."}</p>`;
       return;
     }
 
@@ -741,15 +747,15 @@ class ProjectTracker {
           <td class="text-mono font-semibold text-navy">${h.event_type}</td>
           <td class="text-sm">${h.summary}</td>
           <td class="text-mono text-xs">
-            <div><strong>Prior:</strong> ${h.prior_value}</div>
-            <div class="text-green font-semibold"><strong>New:</strong> ${h.new_value}</div>
+            <div><strong>${isHindi ? "पूर्व:" : "Prior:"}</strong> ${h.prior_value}</div>
+            <div class="text-green font-semibold"><strong>${isHindi ? "नवीन:" : "New:"}</strong> ${h.new_value}</div>
           </td>
           <td class="text-xs">${h.recorded_by}</td>
           <td class="text-mono text-xs">${h.valid_time.replace("T", " ").replace("Z", "")}</td>
           <td class="text-mono text-xs">${h.transaction_time.replace("T", " ").replace("Z", "")}</td>
           <td>
             <a href="https://drive.google.com/file/d/${h.drive_file_id}/view?usp=drivesdk" target="_blank" class="history-vault-link" title="Open Vault Snapshot">
-              📁 Vault ↗
+              ${isHindi ? "📁 वॉल्ट ↗" : "📁 Vault ↗"}
             </a>
           </td>
         </tr>
@@ -760,22 +766,22 @@ class ProjectTracker {
       <div class="history-wrapper-card">
         <div class="history-card-header">
           <div class="history-card-title">
-            <span>⏱️</span> <strong>Bitemporal Revision History & Side-by-Side Audit Trail</strong>
+            <span>⏱️</span> <strong>${isHindi ? "द्वि-कालिक (Bitemporal) संशोधन इतिहास एवं तुलनात्मक ऑडिट ट्रेल" : "Bitemporal Revision History & Side-by-Side Audit Trail"}</strong>
           </div>
-          <span class="history-ledger-badge">Neon DB Event Sourced (${historyItems.length} Immutable Commits)</span>
+          <span class="history-ledger-badge">${isHindi ? `नियॉन डीबी इवेंट सोर्स (${historyItems.length} अपरिवर्तनीय कमिट)` : `Neon DB Event Sourced (${historyItems.length} Immutable Commits)`}</span>
         </div>
         <div class="table-responsive">
           <table class="history-diff-table">
             <thead>
               <tr>
-                <th>Ver</th>
-                <th>Event Type</th>
-                <th>Summary of Transition</th>
-                <th>Side-by-Side Delta (Prior vs New)</th>
-                <th>Authorized By</th>
-                <th>Valid Time (Tv)</th>
-                <th>Transaction Time (Tt)</th>
-                <th>Drive Vault</th>
+                <th>${isHindi ? "संस्करण" : "Ver"}</th>
+                <th>${isHindi ? "इवेंट प्रकार" : "Event Type"}</th>
+                <th>${isHindi ? "संक्रमण विवरण" : "Summary of Transition"}</th>
+                <th>${isHindi ? "अंतर (पूर्व बनाम नवीन)" : "Side-by-Side Delta (Prior vs New)"}</th>
+                <th>${isHindi ? "अधिकृत अधिकारी" : "Authorized By"}</th>
+                <th>${isHindi ? "मान्य समय (Tv)" : "Valid Time (Tv)"}</th>
+                <th>${isHindi ? "लेनदेन समय (Tt)" : "Transaction Time (Tt)"}</th>
+                <th>${isHindi ? "ड्राइव वॉल्ट" : "Drive Vault"}</th>
               </tr>
             </thead>
             <tbody>
@@ -788,14 +794,46 @@ class ProjectTracker {
   }
 
   updateGateChecklist(isAccepted) {
+    const isHindi = document.documentElement.lang === 'hi' || (window.i18n && window.i18n.currentLang === 'hi');
+
     const items = [
-      { id: "chk-rule-1", pass: true, text: "Rule 1 — Official Government Source (MoEFCC / MoRTH Authoritative Endpoint)" },
-      { id: "chk-rule-2", pass: true, text: "Rule 2 — Stable Record Identifier (Standard Ministry Hierarchy)" },
-      { id: "chk-rule-3", pass: true, text: "Rule 3 — Mandatory Schema Attributes (Area, Status, Stage conformant)" },
-      { id: "chk-rule-4", pass: true, text: "Rule 4 — Cryptographic SHA-256 Match (RFC 6234 Verified)" },
-      { id: "chk-rule-5", pass: isAccepted, text: isAccepted ? "Rule 5 — Impossible Jump Check (Area jump within 300% bounds)" : "Rule 5 — Impossible Jump VIOLATION (Area jumped >300% or location shifted)" },
-      { id: "chk-rule-6", pass: true, text: "Rule 6 — Identity Conflict Check (No partition collision detected)" },
-      { id: "chk-rule-7", pass: true, text: "Rule 7 — Cross-Source Alignment (Gazette and Clearance corridors aligned)" }
+      { 
+        id: "chk-rule-1", 
+        pass: true, 
+        text: isHindi ? "नियम 1 — आधिकारिक सरकारी स्रोत (MoEFCC / MoRTH प्राधिकृत एंडपॉइंट)" : "Rule 1 — Official Government Source (MoEFCC / MoRTH Authoritative Endpoint)" 
+      },
+      { 
+        id: "chk-rule-2", 
+        pass: true, 
+        text: isHindi ? "नियम 2 — स्थिर रिकॉर्ड पहचानकर्ता (मानक मंत्रालय पदानुक्रम)" : "Rule 2 — Stable Record Identifier (Standard Ministry Hierarchy)" 
+      },
+      { 
+        id: "chk-rule-3", 
+        pass: true, 
+        text: isHindi ? "नियम 3 — अनिवार्य स्कीमा विशेषताएँ (क्षेत्रफल, स्थिति, चरण अनुरूप)" : "Rule 3 — Mandatory Schema Attributes (Area, Status, Stage conformant)" 
+      },
+      { 
+        id: "chk-rule-4", 
+        pass: true, 
+        text: isHindi ? "नियम 4 — क्रिप्टोग्राफ़िक SHA-256 मिलान (RFC 6234 सत्यापित)" : "Rule 4 — Cryptographic SHA-256 Match (RFC 6234 Verified)" 
+      },
+      { 
+        id: "chk-rule-5", 
+        pass: isAccepted, 
+        text: isHindi
+          ? (isAccepted ? "नियम 5 — असम्भव छलांग जाँच (क्षेत्रफल उछाल 300% सीमा के भीतर)" : "नियम 5 — असम्भव छलांग उल्लंघन (क्षेत्रफल >300% उछला अथवा स्थान विस्थापित)")
+          : (isAccepted ? "Rule 5 — Impossible Jump Check (Area jump within 300% bounds)" : "Rule 5 — Impossible Jump VIOLATION (Area jumped >300% or location shifted)") 
+      },
+      { 
+        id: "chk-rule-6", 
+        pass: true, 
+        text: isHindi ? "नियम 6 — पहचान टकराव जाँच (कोई विभाजन टकराव नहीं मिला)" : "Rule 6 — Identity Conflict Check (No partition collision detected)" 
+      },
+      { 
+        id: "chk-rule-7", 
+        pass: true, 
+        text: isHindi ? "नियम 7 — अंतर-स्रोत संरेखण (राजपत्र एवं अनापत्ति गलियारा संरेखित)" : "Rule 7 — Cross-Source Alignment (Gazette and Clearance corridors aligned)" 
+      }
     ];
 
     items.forEach(item => {
@@ -839,10 +877,12 @@ class ProjectTracker {
     const btnIcon = document.getElementById("ribbon-btn-icon");
     const btnText = document.getElementById("ribbon-btn-text");
 
+    const isHindi = document.documentElement.lang === 'hi' || (window.i18n && window.i18n.currentLang === 'hi');
+
     if (btnSimulate) {
       btnSimulate.classList.remove("is-unlocked");
       if (btnIcon) btnIcon.innerText = "⚡";
-      if (btnText) btnText.innerText = "Simulate Injunction Vacation & Continuous Frontage Unlock";
+      if (btnText) btnText.innerText = isHindi ? "स्थगन समाधान एवं सतत अग्रभाग अनलॉक अनुकरण करें" : "Simulate Injunction Vacation & Continuous Frontage Unlock";
     }
 
     if (tileBottleneck) tileBottleneck.classList.remove("unlocked");
@@ -855,15 +895,24 @@ class ProjectTracker {
     // Corridor-specific ribbon configurations matching authentic cadastral datasets
     let ribbonCfg = {
       title: `${p.project_name} • Physical Corridor Strip`,
+      titleHi: "बेंगलुरु-चेन्नई एक्सप्रेसवे (NE-7) • भौतिक गलियारा स्ट्रिप",
       sub: `Bhoomi Rashi & DGPS Cadastral Telemetry • Total Chainage: 0.0 Km to ${len.toFixed(1)} Km`,
+      subHi: `भूमि राशि एवं DGPS भू-कर टेलीमेट्री • कुल चेनेज: 0.0 किमी से ${len.toFixed(1)} किमी`,
       pci: "41.7%",
       status: "⚠️ Frontage Severed at Km 5.0",
+      statusHi: "⚠️ 5.0 किमी पर अग्रभाग बाधित",
       frontage: `5.00 Km / ${len.toFixed(2)} Km`,
+      frontageHi: `5.00 किमी / ${len.toFixed(2)} किमी`,
       frontageSub: "P-101 to P-102 contiguous",
+      frontageSubHi: "P-101 से P-102 सतत जुड़ा",
       bottleneck: "Parcel P-118 (Km 5.0 - 6.5)",
+      bottleneckHi: "भूखंड P-118 (किमी 5.0 - 6.5)",
       bottleneckSub: "WP 4021/2023 High Court Injunction",
+      bottleneckSubHi: "WP 4021/2023 उच्च न्यायालय स्थगन",
       compensation: "₹4.50 Cr Frozen",
+      compensationHi: "₹4.50 करोड़ एस्क्रो अवरुद्ध",
       delay: "₹18.4 Cr / month",
+      delayHi: "₹18.4 करोड़ / माह",
       milestones: [
         { label: "Km 0.0 (Start)" },
         { label: "Km 3.0" },
@@ -872,25 +921,47 @@ class ProjectTracker {
         { label: "Km 9.0" },
         { label: `Km ${len.toFixed(1)} (End)` }
       ],
+      milestonesHi: [
+        { label: "किमी 0.0 (प्रारंभ)" },
+        { label: "किमी 3.0" },
+        { label: "किमी 5.0 (बाधा)", alert: true },
+        { label: "किमी 6.5", alert: true },
+        { label: "किमी 9.0" },
+        { label: `किमी ${len.toFixed(1)} (समाप्त)` }
+      ],
       segments: [
         { type: "paved", flex: 41.7, label: "✓ 0.0 - 5.0 Km (Paved)", traffic: true },
         { type: "gap", flex: 12.5, label: "P-118 SEVERED", reason: "WP 4021/2023 High Court Stay" },
         { type: "isolated", flex: 45.8, label: "6.5 - 12.0 Km (Isolated Island)", notice: "⚠️ Machinery Blocked" }
+      ],
+      segmentsHi: [
+        { type: "paved", flex: 41.7, label: "✓ 0.0 - 5.0 किमी (पक्की सड़क)", traffic: true },
+        { type: "gap", flex: 12.5, label: "P-118 अवरुद्ध", reason: "WP 4021/2023 उच्च न्यायालय स्थगन" },
+        { type: "isolated", flex: 45.8, label: "6.5 - 12.0 किमी (अलग-थलग खंड)", notice: "⚠️ मशीनरी अवरुद्ध" }
       ]
     };
 
     if (pid === "NHAI-NE4-PKG-17") {
       ribbonCfg = {
         title: "Delhi-Mumbai Expressway (NE-4) Pkg 17 • Physical Corridor Strip",
+        titleHi: "दिल्ली-मुंबई एक्सप्रेसवे (NE-4) पैकेज 17 • भौतिक गलियारा स्ट्रिप",
         sub: "Bharuch Section Cadastral Alignment • Total Chainage: 0.0 Km to 24.8 Km",
+        subHi: "भरूच खंड भू-कर संरेखण • कुल चेनेज: 0.0 किमी से 24.8 किमी",
         pci: "57.2%",
         status: "⚠️ Frontage Severed at Km 14.2",
+        statusHi: "⚠️ 14.2 किमी पर अग्रभाग बाधित",
         frontage: "14.20 Km / 24.80 Km",
+        frontageHi: "14.20 किमी / 24.80 किमी",
         frontageSub: "P-201 to P-203 contiguous",
+        frontageSubHi: "P-201 से P-203 सतत जुड़ा",
         bottleneck: "Parcel P-204 (Km 14.2 - 16.0)",
+        bottleneckHi: "भूखंड P-204 (किमी 14.2 - 16.0)",
         bottleneckSub: "MoEFCC Stage-II Forest Clearance Pending",
+        bottleneckSubHi: "MoEFCC चरण-II वन अनापत्ति लंबित",
         compensation: "₹6.80 Cr Escrow",
+        compensationHi: "₹6.80 करोड़ एस्क्रो जमा",
         delay: "₹24.5 Cr / month",
+        delayHi: "₹24.5 करोड़ / माह",
         milestones: [
           { label: "Km 0.0 (Start)" },
           { label: "Km 7.0" },
@@ -899,24 +970,46 @@ class ProjectTracker {
           { label: "Km 20.0" },
           { label: "Km 24.8 (End)" }
         ],
+        milestonesHi: [
+          { label: "किमी 0.0 (प्रारंभ)" },
+          { label: "किमी 7.0" },
+          { label: "किमी 14.2 (वन क्षेत्र)", alert: true },
+          { label: "किमी 16.0", alert: true },
+          { label: "किमी 20.0" },
+          { label: "किमी 24.8 (समाप्त)" }
+        ],
         segments: [
           { type: "paved", flex: 57.2, label: "✓ 0.0 - 14.2 Km (Paved)", traffic: true },
           { type: "gap", flex: 7.3, label: "P-204 FOREST CUT", reason: "Stage-II Clearance In-Progress" },
           { type: "isolated", flex: 35.5, label: "16.0 - 24.8 Km (Isolated Island)", notice: "⚠️ Pavers Inaccessible" }
+        ],
+        segmentsHi: [
+          { type: "paved", flex: 57.2, label: "✓ 0.0 - 14.2 किमी (पक्की सड़क)", traffic: true },
+          { type: "gap", flex: 7.3, label: "P-204 वन बाधा", reason: "चरण-II वन अनापत्ति जारी" },
+          { type: "isolated", flex: 35.5, label: "16.0 - 24.8 किमी (अलग-थलग खंड)", notice: "⚠️ पेवर्स अगम्य" }
         ]
       };
     } else if (pid === "NHAI-NE5-PKG-05") {
       ribbonCfg = {
         title: "Delhi-Amritsar-Katra (NE-5) Pkg 5 • Physical Corridor Strip",
+        titleHi: "दिल्ली-अमृतसर-कटरा (NE-5) पैकेज 5 • भौतिक गलियारा स्ट्रिप",
         sub: "Jalandhar Section Alignment • Total Chainage: 0.0 Km to 18.5 Km",
+        subHi: "जालंधर खंड संरेखण • कुल चेनेज: 0.0 किमी से 18.5 किमी",
         pci: "45.4%",
         status: "⚠️ Frontage Severed at Km 8.4",
+        statusHi: "⚠️ 8.4 किमी पर अग्रभाग बाधित",
         frontage: "8.40 Km / 18.50 Km",
+        frontageHi: "8.40 किमी / 18.50 किमी",
         frontageSub: "P-301 to P-308 contiguous",
+        frontageSubHi: "P-301 से P-308 सतत जुड़ा",
         bottleneck: "Parcel P-309 (Km 8.4 - 9.1)",
+        bottleneckHi: "भूखंड P-309 (किमी 8.4 - 9.1)",
         bottleneckSub: "SLAO Section 3G Apportionment Dispute",
+        bottleneckSubHi: "SLAO धारा 3G विभाजन विवाद",
         compensation: "₹3.20 Cr Disputed",
+        compensationHi: "₹3.20 करोड़ विवादित",
         delay: "₹12.0 Cr / month",
+        delayHi: "₹12.0 करोड़ / माह",
         milestones: [
           { label: "Km 0.0" },
           { label: "Km 4.0" },
@@ -925,24 +1018,46 @@ class ProjectTracker {
           { label: "Km 14.0" },
           { label: "Km 18.5" }
         ],
+        milestonesHi: [
+          { label: "किमी 0.0" },
+          { label: "किमी 4.0" },
+          { label: "किमी 8.4 (विवाद)", alert: true },
+          { label: "किमी 9.1", alert: true },
+          { label: "किमी 14.0" },
+          { label: "किमी 18.5" }
+        ],
         segments: [
           { type: "paved", flex: 45.4, label: "✓ 0.0 - 8.4 Km (Paved)", traffic: true },
           { type: "gap", flex: 3.8, label: "P-309 DISPUTE", reason: "Section 3G Hearing" },
           { type: "isolated", flex: 50.8, label: "9.1 - 18.5 Km (Isolated Island)", notice: "⚠️ Unconnected" }
+        ],
+        segmentsHi: [
+          { type: "paved", flex: 45.4, label: "✓ 0.0 - 8.4 किमी (पक्की सड़क)", traffic: true },
+          { type: "gap", flex: 3.8, label: "P-309 विवाद", reason: "धारा 3G सुनवाई" },
+          { type: "isolated", flex: 50.8, label: "9.1 - 18.5 किमी (अलग-थलग खंड)", notice: "⚠️ असंबद्ध" }
         ]
       };
     } else if (pid === "NHAI-NH319B-PKG-06") {
       ribbonCfg = {
         title: "Varanasi-Ranchi-Kolkata (NH-319B) • Physical Corridor Strip",
+        titleHi: "वाराणसी-राँची-कोलकाता (NH-319B) • भौतिक गलियारा स्ट्रिप",
         sub: "Hunterganj, Chatra Alignment • Total Chainage: 0.0 Km to 16.2 Km",
+        subHi: "हंटरगंज, चतरा संरेखण • कुल चेनेज: 0.0 किमी से 16.2 किमी",
         pci: "37.0%",
         status: "⚠️ Frontage Severed at Km 6.0",
+        statusHi: "⚠️ 6.0 किमी पर अग्रभाग बाधित",
         frontage: "6.00 Km / 16.20 Km",
+        frontageHi: "6.00 किमी / 16.20 किमी",
         frontageSub: "P-401 to P-411 contiguous",
+        frontageSubHi: "P-401 से P-411 सतत जुड़ा",
         bottleneck: "Parcel P-412 (Km 6.0 - 7.5)",
+        bottleneckHi: "भूखंड P-412 (किमी 6.0 - 7.5)",
         bottleneckSub: "Tribal Land Ceiling & Tenancy Verification",
+        bottleneckSubHi: "जनजातीय भूमि सीलिंग एवं काश्तकारी सत्यापन",
         compensation: "₹5.10 Cr Pending",
+        compensationHi: "₹5.10 करोड़ लंबित",
         delay: "₹14.2 Cr / month",
+        delayHi: "₹14.2 करोड़ / माह",
         milestones: [
           { label: "Km 0.0" },
           { label: "Km 6.0 (Tenancy)", alert: true },
@@ -950,24 +1065,45 @@ class ProjectTracker {
           { label: "Km 12.0" },
           { label: "Km 16.2" }
         ],
+        milestonesHi: [
+          { label: "किमी 0.0" },
+          { label: "किमी 6.0 (काश्तकारी)", alert: true },
+          { label: "किमी 7.5", alert: true },
+          { label: "किमी 12.0" },
+          { label: "किमी 16.2" }
+        ],
         segments: [
           { type: "paved", flex: 37.0, label: "✓ 0.0 - 6.0 Km (Paved)", traffic: true },
           { type: "gap", flex: 9.3, label: "P-412 TENANCY", reason: "Tribal Land Verification" },
           { type: "isolated", flex: 53.7, label: "7.5 - 16.2 Km (Isolated Island)", notice: "⚠️ Equipment Blocked" }
+        ],
+        segmentsHi: [
+          { type: "paved", flex: 37.0, label: "✓ 0.0 - 6.0 किमी (पक्की सड़क)", traffic: true },
+          { type: "gap", flex: 9.3, label: "P-412 काश्तकारी", reason: "जनजातीय भूमि सत्यापन" },
+          { type: "isolated", flex: 53.7, label: "7.5 - 16.2 किमी (अलग-थलग खंड)", notice: "⚠️ उपकरण अवरुद्ध" }
         ]
       };
     } else if (pid === "NHAI-NE2-PKG-02") {
       ribbonCfg = {
         title: "Eastern Peripheral Expressway (NH-NE-II) • Physical Corridor Strip",
+        titleHi: "ईस्टर्न पेरिफेरल एक्सप्रेसवे (NH-NE-II) • भौतिक गलियारा स्ट्रिप",
         sub: "Ghaziabad Outer Alignment • Total Chainage: 0.0 Km to 22.0 Km",
+        subHi: "गाज़ियाबाद आउटर संरेखण • कुल चेनेज: 0.0 किमी से 22.0 किमी",
         pci: "50.9%",
         status: "⚠️ Frontage Severed at Km 11.2",
+        statusHi: "⚠️ 11.2 किमी पर अग्रभाग बाधित",
         frontage: "11.20 Km / 22.00 Km",
+        frontageHi: "11.20 किमी / 22.00 किमी",
         frontageSub: "P-501 to P-502 contiguous",
+        frontageSubHi: "P-501 से P-502 सतत जुड़ा",
         bottleneck: "Parcel P-503 (Km 11.2 - 12.8)",
+        bottleneckHi: "भूखंड P-503 (किमी 11.2 - 12.8)",
         bottleneckSub: "DGPS Boundary Resurvey Requirement",
+        bottleneckSubHi: "DGPS सीमा पुनर्सर्वेक्षण आवश्यकता",
         compensation: "₹4.15 Cr Escrow",
+        compensationHi: "₹4.15 करोड़ एस्क्रो जमा",
         delay: "₹16.8 Cr / month",
+        delayHi: "₹16.8 करोड़ / माह",
         milestones: [
           { label: "Km 0.0" },
           { label: "Km 6.0" },
@@ -976,24 +1112,46 @@ class ProjectTracker {
           { label: "Km 18.0" },
           { label: "Km 22.0" }
         ],
+        milestonesHi: [
+          { label: "किमी 0.0" },
+          { label: "किमी 6.0" },
+          { label: "किमी 11.2 (DGPS अंतर)", alert: true },
+          { label: "किमी 12.8", alert: true },
+          { label: "किमी 18.0" },
+          { label: "किमी 22.0" }
+        ],
         segments: [
           { type: "paved", flex: 50.9, label: "✓ 0.0 - 11.2 Km (Paved)", traffic: true },
           { type: "gap", flex: 7.3, label: "P-503 DGPS GAP", reason: "Boundary Alignment Correction" },
           { type: "isolated", flex: 41.8, label: "12.8 - 22.0 Km (Isolated Island)", notice: "⚠️ Blocked" }
+        ],
+        segmentsHi: [
+          { type: "paved", flex: 50.9, label: "✓ 0.0 - 11.2 किमी (पक्की सड़क)", traffic: true },
+          { type: "gap", flex: 7.3, label: "P-503 DGPS अंतर", reason: "सीमा संरेखण सुधार" },
+          { type: "isolated", flex: 41.8, label: "12.8 - 22.0 किमी (अलग-थलग खंड)", notice: "⚠️ अवरुद्ध" }
         ]
       };
     } else if (pid === "NHAI-PURVANCHAL-PKG03") {
       ribbonCfg = {
         title: "Purvanchal Expressway (UP-EXP-03) • Physical Corridor Strip",
+        titleHi: "पूर्वांचल एक्सप्रेसवे (UP-EXP-03) • भौतिक गलियारा स्ट्रिप",
         sub: "UPEIDA Live Concessionaire Section • Total Chainage: 0.0 Km to 14.0 Km",
+        subHi: "यूपीडा (UPEIDA) लाइव कन्सेशनर खंड • कुल चेनेज: 0.0 किमी से 14.0 किमी",
         pci: "100.0%",
         status: "✓ Continuous Frontage Fully Handed Over",
+        statusHi: "✓ संपूर्ण सतत अग्रभाग पूर्णतः हस्तांतरित",
         frontage: "14.00 Km / 14.00 Km",
+        frontageHi: "14.00 किमी / 14.00 किमी",
         frontageSub: "100% Contiguous Paved Alignment",
+        frontageSubHi: "100% सतत पक्का संरेखण",
         bottleneck: "Zero Bottlenecks Detected",
+        bottleneckHi: "शून्य रुकावटें मिलीं",
         bottleneckSub: "All Invariants Fully Satisfied",
+        bottleneckSubHi: "सभी नियम पूर्णतः संतुष्ट",
         compensation: "₹0.00 Locked",
+        compensationHi: "₹0.00 अवरुद्ध",
         delay: "₹0.00 / month",
+        delayHi: "₹0.00 / माह",
         milestones: [
           { label: "Km 0.0 (Start)" },
           { label: "Km 3.5" },
@@ -1001,8 +1159,18 @@ class ProjectTracker {
           { label: "Km 10.5" },
           { label: "Km 14.0 (End)" }
         ],
+        milestonesHi: [
+          { label: "किमी 0.0 (प्रारंभ)" },
+          { label: "किमी 3.5" },
+          { label: "किमी 7.0" },
+          { label: "किमी 10.5" },
+          { label: "किमी 14.0 (समाप्त)" }
+        ],
         segments: [
           { type: "paved", flex: 100, label: "✓ 0.0 - 14.0 Km (Fully Handed Over & Open)", traffic: true }
+        ],
+        segmentsHi: [
+          { type: "paved", flex: 100, label: "✓ 0.0 - 14.0 किमी (पूर्णतः हस्तांतरित एवं चालू)", traffic: true }
         ]
       };
     }
@@ -1010,16 +1178,47 @@ class ProjectTracker {
     this.currentRibbonCfg = ribbonCfg;
 
     // Render texts
-    if (titleEl) titleEl.innerText = "🛣️ " + ribbonCfg.title;
-    if (subEl) subEl.innerText = ribbonCfg.sub;
+    if (titleEl) titleEl.innerText = "🛣️ " + (isHindi ? ribbonCfg.titleHi : ribbonCfg.title);
+    if (subEl) subEl.innerText = isHindi ? ribbonCfg.subHi : ribbonCfg.sub;
     if (pciDisplay) pciDisplay.innerText = ribbonCfg.pci;
-    if (pciStatus) pciStatus.innerText = ribbonCfg.status;
-    if (mFrontage) mFrontage.innerText = ribbonCfg.frontage;
-    if (mFrontageSub) mFrontageSub.innerText = ribbonCfg.frontageSub;
-    if (mBottleneck) mBottleneck.innerText = ribbonCfg.bottleneck;
-    if (mBottleneckSub) mBottleneckSub.innerText = ribbonCfg.bottleneckSub;
-    if (mCompensation) mCompensation.innerText = ribbonCfg.compensation;
-    if (mDelay) mDelay.innerText = ribbonCfg.delay;
+    if (pciStatus) pciStatus.innerText = isHindi ? ribbonCfg.statusHi : ribbonCfg.status;
+    if (mFrontage) mFrontage.innerText = isHindi ? (ribbonCfg.frontageHi || ribbonCfg.frontage) : ribbonCfg.frontage;
+    if (mFrontageSub) mFrontageSub.innerText = isHindi ? ribbonCfg.frontageSubHi : ribbonCfg.frontageSub;
+    if (mBottleneck) mBottleneck.innerText = isHindi ? ribbonCfg.bottleneckHi : ribbonCfg.bottleneck;
+    if (mBottleneckSub) mBottleneckSub.innerText = isHindi ? ribbonCfg.bottleneckSubHi : ribbonCfg.bottleneckSub;
+    if (mCompensation) mCompensation.innerText = isHindi ? ribbonCfg.compensationHi : ribbonCfg.compensation;
+    if (mDelay) mDelay.innerText = isHindi ? ribbonCfg.delayHi : ribbonCfg.delay;
+
+    // Metric Tile Labels & Buttons
+    const mFrontageLbl = document.querySelector(".ribbon-metric-tile:nth-child(1) .ribbon-m-label");
+    const mBottleneckLbl = document.querySelector(".ribbon-metric-tile:nth-child(2) .ribbon-m-label");
+    const mCompensationLbl = document.querySelector(".ribbon-metric-tile:nth-child(3) .ribbon-m-label");
+    const mDelayLbl = document.querySelector(".ribbon-metric-tile:nth-child(4) .ribbon-m-label");
+    const pciLbl = document.querySelector(".ribbon-pci-label");
+    const tagLbl = document.querySelector(".ribbon-badge-tag span:last-child");
+    const btnProof = document.getElementById("btn-ribbon-proof");
+    const btnGis = document.getElementById("btn-ribbon-gis");
+    const latencyTag = document.getElementById("ribbon-latency-tag");
+
+    if (mFrontageLbl) mFrontageLbl.innerText = isHindi ? "सतत अग्रभाग" : "Continuous Frontage";
+    if (mBottleneckLbl) mBottleneckLbl.innerText = isHindi ? "गंभीर रुकावट" : "Critical Bottleneck";
+    if (mCompensationLbl) mCompensationLbl.innerText = isHindi ? "अवरुद्ध मुआवजा" : "Compensation Locked";
+    if (mDelayLbl) mDelayLbl.innerText = isHindi ? "मासिक विलंब देयता" : "Monthly Delay Liability";
+    if (pciLbl) pciLbl.innerText = isHindi ? "भौतिक निरंतरता (PCI)" : "PHYSICAL CONTINUITY (PCI)";
+    if (tagLbl) tagLbl.innerText = isHindi ? "अपरिवर्तनीय-3 सतत अग्रभाग विश्लेषक (PCI)" : "INVARIANT-3 CONTINUOUS FRONTAGE ANALYZER (PCI)";
+    if (btnProof) {
+      const s = btnProof.querySelector("span");
+      if (s) s.innerText = isHindi ? "📜 प्रमाणित स्थगन आदेश देखें" : "📜 Inspect Certified Stay";
+    }
+    if (btnGis) {
+      const s = btnGis.querySelector("span");
+      if (s) s.innerText = isHindi ? "🗺️ भू-कर GIS मानचित्र पर ट्रैक करें" : "🗺️ Track on Cadastral GIS Map";
+    }
+    if (latencyTag) {
+      latencyTag.innerHTML = isHindi
+        ? `⚡ C++ इनवेरिएंट-3 इंजन द्वारा <strong>0.014 ms</strong> में मूल्यांकित`
+        : `⚡ Evaluated in <strong>0.014 ms</strong> via C++ Invariant-3 Interval Merging Engine`;
+    }
 
     if (ribbonCfg.pci === "100.0%") {
       if (pciDisplay) pciDisplay.classList.add("unlocked");
@@ -1029,14 +1228,16 @@ class ProjectTracker {
 
     // Milestones
     if (milestonesEl) {
-      milestonesEl.innerHTML = ribbonCfg.milestones.map(m => 
+      const activeMilestones = (isHindi && ribbonCfg.milestonesHi) ? ribbonCfg.milestonesHi : ribbonCfg.milestones;
+      milestonesEl.innerHTML = activeMilestones.map(m => 
         `<span class="${m.alert ? 'milestone-highlight' : ''}">${m.label}</span>`
       ).join("");
     }
 
     // Segments
     if (segTrack) {
-      segTrack.innerHTML = ribbonCfg.segments.map(seg => {
+      const activeSegs = (isHindi && ribbonCfg.segmentsHi) ? ribbonCfg.segmentsHi : ribbonCfg.segments;
+      segTrack.innerHTML = activeSegs.map(seg => {
         if (seg.type === "paved") {
           return `
             <div class="highway-seg highway-seg-paved" style="flex: ${seg.flex};" title="${seg.label}">
@@ -1051,7 +1252,7 @@ class ProjectTracker {
               <div class="fracture-crack-overlay"></div>
               <div class="hazard-barricades">
                 <span class="hazard-beacon">🚨</span>
-                <span class="hazard-stripes">🚧 BLOCKED 🚧</span>
+                <span class="hazard-stripes">${isHindi ? "🚧 अवरुद्ध 🚧" : "🚧 BLOCKED 🚧"}</span>
               </div>
               <div class="fracture-tag">${seg.label}</div>
             </div>
@@ -1083,6 +1284,8 @@ class ProjectTracker {
     const btnIcon = document.getElementById("ribbon-btn-icon");
     const btnText = document.getElementById("ribbon-btn-text");
 
+    const isHindi = document.documentElement.lang === 'hi' || (window.i18n && window.i18n.currentLang === 'hi');
+
     this.isRibbonUnlocked = !this.isRibbonUnlocked;
 
     if (this.isRibbonUnlocked) {
@@ -1093,15 +1296,15 @@ class ProjectTracker {
           <div class="seg-center-line"></div>
           <div class="hazard-barricades">
             <span>🚜</span>
-            <span class="hazard-stripes">✓ UNLOCKED & PAVED</span>
+            <span class="hazard-stripes">${isHindi ? "✓ अनलॉक एवं पक्का" : "✓ UNLOCKED & PAVED"}</span>
           </div>
-          <div class="fracture-tag" style="background: #15803d;">INVARIANT-3 SATISFIED</div>
+          <div class="fracture-tag" style="background: #15803d;">${isHindi ? "अपरिवर्तनीय-3 संतुष्ट" : "INVARIANT-3 SATISFIED"}</div>
         `;
       }
       if (isolatedSeg) {
         isolatedSeg.classList.add("unlocked-connected");
         const notice = isolatedSeg.querySelector(".isolated-notice");
-        if (notice) notice.innerHTML = "✓ Pavers Connected";
+        if (notice) notice.innerHTML = isHindi ? "✓ पेवर्स जुड़े" : "✓ Pavers Connected";
       }
 
       // Smooth count-up of PCI to 100.0%
@@ -1120,39 +1323,74 @@ class ProjectTracker {
           } else {
             pciDisplay.innerText = currentPci.toFixed(1) + "%";
           }
-        }, 25);
+        }, 30);
       }
 
       if (pciStatus) {
         pciStatus.classList.add("unlocked");
-        pciStatus.innerText = "✓ Continuous Frontage Fully Handed Over";
+        pciStatus.innerText = isHindi ? "✓ अग्रभाग सतत पक्का एवं अवरोध-मुक्त" : "✓ Frontage Continuous & Unlocked";
       }
 
+      if (mFrontage) {
+        const len = (this.currentProject && this.currentProject.corridor_length_km) ? this.currentProject.corridor_length_km.toFixed(2) : "12.00";
+        mFrontage.innerText = isHindi ? `${len} किमी / ${len} किमी` : `${len} Km / ${len} Km`;
+      }
+      if (mFrontageSub) mFrontageSub.innerText = isHindi ? "100% सतत पक्का संरेखण" : "100% Contiguous Paved Alignment";
+      if (mBottleneck) mBottleneck.innerText = isHindi ? "शून्य सक्रिय रुकावटें" : "Zero Active Bottlenecks";
+      if (mBottleneckSub) mBottleneckSub.innerText = isHindi ? "न्यायालय स्थगन पूर्णतः निरस्त" : "Court Stay Vacated via Mediation";
       if (tileBottleneck) tileBottleneck.classList.add("unlocked");
-      const len = (this.currentProject && this.currentProject.corridor_length_km) ? this.currentProject.corridor_length_km.toFixed(2) : "12.00";
-      if (mFrontage) mFrontage.innerText = `${len} Km / ${len} Km`;
-      if (mFrontageSub) mFrontageSub.innerText = "100% Contiguous Paved Alignment";
-      if (mBottleneck) mBottleneck.innerText = "Bottleneck Injunction Vacated ✓";
-      if (mBottleneckSub) mBottleneckSub.innerText = "Deposit into 3H(4) Escrow Executed";
 
-      if (btnSimulate) {
-        btnSimulate.classList.add("is-unlocked");
-        if (btnIcon) btnIcon.innerText = "↺";
-        if (btnText) btnText.innerText = "Reset Corridor to Real-World Ground State (Demo Reset)";
-      }
+      if (btnSimulate) btnSimulate.classList.add("is-unlocked");
+      if (btnIcon) btnIcon.innerText = "✓";
+      if (btnText) btnText.innerText = isHindi ? "✓ गलियारा पक्का एवं हस्तांतरित (100.0% सतत अग्रभाग)" : "✓ Corridor Paved & Handed Over (100.0% Continuous Frontage)";
 
-      this.showTrackerAlert("INVARIANT-3 UNLOCKED! Stay order resolved via Section 3H(4) Escrow. Continuous Frontage upgraded to 100.0%. Contractor paving train deployable end-to-end without interruption!", "success");
-
-      // Only voice speak if Nicci Assistant is open by the user
-      if (window.nicciAssistant && window.nicciAssistant.isOpen && window.nicciAssistant.ttsEnabled && typeof window.nicciAssistant.speak === "function") {
-        window.nicciAssistant.speak("Continuous Frontage Bottleneck Unlocked! Physical Continuity Index is now one hundred percent. Contractor paving machinery can deploy end to end.");
+      if (window.app && window.app.showNotification) {
+        window.app.showNotification(isHindi ? "स्थगन आदेश समाधान अनुकरण सक्रिय! PCI 100.0% हुआ।" : "Simulated Injunction Resolution! Ribbon Paved to 100.0% PCI.", "success");
       }
     } else {
-      // RESET TO INITIAL
-      if (this.currentProject) {
-        this.updateHighwayRibbon(this.currentProject);
+      // RESET TO LOCKED STATE
+      if (gapSeg) {
+        gapSeg.classList.remove("unlocked-paved");
+        const activeSegs = (isHindi && this.currentRibbonCfg && this.currentRibbonCfg.segmentsHi) 
+          ? this.currentRibbonCfg.segmentsHi 
+          : (this.currentRibbonCfg ? this.currentRibbonCfg.segments : []);
+        const gapInfo = activeSegs.find(s => s.type === "gap");
+        gapSeg.innerHTML = `
+          <div class="fracture-crack-overlay"></div>
+          <div class="hazard-barricades">
+            <span class="hazard-beacon">🚨</span>
+            <span class="hazard-stripes">${isHindi ? "🚧 अवरुद्ध 🚧" : "🚧 BLOCKED 🚧"}</span>
+          </div>
+          <div class="fracture-tag">${gapInfo ? gapInfo.label : (isHindi ? "अवरुद्ध" : "SEVERED")}</div>
+        `;
       }
-      this.showTrackerAlert("Corridor state reset to baseline real-world evidentiary record.", "info");
+      if (isolatedSeg) {
+        isolatedSeg.classList.remove("unlocked-connected");
+        const notice = isolatedSeg.querySelector(".isolated-notice");
+        if (notice) notice.innerHTML = isHindi ? "⚠️ मशीनरी अवरुद्ध" : "⚠️ Machinery Blocked";
+      }
+
+      if (pciDisplay && this.currentRibbonCfg) {
+        pciDisplay.classList.remove("unlocked");
+        pciDisplay.innerText = this.currentRibbonCfg.pci;
+      }
+      if (pciStatus && this.currentRibbonCfg) {
+        pciStatus.classList.remove("unlocked");
+        pciStatus.innerText = isHindi ? this.currentRibbonCfg.statusHi : this.currentRibbonCfg.status;
+      }
+      if (mFrontage && this.currentRibbonCfg) mFrontage.innerText = isHindi ? (this.currentRibbonCfg.frontageHi || this.currentRibbonCfg.frontage) : this.currentRibbonCfg.frontage;
+      if (mFrontageSub && this.currentRibbonCfg) mFrontageSub.innerText = isHindi ? this.currentRibbonCfg.frontageSubHi : this.currentRibbonCfg.frontageSub;
+      if (mBottleneck && this.currentRibbonCfg) mBottleneck.innerText = isHindi ? this.currentRibbonCfg.bottleneckHi : this.currentRibbonCfg.bottleneck;
+      if (mBottleneckSub && this.currentRibbonCfg) mBottleneckSub.innerText = isHindi ? this.currentRibbonCfg.bottleneckSubHi : this.currentRibbonCfg.bottleneckSub;
+      if (tileBottleneck) tileBottleneck.classList.remove("unlocked");
+
+      if (btnSimulate) btnSimulate.classList.remove("is-unlocked");
+      if (btnIcon) btnIcon.innerText = "⚡";
+      if (btnText) btnText.innerText = isHindi ? "स्थगन समाधान एवं सतत अग्रभाग अनलॉक अनुकरण करें" : "Simulate Injunction Vacation & Continuous Frontage Unlock";
+
+      if (window.app && window.app.showNotification) {
+        window.app.showNotification(isHindi ? "बॉटलनेक स्थिति पुनः स्थापित।" : "Reset to Active Bottleneck State.", "info");
+      }
     }
   }
 
@@ -1213,6 +1451,10 @@ window.openRibbonDocumentProof = function() {
 };
 
 window.switchRibbonGis = function() {
-  const mapTab = document.querySelector('.nav-tab-btn[data-tab="cockpit"]');
-  if (mapTab) mapTab.click();
+  if (typeof window.navigateToGisMap === "function") {
+    window.navigateToGisMap(118);
+  } else {
+    const mapTab = document.querySelector('.nav-tab-btn[data-tab="cockpit"]');
+    if (mapTab) mapTab.click();
+  }
 };

@@ -37,6 +37,18 @@ class AppController {
     if (window.kisanPortal) {
       window.kisanPortal.init();
     }
+    if (window.moneyFlowEngine) {
+      window.moneyFlowEngine.init();
+    }
+    if (window.evidenceTimeline) {
+      window.evidenceTimeline.init();
+    }
+    if (window.whatsappKisanBot) {
+      window.whatsappKisanBot.init();
+    }
+    if (typeof window.initGisPromptTimer === "function") {
+      window.initGisPromptTimer();
+    }
   }
 
   bindEvents() {
@@ -226,6 +238,9 @@ class AppController {
       if (window.dashboardCharts) {
         setTimeout(() => window.dashboardCharts.resize(), 200);
       }
+      if (window.moneyFlowEngine) {
+        setTimeout(() => window.moneyFlowEngine.resize(), 200);
+      }
     }
 
     if (tabId === "mis") {
@@ -240,6 +255,9 @@ class AppController {
       const pName = (window.dataStore && window.dataStore.project) ? window.dataStore.project.project_name : "corridor";
       this.renderExplanatoryView(q || `Why is ${pName} blocked?`);
     } else if (tabId === "history-timeline") {
+      if (window.evidenceTimeline) {
+        setTimeout(() => window.evidenceTimeline.renderTimeline(), 100);
+      }
       const activeCorridor = (window.dataStore && window.dataStore.currentCorridorId) ? window.dataStore.currentCorridorId : "NHAI-NE7-PKG-04";
       document.querySelectorAll(".history-select-btn").forEach(b => {
         b.classList.toggle("active-history-btn", b.getAttribute("data-pid") === activeCorridor);
@@ -1150,6 +1168,77 @@ if (typeof window !== "undefined") {
     }
     window.updateRoleTriggerUI(roleId);
     window.closeRolePanel();
+  };
+
+  /**
+   * Evaluator Fast-Tour Navigator: Immediately routes to Cockpit GIS Map,
+   * scrolls down to center the map canvas, refreshes Leaflet size, and pulses the target parcel.
+   */
+  window.navigateToGisMap = function(targetParcelId = 118) {
+    if (window.app) {
+      window.app.switchTab("cockpit");
+    }
+
+    // Dismiss evaluator prompt if active
+    if (typeof window.dismissGisPrompt === "function") {
+      window.dismissGisPrompt();
+    }
+
+    setTimeout(() => {
+      // 1. Scroll directly to map-canvas so it fills the evaluator's viewport
+      const mapCanvas = document.getElementById("map-canvas");
+      if (mapCanvas) {
+        mapCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        const parentCard = mapCanvas.closest(".panel-card");
+        if (parentCard) {
+          parentCard.classList.remove("gis-card-spotlight-pulse");
+          void parentCard.offsetWidth; // trigger reflow
+          parentCard.classList.add("gis-card-spotlight-pulse");
+          setTimeout(() => parentCard.classList.remove("gis-card-spotlight-pulse"), 3500);
+        }
+      }
+
+      // 2. Invalidate Leaflet canvas size to prevent tile gaps & select litigated parcel
+      if (window.app && window.app.mapView && window.app.mapView.map) {
+        window.app.mapView.map.invalidateSize();
+        if (targetParcelId) {
+          window.app.selectParcel(targetParcelId);
+          window.app.mapView.highlightParcel(targetParcelId);
+        }
+      }
+
+      if (window.app && window.app.showNotification) {
+        window.app.showNotification("🗺️ Navigated to Interactive GIS Map — Parcel 118/2A Litigated Boundary Highlighted", "info");
+      }
+    }, 220);
+  };
+
+  window.dismissGisPrompt = function() {
+    const prompt = document.getElementById("gis-map-fast-prompt");
+    if (prompt) {
+      prompt.classList.remove("prompt-visible");
+      prompt.classList.add("prompt-hidden");
+      setTimeout(() => { prompt.style.display = "none"; }, 350);
+    }
+    sessionStorage.setItem("dharti_gis_prompt_dismissed", "1");
+  };
+
+  window.initGisPromptTimer = function() {
+    if (sessionStorage.getItem("dharti_gis_prompt_dismissed") === "1") return;
+
+    // Show after 3.2 seconds if user is still on Tab 0
+    setTimeout(() => {
+      if (sessionStorage.getItem("dharti_gis_prompt_dismissed") === "1") return;
+      const activeTab = document.querySelector(".tab-content-panel.active");
+      if (activeTab && activeTab.id === "panel-project-tracker") {
+        const prompt = document.getElementById("gis-map-fast-prompt");
+        if (prompt) {
+          prompt.style.display = "flex";
+          setTimeout(() => prompt.classList.add("prompt-visible"), 50);
+        }
+      }
+    }, 3200);
   };
 
   window.app = new AppController();

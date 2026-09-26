@@ -317,7 +317,7 @@ code, pre, kbd, samp,
   border-bottom: 2px solid #002147;
   padding: 10px 32px;
   position: relative;
-  z-index: 1001;
+  z-index: 2000;
   box-shadow: 0 2px 8px rgba(0, 33, 71, 0.05);
 }
 
@@ -1101,13 +1101,13 @@ code, pre, kbd, samp,
    ========================================================================== */
 
 .tracker-hero-banner {
-  background: linear-gradient(135deg, #021a36 0%, #002b5e 45%, #051e3d 100%);
+  background: linear-gradient(135deg, #0a2540 0%, #153e75 50%, #0d2c52 100%);
   color: #ffffff;
   padding: 22px 28px;
   border-radius: var(--radius-md);
   margin-bottom: 20px;
-  box-shadow: 0 4px 18px rgba(0, 33, 71, 0.22);
-  border: 1px solid #1d4ed8;
+  box-shadow: 0 6px 22px rgba(10, 37, 64, 0.18);
+  border: 1.5px solid #2563eb;
   border-left: 6px solid #ff9933;
   border-top: 3px solid #ff9933;
   position: relative;
@@ -5332,7 +5332,7 @@ code, pre, kbd, samp,
 .hdr-tools-dropdown {
   position: relative;
   display: inline-flex;
-  z-index: 1002;
+  z-index: 2100;
 }
 
 /* Trigger pill button */
@@ -5386,8 +5386,8 @@ code, pre, kbd, samp,
   background: #ffffff;
   border: 1.5px solid #002147;
   border-radius: 14px;
-  box-shadow: 0 20px 50px rgba(0, 33, 71, 0.28), 0 4px 14px rgba(0, 0, 0, 0.08);
-  z-index: 10005;
+  box-shadow: 0 24px 60px rgba(0, 33, 71, 0.35), 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 2200;
   overflow: hidden;
   padding: 0 0 10px;
   animation: toolMenuDrop 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -6472,19 +6472,21 @@ code, pre, kbd, samp,
 }
 
 /* ==========================================================================
-   NAVIGATION VIEW MODE BAR & SIH WINNING PITCH TOUR (v0.29.0)
+   NAVIGATION VIEW MODE BAR & CORRIDOR LIFECYCLE AUDIT (v0.29.3)
+   Appealing Executive Light-Azure & Royal Navy Theme (Luminous & Distinct)
    ========================================================================== */
 .dharti-nav-mode-bar {
-  background: linear-gradient(135deg, #021a36 0%, #002b5e 100%);
-  border-bottom: 2.5px solid #ff9933;
-  padding: 10px 24px;
-  color: #ffffff;
+  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 45%, #eff6ff 100%);
+  border-top: 1.5px solid #bfdbfe;
+  border-bottom: 2.5px solid #1d4ed8;
+  padding: 11px 24px;
+  color: #1e3a8a;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.18);
+  gap: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 12px rgba(29, 78, 216, 0.08);
   position: relative;
-  z-index: 1001;
+  z-index: 990;
 }
 
 .nav-mode-selector-wrap {
@@ -6503,7 +6505,8 @@ code, pre, kbd, samp,
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: #fef08a;
+  color: #002147;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .nav-mode-pills {
@@ -6513,50 +6516,61 @@ code, pre, kbd, samp,
 }
 
 .nav-mode-pill {
-  background: rgba(255, 255, 255, 0.12);
-  color: #f1f5f9;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1e40af;
+  border: 1.5px solid #93c5fd;
   border-radius: 20px;
   padding: 6px 14px;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   user-select: none;
+  box-shadow: 0 1px 4px rgba(30, 64, 175, 0.07);
 }
 
 .nav-mode-pill:hover {
-  background: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
   transform: translateY(-1px);
 }
 
 .nav-mode-pill.active {
-  background: #ff9933;
-  color: #002147;
+  background: linear-gradient(135deg, #002147 0%, #1d4ed8 100%);
+  color: #ffffff;
   font-weight: 800;
-  border-color: #f59e0b;
-  box-shadow: 0 2px 10px rgba(255, 153, 51, 0.45);
+  border-color: #002147;
+  box-shadow: 0 3px 12px rgba(0, 33, 71, 0.28);
   transform: scale(1.02);
 }
 
-/* 3-Minute Winning Pitch Tour Bar */
+.nav-mode-pill.active span:first-child {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+}
+
+/* Corridor Lifecycle Audit Bar — Crisp White Executive Card */
+.corridor-lifecycle-strip,
 .sih-pitch-tour-strip {
-  background: rgba(0, 15, 36, 0.75);
-  border: 1px solid rgba(255, 153, 51, 0.38);
+  background: #ffffff;
+  border: 1.5px solid #93c5fd;
+  border-left: 5px solid #ff9933;
   border-radius: 10px;
-  padding: 8px 16px;
+  padding: 10px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.08);
   animation: fadeIn 0.25s ease-in;
 }
 
+.corridor-lifecycle-strip.hidden,
 .sih-pitch-tour-strip.hidden {
   display: none !important;
 }
@@ -6569,24 +6583,26 @@ code, pre, kbd, samp,
 }
 
 .tour-badge {
-  background: #ff9933;
-  color: #002147;
+  background: linear-gradient(135deg, #002147 0%, #1e40af 100%);
+  color: #ffffff;
   font-weight: 900;
   font-size: 0.70rem;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 12px;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
   letter-spacing: 0.5px;
+  border: 1px solid #ff9933;
+  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.2);
 }
 
 .tour-pulse {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #002147;
+  background: #ff9933;
   display: inline-block;
   animation: pulseDot 1.4s infinite;
 }
@@ -6600,15 +6616,15 @@ code, pre, kbd, samp,
 .tour-step-title {
   font-size: 0.90rem;
   font-weight: 800;
-  color: #fef08a;
+  color: #002147;
   letter-spacing: 0.2px;
 }
 
 .tour-step-desc {
-  font-size: 0.74rem;
-  color: #cbd5e1;
+  font-size: 0.75rem;
+  color: #475569;
   max-width: 480px;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .tour-steps-nav {
@@ -6621,9 +6637,9 @@ code, pre, kbd, samp,
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  background: #f0f7ff;
+  color: #1e40af;
   font-weight: 800;
   font-size: 0.78rem;
   cursor: pointer;
@@ -6633,24 +6649,30 @@ code, pre, kbd, samp,
   justify-content: center;
 }
 
+.tour-step-btn:hover {
+  border-color: #2563eb;
+  background: #e0f2fe;
+  color: #1d4ed8;
+}
+
 .tour-step-btn.active {
-  background: #ff9933;
-  color: #002147;
-  border-color: #ff9933;
+  background: linear-gradient(135deg, #ff9933 0%, #ea580c 100%);
+  color: #ffffff;
+  border-color: #c2410c;
   transform: scale(1.15);
-  box-shadow: 0 0 10px #ff9933;
+  box-shadow: 0 0 10px rgba(255, 153, 51, 0.5);
 }
 
 .tour-step-btn.passed {
   background: #10b981;
   color: #ffffff;
-  border-color: #10b981;
+  border-color: #059669;
 }
 
 .tour-step-line {
   width: 14px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.25);
+  height: 2.5px;
+  background: #bfdbfe;
 }
 
 .tour-strip-right {
@@ -6660,9 +6682,9 @@ code, pre, kbd, samp,
 }
 
 .btn-tour-nav {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: #f0f7ff;
+  color: #1e3a8a;
+  border: 1.5px solid #bfdbfe;
   border-radius: 6px;
   padding: 5px 12px;
   font-size: 0.75rem;
@@ -6672,8 +6694,9 @@ code, pre, kbd, samp,
 }
 
 .btn-tour-nav:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1d4ed8;
 }
 
 .btn-tour-nav:disabled {
@@ -6682,20 +6705,21 @@ code, pre, kbd, samp,
 }
 
 .btn-tour-auto {
-  background: #ff9933;
-  color: #002147;
-  border: none;
+  background: linear-gradient(135deg, #002147 0%, #1e40af 100%);
+  color: #ffffff;
+  border: 1px solid #002147;
   border-radius: 6px;
   padding: 5px 14px;
   font-size: 0.76rem;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.25);
 }
 
 .btn-tour-auto:hover {
-  background: #f59e0b;
-  transform: scale(1.03);
+  background: linear-gradient(135deg, #0a3568 0%, #2563eb 100%);
+  transform: scale(1.02);
 }
 
 /* ==========================================================================
@@ -6884,6 +6908,1302 @@ html.lang-hi h4 {
   line-height: 1.4 !important;
   letter-spacing: 0.2px !important;
 }
+
+/* ==========================================================================
+   FEATURE 1: ANIMATED MONEY FLOW ("WHERE DID ₹800 CRORE GO?")
+   ========================================================================== */
+.money-flow-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md, 8px);
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.money-flow-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 14px;
+}
+
+.money-flow-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.money-flow-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.70rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #bfdbfe;
+  width: fit-content;
+}
+
+.money-flow-main-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #002147;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.money-flow-subtitle {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.money-flow-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-flow-action {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-flow-action:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.btn-flow-vacate {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.btn-flow-vacate:hover {
+  background: #991b1b;
+}
+
+.btn-flow-vacate.is-vacated {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border-color: #15803d;
+}
+
+.money-flow-canvas-container {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #f8fafc 0%, #edf2f7 100%);
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.money-flow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.money-flow-alert-banner {
+  padding: 12px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  transition: all 0.3s;
+}
+
+.money-flow-alert-banner.banner-locked {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.money-flow-alert-banner.banner-unlocked {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.banner-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   FEATURE 2: EVIDENCE TIMELINE ("CINEMATIC TEMPORAL WALK")
+   ========================================================================== */
+.evidence-timeline-wrapper {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md, 8px);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.evidence-timeline-wrapper.shake-screen {
+  animation: cinematicShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes cinematicShake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(4px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+  40%, 60% { transform: translate3d(6px, 0, 0); }
+}
+
+.timeline-ctrl-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.timeline-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-timeline-ctrl {
+  background: #002147;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-timeline-ctrl:hover {
+  background: #003366;
+}
+
+.btn-timeline-ctrl.is-playing {
+  background: #15803d;
+}
+
+.btn-timeline-whatif {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.btn-timeline-whatif:hover {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.btn-timeline-whatif.active-whatif {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.timeline-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.timeline-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb 0%, #10b981 100%);
+  transition: width 0.4s ease-out;
+}
+
+.evidence-timeline-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 16px 20px 20px 20px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.timeline-node-card {
+  flex: 0 0 290px;
+  scroll-snap-align: start;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 18px 16px 16px 16px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-node-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-node-card.node-active {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2), 0 8px 24px rgba(37, 99, 235, 0.15);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.timeline-node-card.node-completed {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+.timeline-node-card.node-blocked {
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+}
+
+.timeline-node-card.node-unlocked {
+  border-color: #10b981 !important;
+  background: #f0fdf4 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+}
+
+.node-step-number {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  background: #002147;
+  color: #ffffff;
+  font-size: 0.70rem;
+  font-weight: 800;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.35);
+  border: 2px solid #ffffff;
+}
+
+.node-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.node-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.node-titles {
+  flex: 1;
+  min-width: 125px;
+}
+
+.node-stage-name {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.node-date {
+  font-size: 0.70rem;
+  color: #64748b;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.node-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.node-authority {
+  font-size: 0.72rem;
+  color: #1d4ed8;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.node-summary {
+  font-size: 0.75rem;
+  color: #334155;
+  line-height: 1.45;
+  margin: 0;
+  flex: 1;
+}
+
+.node-padlock-stamp {
+  margin-top: 10px;
+  background: #fee2e2;
+  border: 1px dashed #ef4444;
+  color: #b91c1c;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-align: center;
+  animation: stampSlam 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.node-stamp-success {
+  margin-top: 10px;
+  background: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #15803d;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-align: center;
+}
+
+@keyframes stampSlam {
+  0% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(1.0); opacity: 1; }
+}
+
+.timeline-status-ticker {
+  padding: 10px 14px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  margin-top: 14px;
+}
+
+.ticker-normal {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.ticker-danger {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.ticker-success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* ==========================================================================
+   FEATURE 3: WHATSAPP KISAN GRIEVANCE BOT (MOBILE PHONE SIMULATOR)
+   ========================================================================== */
+.whatsapp-float-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  right: auto;
+  z-index: 2500;
+  background: #25D366;
+  border: none;
+  border-radius: 36px;
+  padding: 8px 18px 8px 10px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.whatsapp-float-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float-icon {
+  width: 44px;
+  height: 44px;
+  background: #128C7E;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whatsapp-float-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.whatsapp-badge-pulse {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+/* Modal Overlay & Smartphone Device Frame */
+.whatsapp-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 2800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.whatsapp-modal-overlay.hidden {
+  display: none !important;
+}
+
+.whatsapp-phone-frame {
+  width: 100%;
+  max-width: 410px;
+  height: 640px;
+  max-height: 92vh;
+  background: #efeae2;
+  border: 8px solid #1e293b;
+  border-radius: 36px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  position: relative;
+  background-image: radial-gradient(#d1d7db 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.phone-speaker-notch {
+  width: 100px;
+  height: 6px;
+  background: #334155;
+  border-radius: 3px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.whatsapp-header {
+  background: #075E54;
+  color: #ffffff;
+  padding: 18px 14px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+}
+
+.whatsapp-back-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.whatsapp-avatar-wrap {
+  width: 40px;
+  height: 40px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.whatsapp-avatar-icon {
+  font-size: 1.3rem;
+}
+
+.whatsapp-status-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  background: #25D366;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.whatsapp-user-info {
+  flex: 1;
+}
+
+.whatsapp-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.whatsapp-verified-badge {
+  background: #25D366;
+  color: #ffffff;
+  font-size: 0.65rem;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.whatsapp-status-text {
+  font-size: 0.68rem;
+  color: #d1fae5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.whatsapp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wa-action-icon {
+  cursor: pointer;
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+
+.wa-action-icon:hover {
+  opacity: 1;
+}
+
+.whatsapp-chat-body {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.whatsapp-encryption-notice {
+  background: #fff3c4;
+  color: #664d03;
+  font-size: 0.68rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  margin-bottom: 6px;
+}
+
+.whatsapp-msg {
+  display: flex;
+  width: 100%;
+}
+
+.msg-sent {
+  justify-content: flex-end;
+}
+
+.msg-received {
+  justify-content: flex-start;
+}
+
+.msg-bubble {
+  max-width: 86%;
+  padding: 9px 12px 6px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  position: relative;
+}
+
+.msg-sent .msg-bubble {
+  background: #e7ffdb;
+  color: #111b21;
+  border-top-right-radius: 2px;
+}
+
+.msg-received .msg-bubble {
+  background: #ffffff;
+  color: #111b21;
+  border-top-left-radius: 2px;
+}
+
+.msg-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: #667781;
+  margin-top: 4px;
+}
+
+.msg-check {
+  color: #53bdeb;
+  font-weight: 800;
+}
+
+.btn-wa-voice {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-wa-voice:hover {
+  background: #bae6fd;
+}
+
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.typing-dots span {
+  width: 5px;
+  height: 5px;
+  background: #94a3b8;
+  border-radius: 50%;
+  animation: typingBounce 1.2s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+.whatsapp-quick-chips {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.wa-chip {
+  background: #ffffff;
+  border: 1px solid #128C7E;
+  color: #075E54;
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.wa-chip:hover {
+  background: #075E54;
+  color: #ffffff;
+}
+
+.whatsapp-footer {
+  background: #f0f2f5;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.wa-attach-icon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #54656f;
+}
+
+.whatsapp-input {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.whatsapp-send-btn {
+  width: 38px;
+  height: 38px;
+  background: #00a884;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.whatsapp-send-btn:hover {
+  background: #075E54;
+}
+
+/* ==========================================================================
+   FEATURE: 30-SEC EVALUATOR GIS MAP FAST-TOUR & SPOTLIGHT SHOWCASE
+   ========================================================================== */
+
+/* 1. Navigation Tab Pulsing Badge */
+.nav-pulse-badge {
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 10px;
+  letter-spacing: 0.5px;
+  margin-left: 6px;
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+  animation: navBadgePulse 2s infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes navBadgePulse {
+  0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+  70% { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+  100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+/* 2. Hero Spotlight Showcase Card on Tab 0 */
+.gis-spotlight-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  color: #ffffff;
+  border: 2px solid #3b82f6;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25), 0 0 20px rgba(59, 130, 246, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.gis-spotlight-hero-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-25deg);
+  transition: all 0.75s ease;
+}
+
+.gis-spotlight-hero-card:hover::before {
+  left: 200%;
+}
+
+.gis-spotlight-hero-card:hover {
+  transform: translateY(-3px);
+  border-color: #60a5fa;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.35), 0 0 28px rgba(59, 130, 246, 0.35);
+}
+
+.gis-spotlight-visual-preview {
+  flex-shrink: 0;
+  width: 140px;
+  height: 95px;
+  background: #020617;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+.gis-mini-radar-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-image: 
+    linear-gradient(rgba(59, 130, 246, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.15) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.gis-radar-sweep {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(59, 130, 246, 0.3) 0deg, transparent 60deg);
+  animation: radarRotate 3.5s linear infinite;
+}
+
+@keyframes radarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.gis-preview-tag {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.gis-preview-pin {
+  position: absolute;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.pin-clear {
+  bottom: 8px;
+  left: 6px;
+  background: rgba(16, 185, 129, 0.85);
+  color: #ffffff;
+}
+
+.pin-litigated {
+  top: 36px;
+  left: 12px;
+  background: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
+  animation: pinBlink 1.2s infinite;
+}
+
+.pin-island {
+  bottom: 8px;
+  right: 6px;
+  background: rgba(245, 158, 11, 0.85);
+  color: #ffffff;
+}
+
+@keyframes pinBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.75; transform: scale(0.95); }
+}
+
+.gis-spotlight-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.gis-spotlight-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.gis-live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: liveRadarDot 1.8s infinite;
+}
+
+@keyframes liveRadarDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.gis-spotlight-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #60a5fa;
+  text-transform: uppercase;
+}
+
+.gis-spotlight-pill-30s {
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+
+.gis-spotlight-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+
+.gis-spotlight-desc {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin: 0 0 10px 0;
+  line-height: 1.45;
+}
+
+.gis-spotlight-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.gis-chip {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-size: 0.70rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.gis-chip.chip-danger {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.gis-chip.chip-highlight {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: #3b82f6;
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.gis-spotlight-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-gis-spotlight-launch {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-gis-spotlight-launch:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.55);
+}
+
+.btn-gis-arrow {
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.btn-gis-spotlight-launch:hover .btn-gis-arrow {
+  transform: translateX(4px);
+}
+
+.gis-spotlight-subtext {
+  font-size: 0.65rem;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+/* 3. Floating 30-Sec Fast Tour Popup Banner */
+.gis-fast-prompt-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(30px);
+  z-index: 2400;
+  background: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.28), 0 0 20px rgba(37, 99, 235, 0.15);
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 480px;
+  width: 90%;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gis-fast-prompt-banner.prompt-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.gis-fast-prompt-banner.prompt-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(30px);
+  pointer-events: none;
+}
+
+.prompt-icon-box {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+  background: #eff6ff;
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid #bfdbfe;
+}
+
+.prompt-text-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.prompt-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.prompt-badge {
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.4px;
+}
+
+.prompt-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: color 0.15s;
+}
+
+.prompt-close-btn:hover {
+  color: #0f172a;
+}
+
+.prompt-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+}
+
+.prompt-desc {
+  font-size: 0.74rem;
+  color: #475569;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-prompt-launch {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btn-prompt-launch:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.prompt-btn-arrow {
+  font-size: 0.9rem;
+}
+
+.btn-prompt-dismiss {
+  background: transparent;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-prompt-dismiss:hover {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+/* 4. Target Map Container Highlight Pulse */
+@keyframes mapSpotlightGlow {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+  50% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.gis-card-spotlight-pulse {
+  animation: mapSpotlightGlow 1.8s ease-out 2;
+  border-color: #2563eb !important;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .gis-spotlight-hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gis-spotlight-visual-preview {
+    width: 100%;
+    height: 70px;
+  }
+  .gis-spotlight-cta-col {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .btn-gis-spotlight-launch {
+    width: 100%;
+    justify-content: center;
+  }
+  .gis-fast-prompt-banner {
+    bottom: 84px;
+    left: 16px;
+    right: 16px;
+    transform: translateY(30px);
+    width: auto;
+    max-width: none;
+  }
+  .gis-fast-prompt-banner.prompt-visible {
+    transform: translateY(0);
+  }
+}
+
 
 
 
