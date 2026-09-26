@@ -1,6 +1,6 @@
 ﻿/**
  * DHARTI - Service Worker for Mobile PWA & Offline Evidentiary Demonstration
- * Version: 0.32.29
+ * Version: 0.32.30
  *
  * Strategies:
  * 1. Localhost / 127.0.0.1: NEVER intercepts or caches requests, ensuring native,
@@ -8,7 +8,7 @@
  * 2. Remote / Production: Network-first with cache fallback.
  */
 
-const CACHE_NAME = 'dharti-vault-v0.32.29';
+const CACHE_NAME = 'dharti-vault-v0.32.30';
 
 const PRECACHE_URLS = [
   './',

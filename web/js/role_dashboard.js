@@ -15,10 +15,11 @@ const ROLES_CONFIG = {
     jurisdiction: "Bengaluru Rural District, Karnataka",
     mandate: "National Highways Act, 1956 (Sec 3A - 3G) & RFCTLARR Act, 2013",
     badgeClass: "badge-cala",
-    badgeColor: "#1d4ed8",
-    badgeBg: "#eff6ff",
+    badgeColor: "#002147",
+    badgeBg: "#f8fafc",
     sealIcon: "🏛️",
-    themeColor: "#2563eb",
+    abbr: "CALA",
+    themeColor: "#002147",
     alert: {
       type: "warning",
       title: "Section 3G Determination Hearing & Section 3H Court Reference",
@@ -95,14 +96,14 @@ const ROLES_CONFIG = {
       }
     ],
     quickActions: [
-      { id: "qa-hearing", label: "📅 Schedule Section 3G Inquiry", icon: "📅", desc: "Notify Khatedars for determination hearing" },
-      { id: "qa-deposit", label: "⚖️ Refer Dispute to District Court (Sec 3H)", icon: "⚖️", desc: "Deposit ₹4.50 Cr into Principal District Court escrow" },
-      { id: "qa-notice", label: "📜 Issue Section 3E Possession Notice", icon: "📜", desc: "Issue statutory 60-day surrender directive" },
-      { id: "qa-calc", label: "🧮 Recalculate 100% Solatium & Multiplier", icon: "🧮", desc: "RFCTLARR First Schedule compensation recalculation" }
+      { id: "qa-hearing", label: "Schedule Section 3G Inquiry", icon: "", desc: "Notify Khatedars for determination hearing" },
+      { id: "qa-deposit", label: "Refer Dispute to District Court (Sec 3H)", icon: "", desc: "Deposit ₹4.50 Cr into Principal District Court escrow" },
+      { id: "qa-notice", label: "Issue Section 3E Possession Notice", icon: "", desc: "Issue statutory 60-day surrender directive" },
+      { id: "qa-calc", label: "Recalculate 100% Solatium & Multiplier", icon: "", desc: "RFCTLARR First Schedule compensation recalculation" }
     ],
     dossierInsight: (p) => `
       <div class="role-dossier-box">
-        <div class="role-dossier-title">🏛️ CALA Statutory Determination Dossier</div>
+        <div class="role-dossier-title">CALA Statutory Determination Dossier</div>
         <div class="role-dossier-grid">
           <div><strong>Notice 3A Ref:</strong> S.O. 2418(E) dated 14-Jun-2023</div>
           <div><strong>Declaration 3D:</strong> S.O. 3842(E) dated 02-Nov-2023</div>
@@ -126,10 +127,11 @@ const ROLES_CONFIG = {
     jurisdiction: "All-India National Land Acquisition & Management (RFCTLARR Act 2013)",
     mandate: "RFCTLARR Act 2013, National Land Records Modernization & PM GatiShakti Multi-Modal Mandates",
     badgeClass: "badge-ministry",
-    badgeColor: "#c2410c",
+    badgeColor: "#9a3412",
     badgeBg: "#fff7ed",
     sealIcon: "🇮🇳",
-    themeColor: "#ea580c",
+    abbr: "MoRD",
+    themeColor: "#9a3412",
     alert: {
       type: "info",
       title: "Inter-Ministerial Corridor Clearance Advisory",
@@ -206,14 +208,14 @@ const ROLES_CONFIG = {
       }
     ],
     quickActions: [
-      { id: "qa-gazette", label: "🏛️ Draft Bhoomi Rashi Gazette Order", icon: "🏛️", desc: "Initiate digital signature workflow for Extraordinary Gazette S.O." },
-      { id: "qa-tranche", label: "💼 Sanction Central Capital Tranche", icon: "💼", desc: "Release ₹150 Cr supplementary budget to State CALA Escrow" },
-      { id: "qa-gatishakti", label: "🌐 Escalate to GatiShakti Committee", icon: "🌐", desc: "Flag inter-ministerial forest diversion conflict to Cabinet Secretariat" },
-      { id: "qa-export-cabinet", label: "📊 Generate Cabinet Progress Note", icon: "📊", desc: "Generate PMO weekly progress briefing dossier" }
+      { id: "qa-gazette", label: "Draft Bhoomi Rashi Gazette Order", icon: "", desc: "Initiate digital signature workflow for Extraordinary Gazette S.O." },
+      { id: "qa-tranche", label: "Sanction Central Capital Tranche", icon: "", desc: "Release ₹150 Cr supplementary budget to State CALA Escrow" },
+      { id: "qa-gatishakti", label: "Escalate to GatiShakti Committee", icon: "", desc: "Flag inter-ministerial forest diversion conflict to Cabinet Secretariat" },
+      { id: "qa-export-cabinet", label: "Generate Cabinet Progress Note", icon: "", desc: "Generate PMO weekly progress briefing dossier" }
     ],
     dossierInsight: (p) => `
       <div class="role-dossier-box">
-        <div class="role-dossier-title">🇮🇳 MoRTH Central Corridor Governance Dossier</div>
+        <div class="role-dossier-title">Department of Land Resources (DoLR) National Governance Dossier</div>
         <div class="role-dossier-grid">
           <div><strong>Corridor Classification:</strong> National Expressway (Access Controlled)</div>
           <div><strong>MoRTH Scheme:</strong> Bharatmala Pariyojana Phase-I</div>
@@ -237,10 +239,11 @@ const ROLES_CONFIG = {
     jurisdiction: "State of Karnataka / District Bengaluru Rural / Taluk Devanahalli",
     mandate: "Karnataka Land Revenue Act, 1964, Bhoomi Digital Land Records & Survey Settlement Rules",
     badgeClass: "badge-state",
-    badgeColor: "#15803d",
+    badgeColor: "#166534",
     badgeBg: "#f0fdf4",
     sealIcon: "🗺️",
-    themeColor: "#16a34a",
+    abbr: "BHOOMI",
+    themeColor: "#166534",
     alert: {
       type: "warning",
       title: "Bhoomi Revenue Land Record Synchronization Advisory",
@@ -317,14 +320,14 @@ const ROLES_CONFIG = {
       }
     ],
     quickActions: [
-      { id: "qa-bhoomi-sync", label: "📑 Live Bhoomi API Sync", icon: "📑", desc: "Poll Karnataka Bhoomi database for real-time Form 16 RTC extracts" },
-      { id: "qa-survey-hissa", label: "📐 Issue Hissa Sub-Division Order", icon: "📐", desc: "Tahsildar Tatkal Podi order for survey sub-division" },
-      { id: "qa-gomal-alienate", label: "🌲 Alienate State Gomal Land", icon: "🌲", desc: "District Collector sanction for transfer of 3.85 Ha government land" },
-      { id: "qa-certify-mutation", label: "✍️ Sign Form 6 Mutation Notice", icon: "✍️", desc: "Digitally sign revenue ledger transfer to NHAI" }
+      { id: "qa-bhoomi-sync", label: "Live Bhoomi API Sync", icon: "", desc: "Poll Karnataka Bhoomi database for real-time Form 16 RTC extracts" },
+      { id: "qa-survey-hissa", label: "Issue Hissa Sub-Division Order", icon: "", desc: "Tahsildar Tatkal Podi order for survey sub-division" },
+      { id: "qa-gomal-alienate", label: "Alienate State Gomal Land", icon: "", desc: "District Collector sanction for transfer of 3.85 Ha government land" },
+      { id: "qa-certify-mutation", label: "Sign Form 6 Mutation Notice", icon: "", desc: "Digitally sign revenue ledger transfer to NHAI" }
     ],
     dossierInsight: (p) => `
       <div class="role-dossier-box">
-        <div class="role-dossier-title">🗺️ Karnataka Bhoomi Revenue Record Dossier</div>
+        <div class="role-dossier-title">Karnataka Bhoomi Revenue Record Dossier</div>
         <div class="role-dossier-grid">
           <div><strong>Village / Hobli:</strong> Kundana, Kundana Hobli</div>
           <div><strong>Taluk / District:</strong> Devanahalli / Bengaluru Rural</div>
@@ -348,10 +351,11 @@ const ROLES_CONFIG = {
     jurisdiction: "Bengaluru-Chennai Expressway (NE-7) Package-IV (Km 0.000 to Km 12.000)",
     mandate: "NHAI Works Manual, EPC Concession Agreement (80% RoW Handover Rule) & IRC Standards",
     badgeClass: "badge-piu",
-    badgeColor: "#0284c7",
-    badgeBg: "#f0f9ff",
-    sealIcon: "🚜",
-    themeColor: "#0ea5e9",
+    badgeColor: "#002147",
+    badgeBg: "#f8fafc",
+    sealIcon: "🏗️",
+    abbr: "NHAI",
+    themeColor: "#002147",
     alert: {
       type: "danger",
       title: "Civil Handover & Continuous Frontage Bottleneck Alert",
@@ -428,14 +432,14 @@ const ROLES_CONFIG = {
       }
     ],
     quickActions: [
-      { id: "qa-pci-sim", label: "⚡ Run Native C++ PCI Frontage Simulation", icon: "⚡", desc: "Simulate bottleneck unlock gain in sub-millisecond C++17 engine" },
-      { id: "qa-panchnama", label: "📋 Execute Joint Field Panchnama", icon: "📋", desc: "Sign digital Panchnama certificate with Revenue Inspector & Police" },
-      { id: "qa-utility", label: "⚡ Fast-Track KPTCL Utility Relocation", icon: "⚡", desc: "Approve ₹42 Lakhs deposit work for transmission tower shifting" },
-      { id: "qa-demarcate", label: "📍 Sub-Meter DGPS RoW Peg-Marking", icon: "📍", desc: "Dispatch Survey of India CORS-assisted boundary survey team" }
+      { id: "qa-pci-sim", label: "Run Native C++ PCI Frontage Simulation", icon: "", desc: "Simulate bottleneck unlock gain in sub-millisecond C++17 engine" },
+      { id: "qa-panchnama", label: "Execute Joint Field Panchnama", icon: "", desc: "Sign digital Panchnama certificate with Revenue Inspector & Police" },
+      { id: "qa-utility", label: "Fast-Track KPTCL Utility Relocation", icon: "", desc: "Approve ₹42 Lakhs deposit work for transmission tower shifting" },
+      { id: "qa-demarcate", label: "Sub-Meter DGPS RoW Peg-Marking", icon: "", desc: "Dispatch Survey of India CORS-assisted boundary survey team" }
     ],
     dossierInsight: (p) => `
       <div class="role-dossier-box">
-        <div class="role-dossier-title">🚜 NHAI PIU Civil Corridor Handover Dossier</div>
+        <div class="role-dossier-title">NHAI PIU Civil Corridor Handover Dossier</div>
         <div class="role-dossier-grid">
           <div><strong>Chainage Run:</strong> Km ${p.chainage_start_km} to Km ${p.chainage_end_km} (${(p.chainage_end_km - p.chainage_start_km).toFixed(1)} km)</div>
           <div><strong>EPC Contractor:</strong> Larsen & Toubro Infrastructure Ltd</div>
@@ -459,10 +463,11 @@ const ROLES_CONFIG = {
     jurisdiction: "All Accounts of NHAI, CALA Escrows & PFMS Disbursals under RFCTLARR Act 2013",
     mandate: "CAG's (DPC) Act 1971, General Financial Rules 2017 & RFCTLARR Act Section 34/38/80 Audit",
     badgeClass: "badge-auditor",
-    badgeColor: "#7c3aed",
-    badgeBg: "#f5f3ff",
+    badgeColor: "#334155",
+    badgeBg: "#f1f5f9",
     sealIcon: "⚖️",
-    themeColor: "#8b5cf6",
+    abbr: "CAG",
+    themeColor: "#334155",
     alert: {
       type: "danger",
       title: "Statutory CAG Audit Exception Memo & Invariant Circuit Breaker",
@@ -539,14 +544,14 @@ const ROLES_CONFIG = {
       }
     ],
     quickActions: [
-      { id: "qa-audit-trail", label: "🛡️ Verify Bitemporal SHA-256 Ledger", icon: "🛡️", desc: "Cryptographic hash verification of all 20 historical state transactions" },
-      { id: "qa-pfms-reconcile", label: "🔍 Reconcile PFMS Escrow Account", icon: "🔍", desc: "Verify bank passbook vs treasury sanction advices" },
-      { id: "qa-audit-memo", label: "⚠️ Issue Statutory Audit Memo", icon: "⚠️", desc: "Issue Form Audit-IV non-compliance notice to Competent Authority" },
-      { id: "qa-sia-enforce", label: "👥 Enforce Invariant-4 Circuit Breaker", icon: "👥", desc: "Block Section 19 final declaration until 4 vulnerable families are covered" }
+      { id: "qa-audit-trail", label: "Verify Bitemporal SHA-256 Ledger", icon: "", desc: "Cryptographic hash verification of all 20 historical state transactions" },
+      { id: "qa-pfms-reconcile", label: "Reconcile PFMS Escrow Account", icon: "", desc: "Verify bank passbook vs treasury sanction advices" },
+      { id: "qa-audit-memo", label: "Issue Statutory Audit Memo", icon: "", desc: "Issue Form Audit-IV non-compliance notice to Competent Authority" },
+      { id: "qa-sia-enforce", label: "Enforce Invariant-4 Circuit Breaker", icon: "", desc: "Block Section 19 final declaration until 4 vulnerable families are covered" }
     ],
     dossierInsight: (p) => `
       <div class="role-dossier-box">
-        <div class="role-dossier-title">⚖️ CAG Statutory Financial & Invariant Audit Dossier</div>
+        <div class="role-dossier-title">CAG Statutory Financial & Invariant Audit Dossier</div>
         <div class="role-dossier-grid">
           <div><strong>Sanctioned Compensation:</strong> ₹${((p.sanctioned_amount_inr || 30000000)/1e7).toFixed(2)} Cr</div>
           <div><strong>PFMS Bank Credit:</strong> ₹${((p.disbursed_amount_inr || 0)/1e7).toFixed(2)} Cr</div>
@@ -630,17 +635,16 @@ class RoleDashboardManager {
     const allRoles = Object.values(ROLES_CONFIG);
 
     bannerContainer.innerHTML = `
-      <div class="role-command-banner" style="border-left-color: ${role.themeColor};">
+      <div class="role-command-banner">
         <div class="role-banner-top-row">
           <div class="role-banner-identity">
-            <div class="role-avatar-seal" style="background: ${role.badgeBg}; border: 2px solid ${role.themeColor};">
-              <span class="role-seal-icon">${role.sealIcon}</span>
-              <span class="role-pulse-dot" style="background: ${role.themeColor};"></span>
+            <div class="role-avatar-seal" title="${role.shortTitle}">
+              <span class="role-seal-abbr">${role.abbr}</span>
             </div>
             <div>
               <div class="role-official-title">
                 <span>${role.fullTitle}</span>
-                <span class="role-mandate-pill" style="color: ${role.badgeColor}; background: ${role.badgeBg}; border: 1px solid ${role.themeColor}33;">
+                <span class="role-mandate-pill">
                   ${role.mandate}
                 </span>
               </div>
@@ -658,7 +662,7 @@ class RoleDashboardManager {
           <div class="role-banner-shortcuts">
             <button type="button" class="role-shortcut-btn role-shortcut-money" onclick="window.scrollToDashboardSection('animated-money-flow-section')" title="Jump to Animated Money Flow ('Where Did ₹800 Crore Go?')">
               <span class="role-shortcut-icon-box">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 3h12M6 8h12M6 13l7 8M6 13h5a4 4 0 0 0 0-8H6"/>
                   <path d="M19 14l3 3-3 3M22 17h-6"/>
                 </svg>
@@ -671,7 +675,7 @@ class RoleDashboardManager {
             </button>
             <button type="button" class="role-shortcut-btn role-shortcut-charts" onclick="window.scrollToDashboardSection('dashboard-charts-section')" title="Jump to Visual Intelligence & Analytics Suite">
               <span class="role-shortcut-icon-box">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 20V10M12 20V4M6 20v-6"/>
                 </svg>
               </span>
@@ -691,10 +695,9 @@ class RoleDashboardManager {
             <div class="role-chips-group">
               ${allRoles.map(r => `
                 <button type="button" class="role-chip-btn ${r.id === role.id ? 'active-role-chip' : ''}" 
-                        style="${r.id === role.id ? `background: ${r.themeColor}; color: #fff; border-color: ${r.themeColor};` : ''}"
                         onclick="window.roleDashboard.switchRole('${r.id}')"
                         title="${r.fullTitle}">
-                  <span>${r.sealIcon}</span>
+                  <span class="chip-tag-abbr">${r.abbr}</span>
                   <span>${r.name.split('/')[0].trim()}</span>
                 </button>
               `).join('')}
@@ -704,7 +707,7 @@ class RoleDashboardManager {
 
         <!-- Role Advisory Alert -->
         <div class="role-advisory-bar alert-${role.alert.type}">
-          <span class="advisory-icon">📢</span>
+          <span class="advisory-badge-label">OFFICIAL ADVISORY</span>
           <div class="advisory-content">
             <strong>${role.alert.title}:</strong> ${role.alert.message}
           </div>
@@ -716,7 +719,6 @@ class RoleDashboardManager {
           <div class="quick-actions-buttons">
             ${role.quickActions.map(qa => `
               <button type="button" class="btn-role-action" onclick="window.roleDashboard.handleAction('${qa.id}')" title="${qa.desc}">
-                <span>${qa.icon}</span>
                 <span>${qa.label}</span>
               </button>
             `).join('')}
