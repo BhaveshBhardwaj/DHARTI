@@ -701,14 +701,7 @@ class DemoAutopilotManager {
                         ${this.getGovSvg(f.id)}
                       </div>
                       <div class="demo-card-content">
-                        <div class="demo-card-meta-row">
-                          <span class="demo-chapter-num" style="color: ${f.badgeColor}; background: ${f.badgeBg}; border: 1px solid ${f.themeColor}33;">
-                            ${f.tag}
-                          </span>
-                          ${f.isWide ? '<span class="gov-flagship-pill">⭐ APEX WORKFLOW</span>' : ''}
-                        </div>
                         <div class="demo-chapter-title">${f.title}</div>
-                        <div class="demo-chapter-desc">${f.desc}</div>
                       </div>
                       <div class="demo-chapter-action" style="border: 1.5px solid ${f.themeColor}; color: ${f.themeColor}; background: #ffffff;">
                         <span>${f.btnText}</span>
