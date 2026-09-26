@@ -23,43 +23,13 @@ class DemoAutopilotManager {
     this.totalSteps = 7;
     this.stepDuration = 18000;
 
-    // 12 Core Flagship Features for Quick Go-Through & Direct Redirection
+    // 8 Flagship Priority Features: Core technical engines, statutory tools, and citizen touchpoints
     this.features = [
       {
-        id: "feat-proposals",
-        tag: "01 · Statutory Requisition",
-        title: "e-Adhigrahan Portal",
-        desc: "Online Requisition & 5-Gate Scrutiny",
-        icon: "🏛️",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (typeof window.openProposalGateway === "function") {
-              window.openProposalGateway("scrutiny");
-            }
-          }, 120);
-        }
-      },
-      {
-        id: "feat-gis",
-        tag: "02 · National Corridor GIS",
-        title: "Cadastral GIS Map",
-        desc: "Sub-Meter Plots & 6 Priority Corridors",
-        icon: "🗺️",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (window.app) window.app.switchTab("cockpit");
-            const mapCanvas = document.getElementById("map-canvas");
-            if (mapCanvas) mapCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
-          }, 120);
-        }
-      },
-      {
         id: "feat-ribbon",
-        tag: "03 · Physical Continuity",
+        tag: "01 · Corridor Continuity",
         title: "\"The Broken Highway\" Ribbon",
-        desc: "PCI 61.7% Severance Gap & 1-Click Unlock",
+        desc: "Road Animation: Km 5.0 Gap & 1-Click Paving Unlock",
         icon: "🚧",
         action: () => {
           this.closeModal();
@@ -70,15 +40,39 @@ class DemoAutopilotManager {
               ribbon.scrollIntoView({ behavior: "smooth", block: "center" });
               ribbon.classList.add("section-highlight-pulse");
               setTimeout(() => ribbon.classList.remove("section-highlight-pulse"), 2500);
+              const btn = document.getElementById("btn-ribbon-simulate");
+              if (btn && btn.textContent.includes("Simulate") && typeof window.toggleRibbonSimulation === "function") {
+                window.toggleRibbonSimulation();
+              }
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-gis",
+        tag: "02 · Satellite & Cadastral GIS",
+        title: "Cadastral GIS Map",
+        desc: "Sub-Meter Revenue Plots & 6 Priority Corridors",
+        icon: "🗺️",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) window.app.switchTab("cockpit");
+            const mapCanvas = document.getElementById("map-canvas");
+            if (mapCanvas) {
+              mapCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
+              if (typeof window.navigateToGisMap === "function") {
+                window.navigateToGisMap(118);
+              }
             }
           }, 120);
         }
       },
       {
         id: "feat-money-flow",
-        tag: "04 · Public Finance",
+        tag: "03 · Public Financial Flow",
         title: "Where Did ₹800 Cr Go?",
-        desc: "Live PFMS Capex to Escrow & DBT Flow",
+        desc: "Live PFMS Particle Physics: Capex to Escrow & DBT",
         icon: "💸",
         action: () => {
           this.closeModal();
@@ -94,10 +88,45 @@ class DemoAutopilotManager {
         }
       },
       {
+        id: "feat-mis-report",
+        tag: "04 · Statutory Audit Dossier",
+        title: "Final MIS Executive Report",
+        desc: "Print-Ready Government Dossier & Status Briefing",
+        icon: "📋",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) {
+              window.app.switchTab("mis");
+              if (typeof window.app.renderMISReport === "function") {
+                window.app.renderMISReport();
+              }
+            }
+            const misSheet = document.getElementById("mis-report-view") || document.getElementById("panel-mis");
+            if (misSheet) misSheet.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 120);
+        }
+      },
+      {
+        id: "feat-proposals",
+        tag: "05 · Statutory Requisition",
+        title: "e-Adhigrahan Portal",
+        desc: "Online Proposal Requisition & 5-Gate Scrutiny",
+        icon: "🏛️",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openProposalGateway === "function") {
+              window.openProposalGateway("scrutiny");
+            }
+          }, 120);
+        }
+      },
+      {
         id: "feat-calc",
-        tag: "05 · Statutory Compensation",
+        tag: "06 · Compensation Math",
         title: "Award Calculator",
-        desc: "RFCTLARR Sec 23/3G Math & Solatium",
+        desc: "RFCTLARR Sec 23/3G Math, Solatium & Interest",
         icon: "🧮",
         action: () => {
           this.closeModal();
@@ -111,40 +140,10 @@ class DemoAutopilotManager {
         }
       },
       {
-        id: "feat-nicci",
-        tag: "06 · Multilingual Voice AI",
-        title: "NICCI Legal Assistant",
-        desc: "Voice AI Statutory Advisory in 6 Languages",
-        icon: "🤖",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (window.dhariniAssistant) {
-              window.dhariniAssistant.toggleChat(true);
-            }
-          }, 120);
-        }
-      },
-      {
-        id: "feat-citizen-corner",
-        tag: "07 · Citizen Empowerment",
-        title: "Citizen Corner Portal",
-        desc: "Unified Self-Service Claims & Docket",
-        icon: "👤",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (typeof window.openCitizenCorner === "function") {
-              window.openCitizenCorner();
-            }
-          }, 120);
-        }
-      },
-      {
         id: "feat-kisan-portal",
-        tag: "08 · Landowner Transparency",
+        tag: "07 · Citizen Transparency",
         title: "किसान सेवा केंद्र",
-        desc: "Survey Lookup & Hissa-Phani Passbook",
+        desc: "Survey Lookup, Mutation Proof & Farmer Passbook",
         icon: "🌾",
         action: () => {
           this.closeModal();
@@ -158,67 +157,16 @@ class DemoAutopilotManager {
         }
       },
       {
-        id: "feat-whatsapp",
-        tag: "09 · Mobile Simulator",
-        title: "WhatsApp Kisan Bot",
-        desc: "Conversational Grievance & Voice Status",
-        icon: "💬",
+        id: "feat-nicci",
+        tag: "08 · Multilingual Voice AI",
+        title: "NICCI Legal Assistant",
+        desc: "Voice AI Statutory Advisory in 6 Indian Languages",
+        icon: "🤖",
         action: () => {
           this.closeModal();
           setTimeout(() => {
-            if (window.whatsappKisanBot) {
-              window.whatsappKisanBot.toggleModal();
-            }
-          }, 120);
-        }
-      },
-      {
-        id: "feat-live-connect",
-        tag: "10 · Cloud Ingestion",
-        title: "Live Connect & Vault",
-        desc: "Federated Portals, Drive & PostGIS Sync",
-        icon: "⚙️",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (typeof window.openLiveConnectModal === "function") {
-              window.openLiveConnectModal();
-            } else if (window.app && window.app.openLiveConnectModal) {
-              window.app.openLiveConnectModal();
-            }
-          }, 120);
-        }
-      },
-      {
-        id: "feat-audit",
-        tag: "11 · CAG Forensic Audit",
-        title: "Bitemporal Audit Ledger",
-        desc: "RFC 6234 SHA-256 Cryptographic Hashes",
-        icon: "⏱️",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (window.app) window.app.switchTab("history-timeline");
-            const timeline = document.getElementById("history-timeline-view-container") || document.getElementById("panel-history");
-            if (timeline) timeline.scrollIntoView({ behavior: "smooth", block: "start" });
-          }, 120);
-        }
-      },
-      {
-        id: "feat-charts",
-        tag: "12 · Executive Intelligence",
-        title: "Visual Analytics Suite",
-        desc: "State Progress & Compensation Charts",
-        icon: "📊",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (window.app) window.app.switchTab("cockpit");
-            if (typeof window.scrollToDashboardSection === "function") {
-              window.scrollToDashboardSection("dashboard-charts-section");
-            } else {
-              const charts = document.getElementById("dashboard-charts-section");
-              if (charts) charts.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (window.dhariniAssistant) {
+              window.dhariniAssistant.toggleChat(true);
             }
           }, 120);
         }
@@ -563,7 +511,7 @@ class DemoAutopilotManager {
     };
 
     modal.innerHTML = `
-      <div class="calc-modal-dialog" style="max-width: 960px; width: 95%;">
+      <div class="calc-modal-dialog" style="max-width: 900px; width: 95%;">
         <!-- Modal Header -->
         <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #003366 100%); color: #ffffff; border-bottom: 3px solid #ff9933; padding: 16px 24px;">
           <div class="calc-hdr-left">
@@ -571,13 +519,13 @@ class DemoAutopilotManager {
               <span class="proof-badge-official" style="background: rgba(255,153,51,0.22); color: #fed7aa; border: 1px solid rgba(255,153,51,0.45); font-weight: 800; font-size: 0.72rem;">
                 🇮🇳 NATIONAL LAND ACQUISITION CONTROL PLANE
               </span>
-              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">INTERACTIVE FEATURE NAVIGATOR</span>
+              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">PRIORITY FEATURE NAVIGATOR</span>
             </div>
             <h3 class="calc-title" style="color: #ffffff; font-size: 1.25rem; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 8px;">
-              <span>⚡ Platform Quick Go-Through &amp; Feature Hub</span>
+              <span>⚡ DHARTI Priority Features &amp; Direct Navigator</span>
             </h3>
             <span class="calc-subtitle" style="color: #cbd5e1; font-size: 0.82rem; margin-top: 3px; display: block;">
-              Select any core engine, statutory clearance portal, AI assistant, or citizen interface to navigate directly.
+              Select any of DHARTI's 8 core flagship engines, statutory tools, or citizen interfaces to jump directly.
             </span>
           </div>
           <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
@@ -587,7 +535,7 @@ class DemoAutopilotManager {
 
         <!-- Modal Body -->
         <div class="calc-modal-body" style="padding: 16px 20px; max-height: calc(85vh - 120px); overflow-y: auto;">
-          <!-- 12-Feature Grid -->
+          <!-- 8-Feature Grid -->
           <div class="demo-modal-grid">
             ${this.features.map((f, idx) => `
               <div class="demo-chapter-card" onclick="window.demoAutopilot.executeFeature(${idx})" title="Click to open ${f.title}">
@@ -597,7 +545,10 @@ class DemoAutopilotManager {
                   <div class="demo-chapter-title">${f.title}</div>
                   <div class="demo-chapter-desc">${f.desc}</div>
                 </div>
-                <div class="demo-chapter-action">➔</div>
+                <div class="demo-chapter-action">
+                  <span>Launch</span>
+                  <span>➔</span>
+                </div>
               </div>
             `).join("")}
           </div>
