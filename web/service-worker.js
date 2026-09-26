@@ -8,7 +8,7 @@
  * 2. Remote / Production: Network-first with cache fallback.
  */
 
-const CACHE_NAME = 'dharti-vault-v0.32.34';
+const CACHE_NAME = 'dharti-vault-v0.32.35';
 
 const PRECACHE_URLS = [
   './',
