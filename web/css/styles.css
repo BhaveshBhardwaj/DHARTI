@@ -1187,6 +1187,68 @@ code, pre, kbd, samp,
   margin-right: 4px;
 }
 
+/* Dedicated Tab 0 National Corridors Hero: Preserves Block Size While Centering & Enlarging Options */
+.tracker-hero-banner.national-corridors-hero {
+  min-height: 94px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.national-corridors-hero .quick-select-bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+}
+
+.national-corridors-hero .quick-proj-btn {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #002147;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  font-family: var(--font-main);
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.national-corridors-hero .quick-proj-btn:hover {
+  background: #f8fafc;
+  color: #002147;
+  border-color: #002147;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+}
+
+.national-corridors-hero .quick-proj-btn.active,
+.national-corridors-hero .quick-proj-btn.active-proj-btn {
+  background: #ff9933 !important;
+  color: #002147 !important;
+  border: 1.5px solid #d97706 !important;
+  border-left: 5px solid #b45309 !important;
+  font-weight: 900;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 153, 51, 0.4) !important;
+}
+
 /* Individual Highway Corridor Buttons — Clean, High-Contrast Pills */
 .quick-proj-btn {
   background: #ffffff;
@@ -7349,6 +7411,11 @@ html.lang-hi .nav-tab-btn span {
 html.lang-hi .quick-proj-btn {
   font-size: 0.80rem !important;
   padding: 7px 13px !important;
+}
+
+html.lang-hi .national-corridors-hero .quick-proj-btn {
+  font-size: 0.90rem !important;
+  padding: 10px 18px !important;
 }
 
 html.lang-hi .ribbon-metric-label {
