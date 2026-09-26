@@ -151,6 +151,12 @@ code, pre, kbd, samp,
   color: #e2e8f0;
 }
 
+/* Force ALL text inside the top bar emblem row to be white regardless of inline styles */
+.gov-top-bar .gov-emblem-badge span,
+.gov-top-bar .gov-emblem-badge a {
+  color: #f1f5f9 !important;
+}
+
 .gov-accessibility-links {
   display: flex;
   align-items: center;
