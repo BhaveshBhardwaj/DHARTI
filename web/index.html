@@ -216,18 +216,12 @@
     <button class="nav-tab-btn" data-tab="history-timeline">
       <span data-i18n="tab_history">⏱️ Bitemporal History & Datasets</span>
     </button>
-    <button class="nav-tab-btn" data-tab="cockpit">
-      <span data-i18n="tab_cockpit">📊 Executive Cockpit & GIS Map</span>
-      <span class="nav-pulse-badge">🗺️ MAP</span>
+    <button class="nav-tab-btn nav-tab-btn--split" data-tab="cockpit">
+      <span data-i18n="tab_cockpit" class="nav-tab-text-label">📊 Executive Cockpit &amp; GIS Map</span>
+      <span class="nav-pulse-badge nav-map-badge" onclick="event.stopPropagation(); window.app && window.app.switchTab('cockpit'); setTimeout(function(){var m=document.getElementById('map-canvas'); if(m){m.scrollIntoView({behavior:'smooth',block:'start'});}}, 320);">🗺️ MAP</span>
     </button>
-    <button class="nav-tab-btn" data-tab="sandbox">
-      <span data-i18n="tab_sandbox">🧪 Manual Testing Sandbox</span>
-    </button>
-    <button class="nav-tab-btn" data-tab="pci">
-      <span data-i18n="tab_pci">⚡ Bottleneck Unlock Simulator</span>
-    </button>
-    <button class="nav-tab-btn" data-tab="clocks">
-      <span data-i18n="tab_clocks">⏳ Statutory Clocks & SLAs</span>
+    <button class="nav-tab-btn" data-tab="simulation-hub">
+      <span data-i18n="tab_sim_hub">⚡ Statutory Sandbox &amp; Simulation</span>
     </button>
     <button class="nav-tab-btn" data-tab="custom-data">
       <span data-i18n="tab_custom">📁 Custom Dataset Ingestion</span>
@@ -1215,207 +1209,246 @@
       </div>
     </section>
 
-    <!-- TAB 2: MANUAL TESTING SANDBOX -->
-    <section id="panel-sandbox" class="tab-content-panel">
-      <div class="panel-card">
-        <div class="panel-title-bar">
-          <div>
-            <h2 class="panel-title">Interactive Manual Testing Sandbox (Statutory Invariant Verification Workflow)</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-              Manually trigger and verify each multi-agency integration, invariant circuit breaker, and bottleneck resolution.
+    <!-- TAB 4: UNIFIED STATUTORY SANDBOX & SIMULATION HUB (COMBINES SANDBOX, BOTTLENECK SIMULATOR & STATUTORY CLOCKS) -->
+    <section id="panel-simulation-hub" class="tab-content-panel">
+      <div class="panel-card sim-hub-master-card">
+        <!-- Hub Header & Organized 3-Feature Switcher -->
+        <div class="sim-hub-top-header">
+          <div class="sim-hub-title-desc">
+            <div class="sim-hub-title-row">
+              <h2 class="panel-title" style="display: flex; align-items: center; gap: 10px;">
+                <span>⚡ Statutory Diagnostics, Testing &amp; Simulation Hub</span>
+                <span class="sim-hub-pill-badge">3 Integrated Modules</span>
+              </h2>
+            </div>
+            <p class="sim-hub-subtitle">
+              Unified command suite integrating 6-step invariant circuit breaker testing, dynamic corridor bottleneck frontage (&Delta;PCI) unlock simulation, and statutory RFCTLARR / NH Act milestone clocks.
             </p>
           </div>
-          <button id="btn-reset-data" class="btn-action btn-secondary">Reset to Baseline</button>
-        </div>
 
-        <!-- Invariant Defense Modal / Alert Box -->
-        <div id="sandbox-invariant-alert" class="invariant-callout-box">
-          <div id="sandbox-alert-title" class="callout-title"></div>
-          <div id="sandbox-alert-body" class="callout-body"></div>
-        </div>
-
-        <div class="sandbox-action-grid">
-          <!-- Step 1 -->
-          <div class="sandbox-action-card">
-            <div>
-              <span class="sandbox-step-num">Step 1</span>
-              <h3 class="sandbox-title">Multi-Agency Validation</h3>
-              <p class="sandbox-desc">Cross-references Bhoomi RoR, Cadastral GIS, and eCourts dockets. Detects 15% area mismatch and active court injunction on P-118.</p>
-            </div>
-            <button class="btn-action btn-secondary" onclick="window.testRunner.runMultiAgencyAudit()">
-              Execute Cross-Verification
+          <!-- Organized Sub-Navigation Tab Switcher Bar -->
+          <div class="sim-hub-switcher-bar" role="tablist">
+            <button type="button" class="sim-hub-subtab active" data-sub="panel-sandbox" onclick="window.switchSimSubtab('panel-sandbox')">
+              <span class="subtab-icon">🧪</span>
+              <div class="subtab-labels">
+                <span class="subtab-name">Manual Testing Sandbox</span>
+                <span class="subtab-hint">6-Step Invariant Verification</span>
+              </div>
             </button>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="sandbox-action-card">
-            <div>
-              <span class="sandbox-step-num">Step 2</span>
-              <h3 class="sandbox-title">SIA Household Inclusion</h3>
-              <p class="sandbox-desc">Audits 10 surveyed families against Section 23 award. Flags 4 unmapped tenant/laborer families and trips Invariant-4 circuit breaker.</p>
-            </div>
-            <button class="btn-action btn-secondary" onclick="window.testRunner.runSIAAudit()">
-              Audit SIA Census
+            <button type="button" class="sim-hub-subtab" data-sub="panel-pci" onclick="window.switchSimSubtab('panel-pci')">
+              <span class="subtab-icon">⚡</span>
+              <div class="subtab-labels">
+                <span class="subtab-name">Bottleneck Unlock Simulator</span>
+                <span class="subtab-hint">PCI Frontage Gain Rankings</span>
+              </div>
             </button>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="sandbox-action-card">
-            <div>
-              <span class="sandbox-step-num">Step 3</span>
-              <h3 class="sandbox-title">Premature Handover Defense</h3>
-              <p class="sandbox-desc">Attempts to transition disputed parcel P-118 directly to ConstructionReady. Verifies Invariant-2 and Invariant-3 enforce hard blocks.</p>
-            </div>
-            <button class="btn-action btn-danger" onclick="window.testRunner.testPrematureHandover()">
-              Attempt Premature Handover
-            </button>
-          </div>
-
-          <!-- Step 4 -->
-          <div class="sandbox-action-card">
-            <div>
-              <span class="sandbox-step-num">Step 4</span>
-              <h3 class="sandbox-title">Vacate High Court Stay</h3>
-              <p class="sandbox-desc">Ingests eCourts Section 3H(4) deposit order, vacating ex-parte status quo injunction WP 4021/2023 on Sy 118/2A.</p>
-            </div>
-            <button class="btn-action btn-primary" onclick="window.testRunner.vacateStayAndRefresh()">
-              Vacate Court Injunction
-            </button>
-          </div>
-
-          <!-- Step 5 -->
-          <div class="sandbox-action-card">
-            <div>
-              <span class="sandbox-step-num">Step 5</span>
-              <h3 class="sandbox-title">PFMS Payment Settlement</h3>
-              <p class="sandbox-desc">Reconciles rejected payment advice. Credits ₹4.50 Cr into escrow/beneficiary account and captures Bank UTR SBIN426245890118.</p>
-            </div>
-            <button class="btn-action btn-success" onclick="window.testRunner.disburseCompensationAndRefresh()">
-              Reconcile Bank Payment
-            </button>
-          </div>
-
-          <!-- Step 6 -->
-          <div class="sandbox-action-card">
-            <div>
-              <span class="sandbox-step-num">Step 6</span>
-              <h3 class="sandbox-title">Panchnama & PCI Jump</h3>
-              <p class="sandbox-desc">Uploads geotagged field Panchnama. P-118 becomes ConstructionReady, jumping continuous corridor frontage from 5.0 km to 10.0 km (83.3% PCI)!</p>
-            </div>
-            <button class="btn-action btn-primary" onclick="window.testRunner.completePossessionAndRefresh()">
-              Authorize Handover
+            <button type="button" class="sim-hub-subtab" data-sub="panel-clocks" onclick="window.switchSimSubtab('panel-clocks')">
+              <span class="subtab-icon">⏳</span>
+              <div class="subtab-labels">
+                <span class="subtab-name">Statutory Clocks &amp; SLAs</span>
+                <span class="subtab-hint">Sec 19, 25 &amp; 3E Compliance</span>
+              </div>
             </button>
           </div>
         </div>
 
-        <!-- Full Automated Walkthrough Button -->
-        <div style="background: var(--primary-subtle); border: 1px solid var(--primary-border); padding: 16px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
-          <div>
-            <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--primary);">Automated Statutory Lifecycle Audit</h4>
-            <p style="font-size: 0.82rem; color: var(--text-secondary);">Executes all 6 steps sequentially with live UI state updates, demonstrating full compliance with MoRTH Land Acquisition statutory requirements.</p>
+        <!-- SUB-PANEL 1: MANUAL TESTING SANDBOX -->
+        <div id="panel-sandbox" class="sim-subpanel active">
+          <div class="panel-title-bar">
+            <div>
+              <h3 class="panel-title" style="font-size: 1.05rem;">Interactive Manual Testing Sandbox (Statutory Invariant Verification Workflow)</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+                Manually trigger and verify each multi-agency integration, invariant circuit breaker, and bottleneck resolution.
+              </p>
+            </div>
+            <button id="btn-reset-data" class="btn-action btn-secondary">Reset to Baseline</button>
           </div>
-          <button class="btn-action btn-primary" onclick="window.testRunner.runFullWalkthroughDemo()">
-            Execute Full Statutory Lifecycle Audit
-          </button>
+
+          <!-- Invariant Defense Modal / Alert Box -->
+          <div id="sandbox-invariant-alert" class="invariant-callout-box">
+            <div id="sandbox-alert-title" class="callout-title"></div>
+            <div id="sandbox-alert-body" class="callout-body"></div>
+          </div>
+
+          <div class="sandbox-action-grid">
+            <!-- Step 1 -->
+            <div class="sandbox-action-card">
+              <div>
+                <span class="sandbox-step-num">Step 1</span>
+                <h3 class="sandbox-title">Multi-Agency Validation</h3>
+                <p class="sandbox-desc">Cross-references Bhoomi RoR, Cadastral GIS, and eCourts dockets. Detects 15% area mismatch and active court injunction on P-118.</p>
+              </div>
+              <button class="btn-action btn-secondary" onclick="window.testRunner.runMultiAgencyAudit()">
+                Execute Cross-Verification
+              </button>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="sandbox-action-card">
+              <div>
+                <span class="sandbox-step-num">Step 2</span>
+                <h3 class="sandbox-title">SIA Household Inclusion</h3>
+                <p class="sandbox-desc">Audits 10 surveyed families against Section 23 award. Flags 4 unmapped tenant/laborer families and trips Invariant-4 circuit breaker.</p>
+              </div>
+              <button class="btn-action btn-secondary" onclick="window.testRunner.runSIAAudit()">
+                Audit SIA Census
+              </button>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="sandbox-action-card">
+              <div>
+                <span class="sandbox-step-num">Step 3</span>
+                <h3 class="sandbox-title">Premature Handover Defense</h3>
+                <p class="sandbox-desc">Attempts to transition disputed parcel P-118 directly to ConstructionReady. Verifies Invariant-2 and Invariant-3 enforce hard blocks.</p>
+              </div>
+              <button class="btn-action btn-danger" onclick="window.testRunner.testPrematureHandover()">
+                Attempt Premature Handover
+              </button>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="sandbox-action-card">
+              <div>
+                <span class="sandbox-step-num">Step 4</span>
+                <h3 class="sandbox-title">Vacate High Court Stay</h3>
+                <p class="sandbox-desc">Ingests eCourts Section 3H(4) deposit order, vacating ex-parte status quo injunction WP 4021/2023 on Sy 118/2A.</p>
+              </div>
+              <button class="btn-action btn-primary" onclick="window.testRunner.vacateStayAndRefresh()">
+                Vacate Court Injunction
+              </button>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="sandbox-action-card">
+              <div>
+                <span class="sandbox-step-num">Step 5</span>
+                <h3 class="sandbox-title">PFMS Payment Settlement</h3>
+                <p class="sandbox-desc">Reconciles rejected payment advice. Credits ₹4.50 Cr into escrow/beneficiary account and captures Bank UTR SBIN426245890118.</p>
+              </div>
+              <button class="btn-action btn-success" onclick="window.testRunner.disburseCompensationAndRefresh()">
+                Reconcile Bank Payment
+              </button>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="sandbox-action-card">
+              <div>
+                <span class="sandbox-step-num">Step 6</span>
+                <h3 class="sandbox-title">Panchnama &amp; PCI Jump</h3>
+                <p class="sandbox-desc">Uploads geotagged field Panchnama. P-118 becomes ConstructionReady, jumping continuous corridor frontage from 5.0 km to 10.0 km (83.3% PCI)!</p>
+              </div>
+              <button class="btn-action btn-primary" onclick="window.testRunner.completePossessionAndRefresh()">
+                Authorize Handover
+              </button>
+            </div>
+          </div>
+
+          <!-- Full Automated Walkthrough Button -->
+          <div style="background: var(--primary-subtle); border: 1px solid var(--primary-border); padding: 16px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; margin-top: 18px;">
+            <div>
+              <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--primary);">Automated Statutory Lifecycle Audit</h4>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">Executes all 6 steps sequentially with live UI state updates, demonstrating full compliance with MoRTH Land Acquisition statutory requirements.</p>
+            </div>
+            <button class="btn-action btn-primary" onclick="window.testRunner.runFullWalkthroughDemo()">
+              Execute Full Statutory Lifecycle Audit
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- TAB 3: BOTTLENECK UNLOCK SIMULATOR -->
-    <section id="panel-pci" class="tab-content-panel">
-      <div class="panel-card">
-        <div class="panel-title-bar">
-          <div>
-            <h2 class="panel-title">Corridor Bottleneck Unlock Simulator</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-              Ranks all blocked parcels by instantaneous continuous frontage gain (&Delta;PCI) if resolved.
-            </p>
+        <!-- SUB-PANEL 2: BOTTLENECK UNLOCK SIMULATOR -->
+        <div id="panel-pci" class="sim-subpanel" style="display: none;">
+          <div class="panel-title-bar">
+            <div>
+              <h3 class="panel-title" style="font-size: 1.05rem;">Corridor Bottleneck Unlock Simulator</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+                Ranks all blocked parcels by instantaneous continuous frontage gain (&Delta;PCI) if resolved.
+              </p>
+            </div>
+            <div>
+              <span style="font-size: 0.85rem; font-weight: 600;">Current Baseline PCI: </span>
+              <span id="sim-baseline-pci" class="text-primary font-bold">41.67%</span>
+              <span style="font-size: 0.85rem; color: var(--text-muted);"> (<span id="sim-baseline-frontage">5.0 km</span>)</span>
+            </div>
           </div>
-          <div>
-            <span style="font-size: 0.85rem; font-weight: 600;">Current Baseline PCI: </span>
-            <span id="sim-baseline-pci" class="text-primary font-bold">41.67%</span>
-            <span style="font-size: 0.85rem; color: var(--text-muted);"> (<span id="sim-baseline-frontage">5.0 km</span>)</span>
+
+          <div class="data-table-wrapper">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Priority Rank</th>
+                  <th>Parcel &amp; Survey No</th>
+                  <th>Current State</th>
+                  <th>Continuous Frontage Gain</th>
+                  <th>Simulated PCI Jump</th>
+                  <th>Dispute / Blocking Cause</th>
+                </tr>
+              </thead>
+              <tbody id="pci-rankings-tbody"></tbody>
+            </table>
           </div>
         </div>
 
-        <div class="data-table-wrapper">
-          <table class="custom-table">
-            <thead>
-              <tr>
-                <th>Priority Rank</th>
-                <th>Parcel & Survey No</th>
-                <th>Current State</th>
-                <th>Continuous Frontage Gain</th>
-                <th>Simulated PCI Jump</th>
-                <th>Dispute / Blocking Cause</th>
-              </tr>
-            </thead>
-            <tbody id="pci-rankings-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: STATUTORY CLOCKS & SLAS -->
-    <section id="panel-clocks" class="tab-content-panel">
-      <div class="panel-card">
-        <div class="panel-title-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <h2 class="panel-title">Statutory Timeline Clocks & SLA Monitor (RFCTLARR & NH Act)</h2>
-          <span id="clock-corridor-title" class="badge-gov-highway" style="background: #002147; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem;">Bengaluru-Chennai (NE-7)</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
-          <!-- Clock 1 -->
-          <div class="inspector-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span class="sandbox-step-num">Statutory Clock 1</span>
-              <span id="clock1-badge" class="status-badge badge-PossessionConfirmed">Active</span>
-            </div>
-            <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 19 Final Declaration Lapse</h3>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Mandatory 12-month statutory limit from Sec 11 preliminary notification.</p>
-            <div class="inspector-field">
-              <label>Time Elapsed</label>
-              <span id="clock1-elapsed">7 Months, 12 Days (61%)</span>
-            </div>
-            <div class="inspector-field">
-              <label>Statutory Deadline</label>
-              <span id="clock1-deadline" class="text-success font-semibold">142 Days Remaining (Compliant)</span>
-            </div>
+        <!-- SUB-PANEL 3: STATUTORY CLOCKS & SLAS -->
+        <div id="panel-clocks" class="sim-subpanel" style="display: none;">
+          <div class="panel-title-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <h3 class="panel-title" style="font-size: 1.05rem;">Statutory Timeline Clocks &amp; SLA Monitor (RFCTLARR &amp; NH Act)</h3>
+            <span id="clock-corridor-title" class="badge-gov-highway" style="background: #002147; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.78rem;">Bengaluru-Chennai (NE-7)</span>
           </div>
 
-          <!-- Clock 2 -->
-          <div class="inspector-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span class="sandbox-step-num">Statutory Clock 2</span>
-              <span id="clock2-badge" class="status-badge badge-AwardDeclared">Monitoring</span>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+            <!-- Clock 1 -->
+            <div class="inspector-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="sandbox-step-num">Statutory Clock 1</span>
+                <span id="clock1-badge" class="status-badge badge-PossessionConfirmed">Active</span>
+              </div>
+              <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 19 Final Declaration Lapse</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Mandatory 12-month statutory limit from Sec 11 preliminary notification.</p>
+              <div class="inspector-field">
+                <label>Time Elapsed</label>
+                <span id="clock1-elapsed">7 Months, 12 Days (61%)</span>
+              </div>
+              <div class="inspector-field">
+                <label>Statutory Deadline</label>
+                <span id="clock1-deadline" class="text-success font-semibold">142 Days Remaining (Compliant)</span>
+              </div>
             </div>
-            <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 25 Award Declaration Deadline</h3>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Award must be pronounced within 12 months from Sec 19 declaration.</p>
-            <div class="inspector-field">
-              <label>Time Elapsed</label>
-              <span id="clock2-elapsed">4 Months, 3 Days (34%)</span>
-            </div>
-            <div class="inspector-field">
-              <label>Statutory Deadline</label>
-              <span id="clock2-deadline" class="text-success font-semibold">241 Days Remaining (No Delay Risk)</span>
-            </div>
-          </div>
 
-          <!-- Clock 3 -->
-          <div class="inspector-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <span class="sandbox-step-num">Statutory Clock 3</span>
-              <span id="clock3-badge" class="status-badge badge-InjunctionImposed">Action Required</span>
+            <!-- Clock 2 -->
+            <div class="inspector-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="sandbox-step-num">Statutory Clock 2</span>
+                <span id="clock2-badge" class="status-badge badge-AwardDeclared">Monitoring</span>
+              </div>
+              <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 25 Award Declaration Deadline</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Award must be pronounced within 12 months from Sec 19 declaration.</p>
+              <div class="inspector-field">
+                <label>Time Elapsed</label>
+                <span id="clock2-elapsed">4 Months, 3 Days (34%)</span>
+              </div>
+              <div class="inspector-field">
+                <label>Statutory Deadline</label>
+                <span id="clock2-deadline" class="text-success font-semibold">241 Days Remaining (No Delay Risk)</span>
+              </div>
             </div>
-            <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 3E 60-Day Possession Notice</h3>
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Notice period for physical possession following compensation deposit.</p>
-            <div class="inspector-field">
-              <label id="clock3-label">Notice Status on P-118</label>
-              <span id="clock3-status" class="text-danger font-semibold">Suspended by High Court Injunction</span>
-            </div>
-            <div class="inspector-field">
-              <label>Remedy Action</label>
-              <span id="clock3-remedy">Deposit under Section 3H(4) to vacate stay.</span>
+
+            <!-- Clock 3 -->
+            <div class="inspector-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="sandbox-step-num">Statutory Clock 3</span>
+                <span id="clock3-badge" class="status-badge badge-InjunctionImposed">Action Required</span>
+              </div>
+              <h3 style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Section 3E 60-Day Possession Notice</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Notice period for physical possession following compensation deposit.</p>
+              <div class="inspector-field">
+                <label id="clock3-label">Notice Status on P-118</label>
+                <span id="clock3-status" class="text-danger font-semibold">Suspended by High Court Injunction</span>
+              </div>
+              <div class="inspector-field">
+                <label>Remedy Action</label>
+                <span id="clock3-remedy">Deposit under Section 3H(4) to vacate stay.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1781,9 +1814,9 @@
       <span class="mobile-nav-icon">⏱️</span>
       <span class="mobile-nav-label">History</span>
     </button>
-    <button class="mobile-nav-item" data-tab="pci">
+    <button class="mobile-nav-item" data-tab="simulation-hub">
       <span class="mobile-nav-icon">⚡</span>
-      <span class="mobile-nav-label">Simulator</span>
+      <span class="mobile-nav-label">Sim Hub</span>
     </button>
   </nav>
   <!-- MODAL 1: RFCTLARR SECTION 23/3G STATUTORY AWARD & SOLATIUM CALCULATOR -->

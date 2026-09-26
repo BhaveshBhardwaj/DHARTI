@@ -8293,6 +8293,30 @@ html.lang-hi h4 {
   100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
 }
 
+/* MAP badge — separate clickable area inside cockpit nav tab */
+.nav-map-badge {
+  cursor: pointer;
+  background: #059669;
+  box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+  animation: mapBadgePulse 2.5s infinite;
+  transition: transform 0.15s, background 0.15s;
+}
+.nav-map-badge:hover {
+  background: #047857;
+  transform: scale(1.12);
+}
+@keyframes mapBadgePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7); }
+  70%  { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+}
+/* Split cockpit tab — text and badge sit side-by-side, both clickable */
+.nav-tab-btn--split {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
 /* 2. Hero Spotlight Showcase Card on Tab 0 (Compact Official Government Strip) */
 .gis-spotlight-hero-card {
   display: flex;
@@ -9335,4 +9359,148 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   border-radius: 8px; padding: 12px 14px; font-size: 0.82rem; color: #15803d; font-weight: 600;
 }
 .cc-grv-success.hidden { display: none; }
+
+/* ==========================================================================
+   Statutory Diagnostics, Testing & Simulation Hub (v0.32.20)
+   Consolidates Sandbox, Bottleneck Simulator & Statutory Clocks
+   ========================================================================== */
+.sim-hub-master-card {
+  padding: 22px 26px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.sim-hub-top-header {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+.sim-hub-title-desc {
+  margin-bottom: 16px;
+}
+
+.sim-hub-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sim-hub-pill-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sim-hub-subtitle {
+  font-size: 0.84rem;
+  color: #64748b;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+.sim-hub-switcher-bar {
+  display: flex;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  flex-wrap: wrap;
+}
+
+.sim-hub-subtab {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.sim-hub-subtab:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sim-hub-subtab.active {
+  background: #ffffff;
+  border-color: #ea580c;
+  border-width: 2px;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.16);
+}
+
+.sim-hub-subtab .subtab-icon {
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sim-hub-subtab.active .subtab-icon {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  transform: scale(1.08);
+}
+
+.sim-hub-subtab .subtab-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-hub-subtab .subtab-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.sim-hub-subtab.active .subtab-name {
+  color: #002147;
+}
+
+.sim-hub-subtab .subtab-hint {
+  font-size: 0.74rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.sim-hub-subtab.active .subtab-hint {
+  color: #ea580c;
+  font-weight: 700;
+}
+
+.sim-subpanel {
+  animation: fadeInSimPanel 0.25s ease-out;
+}
+
+@keyframes fadeInSimPanel {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 

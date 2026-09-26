@@ -218,20 +218,43 @@ class AppController {
   }
 
   switchTab(tabId) {
-    this.activeTab = tabId;
+    // Map legacy or direct subpanel triggers to simulation-hub
+    let targetTab = tabId;
+    let targetSub = null;
+    if (tabId === "sandbox" || tabId === "sub-sandbox") {
+      targetTab = "simulation-hub";
+      targetSub = "panel-sandbox";
+    } else if (tabId === "pci" || tabId === "sub-pci") {
+      targetTab = "simulation-hub";
+      targetSub = "panel-pci";
+    } else if (tabId === "clocks" || tabId === "sub-clocks") {
+      targetTab = "simulation-hub";
+      targetSub = "panel-clocks";
+    }
+
+    this.activeTab = targetTab;
     document.querySelectorAll(".nav-tab-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === targetTab);
     });
 
     document.querySelectorAll(".mobile-nav-item").forEach(btn => {
-      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === targetTab);
     });
 
     document.querySelectorAll(".tab-content-panel").forEach(panel => {
-      panel.classList.toggle("active", panel.id === `panel-${tabId}`);
+      panel.classList.toggle("active", panel.id === `panel-${targetTab}`);
     });
 
-    if (tabId === "cockpit") {
+    if (targetSub && typeof window.switchSimSubtab === "function") {
+      window.switchSimSubtab(targetSub);
+    }
+
+    if (targetTab === "simulation-hub") {
+      if (this.renderPCISimulator) this.renderPCISimulator();
+      if (this.renderStatutoryClocks) this.renderStatutoryClocks();
+    }
+
+    if (targetTab === "cockpit") {
       if (this.mapView && this.mapView.map) {
         setTimeout(() => {
           this.mapView.map.invalidateSize();
@@ -246,18 +269,14 @@ class AppController {
       }
     }
 
-    if (tabId === "mis") {
+    if (targetTab === "mis") {
       this.renderMISReport();
-    } else if (tabId === "pci") {
-      this.renderPCISimulator();
-    } else if (tabId === "clocks") {
-      this.renderStatutoryClocks();
-    } else if (tabId === "explanatory-ai") {
+    } else if (targetTab === "explanatory-ai") {
       const inp = document.getElementById("explanatory-user-input");
       const q = inp ? inp.value.trim() : "";
       const pName = (window.dataStore && window.dataStore.project) ? window.dataStore.project.project_name : "corridor";
       this.renderExplanatoryView(q || `Why is ${pName} blocked?`);
-    } else if (tabId === "history-timeline") {
+    } else if (targetTab === "history-timeline") {
       if (window.evidenceTimeline) {
         setTimeout(() => window.evidenceTimeline.renderTimeline(), 100);
       }
@@ -1334,8 +1353,36 @@ if (typeof window !== "undefined") {
       }, 180);
     }
   };
-  document.addEventListener("fullscreenchange", onMapFsChange);
-  document.addEventListener("webkitfullscreenchange", onMapFsChange);
+  // Statutory Simulation & Testing Hub Sub-panel Switcher
+  window.switchSimSubtab = (targetSubId) => {
+    let normalizedId = targetSubId;
+    if (normalizedId === 'sandbox' || normalizedId === 'sub-sandbox') normalizedId = 'panel-sandbox';
+    if (normalizedId === 'pci' || normalizedId === 'sub-pci') normalizedId = 'panel-pci';
+    if (normalizedId === 'clocks' || normalizedId === 'sub-clocks') normalizedId = 'panel-clocks';
+
+    const subpanels = document.querySelectorAll('#panel-simulation-hub .sim-subpanel');
+    subpanels.forEach(p => {
+      const isTarget = p.id === normalizedId;
+      p.style.display = isTarget ? 'block' : 'none';
+      p.classList.toggle('active', isTarget);
+    });
+
+    const buttons = document.querySelectorAll('.sim-hub-subtab');
+    buttons.forEach(btn => {
+      const sub = btn.getAttribute('data-sub');
+      let subNorm = sub;
+      if (subNorm === 'sandbox' || subNorm === 'sub-sandbox') subNorm = 'panel-sandbox';
+      if (subNorm === 'pci' || subNorm === 'sub-pci') subNorm = 'panel-pci';
+      if (subNorm === 'clocks' || subNorm === 'sub-clocks') subNorm = 'panel-clocks';
+      btn.classList.toggle('active', subNorm === normalizedId);
+    });
+
+    if (normalizedId === 'panel-pci' && window.app && window.app.renderPCISimulator) {
+      window.app.renderPCISimulator();
+    } else if (normalizedId === 'panel-clocks' && window.app && window.app.renderStatutoryClocks) {
+      window.app.renderStatutoryClocks();
+    }
+  };
 
   window.app = new AppController();
   window.addEventListener("DOMContentLoaded", () => window.app.init());
