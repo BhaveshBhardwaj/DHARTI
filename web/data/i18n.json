@@ -14,9 +14,9 @@
     "role_piu": "Project Director (NHAI PIU)",
     "role_auditor": "CAG / Statutory Auditor",
     "tab_tracker": "🏛️ Project Search & Live Tracking",
-    "tab_explain": "💡 Explanatory Query & AI Diagnosis",
-    "tab_history": "⏱️ Bitemporal History & Datasets",
-    "tab_cockpit": "📊 Executive Cockpit & GIS Map",
+    "tab_explain": "💡 Decision Support",
+    "tab_history": "⏱️ Record History",
+    "tab_cockpit": "📊 Monitoring Dashboard",
     "tab_sandbox": "🧪 Manual Testing Sandbox",
     "tab_pci": "⚡ Bottleneck Unlock Simulator",
     "tab_clocks": "⏳ Statutory Clocks & SLAs",
@@ -52,7 +52,8 @@
     "btn_reconcile_pfms": "Reconcile PFMS Bank Disbursement",
     "btn_complete_possession": "Confirm Field Handover & Recalculate PCI",
     "footer_managed": "Portal Content Managed by: National Highways Authority of India (NHAI), New Delhi",
-    "footer_hosting": "Hosting: Neon Cloud PostgreSQL & Google Drive Immutable Vault"
+    "footer_hosting": "Hosting: Neon Cloud PostgreSQL & Google Drive Immutable Vault",
+    "tab_sim_hub": "⚡ Policy Simulation"
   },
   "hi": {
     "gov_india": "भारत सरकार",
@@ -69,9 +70,9 @@
     "role_piu": "परियोजना निदेशक (NHAI PIU)",
     "role_auditor": "कैग / सांविधिक लेखापरीक्षक",
     "tab_tracker": "🏛️ परियोजना खोज एवं लाइव ट्रैकिंग",
-    "tab_explain": "💡 व्याख्यात्मक प्रश्न एवं AI निदान",
-    "tab_history": "⏱️ द्वि-कालिक इतिहास एवं डेटासेट",
-    "tab_cockpit": "📊 कार्यकारी कॉकपिट एवं GIS मानचित्र",
+    "tab_explain": "💡 निर्णय सहायता",
+    "tab_history": "⏱️ रिकॉर्ड इतिहास",
+    "tab_cockpit": "📊 निगरानी डैशबोर्ड",
     "tab_sandbox": "🧪 मैन्युअल परीक्षण सैंडबॉक्स",
     "tab_pci": "⚡ बॉटलनेक अनलॉक सिम्युलेटर",
     "tab_clocks": "⏳ सांविधिक घड़ियां एवं SLA",
@@ -107,6 +108,7 @@
     "btn_reconcile_pfms": "PFMS बैंक संवितरण समाधान करें",
     "btn_complete_possession": "क्षेत्रीय कब्जा प्रमाणित करें एवं PCI पुनर्गणना करें",
     "footer_managed": "पोर्टल सामग्री प्रबंधन: भारतीय राष्ट्रीय राजमार्ग प्राधिकरण (NHAI), नई दिल्ली",
-    "footer_hosting": "मेजबानी: नियॉन क्लाउड पोस्टग्रेएसक्यूएल एवं गूगल ड्राइव अभेद्य वॉल्ट"
+    "footer_hosting": "मेजबानी: नियॉन क्लाउड पोस्टग्रेएसक्यूएल एवं गूगल ड्राइव अभेद्य वॉल्ट",
+    "tab_sim_hub": "⚡ नीति सिमुलेशन"
   }
 }

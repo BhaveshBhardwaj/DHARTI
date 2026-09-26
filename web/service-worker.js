@@ -1,6 +1,6 @@
-/**
+﻿/**
  * DHARTI - Service Worker for Mobile PWA & Offline Evidentiary Demonstration
- * Version: 0.32.18
+ * Version: 0.32.25
  *
  * Strategies:
  * 1. Localhost / 127.0.0.1: NEVER intercepts or caches requests, ensuring native,
@@ -8,7 +8,7 @@
  * 2. Remote / Production: Network-first with cache fallback.
  */
 
-const CACHE_NAME = 'dharti-vault-v0.32.18';
+const CACHE_NAME = 'dharti-vault-v0.32.25';
 
 const PRECACHE_URLS = [
   './',
@@ -61,7 +61,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // If on localhost or 127.0.0.1, do not intercept — allow direct native browser fetching!
+  // If on localhost or 127.0.0.1, do not intercept â€” allow direct native browser fetching!
   if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
     return;
   }
@@ -87,3 +87,4 @@ self.addEventListener('fetch', (event) => {
       })
   );
 });
+

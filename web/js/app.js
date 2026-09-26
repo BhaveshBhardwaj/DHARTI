@@ -1384,6 +1384,22 @@ if (typeof window !== "undefined") {
     }
   };
 
+  window.scrollToDashboardSection = function(sectionId) {
+    if (window.app && typeof window.app.switchTab === 'function') {
+      window.app.switchTab('cockpit');
+    }
+    setTimeout(function() {
+      var el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.add('section-highlight-pulse');
+        setTimeout(function() {
+          el.classList.remove('section-highlight-pulse');
+        }, 2500);
+      }
+    }, 200);
+  };
+
   window.app = new AppController();
   window.addEventListener("DOMContentLoaded", () => window.app.init());
 }
