@@ -539,27 +539,27 @@ code, pre, kbd, samp,
 /* Nav Tabs */
 .nav-tab-container {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   border-bottom: 2px solid #002147;
-  padding: 0 32px;
+  padding: 0 20px;
   background: #f8fafc;
   max-width: 1700px;
   margin: 0 auto;
 }
 
 .nav-tab-btn {
-  padding: 10px 16px;
-  font-size: 0.84rem;
+  padding: 7px 12px;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #475569;
   background: transparent;
   border: none;
-  border-bottom: 3px solid transparent;
+  border-bottom: 2.5px solid transparent;
   cursor: pointer;
   transition: all 0.15s ease;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   border-radius: 4px 4px 0 0;
 }
 
@@ -570,7 +570,7 @@ code, pre, kbd, samp,
 
 .nav-tab-btn.active {
   color: #002147;
-  border-bottom: 3px solid #ff9933;
+  border-bottom: 2.5px solid #ff9933;
   background: #ffffff;
   font-weight: 800;
   border-top: 1px solid #e2e8f0;
@@ -1105,80 +1105,78 @@ code, pre, kbd, samp,
 .tracker-hero-banner {
   background: linear-gradient(135deg, #002147 0%, #003366 100%);
   color: #ffffff;
-  padding: 20px 24px;
-  border-radius: var(--radius-md);
-  margin-bottom: 18px;
-  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.14);
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.12);
   border: 1px solid #1e3a8a;
   border-left: 4px solid #ff9933;
   position: relative;
 }
 
+.tracker-hero-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .tracker-hero-title {
-  font-size: 1.25rem !important;
+  font-size: 1.05rem !important;
   font-weight: 800 !important;
   color: #ffffff !important;
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 10px;
-  line-height: 1.35;
+  gap: 8px;
+  line-height: 1.25;
   text-shadow: none !important;
   margin: 0 !important;
 }
 
-.tracker-hero-subtitle {
-  font-size: 0.88rem !important;
-  color: #e2e8f0 !important;
-  margin-top: 8px;
-  max-width: 1080px;
-  line-height: 1.6;
-  font-weight: 400;
-  text-shadow: none !important;
-}
-
-.tracker-hero-subtitle code {
-  background: rgba(255, 255, 255, 0.14) !important;
-  color: #fef08a !important;
-  border: 1px solid rgba(255, 255, 255, 0.25) !important;
-  padding: 2px 7px;
+.tracker-hero-meta-badge {
+  font-size: 0.68rem;
+  color: #93c5fd;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
   border-radius: 4px;
-  font-family: var(--font-mono) !important;
-  font-size: 0.84em;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 .quick-select-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .quick-select-label {
-  font-size: 0.74rem !important;
+  font-size: 0.70rem !important;
   font-weight: 700 !important;
   color: #fed7aa !important;
   text-transform: uppercase !important;
   letter-spacing: 0.5px !important;
-  margin-bottom: 2px;
+  margin-right: 4px;
 }
 
-/* Individual Highway Corridor Buttons â€” Clean, High-Contrast Pills */
+/* Individual Highway Corridor Buttons — Clean, High-Contrast Pills */
 .quick-proj-btn {
   background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #002147;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.78rem;
+  padding: 4px 11px;
+  border-radius: 16px;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   font-family: var(--font-main);
   user-select: none;
   display: inline-flex;
@@ -3002,22 +3000,22 @@ code, pre, kbd, samp,
   transform: translateY(-2px);
 }
 
-/* "NEED HELP? ASK NICCI" Prominent Callout Pill */
+/* "NEED HELP? ASK NICCI" Compact Callout Pill */
 .nicci-speech-callout {
   background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
   color: #ffffff;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.4px;
-  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.42);
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.3);
   position: relative;
   white-space: nowrap;
   user-select: none;
   display: flex;
   align-items: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   animation: gentleFloat 3s ease-in-out infinite alternate;
 }
 
@@ -3028,34 +3026,34 @@ code, pre, kbd, samp,
 
 .nicci-callout-arrow {
   position: absolute;
-  right: -8px;
+  right: -6px;
   top: 50%;
   transform: translateY(-50%);
   width: 0;
   height: 0;
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  border-left: 9px solid #2563eb;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid #2563eb;
 }
 
-/* Circular Avatar FAB (Matches Image 1) - Prominent */
+/* Circular Avatar FAB - Refined & Proportional */
 .nicci-fab {
   position: relative;
   outline: none;
 }
 
 .nicci-avatar-outer-ring {
-  width: 76px;
-  height: 76px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #ffffff;
-  padding: 4px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), 0 0 0 2px rgba(37, 99, 235, 0.2);
+  padding: 3px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), 0 0 0 1.5px rgba(37, 99, 235, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nicci-fab-img {
@@ -6593,15 +6591,15 @@ code, pre, kbd, samp,
    Appealing Executive Light-Azure & Royal Navy Theme (Luminous & Distinct)
    ========================================================================== */
 .dharti-nav-mode-bar {
-  background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 45%, #eff6ff 100%);
-  border-top: 1.5px solid #bfdbfe;
-  border-bottom: 2.5px solid #1d4ed8;
-  padding: 11px 24px;
-  color: #1e3a8a;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding: 6px 20px;
+  color: #334155;
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 3px 12px rgba(29, 78, 216, 0.08);
+  gap: 6px;
+  box-shadow: none;
   position: relative;
   z-index: 990;
 }
@@ -6611,80 +6609,76 @@ code, pre, kbd, samp,
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 8px;
 }
 
 .nav-mode-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 800;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #002147;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.5px;
+  color: #475569;
 }
 
 .nav-mode-pills {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .nav-mode-pill {
-  background: rgba(255, 255, 255, 0.92);
-  color: #1e40af;
-  border: 1.5px solid #93c5fd;
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   user-select: none;
-  box-shadow: 0 1px 4px rgba(30, 64, 175, 0.07);
+  box-shadow: none;
 }
 
 .nav-mode-pill:hover {
-  background: #ffffff;
-  border-color: #2563eb;
-  color: #1d4ed8;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
-  transform: translateY(-1px);
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
 }
 
 .nav-mode-pill.active {
-  background: linear-gradient(135deg, #002147 0%, #1d4ed8 100%);
+  background: #002147;
   color: #ffffff;
-  font-weight: 800;
+  font-weight: 700;
   border-color: #002147;
-  box-shadow: 0 3px 12px rgba(0, 33, 71, 0.28);
-  transform: scale(1.02);
+  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.2);
 }
 
 .nav-mode-pill.active span:first-child {
-  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+  filter: none;
 }
 
-/* Corridor Lifecycle Audit Bar â€” Crisp White Executive Card */
+/* Corridor Lifecycle Audit Bar — Crisp White Executive Card */
 .corridor-lifecycle-strip,
 .sih-pitch-tour-strip {
   background: #ffffff;
-  border: 1.5px solid #93c5fd;
-  border-left: 5px solid #ff9933;
-  border-radius: 10px;
-  padding: 10px 18px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #002147;
+  border-radius: 6px;
+  padding: 5px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
-  box-shadow: 0 4px 16px rgba(30, 64, 175, 0.08);
-  animation: fadeIn 0.25s ease-in;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  animation: fadeIn 0.2s ease-in;
 }
 
 .corridor-lifecycle-strip.hidden,
@@ -6695,29 +6689,27 @@ code, pre, kbd, samp,
 .tour-strip-left {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 260px;
+  gap: 8px;
+  min-width: 200px;
 }
 
 .tour-badge {
-  background: linear-gradient(135deg, #002147 0%, #1e40af 100%);
+  background: #002147;
   color: #ffffff;
-  font-weight: 900;
-  font-size: 0.70rem;
-  padding: 4px 10px;
-  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  letter-spacing: 0.5px;
-  border: 1px solid #ff9933;
-  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.2);
+  gap: 4px;
+  border: none;
+  box-shadow: none;
 }
 
 .tour-pulse {
-  width: 7px;
-  height: 7px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #ff9933;
   display: inline-block;
@@ -6731,53 +6723,55 @@ code, pre, kbd, samp,
 }
 
 .tour-step-title {
-  font-size: 0.90rem;
-  font-weight: 800;
+  font-size: 0.80rem;
+  font-weight: 700;
   color: #002147;
-  letter-spacing: 0.2px;
 }
 
 .tour-step-desc {
-  font-size: 0.75rem;
-  color: #475569;
-  max-width: 480px;
-  line-height: 1.4;
+  font-size: 0.70rem;
+  color: #64748b;
+  max-width: 380px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
 }
 
 .tour-steps-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .tour-step-btn {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 1.5px solid #bfdbfe;
-  background: #f0f7ff;
-  color: #1e40af;
-  font-weight: 800;
-  font-size: 0.78rem;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.70rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .tour-step-btn:hover {
-  border-color: #2563eb;
-  background: #e0f2fe;
-  color: #1d4ed8;
+  border-color: #002147;
+  background: #e2e8f0;
+  color: #002147;
 }
 
 .tour-step-btn.active {
   background: #002147;
   color: #ffffff;
   border-color: #002147;
-  transform: scale(1.12);
-  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.25);
+  transform: scale(1.08);
+  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.2);
 }
 
 .tour-step-btn.passed {
@@ -6787,33 +6781,33 @@ code, pre, kbd, samp,
 }
 
 .tour-step-line {
-  width: 14px;
-  height: 2.5px;
-  background: #bfdbfe;
+  width: 10px;
+  height: 2px;
+  background: #cbd5e1;
 }
 
 .tour-strip-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .btn-tour-nav {
-  background: #f0f7ff;
-  color: #1e3a8a;
-  border: 1.5px solid #bfdbfe;
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-size: 0.75rem;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .btn-tour-nav:hover:not(:disabled) {
-  background: #dbeafe;
-  border-color: #2563eb;
-  color: #1d4ed8;
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #002147;
 }
 
 .btn-tour-nav:disabled {
@@ -7097,7 +7091,7 @@ code, pre, kbd, samp,
 
 /* 8. Navigation Tab Buttons */
 .nav-tab-btn {
-  font-size: 0.88rem !important;
+  font-size: 0.78rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.15px !important;
 }
@@ -7996,17 +7990,17 @@ html.lang-hi h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
   background: #ffffff;
   color: #002147;
-  border: 1.5px solid #e2e8f0;
-  border-left: 4px solid #002147;
-  border-radius: 8px;
-  padding: 8px 14px;
-  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-left: 3.5px solid #002147;
+  border-radius: 6px;
+  padding: 5px 12px;
+  margin-bottom: 8px;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: all 0.15s ease-out;
   position: relative;
   overflow: hidden;
 }
@@ -8014,14 +8008,14 @@ html.lang-hi h4 {
 .gis-spotlight-hero-card:hover {
   transform: translateY(-1px);
   border-color: #cbd5e1;
-  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 33, 71, 0.06);
   background: #f8fafc;
 }
 
 .gis-spotlight-compact-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex: 1;
   min-width: 0;
 }
@@ -8031,11 +8025,11 @@ html.lang-hi h4 {
   align-items: center;
   justify-content: center;
   position: relative;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   background: #f0f4f8;
   border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-radius: 4px;
   flex-shrink: 0;
 }
 
@@ -8115,14 +8109,7 @@ html.lang-hi h4 {
 }
 
 .gis-spotlight-desc {
-  font-size: 0.70rem;
-  color: #475569;
-  margin: 2px 0 0 0;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 820px;
+  display: none !important;
 }
 
 .gis-spotlight-compact-right {
@@ -8133,16 +8120,16 @@ html.lang-hi h4 {
   background: #002147;
   color: #ffffff;
   border: none;
-  border-radius: 5px;
-  padding: 6px 14px;
-  font-size: 0.78rem;
-  font-weight: 800;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 6px rgba(0, 33, 71, 0.2);
-  transition: all 0.2s;
+  gap: 5px;
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.15);
+  transition: all 0.15s;
   white-space: nowrap;
 }
 
@@ -8175,33 +8162,33 @@ html.lang-hi h4 {
   transform: translateX(-50%);
   z-index: 2400;
   background: linear-gradient(135deg, #ff9933 0%, #f57c00 100%);
-  border: 2px solid #b45309;
-  border-top: 3.5px solid #002147;
-  border-radius: 36px;
-  padding: 8px 24px 8px 12px;
+  border: 1.5px solid #b45309;
+  border-top: 2.5px solid #002147;
+  border-radius: 24px;
+  padding: 5px 14px 5px 8px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 8px 26px rgba(245, 124, 0, 0.42), 0 2px 8px rgba(0, 33, 71, 0.22);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(245, 124, 0, 0.35), 0 2px 6px rgba(0, 33, 71, 0.18);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   color: #002147;
   outline: none;
 }
 
 .gis-radar-float-btn:hover {
-  transform: translateX(-50%) translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 32px rgba(245, 124, 0, 0.52), 0 4px 12px rgba(0, 33, 71, 0.28);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 124, 0, 0.45);
   background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   border-color: #9a3412;
 }
 
 .gis-radar-scan-icon {
-  width: 44px;
-  height: 44px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: #f0f4f8;
-  border: 2px solid #002147;
+  border: 1.5px solid #002147;
   position: relative;
   display: flex;
   align-items: center;
@@ -8228,7 +8215,7 @@ html.lang-hi h4 {
 .gis-radar-icon-emoji {
   position: relative;
   z-index: 2;
-  font-size: 1.35rem;
+  font-size: 0.95rem;
   line-height: 1;
 }
 
@@ -8242,16 +8229,16 @@ html.lang-hi h4 {
 .gis-radar-btn-title {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.94rem;
-  font-weight: 900;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 800;
   color: #002147;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
 
 .gis-live-dot-pulse {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #002147;
   box-shadow: 0 0 0 0 rgba(0, 33, 71, 0.8);
@@ -8260,7 +8247,7 @@ html.lang-hi h4 {
 
 @keyframes radarLivePulse {
   0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 33, 71, 0.8); }
-  70% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(0, 33, 71, 0); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 5px rgba(0, 33, 71, 0); }
   100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 33, 71, 0); }
 }
 
@@ -8268,23 +8255,23 @@ html.lang-hi h4 {
   background: #b91c1c;
   border: 1px solid #7f1d1d;
   color: #ffffff;
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 8px;
-  letter-spacing: 0.3px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  letter-spacing: 0.2px;
   animation: stayBadgeBlink 1.4s infinite;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .gis-radar-badge-clear {
   background: #002147;
   border: 1px solid #001633;
   color: #ffffff;
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 8px;
+  padding: 1px 5px;
+  border-radius: 6px;
 }
 
 @keyframes stayBadgeBlink {
@@ -8293,15 +8280,15 @@ html.lang-hi h4 {
 }
 
 .gis-radar-btn-sub {
-  font-size: 0.74rem;
-  color: #002147;
-  font-weight: 700;
-  margin-top: 1px;
-  opacity: 0.95;
+  font-size: 0.64rem;
+  color: #431407;
+  font-weight: 600;
+  margin-top: 0;
+  opacity: 0.9;
 }
 
 .gis-radar-btn-chevron {
-  font-size: 1.25rem;
+  font-size: 1rem;
   color: #002147;
   font-weight: 900;
   transition: transform 0.2s;
@@ -8795,20 +8782,20 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 /* Floating trigger - Vibrant Ocean Teal / Electric Cyan Civic Palette (High Pop, Zero Clash) */
 .citizen-corner-float-btn {
   position: fixed;
-  bottom: 84px;
+  bottom: 78px;
   right: 20px;
   z-index: 2450;
   background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #0284c7 100%);
-  border: 2px solid #ffffff;
-  border-top: 3.5px solid #a5f3fc;
-  border-radius: 36px;
-  padding: 8px 18px 8px 10px;
+  border: 1.5px solid #ffffff;
+  border-top: 2.5px solid #a5f3fc;
+  border-radius: 24px;
+  padding: 5px 14px 5px 8px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgba(8, 145, 178, 0.45), 0 3px 10px rgba(0, 0, 0, 0.16);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(8, 145, 178, 0.40), 0 2px 8px rgba(0, 0, 0, 0.14);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   color: #ffffff;
   outline: none;
   animation: ccBtnIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -8818,25 +8805,25 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   to   { transform: translateY(0);    opacity: 1; }
 }
 .citizen-corner-float-btn:hover {
-  transform: translateY(-3px) scale(1.03);
+  transform: translateY(-2px);
   background: linear-gradient(135deg, #0f766e 0%, #0e7490 50%, #0369a1 100%);
   border-color: #ffffff;
-  box-shadow: 0 14px 36px rgba(8, 145, 178, 0.58), 0 4px 14px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 8px 24px rgba(8, 145, 178, 0.50);
 }
 .citizen-float-icon-wrap {
-  width: 42px; height: 42px; border-radius: 50%;
+  width: 30px; height: 30px; border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #a5f3fc;
+  border: 1.5px solid #a5f3fc;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.3rem; flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  font-size: 1rem; flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
   color: #0891b2;
 }
 .citizen-float-text { display: flex; flex-direction: column; align-items: flex-start; }
-.citizen-float-title { font-size: 0.88rem; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,0.22); }
-.citizen-float-sub   { font-size: 0.70rem; color: #cffafe; font-weight: 700; margin-top: 1px; }
-.citizen-float-arrow { font-size: 1.2rem; color: #ffffff; font-weight: 900; transition: transform 0.18s; }
-.citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(4px); color: #fde047; }
+.citizen-float-title { font-size: 0.80rem; font-weight: 800; color: #ffffff; letter-spacing: 0.3px; line-height: 1.2; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+.citizen-float-sub   { font-size: 0.64rem; color: #cffafe; font-weight: 600; margin-top: 0; }
+.citizen-float-arrow { font-size: 1rem; color: #ffffff; font-weight: 900; transition: transform 0.18s; }
+.citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(3px); color: #fde047; }
 
 /* Overlay */
 .cc-overlay {
