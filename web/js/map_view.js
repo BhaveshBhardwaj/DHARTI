@@ -75,7 +75,7 @@ class MapView {
     this.map = null;
     this.parcelLayers = {};
     this.alignmentLine = null;
-    this.currentRole = "cala";
+    this.currentRole = "piu";
     this.legendControl = null;
   }
 

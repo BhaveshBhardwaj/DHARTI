@@ -97,15 +97,15 @@
           <option value="cala">CALA / Competent Authority (Devanahalli)</option>
           <option value="ministry">Central Ministry / MoRD (DoLR)</option>
           <option value="state">State Revenue Department (Karnataka)</option>
-          <option value="piu">Project Director (NHAI PIU)</option>
+          <option value="piu" selected>Project Director (NHAI PIU)</option>
           <option value="auditor">CAG / Statutory Auditor</option>
         </select>
         <!-- Custom role trigger button -->
         <div class="role-badge-selector" id="role-badge-selector">
           <span class="role-label" data-i18n="role_label">अधिकारी / Role:</span>
           <button class="role-trigger-btn" id="btn-role-trigger" onclick="window.openRolePanel()" title="Switch Officer Role / अधिकारी बदलें">
-            <span class="role-trigger-icon">🏛️</span>
-            <span class="role-trigger-name" id="role-trigger-name">CALA / Competent Authority</span>
+            <span class="role-trigger-icon">🛣️</span>
+            <span class="role-trigger-name" id="role-trigger-name">Project Director (NHAI PIU)</span>
             <span class="role-trigger-chevron">▾</span>
           </button>
         </div>
@@ -2186,7 +2186,7 @@
       <div class="calc-modal-body role-modal-body">
         <div class="role-grid">
           <!-- Role 1: CALA -->
-          <div class="role-card active" data-role="cala" onclick="window.selectRole('cala')">
+          <div class="role-card" data-role="cala" onclick="window.selectRole('cala')">
             <div class="role-card-header">
               <div class="role-card-icon-wrap" style="background: #eff6ff; color: #1d4ed8;">
                 <span class="role-card-icon">⚖️</span>
@@ -2208,7 +2208,7 @@
             </div>
             <div class="role-card-footer">
               <span class="role-jurisdiction">📍 Devanahalli Taluk / Bengaluru Rural</span>
-              <span class="role-select-indicator">Active Role ✓</span>
+              <span class="role-select-indicator">Switch to Role →</span>
             </div>
           </div>
 
@@ -2267,7 +2267,7 @@
           </div>
 
           <!-- Role 4: NHAI PIU -->
-          <div class="role-card" data-role="piu" onclick="window.selectRole('piu')">
+          <div class="role-card active" data-role="piu" onclick="window.selectRole('piu')">
             <div class="role-card-header">
               <div class="role-card-icon-wrap" style="background: #fff7ed; color: #c2410c;">
                 <span class="role-card-icon">🛣️</span>
@@ -2289,7 +2289,7 @@
             </div>
             <div class="role-card-footer">
               <span class="role-jurisdiction">📍 PIU Bengaluru / NE-7 Expressway</span>
-              <span class="role-select-indicator">Switch to Role →</span>
+              <span class="role-select-indicator">Active Role ✓</span>
             </div>
           </div>
 

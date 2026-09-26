@@ -1149,7 +1149,7 @@ if (typeof window !== "undefined") {
       modal.classList.remove("hidden");
       modal.style.display = "flex";
     }
-    const currentRole = document.getElementById("user-role-select")?.value || "cala";
+    const currentRole = document.getElementById("user-role-select")?.value || "piu";
     window.updateRoleTriggerUI(currentRole);
   };
 

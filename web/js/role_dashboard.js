@@ -564,15 +564,15 @@ const ROLES_CONFIG = {
 
 class RoleDashboardManager {
   constructor() {
-    this.currentRole = "cala";
-    this.roleConfig = ROLES_CONFIG.cala;
+    this.currentRole = "piu";
+    this.roleConfig = ROLES_CONFIG.piu;
   }
 
   init() {
     const roleSelect = document.getElementById("user-role-select");
     if (roleSelect) {
-      this.currentRole = roleSelect.value || "cala";
-      this.roleConfig = ROLES_CONFIG[this.currentRole] || ROLES_CONFIG.cala;
+      this.currentRole = roleSelect.value || "piu";
+      this.roleConfig = ROLES_CONFIG[this.currentRole] || ROLES_CONFIG.piu;
 
       roleSelect.addEventListener("change", (e) => {
         const newRole = e.target.value;

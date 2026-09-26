@@ -6637,17 +6637,7 @@ code, pre, kbd, samp,
    Appealing Executive Light-Azure & Royal Navy Theme (Luminous & Distinct)
    ========================================================================== */
 .dharti-nav-mode-bar {
-  background: linear-gradient(180deg, #edf2f7 0%, #e2e8f0 100%);
-  border-top: 1px solid #cbd5e1;
-  border-bottom: 2px solid #94a3b8;
-  padding: 8px 22px;
-  color: #1e293b;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
-  position: relative;
-  z-index: 990;
+  display: none !important;
 }
 
 .nav-mode-selector-wrap {
