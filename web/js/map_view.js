@@ -344,10 +344,6 @@ class MapView {
     const inMapBtn = document.getElementById('btn-map-view-all');
     const headerBtnText = document.getElementById('btn-header-view-all-text');
     const headerBtn = document.getElementById('btn-toggle-all-india-map');
-    const ctaBar = document.getElementById('map-view-all-cta-bar');
-    const ctaTitle = document.getElementById('cta-view-all-title');
-    const ctaSub = document.getElementById('cta-view-all-sub');
-    const ctaBadge = document.getElementById('cta-action-badge');
 
     const currPid = window.dataStore && window.dataStore.project ? window.dataStore.project.project_id : "NE-7";
     const currCode = currPid.includes("NE7") ? "NE-7 (Karnataka)" : (currPid.includes("NE4") ? "NE-4 (Gujarat)" : (currPid.includes("NE5") ? "NE-5 (Punjab)" : (currPid.includes("319B") ? "NH-319B" : (currPid.includes("NE2") ? "NE-2" : "Current Corridor"))));
@@ -374,25 +370,6 @@ class MapView {
         headerBtn.style.borderColor = "#ff9933";
         headerBtn.style.color = "#ffffff";
       }
-    }
-
-    if (ctaBar) {
-      ctaBar.classList.toggle('in-all-india-mode', isAllIndia);
-    }
-    if (ctaTitle) {
-      ctaTitle.textContent = isAllIndia 
-        ? "Showing All 6 National Projects Across India" 
-        : "Click Here to View All Projects Across India (All-India Map)";
-    }
-    if (ctaSub) {
-      ctaSub.textContent = isAllIndia
-        ? "Click any glowing project beacon below to zoom into its corridor & cadastral parcels (or click here to return)"
-        : "Zoom out to full India overview • Live national beacons for all 6 expressways • 1-click drilldown";
-    }
-    if (ctaBadge) {
-      ctaBadge.innerHTML = isAllIndia
-        ? `Focus ${currCode} &rarr;`
-        : "View All Projects &rarr;";
     }
   }
 
