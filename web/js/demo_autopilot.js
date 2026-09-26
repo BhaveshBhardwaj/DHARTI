@@ -19,9 +19,211 @@ class DemoAutopilotManager {
     this.timer = null;
     this.hudElement = null;
     this.modalElement = null;
-    this.ttsEnabled = true;
+    this.ttsEnabled = false; // Voice narration disabled by default
     this.totalSteps = 7;
-    this.stepDuration = 18000; // ~18s per step for a clean ~2.2 min voice walkthrough
+    this.stepDuration = 18000;
+
+    // 12 Core Flagship Features for Quick Go-Through & Direct Redirection
+    this.features = [
+      {
+        id: "feat-proposals",
+        tag: "01 · Statutory Requisition",
+        title: "e-Adhigrahan Portal",
+        desc: "Online Requisition & 5-Gate Scrutiny",
+        icon: "🏛️",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openProposalGateway === "function") {
+              window.openProposalGateway("scrutiny");
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-gis",
+        tag: "02 · National Corridor GIS",
+        title: "Cadastral GIS Map",
+        desc: "Sub-Meter Plots & 6 Priority Corridors",
+        icon: "🗺️",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) window.app.switchTab("cockpit");
+            const mapCanvas = document.getElementById("map-canvas");
+            if (mapCanvas) mapCanvas.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 120);
+        }
+      },
+      {
+        id: "feat-ribbon",
+        tag: "03 · Physical Continuity",
+        title: "\"The Broken Highway\" Ribbon",
+        desc: "PCI 61.7% Severance Gap & 1-Click Unlock",
+        icon: "🚧",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) window.app.switchTab("cockpit");
+            const ribbon = document.getElementById("corridor-highway-ribbon-card");
+            if (ribbon) {
+              ribbon.scrollIntoView({ behavior: "smooth", block: "center" });
+              ribbon.classList.add("section-highlight-pulse");
+              setTimeout(() => ribbon.classList.remove("section-highlight-pulse"), 2500);
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-money-flow",
+        tag: "04 · Public Finance",
+        title: "Where Did ₹800 Cr Go?",
+        desc: "Live PFMS Capex to Escrow & DBT Flow",
+        icon: "💸",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) window.app.switchTab("cockpit");
+            const mf = document.getElementById("animated-money-flow-section");
+            if (mf) {
+              mf.scrollIntoView({ behavior: "smooth", block: "center" });
+              mf.classList.add("section-highlight-pulse");
+              setTimeout(() => mf.classList.remove("section-highlight-pulse"), 2500);
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-calc",
+        tag: "05 · Statutory Compensation",
+        title: "Award Calculator",
+        desc: "RFCTLARR Sec 23/3G Math & Solatium",
+        icon: "🧮",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openAwardCalculator === "function") {
+              window.openAwardCalculator("101");
+            } else if (window.awardCalculator) {
+              window.awardCalculator.open("101");
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-nicci",
+        tag: "06 · Multilingual Voice AI",
+        title: "NICCI Legal Assistant",
+        desc: "Voice AI Statutory Advisory in 6 Languages",
+        icon: "🤖",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.dhariniAssistant) {
+              window.dhariniAssistant.toggleChat(true);
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-citizen-corner",
+        tag: "07 · Citizen Empowerment",
+        title: "Citizen Corner Portal",
+        desc: "Unified Self-Service Claims & Docket",
+        icon: "👤",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openCitizenCorner === "function") {
+              window.openCitizenCorner();
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-kisan-portal",
+        tag: "08 · Landowner Transparency",
+        title: "किसान सेवा केंद्र",
+        desc: "Survey Lookup & Hissa-Phani Passbook",
+        icon: "🌾",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openKisanPortal === "function") {
+              window.openKisanPortal();
+            } else if (window.kisanPortal) {
+              window.kisanPortal.open();
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-whatsapp",
+        tag: "09 · Mobile Simulator",
+        title: "WhatsApp Kisan Bot",
+        desc: "Conversational Grievance & Voice Status",
+        icon: "💬",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.whatsappKisanBot) {
+              window.whatsappKisanBot.toggleModal();
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-live-connect",
+        tag: "10 · Cloud Ingestion",
+        title: "Live Connect & Vault",
+        desc: "Federated Portals, Drive & PostGIS Sync",
+        icon: "⚙️",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openLiveConnectModal === "function") {
+              window.openLiveConnectModal();
+            } else if (window.app && window.app.openLiveConnectModal) {
+              window.app.openLiveConnectModal();
+            }
+          }, 120);
+        }
+      },
+      {
+        id: "feat-audit",
+        tag: "11 · CAG Forensic Audit",
+        title: "Bitemporal Audit Ledger",
+        desc: "RFC 6234 SHA-256 Cryptographic Hashes",
+        icon: "⏱️",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) window.app.switchTab("history-timeline");
+            const timeline = document.getElementById("history-timeline-view-container") || document.getElementById("panel-history");
+            if (timeline) timeline.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 120);
+        }
+      },
+      {
+        id: "feat-charts",
+        tag: "12 · Executive Intelligence",
+        title: "Visual Analytics Suite",
+        desc: "State Progress & Compensation Charts",
+        icon: "📊",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (window.app) window.app.switchTab("cockpit");
+            if (typeof window.scrollToDashboardSection === "function") {
+              window.scrollToDashboardSection("dashboard-charts-section");
+            } else {
+              const charts = document.getElementById("dashboard-charts-section");
+              if (charts) charts.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 120);
+        }
+      }
+    ];
 
     this.steps = [
       {
@@ -316,8 +518,18 @@ class DemoAutopilotManager {
     }
   }
 
+  executeFeature(index) {
+    const f = this.features[index];
+    if (f && typeof f.action === "function") {
+      f.action();
+    }
+  }
+
   /* ── Interactive Evaluator Presentation Modal (Popup) ── */
   openModal() {
+    if (typeof window !== "undefined" && window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
     if (!this.modalElement) {
       this.buildModal();
     }
@@ -349,72 +561,41 @@ class DemoAutopilotManager {
     };
 
     modal.innerHTML = `
-      <div class="calc-modal-dialog" style="max-width: 920px; width: 95%;">
+      <div class="calc-modal-dialog" style="max-width: 960px; width: 95%;">
         <!-- Modal Header -->
-        <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #003366 100%); color: #ffffff; border-bottom: 3px solid #ff9933; padding: 18px 24px;">
+        <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #003366 100%); color: #ffffff; border-bottom: 3px solid #ff9933; padding: 16px 24px;">
           <div class="calc-hdr-left">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
               <span class="proof-badge-official" style="background: rgba(255,153,51,0.22); color: #fed7aa; border: 1px solid rgba(255,153,51,0.45); font-weight: 800; font-size: 0.72rem;">
                 🇮🇳 NATIONAL LAND ACQUISITION CONTROL PLANE
               </span>
-              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">4-MINUTE AUTONOMOUS EXECUTIVE TOUR</span>
+              <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 700;">INTERACTIVE FEATURE NAVIGATOR</span>
             </div>
-            <h3 class="calc-title" style="color: #ffffff; font-size: 1.25rem; font-weight: 800; margin: 0;">
-              🎬 Grand Finale Evaluation Tour &amp; Auto-Pilot
+            <h3 class="calc-title" style="color: #ffffff; font-size: 1.25rem; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 8px;">
+              <span>⚡ Platform Quick Go-Through &amp; Feature Hub</span>
             </h3>
-            <span class="calc-subtitle" style="color: #cbd5e1; font-size: 0.82rem; margin-top: 4px; display: block;">
-              Autonomous voice-guided walkthrough showcasing DHARTI's 7 architectural pillars from multi-persona cockpit to cryptographic audit integrity.
+            <span class="calc-subtitle" style="color: #cbd5e1; font-size: 0.82rem; margin-top: 3px; display: block;">
+              Select any core engine, statutory clearance portal, AI assistant, or citizen interface to navigate directly.
             </span>
           </div>
           <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
-            <button class="proof-btn-close" onclick="window.closeDemoAutopilotModal()" style="color: #ffffff; font-size: 1.5rem; background: none; border: none; cursor: pointer; padding: 4px 8px;">&times;</button>
+            <button class="proof-btn-close" onclick="window.closeDemoAutopilotModal()" style="color: #ffffff; font-size: 1.5rem; background: none; border: none; cursor: pointer; padding: 4px 8px;" title="Close">&times;</button>
           </div>
         </div>
 
         <!-- Modal Body -->
-        <div class="calc-modal-body" style="padding: 20px 24px; max-height: calc(85vh - 140px); overflow-y: auto;">
-          <!-- Launch Bar -->
-          <div style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-            <div>
-              <div style="font-size: 0.95rem; font-weight: 800; color: #002147; display: flex; align-items: center; gap: 8px;">
-                <span>🎙️ NICCI Indian Voice Narration</span>
-                <span style="background: #dcfce7; color: #166534; font-size: 0.70rem; font-weight: 800; padding: 2px 8px; border-radius: 12px; border: 1px solid #bbf7d0;">AI VOICE READY</span>
-              </div>
-              <div style="font-size: 0.76rem; color: #475569; margin-top: 3px;">
-                Runs through all 7 statutory stages automatically with live Leaflet pan, ribbon simulation, and modal clearances.
-              </div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <button type="button" onclick="window.demoAutopilot.start(0, true)" style="background: linear-gradient(135deg, #ff9933 0%, #ea580c 100%); color: #002147; font-weight: 800; font-size: 0.88rem; padding: 9px 20px; border-radius: 6px; border: 1.5px solid #002147; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.35);">
-                <span>▶ Start 4-Min Walkthrough</span>
-              </button>
-              <button type="button" onclick="window.demoAutopilot.start(0, false)" style="background: #ffffff; color: #002147; font-weight: 700; font-size: 0.82rem; padding: 8px 16px; border-radius: 6px; border: 1.5px solid #cbd5e1; cursor: pointer;">
-                <span>⚡ Silent Tour</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Section Label -->
-          <div style="margin-top: 20px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #002147;">
-              Or Jump Directly to Any Feature (Jury Quick-Select):
-            </span>
-            <span style="font-size: 0.72rem; color: #64748b; font-weight: 600;">7 Architectural Demonstrations</span>
-          </div>
-
-          <!-- 7-Chapter Grid -->
+        <div class="calc-modal-body" style="padding: 16px 20px; max-height: calc(85vh - 120px); overflow-y: auto;">
+          <!-- 12-Feature Grid -->
           <div class="demo-modal-grid">
-            ${this.steps.map((st, idx) => `
-              <div class="demo-chapter-card" onclick="window.demoAutopilot.jumpToStep(${idx})">
-                <div>
-                  <div class="demo-chapter-num">CHAPTER ${idx + 1} OF 7</div>
-                  <div class="demo-chapter-title">${st.title}</div>
-                  <div class="demo-chapter-desc">${st.subtitle}</div>
+            ${this.features.map((f, idx) => `
+              <div class="demo-chapter-card" onclick="window.demoAutopilot.executeFeature(${idx})" title="Click to open ${f.title}">
+                <div class="demo-card-icon-box">${f.icon}</div>
+                <div class="demo-card-content">
+                  <div class="demo-chapter-num">${f.tag}</div>
+                  <div class="demo-chapter-title">${f.title}</div>
+                  <div class="demo-chapter-desc">${f.desc}</div>
                 </div>
-                <div class="demo-chapter-action">
-                  <span>Explore Chapter</span>
-                  <span>→</span>
-                </div>
+                <div class="demo-chapter-action">➔</div>
               </div>
             `).join("")}
           </div>
