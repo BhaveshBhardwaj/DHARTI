@@ -1123,7 +1123,7 @@
       <div class="panel-card">
         <div class="panel-title-bar">
           <div>
-            <h2 class="panel-title">Interactive Manual Testing Sandbox (SIH 26016 Workflow)</h2>
+            <h2 class="panel-title">Interactive Manual Testing Sandbox (Statutory Invariant Verification Workflow)</h2>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
               Manually trigger and verify each multi-agency integration, invariant circuit breaker, and bottleneck resolution.
             </p>
@@ -1214,11 +1214,11 @@
         <!-- Full Automated Walkthrough Button -->
         <div style="background: var(--primary-subtle); border: 1px solid var(--primary-border); padding: 16px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center;">
           <div>
-            <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--primary);">Automated 4-Minute Walkthrough Demo</h4>
-            <p style="font-size: 0.82rem; color: var(--text-secondary);">Executes all 6 steps sequentially with live UI state updates, demonstrating full compliance with SIH 26016 requirements.</p>
+            <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--primary);">Automated Statutory Lifecycle Audit</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary);">Executes all 6 steps sequentially with live UI state updates, demonstrating full compliance with MoRTH Land Acquisition statutory requirements.</p>
           </div>
           <button class="btn-action btn-primary" onclick="window.testRunner.runFullWalkthroughDemo()">
-            Execute 4-Minute Demo Walkthrough
+            Execute Full Statutory Lifecycle Audit
           </button>
         </div>
       </div>
@@ -2339,7 +2339,7 @@
       async runFullWalkthroughDemo() {
         if (window.app) {
           window.app.switchTab("sandbox");
-          window.app.showNotification("Starting SIH 26016 4-Minute Demo Walkthrough...", "info");
+          window.app.showNotification("Starting Corridor Audit & Statutory Walkthrough...", "info");
         }
         await new Promise(r => setTimeout(r, 1000));
 

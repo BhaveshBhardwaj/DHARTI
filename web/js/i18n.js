@@ -218,6 +218,11 @@ class I18nManager {
     if (window.roleDashboard && window.roleDashboard.applyRoleToDashboard) {
       window.roleDashboard.applyRoleToDashboard();
     }
+
+    // 6. Synchronize NavModeController if available
+    if (window.navModeController && window.navModeController.updateLanguage) {
+      window.navModeController.updateLanguage(lang);
+    }
   }
 
   translateAllVisibleDOM(lang) {
@@ -271,7 +276,17 @@ class I18nManager {
 
       // Status pills
       { sel: '.status-drive span:last-child', en: 'Google Drive: dharti/', hi: 'गूगल ड्राइव: dharti/' },
-      { sel: '.status-engine span:last-child', en: 'C++17 Engine', hi: 'C++17 निष्पादन इंजन' }
+      { sel: '.status-engine span:last-child', en: 'C++17 Engine', hi: 'C++17 निष्पादन इंजन' },
+
+      // Executive Perspectives / Navigation Modes
+      { sel: '.nav-mode-text', en: 'Executive Perspective:', hi: 'कार्यकारी परिप्रेक्ष्य:' },
+      { sel: '[data-i18n="mode_corridor"]', en: 'National Corridor Lifecycle', hi: 'राष्ट्रीय गलियारा जीवनचक्र' },
+      { sel: '[data-i18n="mode_exec"]', en: 'Apex Ministry (MoRTH)', hi: 'शीर्ष मंत्रालय (MoRTH)' },
+      { sel: '[data-i18n="mode_legal"]', en: 'CALA Statutory & Land Acquisition', hi: 'सक्षम प्राधिकारी (CALA)' },
+      { sel: '[data-i18n="mode_all"]', en: 'Unified Control Plane (All 9 Modules)', hi: 'एकीकृत नियंत्रण कक्ष' },
+      { sel: '#btn-tour-prev', en: '◀ Previous', hi: '◀ पिछला' },
+      { sel: '#btn-tour-next', en: 'Next Stage ▶', hi: 'अगला चरण ▶' },
+      { sel: '#btn-tour-run', en: '📍 View Stage', hi: '📍 चरण देखें' }
     ];
 
     MAP_EN_TO_HI.forEach(item => {

@@ -18,19 +18,19 @@ During competitive SIH evaluations and executive ministry reviews, two major bar
 
 ## 3. Functional Requirements
 
-### 3.1 FR-NAV-MODE-01: Navigation View Modes & SIH Winning Pitch Tour
-- **R1.1 Four Operational Perspectives:**
-  - `🏆 SIH Winning Pitch (3-Min Guided Tour)`: Features a sequential, 5-step storyboard highlighting the core breakthrough narrative.
-  - `🏛️ Executive MoRTH Ministry`: Dynamically filters the tab navigation to high-level strategic modules (`project-tracker`, `cockpit`, `pci`, `mis`), suppressing developer testing tools.
-  - `⚖️ Statutory & Legal (CALA)`: Focuses on statutory acquisition workflows, Section 3A/3D/3G notices, and Section 25 lapse clocks.
-  - `🔬 All 9 Modules (Full Control Plane)`: Full unfiltered engineering cockpit.
-- **R1.2 5-Step Guided Storyboard Navigation:**
-  - `Step 1`: Corridor Selection (`NE-7 Bengaluru-Chennai`, 71.0 km alignment).
-  - `Step 2`: The Broken Highway (Physical carriageway fracture gap at Ch 29+500).
-  - `Step 3`: Unmask P-118 Legal Stay (High Court WP 4021/2023 injunction and ₹4.5 Cr frozen escrow).
-  - `Step 4`: 1-Click Paving Unlock (Real-time fracture seal and animated PCI jump from 41.7% to 100.0%).
-  - `Step 5`: Tamper-Proof Cryptographic Seal (Sub-meter DGPS Trimble R12 coordinates & SHA-256 seal).
-- **R1.3 Navigation Controls:** Dedicated `[◀ Previous]`, `[Next Step ▶]`, and `[⚡ Jump Here]` controls with animated active step rings.
+### 3.1 FR-NAV-MODE-01: Executive Perspectives & Corridor Lifecycle Audit System
+- **R1.1 Four Authoritative Operational Perspectives:**
+  - `🛣️ National Corridor Lifecycle (Audit View)`: Sequential 5-stage corridor audit tracking physical contiguity, legal injunctions, and statutory compliance.
+  - `🏛️ Apex Ministry (MoRTH)`: Dynamically filters the tab navigation to high-level strategic modules (`project-tracker`, `cockpit`, `pci`, `mis`), suppressing low-level developer testing tools.
+  - `⚖️ CALA Statutory & Land Acquisition`: Focuses on statutory acquisition workflows, Section 3A/3D/3G notices, and Section 25 lapse clocks.
+  - `🔬 Unified Control Plane (All 9 Modules)`: Full unfiltered engineering and telemetry control plane.
+- **R1.2 5-Stage Corridor Audit Lifecycle:**
+  - `Stage 1`: Corridor Alignment (`NE-7 Bengaluru-Chennai`, 71.0 km alignment).
+  - `Stage 2`: Physical Contiguity (PCI) (Physical carriageway fracture gap at Ch 29+500).
+  - `Stage 3`: Injunction & Court Stay Audit (High Court WP 4021/2023 injunction and ₹4.5 Cr frozen escrow).
+  - `Stage 4`: Frontage Resolution Simulation (Real-time fracture seal and animated PCI jump from 41.7% to 100.0%).
+  - `Stage 5`: Statutory Clearance & Cryptographic Seal (Sub-meter DGPS Trimble R12 coordinates & SHA-256 seal).
+- **R1.3 Audit Navigation Controls:** Dedicated `[◀ Previous]`, `[Next Stage ▶]`, and `[📍 View Stage]` controls with animated active stage rings.
 
 ### 3.2 FR-I18N-UNI-02: Universal Dynamic Hindi Translation & Typography
 - **R2.1 Universal DOM Translator:** Translates 100% of visible frontend elements including navigation tabs, corridor selectors, The Broken Highway metrics, scraper categories, action buttons, status pills, and tables.
@@ -56,6 +56,7 @@ During competitive SIH evaluations and executive ministry reviews, two major bar
 ### 3.5 FR-TOOLS-POPUP-01: Executive Tools Pop-up Command Menu
 - **R5.1 Expanded 440px Panel:** Converts compact header dropdown into a high-visibility pop-up card panel with deep navy header and 3 large interactive cards.
 - **R5.2 Module Presentation:** Highlights Award Calculator, Kisan Seva Portal, and Live Connect with custom pastel icon badges, statutory tags, and `"Launch ↗"` action links.
+- **R5.3 Stacking Context Isolation:** Enforces `.main-header` (`z-index: 2000`) and `.hdr-tools-menu` (`z-index: 2200`) stacking context superiority over the sub-navigation bar (`.dharti-nav-mode-bar`, `z-index: 990`), guaranteeing Card 1 (`Award Calculator`) renders with complete visibility and zero occlusion.
 
 ---
 
