@@ -4938,27 +4938,39 @@ code, pre, kbd, samp,
 
 /* Top Accessibility Bar APK Download Badge */
 .gov-apk-badge {
-  background: rgba(255,255,255,0.08) !important;
+  background: rgba(30, 58, 138, 0.45) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
-  border: 1.5px solid rgba(255,255,255,0.3) !important;
+  border: 1.5px solid rgba(147, 197, 253, 0.6) !important;
+  padding: 3px 10px !important;
+  border-radius: 4px !important;
   box-shadow: none;
   transition: all 0.2s ease;
 }
 
 .gov-apk-badge:hover {
-  background: rgba(255,255,255,0.15) !important;
+  background: rgba(30, 58, 138, 0.75) !important;
+  border-color: #93c5fd !important;
   color: #ffffff !important;
   transform: translateY(-1px);
 }
 
 /* Top Accessibility Bar Install Badge */
 .gov-install-badge {
-  background: rgba(255,255,255,0.08) !important;
+  background: rgba(255, 153, 51, 0.12) !important;
   color: #ff9933 !important;
   font-weight: 700 !important;
-  border: 1.5px solid rgba(255,153,51,0.45) !important;
+  border: 1.5px solid #ff9933 !important;
+  padding: 3px 10px !important;
+  border-radius: 4px !important;
   box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.gov-install-badge:hover {
+  background: #ff9933 !important;
+  color: #002147 !important;
+  transform: translateY(-1px);
 }
 
 @keyframes pulse-install {
