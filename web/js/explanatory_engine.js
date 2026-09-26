@@ -57,7 +57,7 @@ class ExplanatoryEngine {
         proof_id: "DOC-ROR-KA-2026-118"
       },
       {
-        keywords: ["sia", "vulnerable", "family", "household", "census", "rnr", "livelihood", "safeguard"],
+        keywords: ["sia", "vulnerable", "family", "household", "census", "rnr", "livelihood", "safeguard", "परिवार", "ਪਰਿਵਾਰ", "குடும்ப", "कुटुंब", "కుటుంబ", "असुरक्षित", "ਅਸੁਰੱਖਿਅਤ"],
         category: "SIA_SOCIAL_SAFEGUARD",
         title: "SIA Social Safeguards & Invariant-4 Compliance Audit",
         statutory_authority: "RFCTLARR Act 2013 Section 16 & Section 31 (Mandatory Preparation of R&R Scheme for Non-Title Livelihood Dependents); DHARTI Invariant 4",
@@ -82,7 +82,7 @@ class ExplanatoryEngine {
         target_tab: "project-tracker"
       },
       {
-        keywords: ["quarantine", "anomaly", "rule 5", "gate", "tamper", "falsified", "fake"],
+        keywords: ["quarantine", "anomaly", "rule 5", "gate", "tamper", "falsified", "fake", "क्वारंटीन", "ਕੁਆਰੰਟੀਨ", "तपासणी"],
         category: "EVIDENCE_GATE_INTEGRITY",
         title: "7-Rule Deterministic Evidence Gate & Anomaly Quarantine",
         statutory_authority: "DHARTI 7-Rule Deterministic Evidence Gate (Rule 5: Area Bound Consistency; Rule 1: Authoritative Source Provenance)",
@@ -105,7 +105,7 @@ class ExplanatoryEngine {
         action_type: "SIMULATE_ANOMALY"
       },
       {
-        keywords: ["proof", "document", "geotag", "gps", "coordinates", "wkt", "location", "map"],
+        keywords: ["proof", "document", "geotag", "gps", "coordinates", "wkt", "location", "map", "जियोटैग", "ਜੀਓਟੈਗ", "ஜியோடேக்", "जिओटॅग", "జియోటాగ్", "प्रमाण", "ਸਬੂਤ", "சான்று", "पुरावा", "రుజువు"],
         category: "GEOTAGGED_DOCUMENT_PROOF",
         title: "Official Geotagged Document Proof & GIS Cadastral Boundary",
         statutory_authority: "Information Technology Act 2000 Section 65B (Admissibility of Electronic Records); Survey of India Geodetic Norms",
@@ -128,7 +128,7 @@ class ExplanatoryEngine {
         action_type: "OPEN_DOCUMENT_PROOF"
       },
       {
-        keywords: ["scraper", "scrapers", "portal", "portals", "website", "websites", "sources", "federated", "parivesh", "bhoomi", "bhulekh", "bhuvan", "pfms", "ecourts", "ngt"],
+        keywords: ["scraper", "scrapers", "portal", "portals", "website", "websites", "sources", "federated", "parivesh", "bhoomi", "bhulekh", "bhuvan", "pfms", "ecourts", "ngt", "खोज", "ਖੋਜ", "தேடு", "शोध", "శోధన", "ਕੌਰੀਡੋਰ", "कॉरिडोर", "நெடுஞ்சாலை"],
         category: "FEDERATED_SCRAPERS",
         title: "Federated 15-Portal Multi-Source Scraping Suite",
         statutory_authority: "Pure C++17 Multi-Threaded Engine (std::async, RFC 6234 SHA-256 Deduplication, Sub-Second Polling)",
@@ -165,12 +165,12 @@ class ExplanatoryEngine {
     }
 
     // Dynamic Corridor-Aware Bottleneck Diagnosis
-    if (["why", "blocked", "delay", "pci", "bottleneck", "continuous", "frontage"].some(k => q.includes(k))) {
+    if (["why", "blocked", "delay", "pci", "bottleneck", "continuous", "frontage", "रुका", "ਕਿਉਂ", "ਰੁਕਿਆ", "நிறுத்தம்", "थांबला", "ఆగింది"].some(k => q.includes(k))) {
       return this.generateCorridorBottleneckDiagnostic(proj, parcels);
     }
 
     // Dynamic Corridor-Aware Judicial Injunction & Stay Audit
-    if (["stay", "court", "writ", "litigation", "injunction", "legal", "dispute", "lawyer"].some(k => q.includes(k))) {
+    if (["stay", "court", "writ", "litigation", "injunction", "legal", "dispute", "lawyer", "स्टे", "ਸਟੇ", "தடை", "स्थगिती", "కోర్టు", "न्यायालय", "ਅਦਾਲਤ", "நீதிமன்ற"].some(k => q.includes(k))) {
       return this.generateCorridorLegalAudit(proj, parcels);
     }
 

@@ -151,6 +151,385 @@ const NICCI_LANGUAGES = {
   },
 };
 
+/* ─── Localized Responses for Non-English Languages (hi-IN, pa-IN, ta-IN, mr-IN, te-IN) ─── */
+const NICCI_RESPONSES = {
+  'hi-IN': {
+    'BOTTLENECK_OPTIMIZATION': {
+      title: "कॉरिडोर कब्ज़ा रुकावट एवं पीसीआई अनलॉक विश्लेषण",
+      direct_answer: "बेंगलुरु-चेन्नई पैकेज IV पर वर्तमान में भौतिक निरंतरता सूचकांक (PCI) 41.7% है। किमी 5.0 से 6.5 पर पार्सल P-118 के कारण कार्य रुका हुआ है। इस एक पार्सल के विवाद का समाधान होने से +5.00 किमी का निरंतर निर्माण रास्ता खुल जाएगा और पीसीआई 83.3% हो जाएगी।",
+      statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 38 (कब्ज़े से पूर्व पूर्ण मुआवज़ा अनिवार्य); राष्ट्रीय राजमार्ग अधिनियम 1956 धारा 3D",
+      category_tag: "रुकावट निवारण (PCI)",
+      verified_tag: "✓ सत्यापित",
+      actions: [
+        { label: "⚡ निरंतरता सिम्युलेटर चलाएं", action: "SIMULATE_UNLOCK" },
+        { label: "📍 P-118 जियोटैग प्रमाण देखें", action: "OPEN_PROOF_P118", sec: true }
+      ]
+    },
+    'LEGAL_LITIGATION': {
+      title: "न्यायालय स्थगन आदेश एवं विधिक स्थिति ऑडिट",
+      direct_answer: "कर्नाटक उच्च न्यायालय की रिट याचिका संख्या 4021/2023 (सुरेश कुमार बनाम राज्य व NHAI) के अंतर्गत पार्सल P-118 (किमी 5.0 - 6.5) पर न्यायिक रोक लागू है। यह रोक उत्तराधिकार विवाद एवं राजस्व अभिलेख (10,000 वर्ग मी) व कैडस्ट्रल सर्वे (11,500 वर्ग मी) के बीच 15% विसंगति के कारण लगी है।",
+      statutory_authority: "भारतीय संविधान अनुच्छेद 226; राष्ट्रीय राजमार्ग अधिनियम 1956 धारा 3C/3D",
+      category_tag: "न्यायालय वाद (LITIGATION)",
+      verified_tag: "✓ प्रमाणित आदेश",
+      actions: [
+        { label: "⚖️ उच्च न्यायालय WP-4021/2023 आदेश देखें", action: "OPEN_CURRENT_PROOF" }
+      ]
+    },
+    'SIA_SOCIAL_SAFEGUARD': {
+      title: "SIA सामाजिक सुरक्षा एवं नियम-4 अनुपालन ऑडिट",
+      direct_answer: "बेंगलुरु-चेन्नई पैकेज IV के सामाजिक प्रभाव आकलन (SIA) में 10 परिवारों का सर्वेक्षण किया गया। जहाँ 6 भू-स्वामियों को धारा 23 अवार्ड में शामिल किया गया है, वहीं 4 आजीविका-निर्भर असुरक्षित परिवार (HH-7 से HH-10) मसौदा अवार्ड में छूट गए थे। धरती नियम-4 के तहत असुरक्षित नागरिकों की सुरक्षा हेतु कब्ज़ा हस्तांतरण पर रोक लगाई गई है।",
+      statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 16 एवं धारा 31 (पुनर्वास एवं पुनर्स्थापन योजना); धरती नियम 4",
+      category_tag: "सामाजिक सुरक्षा (SIA)",
+      verified_tag: "✓ सुरक्षा कवच",
+      actions: [
+        { label: "👥 SIA सत्यापन डॉसियर देखें", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'EVIDENCE_GATE_INTEGRITY': {
+      title: "7-सूत्रीय साक्ष्य गेट एवं विसंगति क्वारंटीन",
+      direct_answer: "दिल्ली-अमृतसर-कटरा (NE-5) पर प्रस्ताव EC24B012PB109231 को 7-सूत्रीय साक्ष्य इंजन द्वारा क्वारंटीन किया गया है क्योंकि वन डायवर्जन क्षेत्र 52.4 हेक्टेयर से सीधे 5,240 हेक्टेयर (100 गुना वृद्धि) दर्ज हुआ था। गलत मुआवज़ा भुगतान रोकने के लिए ऑटोमेटेड सर्किट ब्रेकर सक्रिय किया गया है।",
+      statutory_authority: "धरती 7-सूत्रीय साक्ष्य गेट (नियम 5: क्षेत्रफल सीमा सुसंगतता; नियम 1: अधिकृत स्रोत)",
+      category_tag: "साक्ष्य सत्यापन",
+      verified_tag: "✓ क्वारंटीन सक्रिय",
+      actions: [
+        { label: "🛡️ साक्ष्य सत्यापन गेट देखें", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'GEOTAGGED_DOCUMENT_PROOF': {
+      title: "आधिकारिक जियोटैग्ड दस्तावेज प्रमाण एवं सीमा",
+      direct_answer: "कुंदाना गाँव में पार्सल P-118 का जियोटैग्ड सर्वे प्रमाण DGPS निर्देशांक 13.2410° N, 77.6812° E पर सत्यापित है। सड़क परिवहन मंत्रालय के क्षेत्रीय कार्यालय द्वारा स्टेज-1 वन मंज़ूरी पत्र जारी किया गया है, जो RFC 6234 SHA-256 डिजिटल सील द्वारा प्रमाणित है।",
+      statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 38 एवं वन संरक्षण अधिनियम 1980",
+      category_tag: "जियोटैग प्रमाण",
+      verified_tag: "✓ SHA-256 सील",
+      actions: [
+        { label: "📜 आधिकारिक जियोटैग प्रमाण खोलें", action: "OPEN_CURRENT_PROOF" },
+        { label: "🗺️ GIS कॉरिडोर मैप देखें", action: "SWITCH_GIS_MAP", sec: true }
+      ]
+    },
+    'FEDERATED_SCRAPERS': {
+      title: "15-पोर्टल एकीकृत डेटा स्क्रैपर हब",
+      direct_answer: "धरती मंच 15 राज्यों के भूमि रिकॉर्ड पोर्टल (भूमि कर्नाटक, AnyRoR गुजरात, PLRS पंजाब, भूलेख यूपी), ई-कोर्ट्स वाद पंजी एवं भूमिराशि से एक साथ डेटा प्राप्त करता है। सभी 6 राष्ट्रीय कॉरिडोर वास्तविक समय में समकालिक हैं।",
+      statutory_authority: "डिजिटल इंडिया भूमि अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP) एवं भूमिराशि",
+      category_tag: "एकीकृत स्क्रैपर",
+      verified_tag: "✓ रीयल-टाइम सिंक",
+      actions: [
+        { label: "⚡ 15-पोर्टल समवर्ती स्क्रैप चलाएं", action: "RUN_CONCURRENT_SCRAPE" },
+        { label: "🏛️ स्क्रैपर हब देखें", action: "SCROLL_SCRAPER_HUB", sec: true }
+      ]
+    },
+    'GENERAL_INQUIRY': {
+      title: "धरती वैधानिक मूल्यांकन",
+      direct_answer: "धरती भारत का राष्ट्रीय भूमि अधिग्रहण एवं अवसंरचना नियंत्रण मंच है, जो धारा 3A से 3G तक की वैधानिक प्रक्रियाओं, 2013 अधिनियम के मुआवज़ा गणित एवं न्यायालयी स्टे की रीयल-टाइम निगरानी करता है।",
+      statutory_authority: "भूमि अधिग्रहण कानून 2013 एवं राष्ट्रीय राजमार्ग अधिनियम 1956",
+      category_tag: "कंट्रोल प्लेन",
+      verified_tag: "✓ अधिकृत",
+      actions: [
+        { label: "🏛️ प्रोजेक्ट ट्रैकर देखें", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    }
+  },
+  'pa-IN': {
+    'BOTTLENECK_OPTIMIZATION': {
+      title: "ਕੌਰੀਡੋਰ ਕਬਜ਼ਾ ਰੁਕਾਵਟ ਅਤੇ PCI ਅਨਲੌਕ ਆਡਿਟ",
+      direct_answer: "ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਪੈਕੇਜ IV ਵਿੱਚ ਭੌਤਿਕ ਨਿਰੰਤਰਤਾ ਸੂਚਕਾਂਕ (PCI) ਇਸ ਵੇਲੇ 41.7% ਹੈ। ਕਿਲੋਮੀਟਰ 5.0 ਤੋਂ 6.5 ਤੱਕ ਪਾਰਸਲ P-118 ਕਾਰਨ ਕੰਮ ਰੁਕਿਆ ਹੋਇਆ ਹੈ। ਇਸ ਇੱਕ ਪਾਰਸਲ ਦੇ ਨਿਪਟਾਰੇ ਨਾਲ +5.00 ਕਿਲੋਮੀਟਰ ਦਾ ਲਗਾਤਾਰ ਨਿਰਮਾਣ ਰਸਤਾ ਖੁੱਲ੍ਹ ਜਾਵੇਗਾ ਅਤੇ PCI ਵਧ ਕੇ 83.3% ਹੋ ਜਾਵੇਗਾ।",
+      statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 38 (ਕਬਜ਼ੇ ਤੋਂ ਪਹਿਲਾਂ ਪੂਰਾ ਮੁਆਵਜ਼ਾ ਲਾਜ਼ਮੀ); ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956 ਧਾਰਾ 3D",
+      category_tag: "ਰੁਕਾਵਟ ਨਿਵਾਰਨ (PCI)",
+      verified_tag: "✓ ਪ੍ਰਮਾਣਿਤ",
+      actions: [
+        { label: "⚡ ਨਿਰੰਤਰਤਾ ਸਿਮੂਲੇਟਰ ਚਲਾਓ", action: "SIMULATE_UNLOCK" },
+        { label: "📍 P-118 ਜੀਓਟੈਗ ਸਬੂਤ ਵੇਖੋ", action: "OPEN_PROOF_P118", sec: true }
+      ]
+    },
+    'LEGAL_LITIGATION': {
+      title: "ਅਦਾਲਤੀ ਸਟੇਅ ਹੁਕਮ ਅਤੇ ਕਾਨੂੰਨੀ ਸਥਿਤੀ ਆਡਿਟ",
+      direct_answer: "ਕਰਨਾਟਕ ਹਾਈ ਕੋਰਟ ਦੀ ਰਿੱਟ ਪਟੀਸ਼ਨ ਨੰਬਰ 4021/2023 (ਸੁਰੇਸ਼ ਕੁਮਾਰ ਬਨਾਮ ਸਰਕਾਰ ਅਤੇ NHAI) ਅਧੀਨ ਪਾਰਸਲ P-118 (ਕਿਲੋਮੀਟਰ 5.0 - 6.5) 'ਤੇ ਅਦਾਲਤੀ ਰੋਕ ਲੱਗੀ ਹੋਈ ਹੈ। ਇਹ ਰੋਕ ਮਾਲਕੀ ਵਿਵਾਦ ਅਤੇ ਰਿਕਾਰਡ ਆਫ਼ ਰਾਈਟਸ (10,000 ਵਰਗ ਮੀਟਰ) ਤੇ ਕੈਡਾਸਟ੍ਰਲ ਸਰਵੇਖਣ (11,500 ਵਰਗ ਮੀਟਰ) ਵਿਚਕਾਰ 15% ਫ਼ਰਕ ਕਾਰਨ ਦਿੱਤੀ ਗਈ ਹੈ।",
+      statutory_authority: "ਭਾਰਤੀ ਸੰਵਿਧਾਨ ਧਾਰਾ 226; ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956 ਧਾਰਾ 3C/3D",
+      category_tag: "ਅਦਾਲਤੀ ਕੇਸ",
+      verified_tag: "✓ ਸਟੇਅ ਆਰਡਰ",
+      actions: [
+        { label: "⚖️ ਹਾਈ ਕੋਰਟ WP-4021/2023 ਆਰਡਰ ਵੇਖੋ", action: "OPEN_CURRENT_PROOF" }
+      ]
+    },
+    'SIA_SOCIAL_SAFEGUARD': {
+      title: "SIA ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਅਤੇ ਨਿਯਮ-4 ਪਾਲਣਾ ਆਡਿਟ",
+      direct_answer: "ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਪੈਕੇਜ IV ਦੇ ਸਮਾਜਿਕ ਪ੍ਰਭਾਵ ਮੁਲਾਂਕਣ (SIA) ਵਿੱਚ 10 ਪਰਿਵਾਰਾਂ ਦਾ ਸਰਵੇਖਣ ਕੀਤਾ ਗਿਆ। ਜਿੱਥੇ 6 ਜ਼ਮੀਨ ਮਾਲਕਾਂ ਨੂੰ ਧਾਰਾ 23 ਐਵਾਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ, ਉੱਥੇ 4 ਰੋਜ਼ੀ-ਰੋਟੀ ਨਿਰਭਰ ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰ (HH-7 ਤੋਂ HH-10) ਡਰਾਫਟ ਐਵਾਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਸਨ। ਧਰਤੀ ਨਿਯਮ-4 ਤਹਿਤ ਅਸੁਰੱਖਿਅਤ ਨਾਗਰਿਕਾਂ ਦੀ ਰੱਖਿਆ ਲਈ ਕਬਜ਼ਾ ਸੌਂਪਣ 'ਤੇ ਰੋਕ ਲਗਾਈ ਗਈ ਹੈ।",
+      statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 16 ਅਤੇ ਧਾਰਾ 31 (ਮੁੜ-ਵਸੇਬਾ ਅਤੇ ਮੁੜ-ਸਥਾਪਨਾ ਯੋਜਨਾ); ਧਰਤੀ ਨਿਯਮ 4",
+      category_tag: "ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ (SIA)",
+      verified_tag: "✓ ਸੁਰੱਖਿਆ ਕਵਚ",
+      actions: [
+        { label: "👥 SIA ਦਸਤਾਵੇਜ਼ ਵੇਖੋ", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'EVIDENCE_GATE_INTEGRITY': {
+      title: "7-ਨਿਯਮੀ ਸਬੂਤ ਗੇਟ ਅਤੇ ਅਸੰਗਤਤਾ ਕੁਆਰੰਟੀਨ",
+      direct_answer: "ਦਿੱਲੀ-ਅੰਮ੍ਰਿਤਸਰ-ਕਟੜਾ (NE-5) 'ਤੇ ਤਜਵੀਜ਼ EC24B012PB109231 ਨੂੰ 7-ਨਿਯਮੀ ਸਬੂਤ ਇੰਜਣ ਦੁਆਰਾ ਕੁਆਰੰਟੀਨ ਕੀਤਾ ਗਿਆ ਹੈ ਕਿਉਂਕਿ ਜੰਗਲਾਤ ਖੇਤਰ 52.4 ਹੈਕਟੇਅਰ ਤੋਂ ਸਿੱਧਾ 5,240 ਹੈਕਟੇਅਰ (100 ਗੁਣਾ ਵਾਧਾ) ਹੋ ਗਿਆ ਸੀ। ਗ਼ਲਤ ਮੁਆਵਜ਼ਾ ਰੋਕਣ ਲਈ ਆਟੋਮੈਟਿਕ ਸਰਕਟ ਬ੍ਰੇਕਰ ਲਗਾਇਆ ਗਿਆ ਹੈ।",
+      statutory_authority: "ਧਰਤੀ 7-ਨਿਯਮੀ ਸਬੂਤ ਗੇਟ (ਨਿਯਮ 5: ਰਕਬਾ ਸੀਮਾ ਜਾਂਚ; ਨਿਯਮ 1: ਅਧਿਕਾਰਤ ਸਰੋਤ)",
+      category_tag: "ਸਬੂਤ ਜਾਂਚ",
+      verified_tag: "✓ ਕੁਆਰੰਟੀਨ",
+      actions: [
+        { label: "🛡️ ਕੁਆਰੰਟੀਨ ਸਬੂਤ ਵੇਖੋ", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'GEOTAGGED_DOCUMENT_PROOF': {
+      title: "ਅਧਿਕਾਰਤ ਜੀਓਟੈਗਡ ਦਸਤਾਵੇਜ਼ ਸਬੂਤ ਅਤੇ ਸੀਮਾ",
+      direct_answer: "ਕੁੰਦਨਾ ਪਿੰਡ ਵਿੱਚ ਪਾਰਸਲ P-118 ਦਾ ਜੀਓਟੈਗਡ ਸਰਵੇਖਣ ਸਬੂਤ DGPS ਨਿਰਦੇਸ਼ਾਂਕ 13.2410° N, 77.6812° E 'ਤੇ ਤਸਦੀਕ ਕੀਤਾ ਗਿਆ ਹੈ। ਸੜਕੀ ਆਵਾਜਾਈ ਮੰਤਰਾਲੇ ਦੇ ਖੇਤਰੀ ਦਫ਼ਤਰ ਵੱਲੋਂ ਸਟੇਜ-1 ਜੰਗਲਾਤ ਪ੍ਰਵਾਨਗੀ ਪੱਤਰ ਜਾਰੀ ਕੀਤਾ ਗਿਆ ਹੈ, ਜੋ RFC 6234 SHA-256 ਡਿਜੀਟਲ ਸੀਲ ਦੁਆਰਾ ਸੁਰੱਖਿਅਤ ਹੈ।",
+      statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 38 ਅਤੇ ਜੰਗਲਾਤ ਸੁਰੱਖਿਆ ਐਕਟ 1980",
+      category_tag: "ਜੀਓਟੈਗ ਸਬੂਤ",
+      verified_tag: "✓ SHA-256 ਸੀਲ",
+      actions: [
+        { label: "📜 ਅਧਿਕਾਰਤ ਜੀਓਟੈਗ ਸਬੂਤ ਖੋਲ੍ਹੋ", action: "OPEN_CURRENT_PROOF" },
+        { label: "🗺️ GIS ਕੌਰੀਡੋਰ ਨਕਸ਼ਾ ਵੇਖੋ", action: "SWITCH_GIS_MAP", sec: true }
+      ]
+    },
+    'FEDERATED_SCRAPERS': {
+      title: "15-ਪੋਰਟਲ ਏਕੀਕ੍ਰਿਤ ਡਾਟਾ ਸਕ੍ਰੈਪਰ ਹੱਬ",
+      direct_answer: "ਧਰਤੀ ਪਲੇਟਫਾਰਮ 15 ਰਾਜਾਂ ਦੇ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਪੋਰਟਲਾਂ (ਪੀ.ਐਲ.ਆਰ.ਐਸ ਪੰਜਾਬ, ਭੂਮੀ ਕਰਨਾਟਕ, AnyRoR ਗੁਜਰਾਤ, ਭੂਲੇਖ ਯੂ.ਪੀ.), ਈ-ਕੋਰਟਸ ਅਤੇ ਭੂਮੀਰਾਸ਼ੀ ਤੋਂ ਲਗਾਤਾਰ ਡਾਟਾ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ। ਸਾਰੇ 6 ਕੌਮੀ ਕੌਰੀਡੋਰ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਅੱਪਡੇਟ ਹਨ।",
+      statutory_authority: "ਡਿਜੀਟਲ ਇੰਡੀਆ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਆਧੁਨਿਕੀਕਰਨ ਪ੍ਰੋਗਰਾਮ (DILRMP) ਅਤੇ ਭੂਮੀਰਾਸ਼ੀ",
+      category_tag: "ਏਕੀਕ੍ਰਿਤ ਸਕ੍ਰੈਪਰ",
+      verified_tag: "✓ ਰੀਅਲ-ਟਾਈਮ",
+      actions: [
+        { label: "⚡ 15-ਪੋਰਟਲ ਸਕ੍ਰੈਪ ਚਲਾਓ", action: "RUN_CONCURRENT_SCRAPE" },
+        { label: "🏛️ ਸਕ੍ਰੈਪਰ ਹੱਬ ਵੇਖੋ", action: "SCROLL_SCRAPER_HUB", sec: true }
+      ]
+    },
+    'GENERAL_INQUIRY': {
+      title: "ਧਰਤੀ ਕਾਨੂੰਨੀ ਮੁਲਾਂਕਣ",
+      direct_answer: "ਧਰਤੀ ਭਾਰਤ ਦਾ ਕੌਮੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਅਤੇ ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਕੰਟਰੋਲ ਪਲੇਨ ਹੈ, ਜੋ ਧਾਰਾ 3A ਤੋਂ 3G ਤੱਕ ਦੀਆਂ ਕਾਨੂੰਨੀ ਪ੍ਰਕਿਰਿਆਵਾਂ, 2013 ਐਕਟ ਦੇ ਮੁਆਵਜ਼ਾ ਗਣਿਤ ਅਤੇ ਅਦਾਲਤੀ ਸਟੇਅ ਦੀ ਰੀਅਲ-ਟਾਈਮ ਨਿਗਰਾਨੀ ਕਰਦਾ ਹੈ।",
+      statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਅਤੇ ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956",
+      category_tag: "ਕੰਟਰੋਲ ਪਲੇਨ",
+      verified_tag: "✓ ਅਧਿਕਾਰਤ",
+      actions: [
+        { label: "🏛️ ਪ੍ਰੋਜੈਕਟ ਟਰੈਕਰ ਵੇਖੋ", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    }
+  },
+  'ta-IN': {
+    'BOTTLENECK_OPTIMIZATION': {
+      title: "நெடுஞ்சாலை கையகப்படுத்தல் தடை & PCI திறப்பு ஆய்வு",
+      direct_answer: "பெங்களூரு-சென்னை நெடுஞ்சாலை தொகுப்பு IV இல் தொடர்ச்சி குறியீடு (PCI) தற்போது 41.7% ஆக உள்ளது. கி.மீ 5.0 முதல் 6.5 வரை சர்வே எண் P-118 காரணமாக பணிகள் முடங்கியுள்ளன. இந்த ஒரு நிலப்பகுதியை தீர்ப்பதன் மூலம் +5.00 கி.மீ தொடர் கட்டுமான பாதை திறக்கப்பட்டு PCI 83.3% ஆக உயரும்.",
+      statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 38; தேசிய நெடுஞ்சாலைகள் சட்டம் 1956 பிரிவு 3D",
+      category_tag: "தடை தீர்வு (PCI)",
+      verified_tag: "✓ சரிபார்க்கப்பட்டது",
+      actions: [
+        { label: "⚡ தொடர்ச்சி சிமுலேட்டர் இயக்கு", action: "SIMULATE_UNLOCK" },
+        { label: "📍 P-118 புவிசார் சான்று காண்", action: "OPEN_PROOF_P118", sec: true }
+      ]
+    },
+    'LEGAL_LITIGATION': {
+      title: "நீதிமன்ற இடைக்கால தடை & சட்ட ஆய்வு",
+      direct_answer: "கர்நாடக உயர்நீதிமன்ற ரிட் மனு 4021/2023 கீழ் சர்வே எண் P-118 இல் நீதிமன்ற தடை அமலில் உள்ளது. பட்டா உரிமை சர்ச்சை மற்றும் நில அளவீட்டில் 15% பரப்பளவு வேறுபாடு காரணமாக இந்த தடை உத்தரவு பிறப்பிக்கப்பட்டுள்ளது.",
+      statutory_authority: "இந்திய அரசியலமைப்பு பிரிவு 226; தேசிய நெடுஞ்சாலைகள் சட்டம் 1956 பிரிவு 3C/3D",
+      category_tag: "நீதிமன்ற வழக்கு",
+      verified_tag: "✓ தடை ஆணை",
+      actions: [
+        { label: "⚖️ உயர்நீதிமன்ற WP-4021/2023 ஆணை காண்", action: "OPEN_CURRENT_PROOF" }
+      ]
+    },
+    'SIA_SOCIAL_SAFEGUARD': {
+      title: "SIA சமூக பாதுகாப்பு மற்றும் விதி-4 தணிக்கை",
+      direct_answer: "பெங்களூரு-சென்னை நெடுஞ்சாலைக்கான சமூக தாக்க மதிப்பீட்டில் (SIA) 10 குடும்பங்கள் ஆய்வு செய்யப்பட்டன. இதில் 6 பட்டாதாரர்கள் இழப்பீட்டு பட்டியலில் உள்ள நிலையில், வாழ்வாதாரத்தை மட்டுமே நம்பியுள்ள 4 எளிய குடும்பங்கள் (HH-7 முதல் HH-10) விடுபட்டுள்ளன. விதி 4 இன் கீழ் எளிய மக்களை பாதுகாக்க நிலம் கையகப்படுத்துதல் தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.",
+      statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 16 & 31; தர்த்தி விதி 4",
+      category_tag: "சமூக பாதுகாப்பு",
+      verified_tag: "✓ பாதுகாப்பு கவசம்",
+      actions: [
+        { label: "👥 SIA ஆவணங்கள் காண்", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'EVIDENCE_GATE_INTEGRITY': {
+      title: "7-விதி சான்று சரிபார்ப்பு & முரண்பாடு தனிமைப்படுத்தல்",
+      direct_answer: "டெல்லி-அமிர்தசரஸ் நெடுஞ்சாலையில் முன்மொழிவு EC24B012PB109231 இல் காடு பயன்பாட்டு பரப்பு 52.4 ஹெக்டேரிலிருந்து 5,240 ஹெக்டேராக (100 மடங்கு) தவறாக பதிவானதால் கணினி தானாகவே இழப்பீட்டு விடுவிப்பை நிறுத்தியுள்ளது.",
+      statutory_authority: "தர்த்தி 7-விதி சரிபார்ப்பு முறை",
+      category_tag: "சான்று சரிபார்ப்பு",
+      verified_tag: "✓ தனிமைப்படுத்தப்பட்டது",
+      actions: [
+        { label: "🛡️ சரிபார்ப்பு நிலை காண்", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'GEOTAGGED_DOCUMENT_PROOF': {
+      title: "அதிகாரப்பூர்வ புவிசார் சான்று & எல்லை",
+      direct_answer: "குந்தனா கிராமத்தில் சர்வே எண் P-118 க்கான DGPS அட்சரேகை 13.2410° N, 77.6812° E இல் உறுதி செய்யப்பட்டுள்ளது. சாலை போக்குவரத்து அமைச்சகத்தின் முதற்கட்ட வன அனுமதி கடிதம் RFC 6234 SHA-256 டிஜிட்டல் முத்திரையுடன் இணைக்கப்பட்டுள்ளது.",
+      statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 38",
+      category_tag: "புவிசார் சான்று",
+      verified_tag: "✓ SHA-256 முத்திரை",
+      actions: [
+        { label: "📜 அதிகாரப்பூர்வ சான்று திற", action: "OPEN_CURRENT_PROOF" },
+        { label: "🗺️ GIS வரைபடம் காண்", action: "SWITCH_GIS_MAP", sec: true }
+      ]
+    },
+    'FEDERATED_SCRAPERS': {
+      title: "15 மாநில நில தகவல் மைய ஒருங்கிணைப்பு",
+      direct_answer: "தர்த்தி தளம் 15 மாநிலங்களின் நில பதிவேடுகள் (பூமி கர்நாடகா, குஜராத், பஞ்சாப், உ.பி), நீதிமன்ற பதிவுகள் மற்றும் பூமி ராசி தளத்துடன் உடனுக்குடன் இணைந்து 6 தேசிய நெடுஞ்சாலைகளை கண்காணிக்கிறது.",
+      statutory_authority: "டிஜிட்டல் இந்தியா நில ஆவண நவீனமயமாக்கல் திட்டம் (DILRMP)",
+      category_tag: "ஒருங்கிணைந்த மையம்",
+      verified_tag: "✓ நிகழ்நேர இணைப்பு",
+      actions: [
+        { label: "⚡ 15-மைய தரவு எடு", action: "RUN_CONCURRENT_SCRAPE" },
+        { label: "🏛️ மைய மையம் காண்", action: "SCROLL_SCRAPER_HUB", sec: true }
+      ]
+    },
+    'GENERAL_INQUIRY': {
+      title: "தர்த்தி சட்ட மதிப்பீடு",
+      direct_answer: "தர்த்தி என்பது தேசிய நில கையகப்படுத்தல் மற்றும் கட்டமைப்பு கட்டுப்பாட்டு மையம். இது பிரிவு 3A முதல் 3G வரையிலான சட்ட நடைமுறைகள் மற்றும் இழப்பீட்டு கணக்கீடுகளை துல்லியமாக கண்காணிக்கிறது.",
+      statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013",
+      category_tag: "கட்டுப்பாட்டு மையம்",
+      verified_tag: "✓ அதிகாரப்பூர்வ",
+      actions: [
+        { label: "🏛️ திட்ட நிலை காண்", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    }
+  },
+  'mr-IN': {
+    'BOTTLENECK_OPTIMIZATION': {
+      title: "कॉरिडॉर ताबा अडथळा व PCI अनलॉक विश्लेषण",
+      direct_answer: "बेंगळुरू-चेन्नई पॅकेज IV वर प्रत्यक्ष सातत्य निर्देशांक (PCI) सध्या 41.7% आहे. किमी 5.0 ते 6.5 दरम्यान पार्सल P-118 मुळे काम थांबले आहे. या एका पार्सलचा वाद सोडवल्यास +5.00 किमी सलग रस्ता मोकळा होईल आणि PCI 83.3% पर्यंत वाढेल.",
+      statutory_authority: "भूसंपादन कायदा 2013 कलम 38; राष्ट्रीय महामार्ग कायदा 1956 कलम 3D",
+      category_tag: "अडथळा निवारण (PCI)",
+      verified_tag: "✓ प्रमाणित",
+      actions: [
+        { label: "⚡ सातत्य सिम्युलेटर चालवा", action: "SIMULATE_UNLOCK" },
+        { label: "📍 P-118 जिओटॅग पुरावा पहा", action: "OPEN_PROOF_P118", sec: true }
+      ]
+    },
+    'LEGAL_LITIGATION': {
+      title: "न्यायालयीन स्थगिती आदेश व कायदेशीर ऑडिट",
+      direct_answer: "कर्नाटक उच्च न्यायालय रिट याचिका क्र. 4021/2023 अंतर्गत पार्सल P-118 वर न्यायालयीन स्थगिती लागू आहे. वारस हक्क वाद व 7/12 क्षेत्रफळ आणि मोजणी सर्वेक्षणात 15% तफावत आढळल्यामुळे हा स्थगिती आदेश देण्यात आला आहे.",
+      statutory_authority: "भारतीय संविधान कलम 226; राष्ट्रीय महामार्ग कायदा 1956 कलम 3C/3D",
+      category_tag: "न्यायालयीन वाद",
+      verified_tag: "✓ स्थगिती आदेश",
+      actions: [
+        { label: "⚖️ उच्च न्यायालय WP-4021/2023 आदेश पहा", action: "OPEN_CURRENT_PROOF" }
+      ]
+    },
+    'SIA_SOCIAL_SAFEGUARD': {
+      title: "SIA सामाजिक सुरक्षा व नियम-4 अनुपालन ऑडिट",
+      direct_answer: "बेंगळुरू-चेन्नई पॅकेज IV च्या सामाजिक प्रभाव मूल्यांकनात 10 कुटुंबांचे सर्वेक्षण झाले. 6 खातेदारांना कलम 23 निवाड्यात समाविष्ट केले असले तरी 4 उपजीविका अवलंबून असणारी दुर्बल कुटुंबे (HH-7 ते HH-10) वगळली गेली होती. धरती नियम-4 नुसार दुर्बल कुटुंबांच्या संरक्षणासाठी ताबा हस्तांतरणावर बंदी घालण्यात आली आहे.",
+      statutory_authority: "भूसंपादन कायदा 2013 कलम 16 व 31; धरती नियम 4",
+      category_tag: "सामाजिक सुरक्षा (SIA)",
+      verified_tag: "✓ सुरक्षा कवच",
+      actions: [
+        { label: "👥 SIA दस्तऐवज पहा", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'EVIDENCE_GATE_INTEGRITY': {
+      title: "7-सूत्री पुरावा तपासणी व विसंगती क्वारंटाइन",
+      direct_answer: "दिल्ली-अमृतसर-कटरा महामार्गावरील प्रस्ताव EC24B012PB109231 मध्ये वनक्षेत्र 52.4 हेक्टरवरून थेट 5,240 हेक्टर (100 पट वाढ) नोंदवले गेल्यामुळे प्रणालीने चुकीचे वाटप रोखण्यासाठी हा प्रस्ताव क्वारंटाइन केला आहे.",
+      statutory_authority: "धरती 7-सूत्री पुरावा प्रणाली",
+      category_tag: "पुरावा पडताळणी",
+      verified_tag: "✓ क्वारंटाइन",
+      actions: [
+        { label: "🛡️ पडताळणी स्थिती पहा", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'GEOTAGGED_DOCUMENT_PROOF': {
+      title: "अधिकृत जिओटॅग दस्तऐवज पुरावा व सीमा",
+      direct_answer: "कुंदना गावातील पार्सल P-118 चा DGPS जिओटॅग पुरावा 13.2410° N, 77.6812° E वर प्रमाणित झाला आहे. रस्ते वाहतूक मंत्रालयाचे वन मंजुरी पत्र RFC 6234 SHA-256 डिजिटल सीलसह सुरक्षित आहे.",
+      statutory_authority: "भूसंपादन कायदा 2013 कलम 38",
+      category_tag: "जिओटॅग पुरावा",
+      verified_tag: "✓ SHA-256 सील",
+      actions: [
+        { label: "📜 अधिकृत जिओटॅग पुरावा उघडा", action: "OPEN_CURRENT_PROOF" },
+        { label: "🗺️ GIS कॉरिडॉर नकाशा पहा", action: "SWITCH_GIS_MAP", sec: true }
+      ]
+    },
+    'FEDERATED_SCRAPERS': {
+      title: "15-पोर्टल एकत्रित डेटा स्क्रॅपर केंद्र",
+      direct_answer: "धरती प्लॅटफॉर्म 15 राज्यांचे भूमी अभिलेख (भूमी कर्नाटक, AnyRoR गुजरात, PLRS पंजाब, भूलेख यूपी), ई-कोर्ट्स व भूमीराशी पोर्टलशी रिअल-टाइममध्ये जोडलेले आहे.",
+      statutory_authority: "डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP)",
+      category_tag: "एकत्रित स्क्रॅपर",
+      verified_tag: "✓ रिअल-टाइम सिंक",
+      actions: [
+        { label: "⚡ 15-पोर्टल स्क्रॅप चालवा", action: "RUN_CONCURRENT_SCRAPE" },
+        { label: "🏛️ स्क्रॅपर केंद्र पहा", action: "SCROLL_SCRAPER_HUB", sec: true }
+      ]
+    },
+    'GENERAL_INQUIRY': {
+      title: "धरती कायदेशीर मूल्यांकन",
+      direct_answer: "धरती हे राष्ट्रीय भूसंपादन व पायाभूत सुविधा नियंत्रण केंद्र आहे, जे कलम 3A ते 3G वैधानिक प्रक्रिया व 2013 कायद्यानुसार मोबदल्याची रिअल-टाइम देखरेख करते.",
+      statutory_authority: "भूसंपादन कायदा 2013",
+      category_tag: "नियंत्रण केंद्र",
+      verified_tag: "✓ अधिकृत",
+      actions: [
+        { label: "🏛️ प्रकल्प स्थिती पहा", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    }
+  },
+  'te-IN': {
+    'BOTTLENECK_OPTIMIZATION': {
+      title: "కారిడార్ స్వాధీన అడ్డంకి & PCI అన్‌లాక్ విశ్లేషణ",
+      direct_answer: "బెంగళూరు-చెన్నై ప్యాకేజీ IV లో భౌతిక నిరంతరత సూచిక (PCI) ప్రస్తుతం 41.7% గా ఉంది. కి.మీ 5.0 నుండి 6.5 వద్ద పార్సిల్ P-118 కారణంగా పనులు నిలిచిపోయాయి. ఈ ఒక్క పార్సిల్‌ను పరిష్కరించడం ద్వారా +5.00 కి.మీ నిరంతర నిర్మాణ రహదారి అందుబాటులోకి వచ్చి PCI 83.3% కి పెరుగుతుంది.",
+      statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 38; జాతీయ రహదారుల చట్టం 1956 సెక్షన్ 3D",
+      category_tag: "అడ్డంకి పరిష్కారం (PCI)",
+      verified_tag: "✓ ధృవీకరించబడింది",
+      actions: [
+        { label: "⚡ నిరంతరత సిమ్యులేటర్ రన్ చేయండి", action: "SIMULATE_UNLOCK" },
+        { label: "📍 P-118 జియోట్యాగ్ రుజువు చూడండి", action: "OPEN_PROOF_P118", sec: true }
+      ]
+    },
+    'LEGAL_LITIGATION': {
+      title: "న్యాయస్థాన స్టే ఆర్డర్లు & చట్టపరమైన ఆడిట్",
+      direct_answer: "కర్ణాటక హైకోర్టు రిట్ పిటిషన్ నం. 4021/2023 కింద పార్సిల్ P-118 పై న్యాయస్థాన స్టే అమల్లో ఉంది. యాజమాన్య హక్కుల వివాదం మరియు రెవెన్యూ రికార్డులకు, సర్వే విస్తీర్ణానికి మధ్య 15% తేడా ఉండటం వల్ల ఈ స్టే ఆర్డర్ ఇవ్వబడింది.",
+      statutory_authority: "భారత రాజ్యాంగం ఆర్టికల్ 226; జాతీయ రహదారుల చట్టం 1956 సెక్షన్ 3C/3D",
+      category_tag: "కోర్టు కేసు",
+      verified_tag: "✓ స్టే ఆర్డర్",
+      actions: [
+        { label: "⚖️ హైకోర్టు WP-4021/2023 ఉత్తర్వు చూడండి", action: "OPEN_CURRENT_PROOF" }
+      ]
+    },
+    'SIA_SOCIAL_SAFEGUARD': {
+      title: "SIA సామాజిక భద్రత & నియమం-4 ఆడిట్",
+      direct_answer: "బెంగళూరు-చెన్నై ప్యాకేజీ IV సామాజిక ప్రభావ అంచనా (SIA) లో 10 కుటుంబాలను సర్వే చేశారు. 6 గురు భూ యజమానులకు సెక్షన్ 23 అవార్డును ఖరారు చేయగా, జీవనోపాధిపై ఆధారపడిన 4 బలహీన కుటుంబాలు (HH-7 నుండి HH-10) ముసాయిదా అవార్డులో చేర్చబడలేదు. నిబంధన 4 ప్రకారం బలహీన వర్గాల రక్షణ కోసం స్వాధీనం నిలిపివేయబడింది.",
+      statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 16 & 31; ధర్తి నియమం 4",
+      category_tag: "సామాజిక భద్రత (SIA)",
+      verified_tag: "✓ రక్షణ కవచం",
+      actions: [
+        { label: "👥 SIA పత్రాలు చూడండి", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'EVIDENCE_GATE_INTEGRITY': {
+      title: "7-నిబంధనల సాక్ష్య ద్వారం & లోపాల నిర్బంధం",
+      direct_answer: "ఢిల్లీ-అమృత్‌సర్-కత్రా హైవేపై ప్రతిపాదన EC24B012PB109231 లో అటవీ విస్తీర్ణం 52.4 హెక్టార్ల నుండి నేరుగా 5,240 హెక్టార్లు (100 రెట్లు) గా తప్పుగా నమోదు కావడం వల్ల వ్యవస్థ స్వయంచాలకంగా నిధుల విడుదలను నిలిపివేసింది.",
+      statutory_authority: "ధర్తి 7-నిబంధనల సాక్ష్య ద్వారం",
+      category_tag: "సాక్ష్య పరిశీలన",
+      verified_tag: "✓ నిర్బంధించబడింది",
+      actions: [
+        { label: "🛡️ పరిశీలన స్థితి చూడండి", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    },
+    'GEOTAGGED_DOCUMENT_PROOF': {
+      title: "అధికారిక జియోట్యాగ్ పత్రం & సరిహద్దు",
+      direct_answer: "కుందన గ్రామంలోని పార్సిల్ P-118 కొరకు DGPS కోఆర్డినేట్స్ 13.2410° N, 77.6812° E వద్ద ధృవీకరించబడింది. రోడ్డు రవాణా మంత్రిత్వ శాఖ జారీ చేసిన ఫారెస్ట్ క్లియరెన్స్ పత్రం RFC 6234 SHA-256 డిజిటల్ సీల్‌తో భద్రపరచబడింది.",
+      statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 38",
+      category_tag: "జియోట్యాగ్ రుజువు",
+      verified_tag: "✓ SHA-256 సీల్",
+      actions: [
+        { label: "📜 అధికారిక పత్రం తెరవండి", action: "OPEN_CURRENT_PROOF" },
+        { label: "🗺️ GIS మ్యాప్ చూడండి", action: "SWITCH_GIS_MAP", sec: true }
+      ]
+    },
+    'FEDERATED_SCRAPERS': {
+      title: "15 పోర్టల్ సమగ్ర డేటా స్క్రేపర్ హబ్",
+      direct_answer: "ధర్తి ప్లాట్‌ఫారమ్ 15 రాష్ట్రాల భూ రికార్డులు (భూమి కర్ణాటక, గుజరాత్, పంజాబ్, యు.పి), ఈ-కోర్టులు మరియు భూమిరాశితో రియల్-టైమ్‌లో అనుసంధానించబడి 6 జాతీయ కారిడార్లను పర్యవేక్షిస్తుంది.",
+      statutory_authority: "డిజిటల్ ఇండియా ల్యాండ్ రికార్డ్స్ ఆధునీకరణ కార్యక్రమం (DILRMP)",
+      category_tag: "సమగ్ర స్క్రేపర్",
+      verified_tag: "✓ రియల్-టైమ్ సింక్",
+      actions: [
+        { label: "⚡ 15-పోర్టల్ స్క్రేప్ రన్ చేయండి", action: "RUN_CONCURRENT_SCRAPE" },
+        { label: "🏛️ స్క్రేపర్ హబ్ చూడండి", action: "SCROLL_SCRAPER_HUB", sec: true }
+      ]
+    },
+    'GENERAL_INQUIRY': {
+      title: "ధర్తి చట్టబద్ధమైన అంచనా",
+      direct_answer: "ధర్తి భారతదేశపు జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం, ఇది సెక్షన్ 3A నుండి 3G వరకు చట్టబద్ధమైన ప్రక్రియలను మరియు పరిహార గణనలను పర్యవేక్షిస్తుంది.",
+      statutory_authority: "భూ సేకరణ చట్టం 2013",
+      category_tag: "నియంత్రణ కేంద్రం",
+      verified_tag: "✓ అధికారిక",
+      actions: [
+        { label: "🏛️ ప్రాజెక్ట్ స్థితి చూడండి", action: "SWITCH_PROJECT_TRACKER" }
+      ]
+    }
+  }
+};
+
 /* ─── Phonetic Normalization for Natural Speech across Indian Languages ────── */
 function phoneticNormalize(text, lang) {
   if (!text) return '';
@@ -277,7 +656,7 @@ function phoneticNormalize(text, lang) {
       'ਰ':'r','ਲ':'l','ਵ':'v','ਸ':'s','ਹ':'h','ਸ਼':'sh','ਜ਼':'z',
       'ਲ਼':'l','ਣ਼':'n','ੲ':'i','ੳ':'u','ਾ':'aa','ਿ':'i','ੀ':'ee',
       'ੁ':'u','ੂ':'oo','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','਼':'',
-      'ੰ':'n','ੱ':'','ੲ':'i','ੳ':'u','।':'.','੍':'','ੵ':'y',
+      'ੰ':'n','ੱ':'','ਂ':'n','ੲ':'i','ੳ':'u','।':'.','੍':'','ੵ':'y',
       '੦':'0','੧':'1','੨':'2','੩':'3','੪':'4','੫':'5',
       '੬':'6','੭':'7','੮':'8','੯':'9',
     };
@@ -917,14 +1296,65 @@ class NicciAssistant {
     if (el) el.remove();
   }
 
+
+  /* ── Statutory Label localization ── */
+  getStatutoryLabel() {
+    const labels = {
+      'hi-IN': 'वैधानिक प्राधिकार',
+      'pa-IN': 'ਕਾਨੂੰਨੀ ਅਧਿਕਾਰ',
+      'ta-IN': 'சட்டப்பூர்வ அதிகாரம்',
+      'mr-IN': 'वैधानिक अधिकार',
+      'te-IN': 'చట్టబద్ధమైన అధికారం',
+      'en-IN': 'Statutory Authority'
+    };
+    return labels[this.currentLang] || labels['en-IN'];
+  }
+
+  /* ── Localize bot response according to user active language ── */
+  localizeResponse(resp, lang) {
+    if (!resp) return resp;
+    if (!lang || lang === 'en-IN' || lang.startsWith('en')) {
+      return resp;
+    }
+
+    const dict = NICCI_RESPONSES[lang];
+    if (!dict) return resp;
+
+    const cat = resp.category || 'GENERAL_INQUIRY';
+    const loc = dict[cat] || dict['GENERAL_INQUIRY'];
+    if (!loc) return resp;
+
+    return {
+      ...resp,
+      title: loc.title || resp.title,
+      direct_answer: loc.direct_answer || resp.direct_answer,
+      statutory_authority: loc.statutory_authority || resp.statutory_authority,
+      category_tag: loc.category_tag || resp.category,
+      verified_tag: loc.verified_tag || '✓ Tamper-Proof',
+      actions: loc.actions || null
+    };
+  }
+
   appendBotResponse(resp, queryText, currentProj) {
     if (!resp) return;
+
+    // Localize response to match active language (text and speech)
+    const localized = this.localizeResponse(resp, this.currentLang);
 
     const row = document.createElement('div');
     row.className = 'nicci-msg-row nicci-bot-row';
 
     let actionsHtml = '';
-    if (resp.category === 'BOTTLENECK_OPTIMIZATION' || resp.action_type === 'TRIGGER_UNLOCK_SIMULATION') {
+    if (localized.actions && localized.actions.length > 0) {
+      actionsHtml = `
+        <div class="nicci-action-cluster">
+          ${localized.actions.map(a => `
+            <button class="nicci-action-btn ${a.sec ? 'btn-sec' : ''}" data-action="${a.action}">
+              ${a.label}
+            </button>
+          `).join('')}
+        </div>`;
+    } else if (resp.category === 'BOTTLENECK_OPTIMIZATION' || resp.action_type === 'TRIGGER_UNLOCK_SIMULATION') {
       actionsHtml = `
         <div class="nicci-action-cluster">
           <button class="nicci-action-btn" data-action="SIMULATE_UNLOCK">⚡ Run Continuous Frontage Simulator</button>
@@ -966,14 +1396,14 @@ class NicciAssistant {
     row.innerHTML = `
       <div class="nicci-msg-bubble">
         <div class="nicci-bubble-header">
-          <span class="nicci-cat-tag">${resp.category || 'GOVERNMENT_VERDICT'}</span>
-          <span class="nicci-verified-tag">✓ Tamper-Proof</span>
+          <span class="nicci-cat-tag">${localized.category_tag || resp.category || 'GOVERNMENT_VERDICT'}</span>
+          <span class="nicci-verified-tag">${localized.verified_tag || '✓ Tamper-Proof'}</span>
         </div>
-        <div class="nicci-msg-title">${resp.title || 'Statutory Assessment'}</div>
-        <div class="nicci-msg-text">${resp.direct_answer}</div>
+        <div class="nicci-msg-title">${localized.title || resp.title || 'Statutory Assessment'}</div>
+        <div class="nicci-msg-text">${localized.direct_answer || resp.direct_answer}</div>
         ${metricsHtml}
         <div class="nicci-statutory-clause">
-          <span>⚖️ <strong>Statutory Authority:</strong> ${resp.statutory_authority || 'RFCTLARR Act 2013 &amp; NH Act 1956'}</span>
+          <span>⚖️ <strong>${this.getStatutoryLabel()}:</strong> ${localized.statutory_authority || resp.statutory_authority || 'RFCTLARR Act 2013 &amp; NH Act 1956'}</span>
         </div>
         ${actionsHtml}
         <div class="nicci-msg-time">${this.getCurrentTimestamp()}</div>
@@ -989,7 +1419,7 @@ class NicciAssistant {
     this.scrollToBottom();
 
     if (this.ttsEnabled) {
-      this.speak(resp.direct_answer);
+      this.speak(localized.direct_answer || resp.direct_answer);
     }
   }
 
