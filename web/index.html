@@ -216,9 +216,9 @@
     <button class="nav-tab-btn" data-tab="history-timeline">
       <span data-i18n="tab_history">⏱️ Bitemporal History & Datasets</span>
     </button>
-    <button class="nav-tab-btn" data-tab="cockpit">
-      <span data-i18n="tab_cockpit">📊 Executive Cockpit & GIS Map</span>
-      <span class="nav-pulse-badge">🗺️ MAP</span>
+    <button class="nav-tab-btn nav-tab-btn--split" data-tab="cockpit">
+      <span data-i18n="tab_cockpit" class="nav-tab-text-label">📊 Executive Cockpit &amp; GIS Map</span>
+      <span class="nav-pulse-badge nav-map-badge" onclick="event.stopPropagation(); window.app && window.app.switchTab('cockpit'); setTimeout(function(){var m=document.getElementById('map-canvas'); if(m){m.scrollIntoView({behavior:'smooth',block:'start'});}}, 320);">🗺️ MAP</span>
     </button>
     <button class="nav-tab-btn" data-tab="simulation-hub">
       <span data-i18n="tab_sim_hub">⚡ Statutory Sandbox &amp; Simulation</span>

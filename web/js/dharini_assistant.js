@@ -183,14 +183,105 @@ function phoneticNormalize(text, lang) {
       .replace(/\bDGPS\b/gi, 'डी जी पी एस')
       .replace(/\bCALA\b/gi, 'सक्षम प्राधिकारी काला');
   } else if (lang === 'pa-IN') {
+    // ── Gurmukhi → Roman phonetic transliteration ──
+    // Windows has only en-US voices; we must transliterate all Gurmukhi so
+    // the English TTS engine can speak Punjabi text correctly and fully.
+
+    // 1. Full phrase replacements (most specific first)
+    const gurmukhiPhrases = [
+      // Greetings & NICCI identity
+      ['ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'Sat Sri Akaal'],
+      ['ਮੈਂ ਨਿੱਕੀ ਹਾਂ', 'Main Nikki haan'],
+      ['ਮੈਂ NICCI ਹਾਂ', 'Main Nikki haan'],
+      ['ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ', 'Dharti zameen praapti sahaaik'],
+      ['ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ', 'Tuhadi kiven madad karaan'],
+      ['ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ', 'Main bol ke jawaab devaan gi'],
+      ['ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ', 'Aawaaz narration chaalu'],
+      // Welcome messages
+      ['ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ', 'Rashtriya zameen praapti control plane AI sahaaik'],
+      ['DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ', 'Dharti Rashtriya zameen praapti control plane di digital sahaaik'],
+      ['ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ', 'Aaj main tuhadi kis vishe vich madad kar sakdi haan'],
+      // Chip labels & questions
+      ['ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਕੌਰੀਡੋਰ ਕਿਉਂ ਰੁਕਿਆ ਹੈ', 'Bengaluru Chennai corridor kiyun rukia hai'],
+      ['GPS ਜੀਓਟੈਗ ਸਬੂਤ ਦਿਖਾਓ', 'GPS geotag saboot dikhaao'],
+      ['ਕੋਰਟ ਸਟੇ ਦੀ ਸਥਿਤੀ ਕੀ ਹੈ', 'court stay di sthiti ki hai'],
+      ['SIA ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ', 'SIA asurakhit parivaaraan di jaanch karo'],
+      ['ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ', 'Gujarat ate Punjab vich corridor labho'],
+      // Common domain words
+      ['ਕਰੋੜ ਰੁਪਏ', 'crore rupaye'],
+      ['ਕਰੋੜ', 'crore'],
+      ['ਰੁਪਏ', 'rupaye'],
+      ['ਕਿਲੋਮੀਟਰ', 'kilometre'],
+      ['ਕੌਰੀਡੋਰ', 'corridor'],
+      ['ਜ਼ਮੀਨ', 'zameen'],
+      ['ਪ੍ਰਾਪਤੀ', 'praapti'],
+      ['ਸਹਾਇਕ', 'sahaaik'],
+      ['ਭੂਮੀ', 'bhoomi'],
+      ['ਅਧਿਗ੍ਰਹਿਣ', 'adhigrahan'],
+      ['ਅਦਾਲਤ', 'adalat'],
+      ['ਸਟੇ', 'stay'],
+      ['ਮੁਆਵਜ਼ਾ', 'muaavzaa'],
+      ['ਰੁਕਾਵਟ', 'rukaavat'],
+      ['ਪਾਰਸਲ', 'parcel'],
+      ['ਹੈਕਟੇਅਰ', 'hectare'],
+      ['ਪਿੰਡ', 'pind'],
+      ['ਜ਼ਿਲ੍ਹਾ', 'zila'],
+      ['ਰਾਜ', 'raaj'],
+      ['ਪੰਜਾਬ', 'Punjab'],
+      ['ਗੁਜਰਾਤ', 'Gujarat'],
+      ['ਕੁਲੈਕਟਰ', 'Collector'],
+      ['ਇੰਜੀਨੀਅਰ', 'Engineer'],
+      ['ਅਧਿਕਾਰੀ', 'adhikaari'],
+      ['ਡਿਜੀਟਲ', 'digital'],
+      ['ਰਾਸ਼ਟਰੀ', 'Rashtriya'],
+      ['ਨਿੱਕੀ', 'Nikki'],
+      ['ਧਰਤੀ', 'Dharti'],
+    ];
+    for (const [gu, rom] of gurmukhiPhrases) {
+      clean = clean.split(gu).join(rom);
+    }
+
+    // 2. Money / units
     clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 ਕਰੋੜ ਰੁਪਏ')
-      .replace(/₹/g, 'ਰੁਪਏ ')
-      .replace(/km\b/gi, 'ਕਿਲੋਮੀਟਰ')
-      .replace(/\bNE-7\b/gi, 'ਐਨ ਈ 7')
-      .replace(/\bNICCI\b/gi, 'ਨਿੱਕੀ')
-      .replace(/\bDHARTI\b/gi, 'ਧਰਤੀ')
-      .replace(/\bPCI\b/gi, 'ਪੀ ਸੀ ਆਈ');
+      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 crore rupaye')
+      .replace(/₹/g, 'rupaye ')
+      .replace(/\bHa\b/gi, 'hectare')
+      .replace(/km\b/gi, 'kilometre');
+
+    // 3. Project codes
+    clean = clean
+      .replace(/\bNE-7\b/gi, 'N E 7 expressway')
+      .replace(/\bNE-4\b/gi, 'N E 4')
+      .replace(/\bNE-5\b/gi, 'N E 5')
+      .replace(/\bNE-2\b/gi, 'N E 2')
+      .replace(/\bNH-319B\b/gi, 'N H 319 B')
+      .replace(/\bNHAI\b/gi, 'N H A I')
+      .replace(/\bPCI\b/gi, 'P C I')
+      .replace(/\bNICCI\b/gi, 'Nikki')
+      .replace(/\bDHARTI\b/gi, 'Dharti')
+      .replace(/\bRFCTLARR\b/gi, 'zameen adhigrahan kaanoon')
+      .replace(/\bDGPS\b/gi, 'D G P S')
+      .replace(/\bMoRTH\b/gi, 'sadak vibhaag')
+      .replace(/\bCALA\b/gi, 'CALA')
+      .replace(/\bSIA\b/gi, 'S I A')
+      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'writ yaachika $1 by $2')
+      .replace(/\bP-(\d+)\b/gi, 'parcel P $1');
+
+    // 4. Character-level Gurmukhi → Roman fallback for any remaining Gurmukhi
+    const gurmukhiCharMap = {
+      'ਅ':'a','ਆ':'aa','ਇ':'i','ਈ':'ee','ਉ':'u','ਊ':'oo','ਏ':'e','ਐ':'ai',
+      'ਓ':'o','ਔ':'au','ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਙ':'ng',
+      'ਚ':'ch','ਛ':'chh','ਜ':'j','ਝ':'jh','ਞ':'ny','ਟ':'t','ਠ':'th',
+      'ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh',
+      'ਨ':'n','ਪ':'p','ਫ':'ph','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y',
+      'ਰ':'r','ਲ':'l','ਵ':'v','ਸ':'s','ਹ':'h','ਸ਼':'sh','ਜ਼':'z',
+      'ਲ਼':'l','ਣ਼':'n','ੲ':'i','ੳ':'u','ਾ':'aa','ਿ':'i','ੀ':'ee',
+      'ੁ':'u','ੂ':'oo','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','਼':'',
+      'ੰ':'n','ੱ':'','ੲ':'i','ੳ':'u','।':'.','੍':'','ੵ':'y',
+      '੦':'0','੧':'1','੨':'2','੩':'3','੪':'4','੫':'5',
+      '੬':'6','੭':'7','੮':'8','੯':'9',
+    };
+    clean = clean.split('').map(ch => gurmukhiCharMap[ch] !== undefined ? gurmukhiCharMap[ch] : ch).join('');
   } else if (lang === 'ta-IN') {
     clean = clean
       .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 கோடி ரூபாய்')
