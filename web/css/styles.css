@@ -8814,24 +8814,24 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
    CITIZEN CORNER v2 — Hub & Spoke (Floating button + Bottom Sheet)
    ========================================================================== */
 
-/* Floating trigger - Warm Light-Yellow / Prestige Gold Palette (Enlarged) */
+/* Floating trigger - Royal Indigo / Digital India Civic Palette (High Pop, Zero Clash) */
 .citizen-corner-float-btn {
   position: fixed;
   bottom: 84px;
   right: 20px;
   z-index: 2450;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
-  border: 2px solid #b45309;
-  border-left: 5px solid #d97706;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%);
+  border: 2px solid #ffffff;
+  border-top: 3.5px solid #c7d2fe;
   border-radius: 36px;
   padding: 8px 18px 8px 10px;
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgba(180, 83, 9, 0.30), 0 3px 10px rgba(0, 33, 71, 0.14);
+  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.42), 0 3px 10px rgba(0, 0, 0, 0.16);
   transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  color: #002147;
+  color: #ffffff;
   outline: none;
   animation: ccBtnIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -8841,24 +8841,24 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 }
 .citizen-corner-float-btn:hover {
   transform: translateY(-3px) scale(1.03);
-  background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
-  border-color: #92400e;
-  border-left-color: #b45309;
-  box-shadow: 0 14px 36px rgba(180, 83, 9, 0.42), 0 4px 14px rgba(0, 33, 71, 0.22);
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 50%, #6d28d9 100%);
+  border-color: #ffffff;
+  box-shadow: 0 14px 36px rgba(79, 70, 229, 0.55), 0 4px 14px rgba(0, 0, 0, 0.24);
 }
 .citizen-float-icon-wrap {
   width: 42px; height: 42px; border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #f59e0b;
+  border: 2px solid #c7d2fe;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.3rem; flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  color: #4f46e5;
 }
 .citizen-float-text { display: flex; flex-direction: column; align-items: flex-start; }
-.citizen-float-title { font-size: 0.88rem; font-weight: 900; color: #002147; letter-spacing: 0.4px; line-height: 1.25; }
-.citizen-float-sub   { font-size: 0.70rem; color: #78350f; font-weight: 700; margin-top: 1px; }
-.citizen-float-arrow { font-size: 1.2rem; color: #b45309; font-weight: 900; transition: transform 0.18s; }
-.citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(4px); color: #78350f; }
+.citizen-float-title { font-size: 0.88rem; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,0.20); }
+.citizen-float-sub   { font-size: 0.70rem; color: #e0e7ff; font-weight: 700; margin-top: 1px; }
+.citizen-float-arrow { font-size: 1.2rem; color: #ffffff; font-weight: 900; transition: transform 0.18s; }
+.citizen-corner-float-btn:hover .citizen-float-arrow { transform: translateX(4px); color: #fde047; }
 
 /* Overlay */
 .cc-overlay {
