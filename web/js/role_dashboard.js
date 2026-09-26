@@ -657,18 +657,29 @@ class RoleDashboardManager {
           <!-- Quick Navigation Shortcuts: Money Flow Animation & Visual Charts -->
           <div class="role-banner-shortcuts">
             <button type="button" class="role-shortcut-btn role-shortcut-money" onclick="window.scrollToDashboardSection('animated-money-flow-section')" title="Jump to Animated Money Flow ('Where Did ₹800 Crore Go?')">
-              <span class="role-shortcut-icon">🌊</span>
+              <span class="role-shortcut-icon-box">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12M6 8h12M6 13l7 8M6 13h5a4 4 0 0 0 0-8H6"/>
+                  <path d="M19 14l3 3-3 3M22 17h-6"/>
+                </svg>
+              </span>
               <div class="role-shortcut-body">
                 <span class="role-shortcut-title">Money Flow Animation</span>
-                <span class="role-shortcut-hint">₹800 Cr PFMS Pipeline &darr;</span>
+                <span class="role-shortcut-hint">PFMS ₹800 Cr Pipeline</span>
               </div>
+              <span class="role-shortcut-badge" aria-hidden="true">&darr;</span>
             </button>
             <button type="button" class="role-shortcut-btn role-shortcut-charts" onclick="window.scrollToDashboardSection('dashboard-charts-section')" title="Jump to Visual Intelligence & Analytics Suite">
-              <span class="role-shortcut-icon">📊</span>
+              <span class="role-shortcut-icon-box">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 20V10M12 20V4M6 20v-6"/>
+                </svg>
+              </span>
               <div class="role-shortcut-body">
                 <span class="role-shortcut-title">Charts &amp; Visuals</span>
-                <span class="role-shortcut-hint">Visual Intelligence Suite &darr;</span>
+                <span class="role-shortcut-hint">Visual Intelligence Suite</span>
               </div>
+              <span class="role-shortcut-badge" aria-hidden="true">&darr;</span>
             </button>
           </div>
         </div>
