@@ -92,109 +92,178 @@ flowchart TD
 
 ---
 
-## 🌟 Comprehensive 16-Flagship Feature Matrix
+## 🌟 Comprehensive Platform Capabilities & Features
 
 DHARTI unifies all aspects of linear land acquisition across statutory bodies, revenue collectors, project directors, and citizens:
 
-### 1. 🏛️ National Executive Cockpit & Persona Switching
-- Multi-persona governance supporting 5 official roles:
-  1. **Project Director (NHAI PIU)**: Linear construction frontage, contractor idling risks, continuous chainage.
-  2. **CALA / Competent Authority**: Statutory inquiry clocks, section 3G award approvals, hearing dockets.
-  3. **Central Ministry / MoRD (DoLR)**: Macro national KPIs, capital outlay deployment, inter-state monitoring.
-  4. **State Revenue Department**: Cadastral mutation tracking, RoR concordance, joint survey verification.
-  5. **CAG / Statutory Auditor**: Cryptographic ledger integrity, PFMS escrow audits, payment trace.
-- Zero-reload instantaneous role synchronization across all cards and map layers.
+### 1. 🛣️ "The Broken Highway" PCI Visual Ribbon & 1-Click Paving Unlock
+- Real-time linear highway ribbon that visually maps every single linear meter of the corridor (Km 0.0 to Km 12.0).
+- Color-coded possession statuses: 
+  - 🟢 **Green**: Acquired, fully possessed, and evidence-ready.
+  - 🟡 **Amber**: Quarantined by the 7-Rule Evidence Gate (disputed/missing docs).
+  - 🔴 **Red**: Severe bottleneck / High Court injunction stay order (Parcel P-118, Km 5.0 to 6.5).
+- **Interactive 1-Click Paving Unlock**: With a single button click, resolves the stay order via Section 3H Escrow Dissolution; the road ribbon turns green, continuous frontage jumps live from **41.7% to 100.0%**, and a road paving machine animation sweeps through the corridor.
 
-### 2. 🗺️ Cadastral GIS & All-India Spatial Demarcation
-- High-performance Leaflet cadastral GIS rendering sub-meter WGS84 revenue plot boundaries.
-- Live geographic coverage across **6 Priority National Expressways**:
-  - Bengaluru-Chennai Expressway (NE-7) Package IV (Primary Demonstration Corridor)
-  - Delhi-Mumbai Expressway (NE-4) Pkg-12
-  - Delhi-Amritsar-Katra (NE-5) Pkg-08
-  - Varanasi-Ranchi-Kolkata (NH-319B)
-  - Eastern Peripheral Expressway (NE-2)
-  - Purvanchal Expressway Corridor
-- Dynamic spatial beacons highlighting stay-order injunction zones, title mismatches, and severed frontage.
-
-### 3. 🛣️ "The Broken Highway" PCI Visual Ribbon & 1-Click Paving Unlock
-- Real-time chainage ribbon mapping every linear meter from Km 0.0 to Km 12.0.
-- Color-coded possession statuses: Evidence-Ready (Green), Inactive / Quarantined (Amber), High Court Stay Severed (Red).
-- Interactive **1-Click Paving Unlock Simulator**: Simulates resolving Parcel P-118 High Court stay, demonstrating immediate continuous frontage surge from **41.7% to 100.0%**.
-
-### 4. 🌊 Animated Public Money Flow (PFMS Particle Physics)
-- High-fidelity interactive HTML5 Canvas Sankey visualization.
-- Tracks **₹800 Crore Central Infrastructure Capital Outlay** through 3 statutory stages:
-  1. `MoRTH Treasury Capex`
+### 2. 🌊 Animated Public Money Flow (PFMS ₹800 Cr Particle Physics Sankey)
+- Interactive HTML5 Canvas Sankey diagram tracking **₹800 Crore Central Infrastructure Outlay**.
+- Visualizes the complete financial journey across 3 statutory stages:
+  1. `MoRTH Treasury Capex Allocation`
   2. `CALA Devanahalli Escrow Account`
   3. `Direct Benefit Transfer (DBT) to Verified Landowners`
-- Real-time particle animation showing capital lockup (₹4.50 Cr frozen under injunction) and instant escrow dissolution.
+- **Real-time Particle Flow**: Animated glowing particles flow dynamically through the financial conduit.
+- **Escrow Lockup Simulation**: Visually highlights ₹4.50 Crore frozen in escrow due to High Court stay WP 4021/2023.
+- **Instant Escrow Dissolution**: A live action button immediately releases the locked escrow funds and dispatches DBT payments to 28 farmer bank accounts in real time.
 
-### 5. 🧮 RFCTLARR 2013 Statutory Award & Solatium Calculator
-- Automated computation engine strictly implementing **First Schedule (Sections 26–30)**:
-  - Base Market Value determined via registered circle rates and stamp duty precedents.
-  - Rural Multiplication Factor ($1.0\times$ to $2.0\times$ based on distance from urban limits).
-  - **100% Solatium** mandate under Section 30(1).
-  - **12% Additional Market Value Interest** under Section 30(3) calculated from Section 4/11 notification date.
-- Instant generation of printable official **Form-VII Statutory Award Notice**.
+### 3. 🗺️ Cadastral GIS Alignment Map (Sub-Meter Revenue Polygons)
+- High-performance Leaflet GIS engine rendering authoritative sub-meter WGS84 cadastral plots directly over high-resolution satellite imagery.
+- **Multi-Corridor Coverage across 6 National Expressways**:
+  1. *Bengaluru-Chennai Expressway (NE-7) Package IV* (Main 12.0 Km demonstration corridor)
+  2. *Delhi-Mumbai Expressway (NE-4)*
+  3. *Delhi-Amritsar-Katra (NE-5)*
+  4. *Varanasi-Ranchi-Kolkata (NH-319B)*
+  5. *Eastern Peripheral Expressway (NE-2)*
+  6. *Purvanchal Expressway Corridor*
+- **Interactive Spatial Beacons**: Glowing orange markers pinpoint contested parcels, stay-order injunctions, and severed frontage.
+- **Macro Zoom Navigation**: Single-click All-India overview that smoothly zooms directly to village-level cadastral plots.
+- **Native Browser Fullscreen Mode**: Dedicated button to expand the GIS map into an immersive full-window operational mode.
 
-### 6. 📝 e-Adhigrahan National Proposal Gateway
-- Digital scrutiny portal implementing PS 26016 Core Requirements 1 & 2.
-- 5-Gate Quasi-Judicial Clearance Pipeline:
-  - *Gate 1*: Alignment DPR & PARIVESH Eco-Check
-  - *Gate 2*: SIA Exemption & Section 3A / Section 11 Notification
-  - *Gate 3*: Joint Measurement Survey (JMS) & Concordance
-  - *Gate 4*: Section 3D / Section 19 Declaration & Section 23 Award
-  - *Gate 5*: PFMS Compensation Disbursement & Land Possession Handover
+### 4. 🧮 RFCTLARR 2013 Statutory Award & Solatium Calculator
+- Automated statutory compensation calculation strictly implementing **First Schedule (Sections 26 to 30)** of the RFCTLARR Act 2013:
+  - **Base Market Value**: Calculated from registered circle rates and registered stamp-duty sale precedents.
+  - **Rural Multiplication Factor**: Automatically scales from $1.0\times$ to $2.0\times$ based on radial distance from urban limits.
+  - **100% Solatium**: Mandatory statutory solatium under Section 30(1) (doubling the basic compensation).
+  - **12% Additional Market Value Interest**: Under Section 30(3), computed from the date of Section 3A/4 notification to the award date.
+  - **Asset Valuation**: Breakdown for standing timber, borewells, farm houses, and crop damages.
+- **Printable Form-VII Statutory Award Notice**: Single-click generates a clean, official, itemized award certificate ready for printing or court submission.
 
-### 7. 🔀 Interactive Statutory Process Flowchart Modal
-- Visual end-to-end statutory decision network covering 5 milestones and 8 regulatory gates.
-- Displays parallel institutional rails (Project Authority, Revenue Administration, Judiciary, Landowner Welfare).
-- 1-click deep routing to relevant statutory tools directly from workflow steps.
+### 5. 📝 e-Adhigrahan National Proposal Requisition & Scrutiny Gateway (PS 26016 Core)
+- Digital requisition portal implementing PS 26016 Core Requirements 1 & 2.
+- Automated **5-Gate Quasi-Judicial Clearance Pipeline**:
+  - *Gate 1*: Alignment DPR & PARIVESH Eco-Check (cross-referencing MoEFCC wildlife/forest data).
+  - *Gate 2*: SIA Exemption & Section 3A / Section 11 Preliminary Notification.
+  - *Gate 3*: Joint Measurement Survey (JMS) & Land Title Concordance.
+  - *Gate 4*: Section 3D / Section 19 Final Declaration & Section 23 Award Approval.
+  - *Gate 5*: Direct PFMS Compensation Disbursement & Field Possession Handover.
+- Interactive submission gateway where requiring agencies can draft, validate, and track proposals through digital scrutiny.
 
-### 8. 🤖 NICCI Multilingual Indic Voice AI Legal Assistant
-- Dual-mode Voice AI assistant with authoritative Indian Legal Phonetic Normalization.
-- Understands and speaks in **6 Indian Languages**: Hindi, English, Punjabi, Tamil, Marathi, and Telugu.
-- Strict female voice priority (`en-IN`, `hi-IN`, `Microsoft Neerja`, `Microsoft Swara`, `Google हिन्दी`).
-- Answers complex queries on Land Acquisition Act precedents, stay orders, compensation formulas, and RoR mismatches.
+### 6. 🔀 Interactive Statutory Process Flowchart Modal
+- An end-to-end visual workflow modal displaying the entire acquisition lifecycle across **5 major milestones and 8 regulatory gates**.
+- Maps out **4 parallel agency tracks**:
+  - *Project Requiring Body* (NHAI/MoRTH)
+  - *Revenue Administration* (District Collector & CALA)
+  - *Judiciary & Dispute Redressal* (High Court / LARR Authority)
+  - *Citizen & Landowner Safeguards* (R&R entitlements & DBT)
+- Every node in the flowchart contains interactive deep-link action buttons that immediately open the corresponding tool.
 
-### 9. 🌾 Kisan Seva Kendra & WhatsApp Kisan Bot
-- Direct farmer touchpoint for rural landowners.
-- Live telephone Voice Call Assistance (`📞`) with automatic Hindi speech recognition.
-- Instant Survey Lookup, RTC / Hissa-Phani Residual Land Certificate verification.
-- Time-stamped grievance docket generation with statutory 15-day SLA tracker.
+### 7. 🤖 NICCI Multilingual Indic Voice AI Legal Assistant
+- Dual-engine speech assistant equipped with Speech-to-Text (STT) and Text-to-Speech (TTS).
+- Operates in **6 Indian Languages**: Hindi (`hi-IN`), Indian English (`en-IN`), Punjabi (`pa-IN`), Tamil (`ta-IN`), Marathi (`mr-IN`), and Telugu (`te-IN`).
+- **Indian Legal Phonetic Normalization**: Specifically corrects pronunciations for complex statutory terms like *RFCTLARR, DGPS, CALA, NHAI, PFMS, ULPIN, Solatium, WP 4021/2023, and P-118*.
+- Includes Gurmukhi Bindi phonetic Romanization to ensure native-sounding Punjabi speech on all operating systems.
+- **Strict Female Voice Priority**: Automatically matches authoritative Indian female neural voices (`Microsoft Neerja`, `Microsoft Swara`, `Google हिन्दी`).
+- Answers questions on Land Acquisition law, court stay precedents, compensation formulas, and survey dockets.
 
-### 10. 👤 Citizen Self-Service Corner
-- 3-in-1 public transparency portal:
-  - Claim Status & Bank Account Verification Lookup.
-  - Section 15(2) Hearing Request Filing.
-  - Multi-lingual chatbot guidance.
+### 8. 🌾 WhatsApp Kisan Seva Kendra & Kisan Bot
+- Direct touchpoint tailored for rural landowners and farmers.
+- **Live Telephone Voice Call Mode (`📞`)**: Farmers can speak directly into the bot using continuous Hindi speech recognition and receive spoken responses.
+- **Instant Survey Number Lookup**: Entering a survey number (e.g. Survey No. 101/2A) instantly returns total land area, acquired portion, compensation due, and possession status.
+- **Hissa-Phani Residual Land Certificate**: Digital verification and generation of certificates for unacquired residual land parcels.
+- **15-Day Statutory Grievance SLA Tracker**: Auto-generates a time-stamped grievance docket with a countdown timer to ensure compliance with statutory hearing timelines.
 
-### 11. 📋 Final MIS Executive Audit Report
-- Print-ready Government briefing dossier.
-- Aggregates corridor metrics, financial disbursement summaries, bottleneck analyses, and CAG compliance declarations into an executive document with 1-click browser printing (`Ctrl+P`).
+### 9. 👤 Citizen Self-Service Corner (Unified Public Transparency Hub)
+- A dedicated 3-in-1 public transparency portal:
+  - **Claim Status & Bank Verification Desk**: Allows citizens to check whether their Aadhaar/PAN is linked to PFMS escrow for direct compensation.
+  - **CALA Grievance Desk**: Direct portal for filing Section 15(2) and Section 3C objections regarding compensation amounts or boundary demarcations.
+  - **Interactive FAQ & NyayaBot**: Automated statutory guidance for affected landowners.
 
-### 12. ☁️ Custom Dataset Ingestion & Live Connect Hub
-- Interactive federated connectivity testing suite covering:
-  1. Open Government Data (OGD India API)
-  2. Google Drive Evidence Vault
-  3. Neon PostgreSQL + PostGIS DB
-  4. Custom REST Ingestion Gateways
-- Real-time ping latency measurement and JSON payload validator.
+### 10. 📋 Final MIS Executive Audit Report
+- Print-ready official Government briefing dossier.
+- Automatically compiles:
+  - Corridor physical continuity index and chainage completion.
+  - Total compensation budget vs. disbursed funds vs. escrow-locked amounts.
+  - Active bottleneck parcels and court injunction summaries.
+  - CAG statutory compliance declarations.
+- Formatted with dedicated print CSS for single-click clean printing (`Ctrl + P`).
 
-### 13. 🧪 Statutory Sandbox & Bottleneck Simulator
-- Interactive 6-step testing sandbox for evaluators.
-- Allows injecting synthetic High Court stay orders, missing RoR records, or environmental disputes to test the 7-Rule Evidence Gate quarantine mechanics.
+### 11. ☁️ Custom Dataset Ingestion & Live Connect Suite
+- Federated interoperability hub testing real-time connectivity across 4 major sources:
+  1. *Open Government Data (OGD India API)*
+  2. *Google Drive Immutable Evidence Vault*
+  3. *Neon Serverless PostgreSQL + PostGIS Database*
+  4. *Custom External REST Gateways*
+- Displays real-time ping latency and allows evaluators to input custom JSON/GeoJSON files for schema validation.
 
-### 14. ⏱️ Bitemporal Audit Timeline & RFC 6234 SHA-256 Ledger
-- Visual state timeline showing record evolution across Valid Time and Transaction Time.
-- Monospace delta blocks displaying exact property mutations with unbroken cryptographic hash links.
+### 12. ⚡ Quick Go-Through Priority Feature Navigator
+- Executive distraction-free launcher located on the bottom-left of the screen (`⚡ Quick Go-Through`).
+- Opens a clean Government of India modal featuring **10 priority feature cards** with official vector SVG emblems.
+- Zero horizontal overflow and instant 1-click redirection to all primary platform modules.
 
-### 15. 📱 PWA & Native Android APK
-- Progressive Web App with offline service worker caching for field revenue officers.
-- Standalone Android APK download package directly accessible from the top government bar.
+### 13. 🏛️ National Executive Cockpit & 5-Role Persona Switching
+- Instant role-based synchronization across 5 official personas:
+  1. **Project Director (NHAI PIU)**: Focuses on physical continuous frontage, contractor mobilization, and construction risks.
+  2. **CALA / Competent Authority**: Focuses on inquiry hearings, section 3G awards, and statutory notice deadlines.
+  3. **Central Ministry / MoRD (DoLR)**: Macro national KPIs, capital outlay deployment, and inter-state tracking.
+  4. **State Revenue Department**: Cadastral mutations, RoR/RTC title concordance, and survey verifications.
+  5. **CAG / Statutory Auditor**: Cryptographic hash ledger, escrow audits, and payment trace integrity.
+- Switching roles instantly recalibrates metrics, banner mandates, and map overlays with zero page reloads.
 
-### 16. ⚡ Quick Go-Through Priority Navigator
-- Executive launcher consolidating the top 10 flagship tools into a distraction-free, 2-column GoI portal modal with zero horizontal scroll and instant 1-click module redirection.
+### 14. 🛡️ 7-Rule Quasi-Judicial Evidence Gate (Accept / Quarantine Engine)
+- High-performance verification gate that evaluates every land record across 7 statutory rules:
+  - *Rule 1*: Cryptographic SHA-256 hash validation.
+  - *Rule 2*: Survey number concordance against State Land Records (Bhoomi/RoR).
+  - *Rule 3*: High Court stay order check via e-Courts dockets.
+  - *Rule 4*: Forest/Eco-sensitive zone check via PARIVESH.
+  - *Rule 5*: PFMS escrow account linking & bank validation.
+  - *Rule 6*: Cadastral boundary spatial overlap check.
+  - *Rule 7*: Social Impact Assessment (SIA) family inclusion match.
+- Automatically marks clean parcels as **ACCEPTED** and sends conflicting records to a quasi-judicial **QUARANTINE** ledger.
+
+### 15. ⚡ Pure C++17 Physical Continuity Invariant (PCI) Engine
+- Low-level native algorithmic core (`pci_engine.cpp`).
+- Performs interval merging on corridor chainages $[K_{\text{start}}, K_{\text{end}}]$ in $O(N \log N)$ time.
+- Evaluates total ready chainage versus the longest unbroken continuous run.
+- Provides **Bottleneck Unlock Simulation**: Mathematically computes and ranks every bottleneck parcel by the exact linear kilometers of continuous frontage gained upon its resolution.
+
+### 16. ⏱️ Bitemporal Audit Timeline & RFC 6234 Cryptographic Ledger
+- Dual-timeline state tracking separating **Valid Time** (when the event occurred on the ground) from **Transaction Time** (when the system recorded it).
+- Eliminates retroactive backdating or tampering of government records.
+- Every state transition is cryptographically chained using SHA-256 hashes, producing an unbroken audit log for CAG statutory inspectors.
+
+### 17. 🧪 Interactive Manual Testing Sandbox & Anomaly Simulator
+- Step-by-step interactive testing panel built for evaluators and judges.
+- Lets users inject synthetic test anomalies:
+  - Invalidate a title deed to trigger Rule 2.
+  - File a mock High Court stay order to sever corridor continuity.
+  - Attempt an award declaration while leaving an SIA family unmapped.
+- Displays real-time diagnostic advisories, field verification checklists, and circuit-breaker activations.
+
+### 18. 👨‍👩‍👧‍👦 "No-Family-Invisible" Social Impact Assessment (SIA) Engine
+- Implements RFCTLARR Section 16(1) statutory protection for vulnerable, landless, and tenant families.
+- Automatically cross-checks the SIA baseline census against Section 23 compensation awards.
+- If any identified tenant or agricultural laborer family is omitted from rehabilitation packages, the system engages a **hard circuit breaker** blocking award finalization.
+
+### 19. 💾 Dual-Tier Hybrid Storage Architecture (Neon PostGIS + Google Drive Vault)
+- **Control Plane Database**: Neon Serverless PostgreSQL with PostGIS extension for spatial queries, parcel boundaries, ULPIN indexes, and bitemporal transaction logs.
+- **Immutable Evidence Vault**: Google Drive API v3 structured vault (`dharti_vault/projects/{corridor_id}/{date}/`) holding unmodifiable signed Gazette PDFs, DGPS survey dockets, and bank transaction advices.
+
+### 20. 🔌 Python-C++ REST API Server (`scripts/dharti_api_server.py`)
+- High-concurrency asynchronous API server bridging native C++ binaries with the web presentation layer.
+- Serves live endpoints:
+  - `/api/health`: System health and component status.
+  - `/api/projects`: Corridor geometries, chainages, and bottleneck metrics.
+  - `/api/parcels`: Individual plot ownership, compensation, and legal status.
+  - `/api/pci/calculate`: Real-time C++ interval merging calculation.
+  - `/api/proposals`: Digital requisition submission and multi-gate scrutiny.
+
+### 21. 📱 Progressive Web App (PWA) & Native Android APK
+- Service Worker implementation enabling field revenue officers to access cadastral surveys and parcel records completely offline in remote rural areas.
+- Direct download access for the standalone native Android APK package (`📲 APK डाउनलोड करें`) directly from the top navigation bar.
+
+### 22. 🇮🇳 GIGW 3.0 Government Design System & Bilingual Accessibility
+- Official Ashoka Navy (`#002147`), Indian Saffron (`#ff9933`), and India Green (`#138808`) palette.
+- Inter font stack for English UI, Noto Sans Devanagari for Indic text, and JetBrains Mono for ULPINs and hashes.
+- Full bilingual parity across English and Hindi with **strictly 1,408 Devanagari characters and zero mojibake**.
+- Integrated accessibility font scaling controls (`A-`, `A`, `A+`) and skip-to-main-content navigational anchors.
 
 ---
 
@@ -242,46 +311,6 @@ Execute the pre-compiled C++ core engine directly against real data assets:
 
 ---
 
-## 🌐 Production Deployment Guide
-
-Deploying DHARTI to production ensures that all evaluators and judges can access the complete platform online with zero configuration:
-
-### Option A: Static Frontend on Vercel / Netlify / GitHub Pages
-
-The frontend operates with complete self-contained data fallbacks, ensuring all 16 features (Cadastral GIS, Money Flow, Award Calculator, NICCI AI, Flowcharts, etc.) function 100% identically even without a live backend:
-
-1. **Deploying on Vercel**:
-   - Push repository to GitHub.
-   - Import project into [Vercel](https://vercel.com).
-   - Set **Root Directory** to `web`.
-   - Leave build command blank; output directory is `.`.
-   - Click **Deploy**.
-
-2. **Deploying on GitHub Pages**:
-   - In GitHub Repository Settings -> **Pages**.
-   - Source: Deploy from a branch -> `main` branch -> `/web` folder.
-   - Click **Save**. The portal will be live in 60 seconds at `https://<username>.github.io/<repo>/`.
-
-### Option B: Full-Stack Deployment (Frontend + Python-C++ REST API) on Render / Railway
-
-For full API server operation with live `/api/projects`, `/api/pci/calculate`, and `/api/proposals`:
-
-1. **Create `Dockerfile` in root**:
-   ```dockerfile
-   FROM python:3.11-slim
-   WORKDIR /app
-   COPY . .
-   EXPOSE 8080
-   CMD ["python", "scripts/dharti_api_server.py", "8080"]
-   ```
-2. **Deploy on Render**:
-   - Create a new **Web Service** pointing to your repo.
-   - Environment: `Python 3`.
-   - Start Command: `python scripts/dharti_api_server.py $PORT`.
-   - Add environment variables from `.env.example` if connecting to live Neon PostgreSQL or Google Drive.
-
----
-
 ## 📁 Repository Directory Structure
 
 ```
@@ -289,7 +318,7 @@ DHARTI/
 ├── bin/                                       # Compiled native binaries
 │   └── dharti_cli.exe                         # High-performance C++ CLI executable
 ├── changelogs/                                # Comprehensive chronological change history
-│   ├── index.md                               # Catalog index of all 53 version iterations
+│   ├── index.md                               # Catalog index of all 54 version iterations
 │   └── v0.32.53_...md                         # Detailed incremental changelogs
 ├── data/                                      # Real-world authoritative JSON datasets
 │   ├── cadastral/                             # Bhoomi revenue parcel boundaries
@@ -333,15 +362,6 @@ DHARTI/
     │   └── ...                                # Specialized modules
     └── index.html                             # Single Page Executive Control Plane Portal
 ```
-
----
-
-## 🇮🇳 GIGW 3.0 & Digital India Compliance
-
-- **Typography**: Official Inter font hierarchy for English and Noto Sans Devanagari for Indic scripts.
-- **Bilingual Accessibility**: 100% parity across English and Hindi interfaces with zero Unicode mojibake (strictly 1,408 Devanagari characters preserved).
-- **Accessibility Tools**: Integrated font resizing (`A-`, `A`, `A+`), high-contrast slate borders, skip-to-main-content navigational anchors, and screen-reader accessibility labels.
-- **National Colors**: Authentic Ashoka Navy (`#002147`), Indian Saffron (`#ff9933`), and India Green (`#138808`) palette per Department of Land Resources standards.
 
 ---
 
