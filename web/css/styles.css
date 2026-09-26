@@ -132,8 +132,8 @@ code, pre, kbd, samp,
 
 /* Header & Top Bar */
 .gov-top-bar {
-  background: #001f3f;
-  color: #f1f5f9;
+  background: #001f3f !important;
+  color: #f1f5f9 !important;
   padding: 4px 32px;
   font-size: 0.76rem;
   display: flex;
