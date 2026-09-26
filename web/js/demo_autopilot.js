@@ -95,14 +95,14 @@ class DemoAutopilotManager {
       {
         id: "feat-flowchart",
         section: "statutory",
-        tag: "⭐ OFFICIAL FLOWCHART",
+        isWide: true,
+        tag: "OFFICIAL DECISION FLOWCHART",
         title: "Statutory Process Flowchart",
-        desc: "End-to-End 5-Stage / 8-Gate Decision Workflow & Evidence Rails",
+        desc: "Interactive 5-Stage Lifecycle Journey, Parallel Evidence Rails & Cross-Agency Clearances",
         icon: "🔄",
         themeColor: "#4f46e5",
         badgeBg: "#eef2ff",
         badgeColor: "#4338ca",
-        iconBg: "linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)",
         btnText: "Inspect Flowchart ↗",
         action: () => {
           this.closeModal();
@@ -120,12 +120,11 @@ class DemoAutopilotManager {
         section: "spatial",
         tag: "SPATIAL & REVENUE PLOTS",
         title: "Cadastral GIS Map",
-        desc: "Sub-Meter WGS84 Revenue Polygons & 6 Corridors",
+        desc: "Sub-Meter WGS84 Revenue Polygons, Mutation Boundaries & 6 Corridors",
         icon: "🗺️",
         themeColor: "#0284c7",
         badgeBg: "#f0f9ff",
         badgeColor: "#0369a1",
-        iconBg: "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)",
         btnText: "Explore Map ↗",
         action: () => {
           this.closeModal();
@@ -146,12 +145,11 @@ class DemoAutopilotManager {
         section: "spatial",
         tag: "PUBLIC FINANCE PIPELINE",
         title: "Where Did ₹800 Cr Go?",
-        desc: "Live PFMS Particle Physics: Capex to Escrow & DBT",
+        desc: "Live PFMS Particle Physics: Capex Allocation to Escrow & Landowner DBT",
         icon: "💸",
         themeColor: "#d97706",
         badgeBg: "#fffbeb",
         badgeColor: "#b45309",
-        iconBg: "linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)",
         btnText: "Trace Flow ↗",
         action: () => {
           this.closeModal();
@@ -171,12 +169,11 @@ class DemoAutopilotManager {
         section: "spatial",
         tag: "STATUTORY AUDIT DOSSIER",
         title: "Final MIS Executive Report",
-        desc: "Print-Ready Government Dossier & Status Briefing",
+        desc: "Print-Ready Government Dossier, Acquisition Summaries & Status Briefing",
         icon: "📋",
         themeColor: "#002147",
         badgeBg: "#f1f5f9",
         badgeColor: "#002147",
-        iconBg: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)",
         btnText: "View Dossier ↗",
         action: () => {
           this.closeModal();
@@ -197,12 +194,11 @@ class DemoAutopilotManager {
         section: "spatial",
         tag: "FEDERATED INGESTION",
         title: "Custom Data & Live Connect",
-        desc: "15 Portals, Google Drive Vault, Neon PostGIS & Custom API",
+        desc: "15 Portals, Google Drive Vault, Neon PostGIS & Custom API Endpoint Ingestion",
         icon: "⚙️",
         themeColor: "#0d9488",
         badgeBg: "#f0fdfa",
         badgeColor: "#0f766e",
-        iconBg: "linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)",
         btnText: "Configure Ingest ↗",
         action: () => {
           this.closeModal();
@@ -218,16 +214,36 @@ class DemoAutopilotManager {
 
       // 3. Citizen Transparency, Farmer Welfare & AI
       {
+        id: "feat-citizen-corner",
+        section: "citizen",
+        isWide: true,
+        tag: "3-IN-1 CITIZEN HUB",
+        title: "Citizen Self-Service Corner",
+        desc: "Direct Compensation Status, CALA Grievance Desk (15-Day Statutory SLA) & WhatsApp Bot",
+        icon: "👤",
+        themeColor: "#2563eb",
+        badgeBg: "#eff6ff",
+        badgeColor: "#1d4ed8",
+        btnText: "Citizen Hub ↗",
+        action: () => {
+          this.closeModal();
+          setTimeout(() => {
+            if (typeof window.openCitizenCorner === "function") {
+              window.openCitizenCorner();
+            }
+          }, 120);
+        }
+      },
+      {
         id: "feat-kisan-portal",
         section: "citizen",
         tag: "FARMER LANDOWNER",
         title: "किसान सेवा केंद्र",
-        desc: "Survey Lookup, Hissa-Phani Residual Land & Grievance Docket",
+        desc: "Survey Lookup, Hissa-Phani Residual Land Certificate & Grievance Docket",
         icon: "🌾",
         themeColor: "#16a34a",
         badgeBg: "#f0fdf4",
         badgeColor: "#15803d",
-        iconBg: "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)",
         btnText: "Open Kendra ↗",
         action: () => {
           this.closeModal();
@@ -241,37 +257,15 @@ class DemoAutopilotManager {
         }
       },
       {
-        id: "feat-citizen-corner",
-        section: "citizen",
-        tag: "3-IN-1 PUBLIC HUB",
-        title: "Citizen Self-Service Corner",
-        desc: "Compensation Status, CALA Grievance Desk (15-Day SLA) & WhatsApp Bot",
-        icon: "👤",
-        themeColor: "#2563eb",
-        badgeBg: "#eff6ff",
-        badgeColor: "#1d4ed8",
-        iconBg: "linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)",
-        btnText: "Citizen Hub ↗",
-        action: () => {
-          this.closeModal();
-          setTimeout(() => {
-            if (typeof window.openCitizenCorner === "function") {
-              window.openCitizenCorner();
-            }
-          }, 120);
-        }
-      },
-      {
         id: "feat-nicci",
         section: "citizen",
         tag: "MULTILINGUAL VOICE AI",
         title: "NICCI Legal Assistant",
-        desc: "Instant Voice AI Statutory Advisory in 6 Indian Languages",
+        desc: "Instant Voice AI Statutory Precedent Advisory in 6 Indian Languages",
         icon: "🤖",
         themeColor: "#7c3aed",
         badgeBg: "#faf5ff",
         badgeColor: "#6d28d9",
-        iconBg: "linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)",
         btnText: "Consult AI ↗",
         action: () => {
           this.closeModal();
@@ -593,14 +587,52 @@ class DemoAutopilotManager {
     }
   }
 
+  /* ── Authentic Government of India Vector SVGs ── */
+  getGovSvg(id) {
+    switch (id) {
+      case "feat-proposals":
+        // Administrative Columned Legislative Façade
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 3l9 7H3l9-7z"/></svg>`;
+      case "feat-calc":
+        // Award Calculator & Solatium Matrix
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>`;
+      case "feat-flowchart":
+        // Decision Flowchart Nodes
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h3m6-6v3a3 3 0 0 1-3 3"/></svg>`;
+      case "feat-gis":
+        // Cadastral Spatial Boundary Map
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>`;
+      case "feat-money-flow":
+        // Rupee Treasury Escrow Conduit
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 8a5 5 0 0 0 5 5h1a4 4 0 0 0 0-8"/></svg>`;
+      case "feat-mis-report":
+        // Official State Audit Dossier & Seal
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+      case "feat-live-connect":
+        // Database & Cloud Ingestion Hub
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`;
+      case "feat-kisan-portal":
+        // Farmer Welfare & Agricultural Passbook
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M8 12h8"/></svg>`;
+      case "feat-citizen-corner":
+        // Citizen Grievance & Public Rights Shield
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+      case "feat-nicci":
+        // Legal Precedent & Statutory AI Gavel
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 1 1-3-3L11 10"/><path d="M16 16l6-6-3-3-6 6 3 3z"/><path d="M8 8l2-2"/><path d="M9 3l4 4"/></svg>`;
+      default:
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>`;
+    }
+  }
+
   /* ── Interactive Evaluator Presentation Modal (Popup) ── */
   openModal() {
     if (typeof window !== "undefined" && window.speechSynthesis) {
       window.speechSynthesis.cancel();
     }
-    if (!this.modalElement) {
-      this.buildModal();
-    }
+    const existing = document.getElementById("demo-autopilot-modal");
+    if (existing) existing.remove();
+    this.buildModal();
     this.modalElement.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
@@ -614,10 +646,7 @@ class DemoAutopilotManager {
 
   buildModal() {
     const existing = document.getElementById("demo-autopilot-modal");
-    if (existing) {
-      this.modalElement = existing;
-      return;
-    }
+    if (existing) existing.remove();
 
     const modal = document.createElement("div");
     modal.id = "demo-autopilot-modal";
@@ -629,30 +658,33 @@ class DemoAutopilotManager {
     };
 
     modal.innerHTML = `
-      <div class="calc-modal-dialog" style="max-width: 960px; width: 96%; max-height: 90vh; display: flex; flex-direction: column;">
-        <!-- Modal Header -->
-        <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #003366 100%) !important; color: #ffffff !important; border-bottom: 3.5px solid #ff9933; padding: 16px 24px; flex-shrink: 0;">
-          <div class="calc-hdr-left">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-              <span class="proof-badge-official" style="background: rgba(255,153,51,0.22); color: #fed7aa; border: 1px solid rgba(255,153,51,0.45); font-weight: 800; font-size: 0.72rem;">
-                🇮🇳 NATIONAL LAND ACQUISITION CONTROL PLANE
-              </span>
-              <span style="font-size: 0.72rem; color: #cbd5e1; font-weight: 700;">EXECUTIVE FEATURE NAVIGATOR</span>
+      <div class="calc-modal-dialog">
+        <!-- Tricolor Accent Ribbon -->
+        <div class="gov-modal-tricolor-bar"></div>
+
+        <!-- Official Government Header (Clean White / Pure GoI Styling) -->
+        <div class="gov-modal-header">
+          <div class="gov-modal-hdr-left">
+            <div class="gov-modal-emblem-row">
+              <span class="gov-emblem-badge">🇮🇳 भारत सरकार · GOVERNMENT OF INDIA</span>
+              <span class="gov-emblem-sep">•</span>
+              <span class="gov-emblem-sub">ग्रामीण विकास मंत्रालय | MINISTRY OF RURAL DEVELOPMENT</span>
             </div>
-            <h3 class="calc-title" style="color: #ffffff !important; font-size: 1.25rem; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
-              <span>⚡ DHARTI Priority Features &amp; Direct Navigator</span>
+            <h3 class="gov-modal-title">
+              <span>राष्ट्रीय भूमि अधिग्रहण नियंत्रण प्रणाली · त्वरित नेविगेटर</span>
+              <span class="gov-modal-title-en">DHARTI National Platform · Priority Feature Navigator</span>
             </h3>
-            <span class="calc-subtitle" style="color: #f1f5f9 !important; font-size: 0.82rem; margin-top: 3px; display: block;">
-              Direct fast-track across DHARTI's statutory regulatory engines, spatial &amp; financial intelligence, and citizen touchpoints.
-            </span>
+            <p class="gov-modal-desc">
+              Direct executive fast-track across RFCTLARR 2013 statutory gateways, cadastral GIS demarcation, public financial conduits, and citizen touchpoints.
+            </p>
           </div>
-          <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
-            <button class="proof-btn-close" onclick="window.closeDemoAutopilotModal()" style="color: #ffffff; font-size: 1.5rem; background: none; border: none; cursor: pointer; padding: 4px 8px;" title="Close">&times;</button>
+          <div class="gov-modal-hdr-right">
+            <button class="gov-modal-close-btn" onclick="window.closeDemoAutopilotModal()" title="Close Navigator">✕</button>
           </div>
         </div>
 
-        <!-- Modal Body -->
-        <div class="calc-modal-body" style="padding: 16px 22px; overflow-y: auto; background: #f8fafc; flex: 1;">
+        <!-- Modal Body (Zero Horizontal Scroll!) -->
+        <div class="calc-modal-body">
           ${this.sections.map((sec) => {
             const secFeatures = this.features.filter((f) => f.section === sec.id);
             return `
@@ -664,18 +696,21 @@ class DemoAutopilotManager {
                 </div>
                 <div class="demo-modal-grid">
                   ${secFeatures.map((f) => `
-                    <div class="demo-chapter-card" style="border-left: 4.5px solid ${f.themeColor};" onclick="window.demoAutopilot.executeFeatureById('${f.id}')" title="Click to open ${f.title}">
-                      <div class="demo-card-icon-box" style="background: ${f.iconBg}; border: 1.5px solid ${f.themeColor}33; color: ${f.themeColor};">
-                        ${f.icon}
+                    <div class="demo-chapter-card ${f.isWide ? 'demo-card-wide' : ''}" style="border-left: 4px solid ${f.themeColor};" onclick="window.demoAutopilot.executeFeatureById('${f.id}')" title="Click to open ${f.title}">
+                      <div class="demo-card-icon-box" style="color: ${f.themeColor}; background: ${f.badgeBg}; border: 1.5px solid ${f.themeColor}33;">
+                        ${this.getGovSvg(f.id)}
                       </div>
                       <div class="demo-card-content">
-                        <div class="demo-chapter-num" style="color: ${f.badgeColor}; background: ${f.badgeBg}; padding: 1px 6px; border-radius: 4px; display: inline-block; width: fit-content; font-size: 0.65rem; border: 1px solid ${f.themeColor}25;">
-                          ${f.tag}
+                        <div class="demo-card-meta-row">
+                          <span class="demo-chapter-num" style="color: ${f.badgeColor}; background: ${f.badgeBg}; border: 1px solid ${f.themeColor}33;">
+                            ${f.tag}
+                          </span>
+                          ${f.isWide ? '<span class="gov-flagship-pill">⭐ APEX WORKFLOW</span>' : ''}
                         </div>
                         <div class="demo-chapter-title">${f.title}</div>
                         <div class="demo-chapter-desc">${f.desc}</div>
                       </div>
-                      <div class="demo-chapter-action" style="background: ${f.badgeBg}; color: ${f.themeColor}; border: 1px solid ${f.themeColor}44;">
+                      <div class="demo-chapter-action" style="border: 1.5px solid ${f.themeColor}; color: ${f.themeColor}; background: #ffffff;">
                         <span>${f.btnText}</span>
                       </div>
                     </div>
@@ -687,11 +722,13 @@ class DemoAutopilotManager {
         </div>
 
         <!-- Modal Footer -->
-        <div class="calc-modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #ffffff; border-top: 1.5px solid #cbd5e1; flex-shrink: 0;">
-          <div style="font-size: 0.76rem; color: #64748b;">
-            National Land Acquisition &amp; Infrastructure Control Plane · Powered by C++17 Core
+        <div class="calc-modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 22px; background: #ffffff; border-top: 1.5px solid #cbd5e1; flex-shrink: 0;">
+          <div style="font-size: 0.74rem; color: #64748b; display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 700; color: #002147;">DHARTI Control Plane</span>
+            <span>•</span>
+            <span>C++17 Engine &amp; PostGIS Vectors</span>
           </div>
-          <button type="button" class="btn-action btn-secondary" onclick="window.closeDemoAutopilotModal()" style="padding: 6px 16px; font-size: 0.8rem; font-weight: 700;">
+          <button type="button" class="btn-action btn-secondary" onclick="window.closeDemoAutopilotModal()" style="padding: 6px 18px; font-size: 0.8rem; font-weight: 700; border-radius: 4px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #002147; cursor: pointer;">
             Close ✕
           </button>
         </div>
@@ -704,177 +741,178 @@ class DemoAutopilotManager {
 
   /* ── Statutory Process Flowchart Modal ── */
   openFlowchartModal() {
-    let modal = document.getElementById("statutory-flowchart-modal");
-    if (!modal) {
-      modal = document.createElement("div");
-      modal.id = "statutory-flowchart-modal";
-      modal.className = "calc-modal-overlay";
-      modal.setAttribute("aria-modal", "true");
-      modal.setAttribute("role", "dialog");
-      modal.onclick = (e) => {
-        if (e.target === modal) this.closeFlowchartModal();
-      };
+    const existing = document.getElementById("statutory-flowchart-modal");
+    if (existing) existing.remove();
 
-      modal.innerHTML = `
-        <div class="calc-modal-dialog" style="max-width: 980px; width: 96%; max-height: 90vh; display: flex; flex-direction: column;">
-          <!-- Modal Header -->
-          <div class="calc-modal-header" style="background: linear-gradient(135deg, #002147 0%, #003366 100%) !important; color: #ffffff !important; border-bottom: 3.5px solid #ff9933; padding: 16px 24px; flex-shrink: 0;">
-            <div class="calc-hdr-left">
-              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                <span class="proof-badge-official" style="background: rgba(255,153,51,0.25); color: #fed7aa; border: 1px solid rgba(255,153,51,0.5); font-weight: 800; font-size: 0.72rem;">
-                  🇮🇳 RFCTLARR ACT 2013 &amp; NH ACT 1956
-                </span>
-                <span style="font-size: 0.72rem; color: #cbd5e1; font-weight: 700;">STATUTORY DECISION FLOWCHART</span>
-              </div>
-              <h3 class="calc-title" style="color: #ffffff !important; font-size: 1.25rem; font-weight: 800; margin: 0; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
-                End-to-End Land Acquisition Workflow &amp; Evidence Gates
-              </h3>
-              <span class="calc-subtitle" style="color: #f1f5f9 !important; font-size: 0.82rem; margin-top: 3px; display: block;">
-                Parallel Track Progression: Project agency, revenue collector, judiciary, and citizen R&amp;R (PS 26016 Core)
-              </span>
+    const modal = document.createElement("div");
+    modal.id = "statutory-flowchart-modal";
+    modal.className = "calc-modal-overlay";
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("role", "dialog");
+    modal.onclick = (e) => {
+      if (e.target === modal) this.closeFlowchartModal();
+    };
+
+    modal.innerHTML = `
+      <div class="calc-modal-dialog">
+        <!-- Tricolor Accent Ribbon -->
+        <div class="gov-modal-tricolor-bar"></div>
+
+        <!-- Official Government Header -->
+        <div class="gov-modal-header">
+          <div class="gov-modal-hdr-left">
+            <div class="gov-modal-emblem-row">
+              <span class="gov-emblem-badge">🇮🇳 RFCTLARR ACT 2013 &amp; NH ACT 1956</span>
+              <span class="gov-emblem-sep">•</span>
+              <span class="gov-emblem-sub">STATUTORY DECISION FLOWCHART · PARALLEL EVIDENCE GATES</span>
             </div>
-            <div class="calc-hdr-right" style="display: flex; align-items: center; gap: 8px;">
-              <button class="proof-btn-close" onclick="window.closeStatutoryFlowchartModal()" style="color: #ffffff; font-size: 1.5rem; background: none; border: none; cursor: pointer; padding: 4px 8px;" title="Close">&times;</button>
-            </div>
+            <h3 class="gov-modal-title">
+              <span>भूमि अधिग्रहण सांविधिक प्रक्रिया प्रवाह एवं साक्ष्य गेट्स</span>
+              <span class="gov-modal-title-en">End-to-End Statutory Acquisition Workflow &amp; Regulatory Gateways</span>
+            </h3>
+            <p class="gov-modal-desc">
+              Parallel Track Progression: Project agency, revenue collector, judiciary, and citizen R&amp;R (Problem Statement 26016 Core)
+            </p>
           </div>
-
-          <!-- Modal Body -->
-          <div class="calc-modal-body" style="padding: 20px 24px; overflow-y: auto; background: #f8fafc; flex: 1;">
-            <!-- Flowchart Pipeline (5 Milestones) -->
-            <div class="flowchart-pipeline-container">
-              <div class="flowchart-step-card" style="border-top: 4px solid #ea580c;">
-                <div class="flowchart-step-badge" style="background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa;">STAGE 1</div>
-                <div class="flowchart-step-title">Requisition &amp; DPR</div>
-                <div class="flowchart-step-desc">Alignment Freezing, Purpose, Initial Budget &amp; Scrutiny</div>
-                <div class="flowchart-step-meta">
-                  <span>🏛️ e-Adhigrahan Portal</span>
-                  <span>🌿 Parivesh MoEFCC</span>
-                </div>
-                <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.openProposalGateway) window.openProposalGateway('scrutiny');">
-                  Requisition Gateway ➔
-                </button>
-              </div>
-
-              <div class="flowchart-arrow">➔</div>
-
-              <div class="flowchart-step-card" style="border-top: 4px solid #0284c7;">
-                <div class="flowchart-step-badge" style="background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd;">STAGE 2</div>
-                <div class="flowchart-step-title">Cadastral Survey &amp; JMS</div>
-                <div class="flowchart-step-desc">Joint Measurement, DGPS Demarcation &amp; Area Concordance</div>
-                <div class="flowchart-step-meta">
-                  <span>🗺️ Cadastral GIS (PostGIS)</span>
-                  <span>🛰️ Survey of India</span>
-                </div>
-                <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.app) window.app.switchTab('cockpit');">
-                  Explore GIS Map ➔
-                </button>
-              </div>
-
-              <div class="flowchart-arrow">➔</div>
-
-              <div class="flowchart-step-card" style="border-top: 4px solid #16a34a;">
-                <div class="flowchart-step-badge" style="background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;">STAGE 3</div>
-                <div class="flowchart-step-title">SIA &amp; Citizen R&amp;R</div>
-                <div class="flowchart-step-desc">Section 15 Objections, Speaking Orders &amp; Family Welfare</div>
-                <div class="flowchart-step-meta">
-                  <span>🌾 Kisan Seva Portal</span>
-                  <span>👤 Citizen Grievance (15d SLA)</span>
-                </div>
-                <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.kisanPortal) window.kisanPortal.open();">
-                  Kisan Seva Portal ➔
-                </button>
-              </div>
-
-              <div class="flowchart-arrow">➔</div>
-
-              <div class="flowchart-step-card" style="border-top: 4px solid #e11d48;">
-                <div class="flowchart-step-badge" style="background: #fff1f2; color: #be123c; border: 1px solid #fecdd3;">STAGE 4</div>
-                <div class="flowchart-step-title">Award Determination</div>
-                <div class="flowchart-step-desc">Sec 26–30: Circle Rate × Multiplier, 100% Solatium &amp; 12% Interest</div>
-                <div class="flowchart-step-meta">
-                  <span>🧮 RFCTLARR Calculator</span>
-                  <span>📜 State RoR / Circle Rate</span>
-                </div>
-                <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.awardCalculator) window.awardCalculator.open();">
-                  Award Calculator ➔
-                </button>
-              </div>
-
-              <div class="flowchart-arrow">➔</div>
-
-              <div class="flowchart-step-card" style="border-top: 4px solid #d97706;">
-                <div class="flowchart-step-badge" style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a;">STAGE 5</div>
-                <div class="flowchart-step-title">PFMS Settlement &amp; PCI</div>
-                <div class="flowchart-step-desc">Direct DBT, Disputed Escrow (WP 4021) &amp; Frontage Handover</div>
-                <div class="flowchart-step-meta">
-                  <span>💸 PFMS ₹800 Cr Conduit</span>
-                  <span>🛣️ Physical Continuity (PCI)</span>
-                </div>
-                <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.app) window.app.switchTab('cockpit'); setTimeout(() => { const mf = document.getElementById('animated-money-flow-section'); if(mf) mf.scrollIntoView({behavior:'smooth'}); }, 150);">
-                  PFMS Money Flow ➔
-                </button>
-              </div>
-            </div>
-
-            <!-- Parallel Evidence Rails -->
-            <div class="flowchart-evidence-rails" style="margin-top: 20px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 14px 18px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-                <div style="font-size: 0.82rem; font-weight: 800; color: #002147; display: flex; align-items: center; gap: 6px;">
-                  <span>⚖️</span> PARALLEL CROSS-AGENCY EVIDENCE GATES &amp; AUDIT RAILS
-                </div>
-                <span style="font-size: 0.72rem; color: #16a34a; font-weight: 700; background: #dcfce7; padding: 2px 8px; border-radius: 4px; border: 1px solid #86efac;">
-                  ● 100% EVIDENCE GATED
-                </span>
-              </div>
-              <div class="evidence-rails-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
-                <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-                  <div style="font-size: 0.76rem; font-weight: 800; color: #0f766e;">🌿 MoEFCC Parivesh</div>
-                  <div style="font-size: 0.70rem; color: #64748b; margin-top: 2px;">Environmental &amp; Forest Stage-I/II Clearances</div>
-                </div>
-                <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-                  <div style="font-size: 0.76rem; font-weight: 800; color: #1e40af;">📜 State Land Records (Bhoomi)</div>
-                  <div style="font-size: 0.70rem; color: #64748b; margin-top: 2px;">RoR Title, Mutation Concordance &amp; Encumbrances</div>
-                </div>
-                <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-                  <div style="font-size: 0.76rem; font-weight: 800; color: #b91c1c;">⚖️ e-Courts National Grid</div>
-                  <div style="font-size: 0.70rem; color: #64748b; margin-top: 2px;">Injunctions, Stay Orders &amp; WP 4021 Hold Verification</div>
-                </div>
-                <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-                  <div style="font-size: 0.76rem; font-weight: 800; color: #c2410c;">💳 PFMS Treasury Conduit</div>
-                  <div style="font-size: 0.70rem; color: #64748b; margin-top: 2px;">Aadhaar DBT, Escrow Waterfall &amp; 3H(4) Court Deposits</div>
-                </div>
-                <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 12px;">
-                  <div style="font-size: 0.76rem; font-weight: 800; color: #0284c7;">🛰️ PostGIS Spatial Vault</div>
-                  <div style="font-size: 0.70rem; color: #64748b; margin-top: 2px;">Sub-Centimeter WGS84 Geo-Fencing &amp; Frontage PCI</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Modal Footer -->
-          <div class="calc-modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #ffffff; border-top: 1.5px solid #cbd5e1; flex-shrink: 0;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <button type="button" class="btn-action btn-primary" onclick="window.closeStatutoryFlowchartModal(); if(window.app) window.app.switchTab('cockpit'); setTimeout(() => { const st = document.querySelector('.lifecycle-stepper-section'); if(st) { st.scrollIntoView({behavior:'smooth', block:'center'}); st.classList.add('section-highlight-pulse'); setTimeout(() => st.classList.remove('section-highlight-pulse'), 3000); } }, 150);" style="background: #002147; color: #ffffff; padding: 7px 16px; font-size: 0.82rem; font-weight: 800; border-radius: 6px; border: 1.5px solid #002147;">
-                🚀 Inspect Live Stepper on Cockpit ↗
-              </button>
-              <span style="font-size: 0.76rem; color: #64748b;">Click any stage card above to open its statutory tool directly.</span>
-            </div>
-            <button type="button" class="btn-action btn-secondary" onclick="window.closeStatutoryFlowchartModal()" style="padding: 6px 16px; font-size: 0.8rem; font-weight: 700;">
-              Close ✕
-            </button>
+          <div class="gov-modal-hdr-right">
+            <button class="gov-modal-close-btn" onclick="window.closeStatutoryFlowchartModal()" title="Close Flowchart">✕</button>
           </div>
         </div>
-      `;
-      document.body.appendChild(modal);
-    }
-    modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
+
+        <!-- Modal Body (Zero Horizontal Scroll!) -->
+        <div class="calc-modal-body" style="padding: 16px 20px; overflow-y: auto; overflow-x: hidden; background: #f8fafc; flex: 1;">
+          <!-- Flowchart Pipeline (5 Milestones) -->
+          <div class="flowchart-pipeline-container">
+            <div class="flowchart-step-card" style="border-top: 3.5px solid #ea580c;">
+              <div class="flowchart-step-badge" style="background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa;">STAGE 1</div>
+              <div class="flowchart-step-title">Requisition &amp; DPR</div>
+              <div class="flowchart-step-desc">Alignment Freezing, Purpose, Initial Budget &amp; Scrutiny</div>
+              <div class="flowchart-step-meta">
+                <span>🏛️ e-Adhigrahan Portal</span>
+                <span>🌿 Parivesh MoEFCC</span>
+              </div>
+              <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.openProposalGateway) window.openProposalGateway('scrutiny');">
+                Requisition Gateway ➔
+              </button>
+            </div>
+
+            <div class="flowchart-arrow">➔</div>
+
+            <div class="flowchart-step-card" style="border-top: 3.5px solid #0284c7;">
+              <div class="flowchart-step-badge" style="background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd;">STAGE 2</div>
+              <div class="flowchart-step-title">Cadastral Survey &amp; JMS</div>
+              <div class="flowchart-step-desc">Joint Measurement, DGPS Demarcation &amp; Area Concordance</div>
+              <div class="flowchart-step-meta">
+                <span>🗺️ Cadastral GIS (PostGIS)</span>
+                <span>🛰️ Survey of India</span>
+              </div>
+              <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.app) window.app.switchTab('cockpit');">
+                Explore GIS Map ➔
+              </button>
+            </div>
+
+            <div class="flowchart-arrow">➔</div>
+
+            <div class="flowchart-step-card" style="border-top: 3.5px solid #16a34a;">
+              <div class="flowchart-step-badge" style="background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0;">STAGE 3</div>
+              <div class="flowchart-step-title">SIA &amp; Citizen R&amp;R</div>
+              <div class="flowchart-step-desc">Section 15 Objections, Speaking Orders &amp; Family Welfare</div>
+              <div class="flowchart-step-meta">
+                <span>🌾 Kisan Seva Portal</span>
+                <span>👤 Citizen Grievance (15d SLA)</span>
+              </div>
+              <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.kisanPortal) window.kisanPortal.open();">
+                Kisan Seva Portal ➔
+              </button>
+            </div>
+
+            <div class="flowchart-arrow">➔</div>
+
+            <div class="flowchart-step-card" style="border-top: 3.5px solid #e11d48;">
+              <div class="flowchart-step-badge" style="background: #fff1f2; color: #be123c; border: 1px solid #fecdd3;">STAGE 4</div>
+              <div class="flowchart-step-title">Award Determination</div>
+              <div class="flowchart-step-desc">Sec 26–30: Circle Rate × Multiplier, 100% Solatium &amp; 12% Interest</div>
+              <div class="flowchart-step-meta">
+                <span>🧮 RFCTLARR Calculator</span>
+                <span>📜 State RoR / Circle Rate</span>
+              </div>
+              <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.awardCalculator) window.awardCalculator.open();">
+                Award Calculator ➔
+              </button>
+            </div>
+
+            <div class="flowchart-arrow">➔</div>
+
+            <div class="flowchart-step-card" style="border-top: 3.5px solid #d97706;">
+              <div class="flowchart-step-badge" style="background: #fffbeb; color: #b45309; border: 1px solid #fde68a;">STAGE 5</div>
+              <div class="flowchart-step-title">PFMS Settlement &amp; PCI</div>
+              <div class="flowchart-step-desc">Direct DBT, Disputed Escrow (WP 4021) &amp; Frontage Handover</div>
+              <div class="flowchart-step-meta">
+                <span>💸 PFMS ₹800 Cr Conduit</span>
+                <span>🛣️ Physical Continuity (PCI)</span>
+              </div>
+              <button type="button" class="flowchart-step-btn" onclick="window.closeStatutoryFlowchartModal(); if(window.app) window.app.switchTab('cockpit'); setTimeout(() => { const mf = document.getElementById('animated-money-flow-section'); if(mf) mf.scrollIntoView({behavior:'smooth'}); }, 150);">
+                PFMS Money Flow ➔
+              </button>
+            </div>
+          </div>
+
+          <!-- Parallel Evidence Rails -->
+          <div class="flowchart-evidence-rails" style="margin-top: 14px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 12px 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <div style="font-size: 0.80rem; font-weight: 800; color: #002147; display: flex; align-items: center; gap: 6px;">
+                <span>⚖️</span> PARALLEL CROSS-AGENCY EVIDENCE GATES &amp; AUDIT RAILS
+              </div>
+              <span style="font-size: 0.70rem; color: #15803d; font-weight: 700; background: #dcfce7; padding: 2px 7px; border-radius: 3px; border: 1px solid #86efac;">
+                ● 100% EVIDENCE GATED
+              </span>
+            </div>
+            <div class="evidence-rails-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;">
+              <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 10px;">
+                <div style="font-size: 0.74rem; font-weight: 800; color: #0f766e;">🌿 MoEFCC Parivesh</div>
+                <div style="font-size: 0.68rem; color: #64748b; margin-top: 2px;">Environmental &amp; Forest Clearances</div>
+              </div>
+              <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 10px;">
+                <div style="font-size: 0.74rem; font-weight: 800; color: #1e40af;">📜 State Bhoomi / RoR</div>
+                <div style="font-size: 0.68rem; color: #64748b; margin-top: 2px;">Title &amp; Mutation Concordance</div>
+              </div>
+              <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 10px;">
+                <div style="font-size: 0.74rem; font-weight: 800; color: #b91c1c;">⚖️ e-Courts National Grid</div>
+                <div style="font-size: 0.68rem; color: #64748b; margin-top: 2px;">Stay Orders &amp; WP 4021 Hold Check</div>
+              </div>
+              <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 10px;">
+                <div style="font-size: 0.74rem; font-weight: 800; color: #c2410c;">💳 PFMS Treasury Conduit</div>
+                <div style="font-size: 0.68rem; color: #64748b; margin-top: 2px;">Aadhaar DBT &amp; 3H(4) Court Deposits</div>
+              </div>
+              <div class="rail-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 5px; padding: 7px 10px;">
+                <div style="font-size: 0.74rem; font-weight: 800; color: #0284c7;">🛰️ PostGIS Spatial Vault</div>
+                <div style="font-size: 0.68rem; color: #64748b; margin-top: 2px;">DGPS Boundary &amp; Frontage PCI</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="calc-modal-footer" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 22px; background: #ffffff; border-top: 1.5px solid #cbd5e1; flex-shrink: 0;">
+          <button type="button" class="btn-action btn-primary" onclick="window.closeStatutoryFlowchartModal(); if(window.app) window.app.switchTab('cockpit'); setTimeout(() => { const st = document.querySelector('.lifecycle-stepper-section'); if(st) { st.scrollIntoView({behavior:'smooth', block:'center'}); st.classList.add('section-highlight-pulse'); setTimeout(() => st.classList.remove('section-highlight-pulse'), 3000); } }, 150);" style="background: #002147; color: #ffffff; padding: 6px 16px; font-size: 0.80rem; font-weight: 800; border-radius: 4px; border: 1.5px solid #002147; cursor: pointer;">
+            🚀 Inspect Live Stepper on Cockpit ↗
+          </button>
+          <button type="button" class="btn-action btn-secondary" onclick="window.closeStatutoryFlowchartModal()" style="padding: 6px 18px; font-size: 0.8rem; font-weight: 700; border-radius: 4px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #002147; cursor: pointer;">
+            Close ✕
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+    this.flowchartModalElement = modal;
   }
 
   closeFlowchartModal() {
     const modal = document.getElementById("statutory-flowchart-modal");
     if (modal) {
-      modal.classList.add("hidden");
+      modal.remove();
+      this.flowchartModalElement = null;
       document.body.style.overflow = "";
     }
   }

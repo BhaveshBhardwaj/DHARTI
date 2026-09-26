@@ -10305,43 +10305,172 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   transform: translateY(-1px);
 }
 
-/* Priority Quick Go-Through & Feature Navigator Modal Grid */
-#demo-autopilot-modal .calc-modal-header,
-#demo-autopilot-modal .calc-modal-header h3,
-#demo-autopilot-modal .calc-modal-header .calc-title,
-#demo-autopilot-modal .calc-modal-header .calc-title span {
-  color: #ffffff !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
+/* ===================================================================
+   GOVERNMENT OF INDIA FEATURE NAVIGATOR & FLOWCHART MODAL SYSTEM
+   Authentic Ministry / NIC Portal Theme · Zero AI Dark SaaS Gradient
+   Strict Overflow-X Prevention · Clean 2-Column Responsive Balance
+   =================================================================== */
+
+#demo-autopilot-modal .calc-modal-dialog,
+#statutory-flowchart-modal .calc-modal-dialog {
+  width: 94vw !important;
+  max-width: 920px !important;
+  max-height: 88vh !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 8px !important;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 16px 40px rgba(0, 33, 71, 0.22) !important;
+  background: #ffffff !important;
+  margin: auto !important;
 }
 
-#demo-autopilot-modal .calc-modal-header .calc-subtitle {
-  color: #f1f5f9 !important;
+/* Indian National Tricolor Accent Ribbon */
+.gov-modal-tricolor-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%, #138808 100%);
+  flex-shrink: 0;
 }
 
+/* Authentic Government Header (Pure GoI Portal Styling) */
+.gov-modal-header {
+  background: #ffffff !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  padding: 16px 22px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  flex-shrink: 0 !important;
+}
+
+.gov-modal-hdr-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.gov-modal-emblem-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+
+.gov-emblem-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #002147;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+
+.gov-emblem-sep {
+  color: #94a3b8;
+  font-size: 0.70rem;
+}
+
+.gov-emblem-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.3px;
+}
+
+.gov-modal-title {
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #002147 !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.gov-modal-title-en {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  letter-spacing: -0.005em;
+}
+
+.gov-modal-desc {
+  font-size: 0.75rem !important;
+  color: #475569 !important;
+  margin: 5px 0 0 0 !important;
+  line-height: 1.4 !important;
+}
+
+.gov-modal-close-btn {
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 4px;
+  color: #475569;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 10px;
+  line-height: 1;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  margin-left: 14px;
+}
+
+.gov-modal-close-btn:hover {
+  background: #002147;
+  color: #ffffff;
+  border-color: #002147;
+}
+
+/* Modal Body Sizing - Strict Zero Horizontal Scroll */
+#demo-autopilot-modal .calc-modal-body,
+#statutory-flowchart-modal .calc-modal-body {
+  padding: 16px 20px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: #f8fafc !important;
+  flex: 1 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+/* Domain Operational Sections */
 .navigator-section-group {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .navigator-section-group:last-child {
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .navigator-section-hdr {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid #e2e8f0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .navigator-section-badge {
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 .badge-pillar-statutory {
@@ -10363,68 +10492,83 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 }
 
 .navigator-section-title {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 800;
   color: #002147;
 }
 
 .navigator-section-count {
   margin-left: auto;
-  font-size: 0.70rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #64748b;
   background: #edf2f7;
-  padding: 2px 7px;
+  border: 1px solid #cbd5e1;
+  padding: 1px 7px;
   border-radius: 10px;
 }
 
+/* Responsive 2-Column Grid (Zero Horizontal Overflow) */
 .demo-modal-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
   .demo-modal-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
   }
 }
 
 .demo-chapter-card {
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 12px 16px;
+  border-radius: 6px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 12px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
-  position: relative;
-  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.04);
   text-align: left;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.demo-chapter-card.demo-card-wide {
+  grid-column: 1 / -1;
+  background: #fafcff;
 }
 
 .demo-chapter-card:hover {
   background: #ffffff;
-  border-color: #94a3b8;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 33, 71, 0.10);
+  border-color: #002147;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 33, 71, 0.10);
 }
 
 .demo-card-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-  border: 1px solid #cbd5e1;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
   flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+}
+
+.demo-card-icon-box svg {
+  width: 20px;
+  height: 20px;
 }
 
 .demo-card-content {
@@ -10434,18 +10578,39 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
   flex-direction: column;
 }
 
-.demo-chapter-num {
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  line-height: 1.2;
+.demo-card-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 2px;
 }
 
-.demo-chapter-title {
-  font-size: 0.94rem;
+.demo-chapter-num {
+  font-size: 0.64rem;
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  padding: 1px 5px;
+  border-radius: 3px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.gov-flagship-pill {
+  font-size: 0.60rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 1px 5px;
+  border-radius: 3px;
+  letter-spacing: 0.3px;
+}
+
+.demo-chapter-title {
+  font-size: 0.90rem;
+  font-weight: 700;
   color: #002147;
   line-height: 1.25;
   margin: 1px 0 2px 0;
@@ -10455,53 +10620,45 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 }
 
 .demo-chapter-desc {
-  font-size: 0.74rem;
-  color: #64748b;
-  line-height: 1.25;
-  white-space: nowrap;
+  font-size: 0.73rem;
+  color: #475569;
+  line-height: 1.35;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .demo-chapter-action {
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.74rem;
+  font-weight: 700;
   margin-left: auto;
   transition: all 0.18s;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 4px;
-  border-radius: 6px;
-  padding: 5px 12px;
+  border-radius: 4px;
+  padding: 5px 11px;
+  background: #ffffff;
 }
 
 .demo-chapter-card:hover .demo-chapter-action {
-  transform: translateX(2px);
   background: #002147 !important;
   color: #ffffff !important;
   border-color: #002147 !important;
 }
 
-/* Statutory Process Flowchart Modal */
-#statutory-flowchart-modal .calc-modal-header,
-#statutory-flowchart-modal .calc-modal-header h3,
-#statutory-flowchart-modal .calc-modal-header .calc-title,
-#statutory-flowchart-modal .calc-modal-header .calc-title span {
-  color: #ffffff !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55) !important;
-}
-
-#statutory-flowchart-modal .calc-modal-header .calc-subtitle {
-  color: #f1f5f9 !important;
-}
-
+/* Statutory Process Flowchart Modal Styles */
 .flowchart-pipeline-container {
   display: flex;
   align-items: stretch;
   gap: 8px;
   overflow-x: auto;
-  padding: 6px 2px 14px 2px;
+  padding: 4px 2px 10px 2px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 @media (max-width: 900px) {
@@ -10516,69 +10673,71 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 
 .flowchart-step-card {
   flex: 1;
-  min-width: 155px;
+  min-width: 140px;
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 12px 14px;
+  border-radius: 6px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 1px 4px rgba(0, 33, 71, 0.05);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 33, 71, 0.04);
+  transition: transform 0.18s, box-shadow 0.18s;
+  box-sizing: border-box;
 }
 
 .flowchart-step-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 33, 71, 0.10);
+  box-shadow: 0 4px 12px rgba(0, 33, 71, 0.10);
+  border-color: #002147;
 }
 
 .flowchart-step-badge {
-  font-size: 0.65rem;
+  font-size: 0.63rem;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 5px;
+  border-radius: 3px;
   display: inline-block;
   width: fit-content;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .flowchart-step-title {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 800;
   color: #002147;
   line-height: 1.25;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .flowchart-step-desc {
-  font-size: 0.72rem;
+  font-size: 0.70rem;
   color: #475569;
-  line-height: 1.35;
-  margin-bottom: 8px;
+  line-height: 1.3;
+  margin-bottom: 6px;
   flex: 1;
 }
 
 .flowchart-step-meta {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: #64748b;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-bottom: 10px;
-  padding-top: 6px;
+  margin-bottom: 8px;
+  padding-top: 5px;
   border-top: 1px dashed #e2e8f0;
 }
 
 .flowchart-step-btn {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: #002147;
   background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  padding: 6px 10px;
+  border: 1.5px solid #002147;
+  border-radius: 4px;
+  padding: 5px 8px;
   cursor: pointer;
   text-align: center;
   transition: all 0.18s;
@@ -10588,15 +10747,15 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 .flowchart-step-btn:hover {
   background: #002147;
   color: #ffffff;
-  border-color: #002147;
 }
 
 .flowchart-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #94a3b8;
   font-weight: 900;
   flex-shrink: 0;
 }
+
