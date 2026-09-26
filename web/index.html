@@ -2364,6 +2364,7 @@
   <script src="js/money_flow.js?v=1.0.0"></script>
   <script src="js/evidence_timeline.js?v=1.0.0"></script>
   <script src="js/whatsapp_bot.js?v=1.0.0"></script>
+  <script src="js/gis_radar_widget.js?v=1.0.0"></script>
   <script src="js/live_data_connector.js?v=1.0.0"></script>
   <script src="js/app.js?v=2.8.3"></script>
   <script src="js/pwa_installer.js?v=2.6.0"></script>
@@ -2509,25 +2510,5 @@
 
     window.testRunner = new TestRunnerGlue();
   </script>
-
-  <!-- EVALUATOR 30-SEC FAST TOUR: FLOATING GIS MAP SPOTLIGHT BANNER -->
-  <aside id="gis-map-fast-prompt" class="gis-fast-prompt-banner" style="display: none;" aria-label="GIS Map Tour Banner">
-    <div class="prompt-icon-box">🗺️</div>
-    <div class="prompt-text-box">
-      <div class="prompt-header-row">
-        <span class="prompt-badge">⚡ 30-SEC EVALUATOR TOUR</span>
-        <button class="prompt-close-btn" onclick="window.dismissGisPrompt()" title="Dismiss">&times;</button>
-      </div>
-      <h4 class="prompt-title">Explore Core Interactive GIS Cadastral Map</h4>
-      <p class="prompt-desc">Direct satellite imagery, survey boundaries &amp; live High Court injunction stay overlay across 12.0 Km corridor.</p>
-      <div class="prompt-actions">
-        <button class="btn-prompt-launch" onclick="window.navigateToGisMap(118)">
-          <span>🚀 Launch GIS Map &amp; Parcels</span>
-          <span class="prompt-btn-arrow">&rarr;</span>
-        </button>
-        <button class="btn-prompt-dismiss" onclick="window.dismissGisPrompt()">Maybe Later</button>
-      </div>
-    </div>
-  </aside>
 </body>
 </html>

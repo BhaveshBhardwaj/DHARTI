@@ -46,8 +46,8 @@ class AppController {
     if (window.whatsappKisanBot) {
       window.whatsappKisanBot.init();
     }
-    if (typeof window.initGisPromptTimer === "function") {
-      window.initGisPromptTimer();
+    if (window.gisRadarWidget) {
+      window.gisRadarWidget.init();
     }
   }
 
