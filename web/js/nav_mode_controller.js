@@ -119,7 +119,7 @@ class NavModeController {
             <span>🛣️</span> <strong data-i18n="mode_corridor">${isHindi ? 'राष्ट्रीय गलियारा जीवनचक्र' : 'National Corridor Lifecycle'}</strong>
           </button>
           <button type="button" class="nav-mode-pill ${this.currentMode === 'executive' ? 'active' : ''}" data-mode="executive">
-            <span>🏛️</span> <span data-i18n="mode_exec">${isHindi ? 'शीर्ष मंत्रालय (MoRTH)' : 'Apex Ministry (MoRTH)'}</span>
+            <span>🏛️</span> <span data-i18n="mode_exec">${isHindi ? 'शीर्ष मंत्रालय (DoLR / MoRD)' : 'Apex Ministry (DoLR / MoRD)'}</span>
           </button>
           <button type="button" class="nav-mode-pill ${this.currentMode === 'legal' ? 'active' : ''}" data-mode="legal">
             <span>⚖️</span> <span data-i18n="mode_legal">${isHindi ? 'सक्षम प्राधिकारी (CALA)' : 'CALA Statutory & Land Acquisition'}</span>
@@ -327,7 +327,7 @@ class NavModeController {
     const allPill      = document.querySelector('[data-i18n="mode_all"]');
 
     if (corridorPill) corridorPill.textContent = isHindi ? 'राष्ट्रीय गलियारा जीवनचक्र' : 'National Corridor Lifecycle';
-    if (execPill)     execPill.textContent = isHindi ? 'शीर्ष मंत्रालय (MoRTH)' : 'Apex Ministry (MoRTH)';
+    if (execPill)     execPill.textContent = isHindi ? 'शीर्ष मंत्रालय (DoLR / MoRD)' : 'Apex Ministry (DoLR / MoRD)';
     if (legalPill)    legalPill.textContent = isHindi ? 'सक्षम प्राधिकारी (CALA)' : 'CALA Statutory & Land Acquisition';
     if (allPill)      allPill.textContent = isHindi ? 'एकीकृत नियंत्रण कक्ष' : 'Unified Control Plane (All 9 Modules)';
   }

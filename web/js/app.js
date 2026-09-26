@@ -1116,7 +1116,7 @@ if (typeof window !== "undefined") {
   window.updateRoleTriggerUI = function(roleId) {
     const roleMeta = {
       cala: { icon: "⚖️", title: "CALA / Competent Authority", full: "CALA / Competent Authority (Devanahalli)" },
-      ministry: { icon: "🏛️", title: "Central Ministry / MoRTH", full: "Central Ministry / MoRTH (New Delhi)" },
+      ministry: { icon: "🏛️", title: "Central Ministry / MoRD (DoLR)", full: "Department of Land Resources (DoLR), MoRD" },
       state: { icon: "🗺️", title: "State Revenue Department", full: "State Revenue Department (Karnataka Bhoomi)" },
       piu: { icon: "🛣️", title: "Project Director (NHAI PIU)", full: "Project Director (NHAI PIU Bengaluru)" },
       auditor: { icon: "🛡️", title: "CAG / Statutory Auditor", full: "CAG / Statutory Auditor (Audit Directorate)" }
