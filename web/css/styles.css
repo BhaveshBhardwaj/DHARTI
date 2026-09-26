@@ -8069,39 +8069,41 @@ html.lang-hi h4 {
    (Official Government Theme: Crisp White, Indian Navy & Tricolor Saffron)
    ========================================================================== */
 
-/* 1. Persistent Floating Center GIS Trigger Button */
+/* 1. Persistent Floating Center GIS Trigger Button (Enlarged Fullscreen Option) */
 .gis-radar-float-btn {
   position: fixed;
-  bottom: 24px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2400;
   background: #ffffff;
   border: 2px solid #002147;
-  border-radius: 30px;
-  padding: 6px 16px 6px 10px;
+  border-top: 3.5px solid #ff9933; /* Indian Tricolor Saffron accent */
+  border-radius: 36px;
+  padding: 8px 24px 8px 12px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 33, 71, 0.22);
+  box-shadow: 0 6px 26px rgba(0, 33, 71, 0.28);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   color: #002147;
   outline: none;
 }
 
 .gis-radar-float-btn:hover {
-  transform: translateX(-50%) translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 33, 71, 0.32);
+  transform: translateX(-50%) translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 32px rgba(0, 33, 71, 0.38);
   background: #f8fafc;
+  border-color: #003366;
 }
 
 .gis-radar-scan-icon {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: #f0f4f8;
-  border: 1.5px solid #002147;
+  border: 2px solid #002147;
   position: relative;
   display: flex;
   align-items: center;
@@ -8116,8 +8118,8 @@ html.lang-hi h4 {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: conic-gradient(from 0deg at 50% 50%, rgba(0, 33, 71, 0.25) 0deg, transparent 65deg);
-  animation: radarFloatSpin 3s linear infinite;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(0, 33, 71, 0.28) 0deg, transparent 70deg);
+  animation: radarFloatSpin 2.8s linear infinite;
 }
 
 @keyframes radarFloatSpin {
@@ -8128,7 +8130,7 @@ html.lang-hi h4 {
 .gis-radar-icon-emoji {
   position: relative;
   z-index: 2;
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   line-height: 1;
 }
 
@@ -8142,11 +8144,11 @@ html.lang-hi h4 {
 .gis-radar-btn-title {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
+  gap: 7px;
+  font-size: 0.94rem;
   font-weight: 800;
   color: #002147;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
 }
 
 .gis-live-dot-pulse {
@@ -8192,20 +8194,44 @@ html.lang-hi h4 {
 }
 
 .gis-radar-btn-sub {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: #475569;
   font-weight: 600;
+  margin-top: 1px;
 }
 
 .gis-radar-btn-chevron {
-  font-size: 0.95rem;
+  font-size: 1.25rem;
   color: #002147;
   font-weight: 800;
   transition: transform 0.2s;
+  margin-left: 2px;
 }
 
 .gis-radar-float-btn:hover .gis-radar-btn-chevron {
-  transform: translateY(-2px);
+  transform: translateX(4px);
+}
+
+/* Expanded Fullscreen Map Canvas */
+.panel-card.map-card-expanded-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 3000 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 16px 24px !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.panel-card.map-card-expanded-fullscreen #map-canvas {
+  flex: 1 !important;
+  height: calc(100vh - 140px) !important;
+  min-height: 0 !important;
 }
 
 /* 2. Interactive GIS HUD Modal Overlay (Official Government Theme) */

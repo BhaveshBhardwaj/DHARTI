@@ -1244,6 +1244,27 @@ if (typeof window !== "undefined") {
     }, 3200);
   };
 
+  window.toggleMapCanvasFullscreen = function() {
+    const mapCard = document.getElementById("map-canvas")?.closest(".panel-card");
+    if (!mapCard) return;
+
+    mapCard.classList.toggle("map-card-expanded-fullscreen");
+    const isFullscreen = mapCard.classList.contains("map-card-expanded-fullscreen");
+    const btn = document.getElementById("btn-toggle-map-fullscreen");
+    if (btn) {
+      btn.innerHTML = isFullscreen 
+        ? "<span>✕</span> <span>Exit Fullscreen</span>" 
+        : "<span>⛶</span> <span>Fullscreen Map</span>";
+    }
+
+    if (window.app && window.app.mapView && window.app.mapView.map) {
+      setTimeout(() => {
+        window.app.mapView.map.invalidateSize();
+        window.app.mapView.fitCorridorBounds();
+      }, 250);
+    }
+  };
+
   window.app = new AppController();
   window.addEventListener("DOMContentLoaded", () => window.app.init());
 }

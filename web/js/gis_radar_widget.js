@@ -72,7 +72,7 @@ class GISRadarWidget {
     const btn = document.createElement("button");
     btn.id = "btn-gis-radar-float";
     btn.className = "gis-radar-float-btn";
-    btn.setAttribute("aria-label", "Open Interactive GIS Corridor Radar");
+    btn.setAttribute("aria-label", "Open Fullscreen Interactive GIS Alignment Map");
     btn.innerHTML = `
       <div class="gis-radar-scan-icon">
         <span class="gis-radar-sweep-beam"></span>
@@ -81,15 +81,18 @@ class GISRadarWidget {
       <div class="gis-radar-btn-text">
         <div class="gis-radar-btn-title">
           <span class="gis-live-dot-pulse"></span>
-          <span>GIS RADAR</span>
+          <span>FULLSCREEN GIS MAP</span>
           <span class="gis-radar-badge-stay" id="gis-radar-btn-badge">1 Stay ⚠️</span>
         </div>
-        <div class="gis-radar-btn-sub">12.0 Km Alignment &bull; Parcels</div>
+        <div class="gis-radar-btn-sub">12.0 Km Alignment &bull; Bhoomi Rashi Cadastral</div>
       </div>
-      <span class="gis-radar-btn-chevron">&uarr;</span>
+      <span class="gis-radar-btn-chevron">&rarr;</span>
     `;
 
-    btn.addEventListener("click", () => this.toggleModal());
+    // Directly redirect to the main GIS map instead of opening middle modal
+    btn.addEventListener("click", () => {
+      this.jumpToMainMap();
+    });
     document.body.appendChild(btn);
   }
 

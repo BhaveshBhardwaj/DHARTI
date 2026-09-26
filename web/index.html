@@ -1076,8 +1076,13 @@
         <div>
           <div class="panel-card">
             <div class="panel-title-bar">
-              <h2 class="panel-title">Interactive Cadastral GIS Alignment Map</h2>
-              <span class="text-muted text-sm">CRS: EPSG:4326 | Bhoomi Cadastral Vectors</span>
+              <div>
+                <h2 class="panel-title">Interactive Cadastral GIS Alignment Map</h2>
+                <span class="text-muted text-sm">CRS: EPSG:4326 | Bhoomi Cadastral Vectors</span>
+              </div>
+              <button class="btn-action btn-secondary btn-sm" id="btn-toggle-map-fullscreen" onclick="window.toggleMapCanvasFullscreen()" title="Toggle Fullscreen Map View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #ffffff; border: 1.5px solid #002147; color: #002147;">
+                <span>⛶</span> <span>Fullscreen Map</span>
+              </button>
             </div>
             
             <div id="map-canvas"></div>
