@@ -681,10 +681,6 @@ class DemoAutopilotManager {
             const secFeatures = this.features.filter((f) => f.section === sec.id);
             return `
               <div class="navigator-section-group">
-                <div class="navigator-section-hdr">
-                  <span class="navigator-section-badge ${sec.badgeClass}">${sec.badge}</span>
-                  <span class="navigator-section-title">${sec.title}</span>
-                </div>
                 <div class="demo-modal-grid">
                   ${secFeatures.map((f) => `
                     <div class="demo-chapter-card ${f.isWide ? 'demo-card-wide' : ''}" style="border-left: 4px solid ${f.themeColor};" onclick="window.demoAutopilot.executeFeatureById('${f.id}')" title="Click to open ${f.title}">

@@ -10433,24 +10433,27 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 /* Modal Body Sizing - Strict Zero Horizontal Scroll */
 #demo-autopilot-modal .calc-modal-body,
 #statutory-flowchart-modal .calc-modal-body {
-  padding: 16px 20px !important;
+  padding: 14px 18px !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
   background: #f8fafc !important;
   flex: 1 !important;
   box-sizing: border-box !important;
   width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
 }
 
 /* Domain Operational Sections */
 .navigator-section-group {
-  margin-bottom: 16px;
+  margin-bottom: 0;
   width: 100%;
   box-sizing: border-box;
 }
 
 .navigator-section-group:last-child {
-  margin-bottom: 2px;
+  margin-bottom: 0;
 }
 
 .navigator-section-hdr {
