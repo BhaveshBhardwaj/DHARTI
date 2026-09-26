@@ -355,7 +355,7 @@ class MapView {
         const isStay = p.parcel_id === 118 || p.court_stay;
         if (isStay) {
           const calloutHtml = `
-            <div class="gis-parcel-callout-pill" onclick="window.app.mapView.openParcelPopup(${p.parcel_id})">
+            <div class="gis-parcel-callout-pill" onclick="if(window.openParcelPopup){ window.openParcelPopup(${p.parcel_id}, event); }">
               <div class="callout-pill-row">
                 <span class="callout-pulse-dot"></span>
                 <span>Parcel P-${p.parcel_id} (Sy ${p.survey_number}/${p.sub_division})</span>
@@ -374,16 +374,35 @@ class MapView {
             offset: [0, -10]
           });
         } else {
-          polygon.bindTooltip(`<b>Parcel ${p.parcel_id} (Sy ${p.survey_number})</b><br>${p.state}<br><span style="color: #002147; font-weight: 700; font-size: 0.65rem;">👆 Click to view information &rarr;</span>`, {
+          const calloutHtml = `
+            <div class="gis-parcel-callout-pill regular-parcel-pill" onclick="if(window.openParcelPopup){ window.openParcelPopup(${p.parcel_id}, event); }">
+              <div class="callout-pill-row">
+                <span>Parcel ${p.parcel_id} (Sy ${p.survey_number})</span>
+                <span class="callout-state-badge">${p.state}</span>
+              </div>
+              <div class="callout-click-prompt">
+                <span>👆 Click to view information &rarr;</span>
+              </div>
+            </div>
+          `;
+          polygon.bindTooltip(calloutHtml, {
             sticky: true,
-            className: "custom-map-tooltip"
+            direction: "top",
+            className: "custom-map-tooltip",
+            interactive: true,
+            offset: [0, -10]
           });
         }
 
         polygon.bindPopup(this.getPopupForRole(p, this.currentRole));
 
-        polygon.on('click', () => {
-          window.app.selectParcel(p.parcel_id, true);
+        polygon.on('click', (e) => {
+          if (e && e.originalEvent) {
+            L.DomEvent.stopPropagation(e.originalEvent);
+          }
+          if (window.openParcelPopup) {
+            window.openParcelPopup(p.parcel_id, e ? e.originalEvent : null);
+          }
         });
 
         polygon.on('popupopen', () => {
@@ -441,11 +460,10 @@ class MapView {
         });
         if (openPopup) {
           layer.openPopup();
-        } else {
-          layer.closePopup();
         }
       } else if (p) {
         layer.setStyle(this.getStyleForRole(p, this.currentRole));
+        layer.closePopup();
       }
     });
   }
@@ -454,11 +472,26 @@ class MapView {
     const layer = this.parcelLayers[parcelId];
     if (layer) {
       if (window.app) {
-        window.app.selectParcel(parcelId, true);
+        window.app.selectParcel(parcelId, false);
       }
-      layer.openPopup();
+      setTimeout(() => {
+        layer.openPopup();
+      }, 30);
     }
   }
 }
+
+// Global handler so clicks anywhere in tooltips or callouts reliably open parcel info and drawer
+window.openParcelPopup = function(parcelId, evt) {
+  if (evt) {
+    if (typeof evt.stopPropagation === 'function') evt.stopPropagation();
+    if (typeof evt.preventDefault === 'function') evt.preventDefault();
+  }
+  if (window.app && window.app.mapView) {
+    window.app.mapView.openParcelPopup(parcelId);
+  } else if (window.app) {
+    window.app.selectParcel(parcelId, true);
+  }
+};
 
 window.MapView = MapView;

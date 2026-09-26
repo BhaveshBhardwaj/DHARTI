@@ -3899,7 +3899,8 @@ code, pre, kbd, samp,
 /* ==========================================================================
    LEAFLET GIS INTERACTIVE PARCEL CALLOUT & POPUP (Official Government Theme)
    ========================================================================== */
-.gis-parcel-interactive-callout.leaflet-tooltip {
+.gis-parcel-interactive-callout.leaflet-tooltip,
+.custom-map-tooltip.leaflet-tooltip {
   background: #ffffff !important;
   color: #0f172a !important;
   border: 1px solid #cbd5e1 !important;
@@ -3912,8 +3913,20 @@ code, pre, kbd, samp,
   pointer-events: auto !important;
 }
 
-.gis-parcel-interactive-callout.leaflet-tooltip::before {
+.gis-parcel-interactive-callout.leaflet-tooltip::before,
+.custom-map-tooltip.leaflet-tooltip::before {
   border-top-color: #002147 !important;
+}
+
+.callout-state-badge {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  font-size: 0.60rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
 }
 
 .gis-parcel-callout-pill {
