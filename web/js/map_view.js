@@ -173,7 +173,7 @@ class MapView {
     this.allIndiaControl = null;
     this.nationalMarkersLayer = null;
     this.isAllIndiaView = false;
-    this.ZOOM_THRESHOLD = 8;
+    this.ZOOM_THRESHOLD = 10;
   }
 
   init() {
@@ -187,31 +187,13 @@ class MapView {
       scrollWheelZoom: false // Prevents mouse wheel hijack when scrolling down the page
     });
 
-    // Keyless, high-performance OpenStreetMap & Esri GIS basemap layers
+    // Keyless, high-performance OpenStreetMap basemap layer
     const osmStreet = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Government of India GIS',
       maxZoom: 19
     });
 
-    const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; High-Resolution Satellite Imagery',
-      maxZoom: 19
-    });
-
-    const esriTopo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; Topographic GIS',
-      maxZoom: 19
-    });
-
     osmStreet.addTo(this.map);
-
-    // Interactive Base Map Selector
-    const baseLayers = {
-      "🗺️ Clean Street Map (OSM)": osmStreet,
-      "🛰️ Satellite Imagery (Esri)": esriSatellite,
-      "🏔️ Topographic GIS (Esri)": esriTopo
-    };
-    L.control.layers(baseLayers, null, { position: 'topright' }).addTo(this.map);
 
     // National Projects Layer Group (attached to map when zoomed out)
     this.nationalMarkersLayer = L.layerGroup();
@@ -219,10 +201,10 @@ class MapView {
     // Create and attach Dynamic Role-Aware Legend Control
     this.createLegendControl();
 
-    // Create and attach In-Map "View All National Projects (All-India)" Control
+    // Create and attach In-Map "Click Here to View All Projects (All-India)" Control
     this.createAllIndiaControl();
 
-    // Bind zoomend listener for automatic switching between National Overview and Corridor Detail
+    // Bind zoom and zoomend listeners for automatic switching between National Overview and Corridor Detail
     this.bindZoomListener();
 
     // Render Parcels
@@ -231,6 +213,9 @@ class MapView {
 
   bindZoomListener() {
     if (!this.map) return;
+    this.map.on('zoom', () => {
+      this.handleZoomLevelChange();
+    });
     this.map.on('zoomend', () => {
       this.handleZoomLevelChange();
     });
@@ -255,9 +240,9 @@ class MapView {
     this.allIndiaControl.onAdd = () => {
       const div = L.DomUtil.create('div', 'leaflet-bar map-all-india-control-wrap');
       div.innerHTML = `
-        <button type="button" class="btn-map-all-india" id="btn-map-view-all" title="View All National Expressways Across India">
+        <button type="button" class="btn-map-all-india" id="btn-map-view-all" title="Click Here to View All National Projects Across India">
           <span class="btn-map-icon">🇮🇳</span>
-          <span class="btn-map-text">View All Projects (All-India)</span>
+          <span class="btn-map-text">Click Here to View All Projects</span>
         </button>
       `;
       L.DomEvent.disableClickPropagation(div);
@@ -293,10 +278,14 @@ class MapView {
   switchToAllIndiaMode(shouldFly = true) {
     this.isAllIndiaView = true;
 
-    // Hide parcel polygons and alignment polyline
+    // Explicitly close tooltips/popups and remove parcel polygons and alignment polyline
     Object.values(this.parcelLayers).forEach(layer => {
-      if (this.map && this.map.hasLayer(layer)) {
-        this.map.removeLayer(layer);
+      if (layer) {
+        if (typeof layer.closeTooltip === 'function') layer.closeTooltip();
+        if (typeof layer.closePopup === 'function') layer.closePopup();
+        if (this.map && this.map.hasLayer(layer)) {
+          this.map.removeLayer(layer);
+        }
       }
     });
     if (this.alignmentLine && this.map && this.map.hasLayer(this.alignmentLine)) {
@@ -309,13 +298,13 @@ class MapView {
       this.nationalMarkersLayer.addTo(this.map);
     }
 
-    // Update buttons & legend
+    // Update buttons, CTA bar & legend
     this.updateAllIndiaButtonUI(true);
     this.updateLegendForAllIndia();
 
     // Fly to India Overview bounds if requested
     if (shouldFly && this.map) {
-      this.map.flyTo([22.8, 79.5], 5, { duration: 1.4 });
+      this.map.flyTo([22.5, 79.0], 5, { duration: 1.4 });
     }
   }
 
@@ -329,7 +318,7 @@ class MapView {
 
     // Re-add parcel polygons and alignment polyline
     Object.values(this.parcelLayers).forEach(layer => {
-      if (this.map && !this.map.hasLayer(layer)) {
+      if (layer && this.map && !this.map.hasLayer(layer)) {
         layer.addTo(this.map);
       }
     });
@@ -337,7 +326,16 @@ class MapView {
       this.alignmentLine.addTo(this.map);
     }
 
-    // Update buttons & restore role legend
+    // Re-open permanent stay tooltip on P-118 if present
+    const stayParcel = window.dataStore && window.dataStore.parcels ? window.dataStore.parcels.find(p => p.parcel_id === 118 || p.court_stay) : null;
+    if (stayParcel && this.parcelLayers[stayParcel.parcel_id]) {
+      const stayLayer = this.parcelLayers[stayParcel.parcel_id];
+      if (typeof stayLayer.openTooltip === 'function') {
+        stayLayer.openTooltip();
+      }
+    }
+
+    // Update buttons, CTA bar & restore role legend
     this.updateAllIndiaButtonUI(false);
     this.updateLegend(this.currentRole);
   }
@@ -346,6 +344,10 @@ class MapView {
     const inMapBtn = document.getElementById('btn-map-view-all');
     const headerBtnText = document.getElementById('btn-header-view-all-text');
     const headerBtn = document.getElementById('btn-toggle-all-india-map');
+    const ctaBar = document.getElementById('map-view-all-cta-bar');
+    const ctaTitle = document.getElementById('cta-view-all-title');
+    const ctaSub = document.getElementById('cta-view-all-sub');
+    const ctaBadge = document.getElementById('cta-action-badge');
 
     const currPid = window.dataStore && window.dataStore.project ? window.dataStore.project.project_id : "NE-7";
     const currCode = currPid.includes("NE7") ? "NE-7 (Karnataka)" : (currPid.includes("NE4") ? "NE-4 (Gujarat)" : (currPid.includes("NE5") ? "NE-5 (Punjab)" : (currPid.includes("319B") ? "NH-319B" : (currPid.includes("NE2") ? "NE-2" : "Current Corridor"))));
@@ -354,23 +356,43 @@ class MapView {
       inMapBtn.classList.toggle('in-all-india-mode', isAllIndia);
       const textSpan = inMapBtn.querySelector('.btn-map-text');
       if (textSpan) {
-        textSpan.textContent = isAllIndia ? `🎯 Focus ${currCode}` : "View All Projects (All-India)";
+        textSpan.textContent = isAllIndia ? `🎯 Click to Focus ${currCode}` : "Click Here to View All Projects";
       }
     }
 
     if (headerBtnText) {
-      headerBtnText.textContent = isAllIndia ? `🎯 Focus ${currCode}` : "View All Projects (All-India)";
+      headerBtnText.textContent = isAllIndia ? `🎯 Focus ${currCode}` : "Click Here to View All Projects";
     }
     if (headerBtn) {
+      headerBtn.classList.toggle('is-all-india-active', isAllIndia);
       if (isAllIndia) {
-        headerBtn.style.background = "#f0fdf4";
-        headerBtn.style.borderColor = "#16a34a";
-        headerBtn.style.color = "#166534";
+        headerBtn.style.background = "#065f46";
+        headerBtn.style.borderColor = "#34d399";
+        headerBtn.style.color = "#ffffff";
       } else {
-        headerBtn.style.background = "#fff7ed";
-        headerBtn.style.borderColor = "#ea580c";
-        headerBtn.style.color = "#9a3412";
+        headerBtn.style.background = "#002147";
+        headerBtn.style.borderColor = "#ff9933";
+        headerBtn.style.color = "#ffffff";
       }
+    }
+
+    if (ctaBar) {
+      ctaBar.classList.toggle('in-all-india-mode', isAllIndia);
+    }
+    if (ctaTitle) {
+      ctaTitle.textContent = isAllIndia 
+        ? "Showing All 6 National Projects Across India" 
+        : "Click Here to View All Projects Across India (All-India Map)";
+    }
+    if (ctaSub) {
+      ctaSub.textContent = isAllIndia
+        ? "Click any glowing project beacon below to zoom into its corridor & cadastral parcels (or click here to return)"
+        : "Zoom out to full India overview • Live national beacons for all 6 expressways • 1-click drilldown";
+    }
+    if (ctaBadge) {
+      ctaBadge.innerHTML = isAllIndia
+        ? `Focus ${currCode} &rarr;`
+        : "View All Projects &rarr;";
     }
   }
 
@@ -866,7 +888,7 @@ class MapView {
 
   fitCorridorBounds(fly = true) {
     if (!this.map) return;
-    const parcels = window.dataStore.parcels;
+    const parcels = window.dataStore && window.dataStore.parcels ? window.dataStore.parcels : [];
     const bounds = L.latLngBounds([]);
     parcels.forEach(p => {
       const latLngs = this.parseWKT(p.boundary_wkt);
@@ -879,10 +901,13 @@ class MapView {
         this.map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
       }
     } else {
+      const proj = window.dataStore && window.dataStore.project;
+      const regMatch = NATIONAL_PROJECTS_REGISTRY.find(r => r.id === (proj ? proj.project_id : ''));
+      const center = regMatch ? [regMatch.lat, regMatch.lng] : [13.245, 77.737];
       if (fly) {
-        this.map.flyTo([13.245, 77.737], 13, { duration: 1.4 });
+        this.map.flyTo(center, 13, { duration: 1.4 });
       } else {
-        this.map.setView([13.245, 77.737], 13);
+        this.map.setView(center, 13);
       }
     }
   }
