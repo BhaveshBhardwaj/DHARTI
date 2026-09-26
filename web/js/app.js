@@ -37,6 +37,15 @@ class AppController {
     if (window.kisanPortal) {
       window.kisanPortal.init();
     }
+    if (window.moneyFlowEngine) {
+      window.moneyFlowEngine.init();
+    }
+    if (window.evidenceTimeline) {
+      window.evidenceTimeline.init();
+    }
+    if (window.whatsappKisanBot) {
+      window.whatsappKisanBot.init();
+    }
   }
 
   bindEvents() {
@@ -226,6 +235,9 @@ class AppController {
       if (window.dashboardCharts) {
         setTimeout(() => window.dashboardCharts.resize(), 200);
       }
+      if (window.moneyFlowEngine) {
+        setTimeout(() => window.moneyFlowEngine.resize(), 200);
+      }
     }
 
     if (tabId === "mis") {
@@ -240,6 +252,9 @@ class AppController {
       const pName = (window.dataStore && window.dataStore.project) ? window.dataStore.project.project_name : "corridor";
       this.renderExplanatoryView(q || `Why is ${pName} blocked?`);
     } else if (tabId === "history-timeline") {
+      if (window.evidenceTimeline) {
+        setTimeout(() => window.evidenceTimeline.renderTimeline(), 100);
+      }
       const activeCorridor = (window.dataStore && window.dataStore.currentCorridorId) ? window.dataStore.currentCorridorId : "NHAI-NE7-PKG-04";
       document.querySelectorAll(".history-select-btn").forEach(b => {
         b.classList.toggle("active-history-btn", b.getAttribute("data-pid") === activeCorridor);

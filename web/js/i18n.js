@@ -271,6 +271,20 @@ class I18nManager {
       { sel: '#btn-ribbon-proof span', en: '📜 Inspect Certified Stay', hi: '📜 प्रमाणित स्थगन आदेश देखें' },
       { sel: '#btn-ribbon-proof span', en: '📜 Inspect P-118 Court Order', hi: '📜 P-118 न्यायालय स्थगन देखें' },
       { sel: '#btn-ribbon-gis span', en: '🗺️ Track on Cadastral GIS Map', hi: '🗺️ भू-कर GIS मानचित्र पर ट्रैक करें' },
+      { sel: '#btn-ribbon-cinematic span', en: '🎬 Cinematic Walk', hi: '🎬 सिनेमैटिक वॉक' },
+
+      // Feature: Animated Money Flow
+      { sel: '#animated-money-flow-section .money-flow-main-title', isHtml: true, en: '<span>🌊</span> Animated Money Flow — "Where Did ₹800 Crore Go?"', hi: '<span>🌊</span> एनिमेटेड मनी फ्लो — "₹800 करोड़ कहाँ गए?"' },
+      { sel: '#animated-money-flow-section .money-flow-badge-tag span:last-child', en: 'PFMS ESCROW CONDUIT & SANKEY FLOW', hi: 'PFMS एस्क्रो प्रवाह एवं संकी चार्ट' },
+      { sel: '#btn-money-flow-vacate', en: '⚡ Dissolve Injunction & Release ₹40 Cr', hi: '⚡ स्थगन हटाएं एवं ₹40 करोड़ जारी करें' },
+
+      // Feature: Evidence Timeline Cinematic Walk
+      { sel: '#evidence-timeline-container .money-flow-main-title', isHtml: true, en: '<span>🎞️</span> "Evidence Timeline" — Parcel Lifecycle Film Reel', hi: '<span>🎞️</span> "साक्ष्य टाइमलाइन" — पार्सल जीवनचक्र फिल्म रील' },
+      { sel: '#evidence-timeline-container .money-flow-badge-tag span:last-child', en: 'CINEMATIC TEMPORAL WALK • RFC 6234 AUDIT', hi: 'सिनेमैटिक कालखंड वॉक • RFC 6234 ऑडिट' },
+      { sel: '#btn-timeline-play span:last-child', en: 'Play Film', hi: 'फिल्म चलाएं' },
+      { sel: '#btn-timeline-pause span:last-child', en: 'Pause', hi: 'रोकें' },
+      { sel: '#btn-timeline-restart span:last-child', en: 'Replay', hi: 'पुनः देखें' },
+      { sel: '#btn-timeline-whatif span:last-child', en: 'Simulate "What If Stay Vacated 6 Months Ago?"', hi: 'अनुकरण: "यदि 6 माह पूर्व स्टे हटता?"' },
 
       // Search & Input Form Card
       { sel: '.search-form-card h3', isHtml: true, en: '<span>🔍</span> Query Project Evidentiary Ledger & Official Portals', hi: '<span>🔍</span> परियोजना साक्ष्य बही एवं आधिकारिक पोर्टल खोज' },
