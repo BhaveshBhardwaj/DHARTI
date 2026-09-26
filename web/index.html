@@ -54,18 +54,18 @@
       <span style="opacity: 0.5;">|</span>
       <span>GOVERNMENT OF INDIA</span>
       <span style="opacity: 0.4; margin: 0 4px;">•</span>
-      <span style="color: #cbd5e1;">सड़क परिवहन एवं राजमार्ग मंत्रालय | Ministry of Road Transport & Highways</span>
+      <span style="color: #cbd5e1;">ग्रामीण विकास मंत्रालय | Ministry of Rural Development</span>
     </div>
     <div class="gov-accessibility-links">
       <a href="downloads/dharti.apk" download="dharti.apk" class="gov-acc-btn gov-apk-badge" title="Download Android APK Package (Android APK डाउनलोड करें)" style="text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-        📥 APK डाउनलोड करें / Download APK
+        📲 APK डाउनलोड करें / Download APK
       </a>
       <span class="acc-divider">|</span>
-      <button id="pwa-install-btn" class="gov-acc-btn gov-install-badge" onclick="window.triggerPwaInstall()" title="Install DHARTI as Mobile / Desktop App" style="display: none;">
+      <button id="pwa-install-btn" class="gov-acc-btn gov-install-badge" onclick="window.triggerPwaInstall()" title="Install DHARTI as Mobile / Desktop App" style="display: inline-flex; align-items: center; gap: 4px;">
         📲 ऐप इंस्टॉल करें / Install App
       </button>
       <span class="acc-divider">|</span>
-      <a href="#panel-project-tracker" class="gov-acc-link" data-i18n="skip_to_main">मुख्य सामग्री पर जाएं / Skip to Main</a>
+      <a href="#panel-project-tracker" class="gov-acc-link" data-i18n="skip_to_main">Skip to Main Content</a>
       <span class="acc-divider">|</span>
       <button id="btn-font-dec" class="gov-acc-btn" title="Decrease Text Size">A-</button>
       <button id="btn-font-reset" class="gov-acc-btn active-acc-btn" title="Normal Text Size">A</button>
@@ -82,11 +82,11 @@
         <!-- Authentic State Emblem of India -->
         <img src="assets/emblem_of_india.svg" class="ashoka-emblem-img" width="36" height="56" style="height: 56px !important; width: 36px !important; max-height: 56px !important; max-width: 36px !important; object-fit: contain !important; display: block !important; flex-shrink: 0 !important;" alt="State Emblem of India">
         <div class="brand-text-block">
-          <div class="brand-sub-ministry" data-i18n="morth_title">सड़क परिवहन एवं राजमार्ग मंत्रालय | Ministry of Road Transport and Highways</div>
-          <div class="brand-agency-title" data-i18n="nhai_title">भारतीय राष्ट्रीय राजमार्ग प्राधिकरण | National Highways Authority of India</div>
+          <div class="brand-sub-ministry" data-i18n="morth_title">ग्रामीण विकास मंत्रालय | Ministry of Rural Development</div>
+          <div class="brand-agency-title" data-i18n="nhai_title">भूमि संसाधन विभाग (DoLR) | Department of Land Resources</div>
           <div class="brand-title-row">
             <h1 class="brand-title">DHARTI <span class="hindi-title">धरती</span></h1>
-            <span class="tagline-text" data-i18n="system_tagline">National Land Acquisition Evidentiary Vault & Control Plane</span>
+            <span class="tagline-text" data-i18n="system_tagline">Real-Time National Land Acquisition &amp; Management System</span>
           </div>
         </div>
       </div>
@@ -95,17 +95,17 @@
         <!-- Role selector: hidden native <select> kept for JS compatibility -->
         <select id="user-role-select" class="role-select" style="display:none;" aria-hidden="true">
           <option value="cala">CALA / Competent Authority (Devanahalli)</option>
-          <option value="ministry">Central Ministry / MoRTH</option>
+          <option value="ministry">Central Ministry / MoRD (DoLR)</option>
           <option value="state">State Revenue Department (Karnataka)</option>
-          <option value="piu">Project Director (NHAI PIU)</option>
+          <option value="piu" selected>Project Director (NHAI PIU)</option>
           <option value="auditor">CAG / Statutory Auditor</option>
         </select>
         <!-- Custom role trigger button -->
         <div class="role-badge-selector" id="role-badge-selector">
           <span class="role-label" data-i18n="role_label">अधिकारी / Role:</span>
           <button class="role-trigger-btn" id="btn-role-trigger" onclick="window.openRolePanel()" title="Switch Officer Role / अधिकारी बदलें">
-            <span class="role-trigger-icon">🏛️</span>
-            <span class="role-trigger-name" id="role-trigger-name">CALA / Competent Authority</span>
+            <span class="role-trigger-icon">🛣️</span>
+            <span class="role-trigger-name" id="role-trigger-name">Project Director (NHAI PIU)</span>
             <span class="role-trigger-chevron">▾</span>
           </button>
         </div>
@@ -230,20 +230,21 @@
     <!-- TAB 0: NATIONAL PROJECT SEARCH & REAL-TIME TRACKING -->
     <section id="panel-project-tracker" class="tab-content-panel active">
       
-      <!-- Official Government Hero Banner -->
+      <!-- Official Government Hero Banner: National Project Search & Evidentiary Vault -->
       <div class="tracker-hero-banner">
-        <h2 class="tracker-hero-title">
-          <span>🏛️</span>
-          <span>National Project Search & Evidentiary Vault</span>
-        </h2>
-        <p class="tracker-hero-subtitle">
-          Authoritative Land Acquisition & Environmental Clearance Intelligence Portal (MoRTH Bhoomi Rashi & MoEFCC PARIVESH). Real-world government dossiers are fetched by pure C++ collectors, cryptographically validated via RFC 6234 SHA-256, and archived into partitioned immutable storage under <code>dharti/raw/...</code> in Google Drive.
-        </p>
+        <div class="tracker-hero-header-row">
+          <div class="tracker-hero-title-group">
+            <h2 class="tracker-hero-title">
+              <span>🏛️</span>
+              <span>National Project Search &amp; Evidentiary Vault</span>
+            </h2>
+            <p class="tracker-hero-subtitle">
+              Authoritative Land Acquisition &amp; Environmental Clearance Intelligence (MoRTH Bhoomi Rashi &amp; MoEFCC PARIVESH)
+            </p>
+          </div>
+        </div>
         
         <!-- Quick Select National Expressways -->
-        <div class="quick-select-label">
-          Quick Select National Corridors:
-        </div>
         <div class="quick-select-bar">
           <button class="quick-proj-btn active-proj-btn" data-pid="NHAI-NE7-PKG-04" onclick="window.selectQuickCorridor('NHAI-NE7-PKG-04')">Bengaluru-Chennai (NE-7)</button>
           <button class="quick-proj-btn" data-pid="NHAI-NE4-PKG-17" onclick="window.selectQuickCorridor('NHAI-NE4-PKG-17')">Delhi-Mumbai (NE-4)</button>
@@ -1080,9 +1081,14 @@
                 <h2 class="panel-title">Interactive Cadastral GIS Alignment Map</h2>
                 <span class="text-muted text-sm">CRS: EPSG:4326 | Bhoomi Cadastral Vectors</span>
               </div>
-              <button class="btn-action btn-secondary btn-sm" id="btn-toggle-map-fullscreen" onclick="window.toggleMapCanvasFullscreen()" title="Toggle Fullscreen Map View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #ffffff; border: 1.5px solid #002147; color: #002147;">
-                <span>⛶</span> <span>Fullscreen Map</span>
-              </button>
+              <div style="display: inline-flex; align-items: center; gap: 8px;">
+                <button class="btn-action btn-all-india-header" id="btn-toggle-all-india-map" onclick="if(window.app && window.app.mapView){ window.app.mapView.toggleAllIndiaView(); }" title="Click here to view all National Projects across India">
+                  <span>🇮🇳</span> <span id="btn-header-view-all-text">Click Here to View All Projects</span>
+                </button>
+                <button class="btn-action btn-secondary btn-sm" id="btn-toggle-map-fullscreen" onclick="window.toggleMapCanvasFullscreen()" title="Toggle Fullscreen Map View" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; background: #ffffff; border: 1.5px solid #002147; color: #002147;">
+                  <span>⛶</span> <span>Fullscreen Map</span>
+                </button>
+              </div>
             </div>
             
             <div id="map-canvas"></div>
@@ -1708,10 +1714,10 @@
       <div class="gov-footer-branding">
         <div style="font-size: 2.2rem;">🇮🇳</div>
         <div class="gov-footer-text">
-          <h4>राष्ट्रीय भूमि अधिग्रहण साक्ष्य नियंत्रण प्रणाली | DHARTI Platform</h4>
-          <p>Designed and developed for Ministry of Road Transport & Highways (MoRTH) & National Highways Authority of India (NHAI)</p>
+          <h4>राष्ट्रीय भूमि अधिग्रहण एवं प्रबंधन प्रणाली | DHARTI Platform</h4>
+          <p>Designed and developed for Department of Land Resources (DoLR), Ministry of Rural Development &amp; National Infrastructure Requiring Bodies</p>
           <p style="margin-top: 4px; font-size: 0.72rem; color: #94a3b8;">
-            Compliant with Guidelines for Indian Government Websites (GIGW 3.0) & PM GatiShakti National Master Plan.
+            Compliant with Guidelines for Indian Government Websites (GIGW 3.0) &amp; PM GatiShakti National Master Plan.
           </p>
         </div>
       </div>
@@ -1731,8 +1737,8 @@
 
     <div class="gov-footer-bottom">
       <div>
-        <span>Portal Content Managed by: National Highways Authority of India (NHAI), New Delhi</span> | 
-        <span>Hosting: Neon Cloud PostgreSQL & Google Drive Immutable Vault</span>
+        <span>Portal Content Managed by: Department of Land Resources (DoLR), Ministry of Rural Development, New Delhi</span> | 
+        <span>Hosting: Neon Cloud PostgreSQL &amp; Google Drive Immutable Vault</span>
       </div>
       <div>
         <span>Last Reviewed & Updated: 08-Sep-2026</span> | 
@@ -2183,7 +2189,7 @@
       <div class="calc-modal-body role-modal-body">
         <div class="role-grid">
           <!-- Role 1: CALA -->
-          <div class="role-card active" data-role="cala" onclick="window.selectRole('cala')">
+          <div class="role-card" data-role="cala" onclick="window.selectRole('cala')">
             <div class="role-card-header">
               <div class="role-card-icon-wrap" style="background: #eff6ff; color: #1d4ed8;">
                 <span class="role-card-icon">⚖️</span>
@@ -2205,7 +2211,7 @@
             </div>
             <div class="role-card-footer">
               <span class="role-jurisdiction">📍 Devanahalli Taluk / Bengaluru Rural</span>
-              <span class="role-select-indicator">Active Role ✓</span>
+              <span class="role-select-indicator">Switch to Role →</span>
             </div>
           </div>
 
@@ -2217,21 +2223,21 @@
               </div>
               <div class="role-card-titles">
                 <span class="role-card-badge" style="background: #fef3c7; color: #b45309; border: 1px solid #fde68a;">Apex • Central Ministry</span>
-                <h4 class="role-card-title">Central Ministry / MoRTH</h4>
-                <div class="role-card-hin">सड़क परिवहन एवं राजमार्ग मंत्रालय (भारत सरकार)</div>
+                <h4 class="role-card-title">Central Ministry / MoRD (DoLR)</h4>
+                <div class="role-card-hin">ग्रामीण विकास मंत्रालय - भूमि संसाधन विभाग (भारत सरकार)</div>
               </div>
             </div>
             <p class="role-card-desc">
-              National corridor capex monitoring, inter-state Right-of-Way clearance heatmaps, PM Gati Shakti alignment, Cabinet MIS briefings, and central funding sanctions.
+              National land acquisition monitoring under RFCTLARR Act 2013, inter-state Right-of-Way clearance heatmaps, PM GatiShakti alignment, Cabinet MIS briefings, and central funding sanctions.
             </p>
             <div class="role-card-tags">
-              <span class="role-tag">National Corridors</span>
-              <span class="role-tag">PM Gati Shakti</span>
+              <span class="role-tag">RFCTLARR Oversight</span>
+              <span class="role-tag">PM GatiShakti</span>
               <span class="role-tag">Capex Sanction</span>
               <span class="role-tag">PCI Heatmap</span>
             </div>
             <div class="role-card-footer">
-              <span class="role-jurisdiction">📍 Transport Bhawan, New Delhi</span>
+              <span class="role-jurisdiction">📍 Krishi Bhawan / Shivaji Stadium, New Delhi</span>
               <span class="role-select-indicator">Switch to Role →</span>
             </div>
           </div>
@@ -2264,7 +2270,7 @@
           </div>
 
           <!-- Role 4: NHAI PIU -->
-          <div class="role-card" data-role="piu" onclick="window.selectRole('piu')">
+          <div class="role-card active" data-role="piu" onclick="window.selectRole('piu')">
             <div class="role-card-header">
               <div class="role-card-icon-wrap" style="background: #fff7ed; color: #c2410c;">
                 <span class="role-card-icon">🛣️</span>
@@ -2286,7 +2292,7 @@
             </div>
             <div class="role-card-footer">
               <span class="role-jurisdiction">📍 PIU Bengaluru / NE-7 Expressway</span>
-              <span class="role-select-indicator">Switch to Role →</span>
+              <span class="role-select-indicator">Active Role ✓</span>
             </div>
           </div>
 

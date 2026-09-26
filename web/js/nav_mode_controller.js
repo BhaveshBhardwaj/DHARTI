@@ -9,11 +9,10 @@
 
 class NavModeController {
   constructor() {
-    let mode = localStorage.getItem('dharti_nav_mode');
-    if (!mode || mode === 'sih_pitch') {
-      mode = 'corridor_lifecycle';
-    }
-    this.currentMode = mode;
+    this.currentMode = 'all_modules';
+    try {
+      localStorage.setItem('dharti_nav_mode', 'all_modules');
+    } catch (e) {}
     this.currentStage = 1;
     this.totalStages = 5;
 
@@ -86,170 +85,38 @@ class NavModeController {
 
   init() {
     this.renderNavModeBar();
-    this.applyMode(this.currentMode);
-    this.bindEvents();
+    this.applyMode('all_modules');
   }
 
   isCorridorMode() {
-    return this.currentMode === 'corridor_lifecycle' || this.currentMode === 'sih_pitch';
+    return false;
   }
 
   renderNavModeBar() {
-    if (document.getElementById('dharti-nav-mode-bar')) return;
-
-    const navContainer = document.querySelector('.nav-tab-container');
-    if (!navContainer) return;
-
-    const bar = document.createElement('div');
-    bar.id = 'dharti-nav-mode-bar';
-    bar.className = 'dharti-nav-mode-bar';
-
-    const isHindi = document.documentElement.lang === 'hi';
-    const cfg = this.lifecycleStagesConfig[this.currentStage - 1];
-
-    bar.innerHTML = `
-      <!-- Navigation Mode Switcher -->
-      <div class="nav-mode-selector-wrap">
-        <div class="nav-mode-label">
-          <span class="nav-mode-icon">🧭</span>
-          <span class="nav-mode-text" data-i18n="nav_mode_title">${isHindi ? 'कार्यकारी परिप्रेक्ष्य:' : 'Executive Perspective:'}</span>
-        </div>
-        <div class="nav-mode-pills" role="radiogroup" aria-label="Executive Perspective">
-          <button type="button" class="nav-mode-pill ${this.isCorridorMode() ? 'active' : ''}" data-mode="corridor_lifecycle">
-            <span>🛣️</span> <strong data-i18n="mode_corridor">${isHindi ? 'राष्ट्रीय गलियारा जीवनचक्र' : 'National Corridor Lifecycle'}</strong>
-          </button>
-          <button type="button" class="nav-mode-pill ${this.currentMode === 'executive' ? 'active' : ''}" data-mode="executive">
-            <span>🏛️</span> <span data-i18n="mode_exec">${isHindi ? 'शीर्ष मंत्रालय (MoRTH)' : 'Apex Ministry (MoRTH)'}</span>
-          </button>
-          <button type="button" class="nav-mode-pill ${this.currentMode === 'legal' ? 'active' : ''}" data-mode="legal">
-            <span>⚖️</span> <span data-i18n="mode_legal">${isHindi ? 'सक्षम प्राधिकारी (CALA)' : 'CALA Statutory & Land Acquisition'}</span>
-          </button>
-          <button type="button" class="nav-mode-pill ${this.currentMode === 'all_modules' ? 'active' : ''}" data-mode="all_modules">
-            <span>🔬</span> <span data-i18n="mode_all">${isHindi ? 'एकीकृत नियंत्रण कक्ष' : 'Unified Control Plane (All 9 Modules)'}</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Corridor Lifecycle Audit Bar (Visible in corridor_lifecycle mode) -->
-      <div id="corridor-lifecycle-strip" class="corridor-lifecycle-strip sih-pitch-tour-strip ${this.isCorridorMode() ? '' : 'hidden'}">
-        <div class="tour-strip-left">
-          <div class="tour-badge">
-            <span class="tour-pulse"></span>
-            <span class="tour-step-counter" id="tour-step-counter">${isHindi ? `चरण ${this.currentStage}/${this.totalStages}` : `STAGE ${this.currentStage}/${this.totalStages}`}</span>
-          </div>
-          <div class="tour-step-info">
-            <div class="tour-step-title" id="tour-step-title">${this.currentStage}. ${isHindi ? cfg.titleHi : cfg.title}</div>
-            <div class="tour-step-desc" id="tour-step-desc">${isHindi ? cfg.descHi : cfg.desc}</div>
-          </div>
-        </div>
-
-        <div class="tour-strip-center">
-          <div class="tour-steps-nav">
-            <button type="button" class="tour-step-btn active" data-step="1" title="Stage 1: Corridor Alignment">1</button>
-            <div class="tour-step-line"></div>
-            <button type="button" class="tour-step-btn" data-step="2" title="Stage 2: Physical Contiguity (PCI)">2</button>
-            <div class="tour-step-line"></div>
-            <button type="button" class="tour-step-btn" data-step="3" title="Stage 3: Court Stay Audit">3</button>
-            <div class="tour-step-line"></div>
-            <button type="button" class="tour-step-btn" data-step="4" title="Stage 4: Frontage Simulation">4</button>
-            <div class="tour-step-line"></div>
-            <button type="button" class="tour-step-btn" data-step="5" title="Stage 5: Cryptographic Seal">5</button>
-          </div>
-        </div>
-
-        <div class="tour-strip-right">
-          <button type="button" class="btn-tour-nav btn-tour-prev" id="btn-tour-prev" disabled>${isHindi ? '◀ पिछला' : '◀ Previous'}</button>
-          <button type="button" class="btn-tour-nav btn-tour-next" id="btn-tour-next">${isHindi ? 'अगला चरण ▶' : 'Next Stage ▶'}</button>
-          <button type="button" class="btn-tour-auto" id="btn-tour-run" title="Inspect Current Corridor Stage">${isHindi ? '📍 चरण देखें' : '📍 View Stage'}</button>
-        </div>
-      </div>
-    `;
-
-    navContainer.parentNode.insertBefore(bar, navContainer);
+    // Remove Executive Perspective bar from DOM to declutter header per user directive
+    const existing = document.getElementById('dharti-nav-mode-bar');
+    if (existing) existing.remove();
   }
 
   bindEvents() {
-    // Mode Pills Switcher
-    document.querySelectorAll('.nav-mode-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-mode');
-        this.setMode(mode);
-      });
-    });
-
-    // Lifecycle Steps navigation
-    const prevBtn = document.getElementById('btn-tour-prev');
-    const nextBtn = document.getElementById('btn-tour-next');
-    const runBtn  = document.getElementById('btn-tour-run');
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => this.jumpToStep(this.currentStage - 1));
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => this.jumpToStep(this.currentStage + 1));
-    }
-    if (runBtn) {
-      runBtn.addEventListener('click', () => this.executeCurrentStageAction());
-    }
-
-    document.querySelectorAll('.tour-step-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const s = parseInt(btn.getAttribute('data-step'), 10);
-        this.jumpToStep(s);
-      });
-    });
+    // No-op: Executive Perspective bar removed to declutter interface
   }
 
   setMode(mode) {
-    this.currentMode = mode;
-    localStorage.setItem('dharti_nav_mode', mode);
-
-    document.querySelectorAll('.nav-mode-pill').forEach(b => {
-      const bMode = b.getAttribute('data-mode');
-      const isActive = (bMode === mode) || (mode === 'corridor_lifecycle' && bMode === 'sih_pitch');
-      b.classList.toggle('active', isActive);
-    });
-
-    this.applyMode(mode);
+    this.currentMode = 'all_modules';
+    try {
+      localStorage.setItem('dharti_nav_mode', 'all_modules');
+    } catch (e) {}
+    this.applyMode('all_modules');
   }
 
   applyMode(mode) {
-    const tourStrip = document.getElementById('corridor-lifecycle-strip') || document.getElementById('sih-pitch-tour-strip');
+    const existing = document.getElementById('dharti-nav-mode-bar');
+    if (existing) existing.remove();
+
+    // Ensure all 9 tabs are always shown directly and cleanly
     const allTabBtns = document.querySelectorAll('.nav-tab-btn');
-
-    // Reset visibility of all tabs first
     allTabBtns.forEach(btn => btn.style.display = '');
-
-    if (mode === 'corridor_lifecycle' || mode === 'sih_pitch') {
-      if (tourStrip) tourStrip.classList.remove('hidden');
-      allTabBtns.forEach(btn => btn.style.display = '');
-    } else if (mode === 'executive') {
-      if (tourStrip) tourStrip.classList.add('hidden');
-      // Filter to Executive tabs only: project-tracker, cockpit, pci, mis
-      const allowed = ['project-tracker', 'cockpit', 'pci', 'mis'];
-      allTabBtns.forEach(btn => {
-        const tab = btn.getAttribute('data-tab');
-        btn.style.display = allowed.includes(tab) ? '' : 'none';
-      });
-      if (window.app && !allowed.includes(window.app.activeTab)) {
-        window.app.switchTab('project-tracker');
-      }
-    } else if (mode === 'legal') {
-      if (tourStrip) tourStrip.classList.add('hidden');
-      // Filter to Legal tabs: project-tracker, explanatory-ai, clocks, pci
-      const allowed = ['project-tracker', 'explanatory-ai', 'clocks', 'pci'];
-      allTabBtns.forEach(btn => {
-        const tab = btn.getAttribute('data-tab');
-        btn.style.display = allowed.includes(tab) ? '' : 'none';
-      });
-      if (window.app && !allowed.includes(window.app.activeTab)) {
-        window.app.switchTab('project-tracker');
-      }
-    } else {
-      // all_modules
-      if (tourStrip) tourStrip.classList.add('hidden');
-      allTabBtns.forEach(btn => btn.style.display = '');
-    }
   }
 
   jumpToStep(stepNum) {
@@ -327,7 +194,7 @@ class NavModeController {
     const allPill      = document.querySelector('[data-i18n="mode_all"]');
 
     if (corridorPill) corridorPill.textContent = isHindi ? 'राष्ट्रीय गलियारा जीवनचक्र' : 'National Corridor Lifecycle';
-    if (execPill)     execPill.textContent = isHindi ? 'शीर्ष मंत्रालय (MoRTH)' : 'Apex Ministry (MoRTH)';
+    if (execPill)     execPill.textContent = isHindi ? 'शीर्ष मंत्रालय (DoLR / MoRD)' : 'Apex Ministry (DoLR / MoRD)';
     if (legalPill)    legalPill.textContent = isHindi ? 'सक्षम प्राधिकारी (CALA)' : 'CALA Statutory & Land Acquisition';
     if (allPill)      allPill.textContent = isHindi ? 'एकीकृत नियंत्रण कक्ष' : 'Unified Control Plane (All 9 Modules)';
   }

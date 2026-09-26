@@ -118,13 +118,13 @@ const ROLES_CONFIG = {
   },
   ministry: {
     id: "ministry",
-    name: "Central Ministry / MoRTH",
-    shortTitle: "MoRTH Central Control",
-    fullTitle: "Ministry of Road Transport and Highways (MoRTH) - Apex Control Plane",
-    officer: "Shri Vivek Anand, IAS",
-    designation: "Joint Secretary (Highways & Land Acquisition), MoRTH, New Delhi",
-    jurisdiction: "All-India National Highway Corridors (Bharatmala / PM GatiShakti)",
-    mandate: "National Highways Act, 1956, PM GatiShakti Apex Steering Committee & Cabinet Mandates",
+    name: "Central Ministry / MoRD (DoLR)",
+    shortTitle: "DoLR National Control",
+    fullTitle: "Department of Land Resources (DoLR), Ministry of Rural Development - Apex Control Plane",
+    officer: "Joint Secretary (Land Resources & RFCTLARR)",
+    designation: "Department of Land Resources, MoRD, New Delhi",
+    jurisdiction: "All-India National Land Acquisition & Management (RFCTLARR Act 2013)",
+    mandate: "RFCTLARR Act 2013, National Land Records Modernization & PM GatiShakti Multi-Modal Mandates",
     badgeClass: "badge-ministry",
     badgeColor: "#c2410c",
     badgeBg: "#fff7ed",
@@ -564,15 +564,15 @@ const ROLES_CONFIG = {
 
 class RoleDashboardManager {
   constructor() {
-    this.currentRole = "cala";
-    this.roleConfig = ROLES_CONFIG.cala;
+    this.currentRole = "piu";
+    this.roleConfig = ROLES_CONFIG.piu;
   }
 
   init() {
     const roleSelect = document.getElementById("user-role-select");
     if (roleSelect) {
-      this.currentRole = roleSelect.value || "cala";
-      this.roleConfig = ROLES_CONFIG[this.currentRole] || ROLES_CONFIG.cala;
+      this.currentRole = roleSelect.value || "piu";
+      this.roleConfig = ROLES_CONFIG[this.currentRole] || ROLES_CONFIG.piu;
 
       roleSelect.addEventListener("change", (e) => {
         const newRole = e.target.value;
