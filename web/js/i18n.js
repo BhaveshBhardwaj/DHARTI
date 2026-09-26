@@ -169,6 +169,8 @@ class I18nManager {
   applyLanguage(lang) {
     const dict = this.translations[lang] || this.translations.en;
     document.documentElement.lang = lang;
+    document.documentElement.classList.toggle("lang-hi", lang === "hi");
+    if (document.body) document.body.classList.toggle("lang-hi", lang === "hi");
 
     // Update language toggle button label
     const langBtn = document.getElementById("btn-lang-toggle");
@@ -177,7 +179,7 @@ class I18nManager {
       langBtn.title = lang === "en" ? "Switch language to Hindi" : "Switch language to English";
     }
 
-    // Translate all elements with data-i18n attribute
+    // 1. Translate all elements with data-i18n attribute
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) {
@@ -185,7 +187,10 @@ class I18nManager {
       }
     });
 
-    // Translate role select options
+    // 2. Universal Dynamic UI Text Translator for comprehensive coverage
+    this.translateAllVisibleDOM(lang);
+
+    // 3. Translate role select options
     const roleSelect = document.getElementById("user-role-select");
     if (roleSelect) {
       const optCala = roleSelect.querySelector("option[value='cala']");
@@ -201,10 +206,83 @@ class I18nManager {
       if (optAuditor) optAuditor.textContent = dict.role_auditor || optAuditor.textContent;
     }
 
-    // Re-render role dashboard if active
+    // 4. Synchronize NICCI assistant if available
+    if (window.nicciAssistant && window.nicciAssistant.currentLang) {
+      const targetAssistantLang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+      if (window.nicciAssistant.currentLang !== targetAssistantLang) {
+        window.nicciAssistant.switchLanguage(targetAssistantLang);
+      }
+    }
+
+    // 5. Re-render role dashboard if active
     if (window.roleDashboard && window.roleDashboard.applyRoleToDashboard) {
       window.roleDashboard.applyRoleToDashboard();
     }
+  }
+
+  translateAllVisibleDOM(lang) {
+    const isHi = lang === 'hi';
+
+    // Comprehensive translation dictionary for visible UI elements
+    const MAP_EN_TO_HI = [
+      // Navigation Tabs
+      { sel: '.nav-tab-btn[data-tab="project-tracker"] span', en: '🏛️ Project Search & Live Tracking', hi: '🏛️ परियोजना खोज एवं लाइव ट्रैकिंग' },
+      { sel: '.nav-tab-btn[data-tab="explanatory-ai"] span', en: '💡 Explanatory Query & AI Diagnosis', hi: '💡 व्याख्यात्मक प्रश्न एवं AI निदान' },
+      { sel: '.nav-tab-btn[data-tab="history-timeline"] span', en: '⏱️ Bitemporal History & Datasets', hi: '⏱️ द्वि-कालिक इतिहास एवं डेटासेट' },
+      { sel: '.nav-tab-btn[data-tab="cockpit"] span', en: '📊 Executive Cockpit & GIS Map', hi: '📊 कार्यकारी कॉकपिट एवं GIS मानचित्र' },
+      { sel: '.nav-tab-btn[data-tab="sandbox"] span', en: '🧪 Manual Testing Sandbox', hi: '🧪 मैन्युअल परीक्षण सैंडबॉक्स' },
+      { sel: '.nav-tab-btn[data-tab="pci"] span', en: '⚡ Bottleneck Unlock Simulator', hi: '⚡ बॉटलनेक अनलॉक सिम्युलेटर' },
+      { sel: '.nav-tab-btn[data-tab="clocks"] span', en: '⏳ Statutory Clocks & SLAs', hi: '⏳ सांविधिक घड़ियां एवं SLA' },
+      { sel: '.nav-tab-btn[data-tab="custom-data"] span', en: '📁 Custom Dataset Ingestion', hi: '📁 कस्टम डेटासेट अंतर्ग्रहण' },
+      { sel: '.nav-tab-btn[data-tab="mis"] span', en: '📑 Executive MIS Report', hi: '📑 कार्यकारी MIS रिपोर्ट' },
+
+      // The Broken Highway Ribbon
+      { sel: '.ribbon-card-title span:last-child', en: 'The Broken Highway: Physical Corridor Continuity (PCI) & Bottleneck Diagnostic Ribbon', hi: 'टूटा हुआ राजमार्ग: भौतिक निरंतरता (PCI) एवं बॉटलनेक निदान रिबन' },
+      { sel: '.ribbon-metric-card:nth-child(1) .ribbon-metric-label', en: 'Corridor Chainage', hi: 'गलियारा चेनेज' },
+      { sel: '.ribbon-metric-card:nth-child(2) .ribbon-metric-label', en: 'Active Bottleneck', hi: 'सक्रिय रुकावट' },
+      { sel: '.ribbon-metric-card:nth-child(3) .ribbon-metric-label', en: 'Escrow Locked', hi: 'एस्क्रो में अवरुद्ध' },
+      { sel: '.ribbon-metric-card:nth-child(4) .ribbon-metric-label', en: 'Physical Contiguity (PCI)', hi: 'भौतिक निरंतरता (PCI)' },
+      { sel: '#btn-ribbon-unlock', en: '⚡ Simulate Paving Unlock', hi: '⚡ पेविंग अनलॉक अनुकरण करें' },
+      { sel: '#btn-ribbon-proof', en: '📜 Inspect Certified Stay', hi: '📜 प्रमाणित स्थगन आदेश देखें' },
+      { sel: '#btn-ribbon-gis', en: '🗺️ Open GIS Map', hi: '🗺️ GIS मानचित्र खोलें' },
+
+      // Highway segments
+      { sel: '.hazard-tag', en: 'HAZARD: COURT INJUNCTION ACTIVE', hi: 'चेतावनी: न्यायालय स्थगन सक्रिय' },
+      { sel: '.hazard-blockade-title', en: 'TRAFFIC BLOCKED', hi: 'यातायात अवरुद्ध' },
+      { sel: '.hazard-reason', en: 'WP 4021/2023 Stay · ₹4.5 Cr Escrow Locked · 41.5 km Blocked', hi: 'WP 4021/2023 स्थगन · ₹4.5 करोड़ एस्क्रो अवरुद्ध · 41.5 किमी रुका' },
+      { sel: '.seg-badge-paved', en: 'PAVED CONTINUOUSLY', hi: 'सतत पक्की सड़क' },
+      { sel: '.seg-badge-isolated', en: 'ISOLATED CARRIAGEWAY', hi: 'अलग-थलग कैरिजवे' },
+      { sel: '.seg-badge-fracture', en: 'CRITICAL FRACTURE GAP', hi: 'गंभीर दरार / रुकावट' },
+
+      // Quick Corridor Select
+      { sel: '.quick-select-label', en: 'त्वरित चयन / Quick Select National Corridors:', hi: 'त्वरित चयन / राष्ट्रीय गलियारे:' },
+
+      // Header tools trigger
+      { sel: '#btn-hdr-tools span:nth-child(2)', en: 'Tools', hi: 'उपकरण' },
+
+      // Tools popup
+      { sel: '.hdr-tools-menu-title span:last-child', en: 'STATUTORY TOOLS & CITIZEN PORTALS', hi: 'सांविधिक उपकरण एवं नागरिक पोर्टल' },
+      { sel: '.hdr-tools-badge-count', en: '3 Modules', hi: '3 मॉड्यूल' },
+
+      // Common actions
+      { sel: '#btn-search-ledger', en: '🔍 Search Ingested Ledger & Evidentiary Vault', hi: '🔍 अंतर्ग्रहीत बही एवं साक्ष्य वॉल्ट में खोजें' },
+      { sel: '#btn-trigger-scraper', en: '⚡ Trigger Real-Time Government Web Scraper', hi: '⚡ रीयल-टाइम सरकारी वेब स्क्रैपर चलाएं' },
+      { sel: '#btn-simulate-anomaly', en: '⚠️ Simulate Inconsistent Record (Test 7-Rule Gate)', hi: '⚠️ विसंगति रिकॉर्ड अनुकरण करें (7-नियम परीक्षण)' },
+
+      // Status pills
+      { sel: '.status-drive span:last-child', en: 'Google Drive: dharti/', hi: 'गूगल ड्राइव: dharti/' },
+      { sel: '.status-engine span:last-child', en: 'C++17 Engine', hi: 'C++17 निष्पादन इंजन' }
+    ];
+
+    MAP_EN_TO_HI.forEach(item => {
+      const els = document.querySelectorAll(item.sel);
+      els.forEach(el => {
+        if (!el.hasAttribute('data-en-text')) {
+          el.setAttribute('data-en-text', el.textContent.trim());
+        }
+        el.textContent = isHi ? item.hi : (el.getAttribute('data-en-text') || item.en);
+      });
+    });
   }
 
   bindFontSizeControls() {

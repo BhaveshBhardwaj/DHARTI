@@ -119,33 +119,62 @@
               <span>🛠️</span><span>Tools</span><span class="hdr-tools-chevron">▾</span>
             </button>
             <div class="hdr-tools-menu" id="hdr-tools-menu" role="menu">
-              <button class="hdr-tools-item" role="menuitem"
-                onclick="event.stopPropagation(); if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
-                title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
-                <span class="hdr-tool-icon">🧮</span>
-                <div class="hdr-tool-text">
-                  <div class="hdr-tool-name">Award Calculator</div>
-                  <div class="hdr-tool-sub">RFCTLARR Sec 23/3G Compensation</div>
+              <div class="hdr-tools-menu-header">
+                <div class="hdr-tools-menu-title">
+                  <span class="hdr-tools-badge-icon">🛠️</span>
+                  <span>STATUTORY TOOLS &amp; CITIZEN PORTALS</span>
                 </div>
-              </button>
-              <button class="hdr-tools-item" role="menuitem"
-                onclick="event.stopPropagation(); if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
-                title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
-                <span class="hdr-tool-icon">🌾</span>
-                <div class="hdr-tool-text">
-                  <div class="hdr-tool-name">किसान सेवा केंद्र</div>
-                  <div class="hdr-tool-sub">Citizen Landowner Transparency</div>
-                </div>
-              </button>
-              <button class="hdr-tools-item" role="menuitem"
-                onclick="event.stopPropagation(); if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
-                title="External APIs, Google Drive &amp; Cloud Database Connectors">
-                <span class="hdr-tool-icon">⚙️</span>
-                <div class="hdr-tool-text">
-                  <div class="hdr-tool-name">Live Connect</div>
-                  <div class="hdr-tool-sub">APIs, Google Drive &amp; PostGIS</div>
-                </div>
-              </button>
+                <span class="hdr-tools-badge-count">3 Modules</span>
+              </div>
+              <div class="hdr-tools-cards-list">
+                <button class="hdr-tools-card-item" role="menuitem"
+                  onclick="event.stopPropagation(); if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
+                  title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
+                  <div class="hdr-tool-icon-box icon-calc">
+                    <span>🧮</span>
+                  </div>
+                  <div class="hdr-tool-details">
+                    <div class="hdr-tool-top-row">
+                      <span class="hdr-tool-name">Award Calculator</span>
+                      <span class="hdr-tool-pill pill-statutory">RFCTLARR Sec 23/3G</span>
+                    </div>
+                    <div class="hdr-tool-sub">Statutory Circle Rate × Multiplier, Solatium &amp; Interest Math</div>
+                    <div class="hdr-tool-action">Launch Calculator ↗</div>
+                  </div>
+                </button>
+
+                <button class="hdr-tools-card-item" role="menuitem"
+                  onclick="event.stopPropagation(); if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
+                  title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
+                  <div class="hdr-tool-icon-box icon-kisan">
+                    <span>🌾</span>
+                  </div>
+                  <div class="hdr-tool-details">
+                    <div class="hdr-tool-top-row">
+                      <span class="hdr-tool-name">किसान सेवा केंद्र</span>
+                      <span class="hdr-tool-pill pill-citizen">Citizen Transparency</span>
+                    </div>
+                    <div class="hdr-tool-sub">Parcel Survey Lookup, Hissa-Phani Certificate &amp; Grievance Docket</div>
+                    <div class="hdr-tool-action">Open Citizen Portal ↗</div>
+                  </div>
+                </button>
+
+                <button class="hdr-tools-card-item" role="menuitem"
+                  onclick="event.stopPropagation(); if(window.openLiveConnectModal) window.openLiveConnectModal(); else if(window.app &amp;&amp; window.app.openLiveConnectModal) window.app.openLiveConnectModal();"
+                  title="External APIs, Google Drive &amp; Cloud Database Connectors">
+                  <div class="hdr-tool-icon-box icon-connect">
+                    <span>⚙️</span>
+                  </div>
+                  <div class="hdr-tool-details">
+                    <div class="hdr-tool-top-row">
+                      <span class="hdr-tool-name">Live Connect</span>
+                      <span class="hdr-tool-pill pill-cloud">Cloud Ingestion</span>
+                    </div>
+                    <div class="hdr-tool-sub">Federated 15 Portals, Google Drive Vault &amp; PostGIS Sync</div>
+                    <div class="hdr-tool-action">Configure Ingestion ↗</div>
+                  </div>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2188,6 +2217,7 @@
   <script src="js/dharini_assistant.js?v=2.3.0"></script>
   <script src="data/live_scraped_evidence.js"></script>
   <script src="js/project_tracker.js?v=2.4.0"></script>
+  <script src="js/nav_mode_controller.js?v=1.0.0"></script>
   <script src="js/role_dashboard.js?v=2.4.0"></script>
   <script src="js/i18n.js?v=2.5.0"></script>
   <script src="js/award_calculator.js?v=1.0.0"></script>
