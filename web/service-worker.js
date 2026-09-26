@@ -1,14 +1,14 @@
 /**
  * DHARTI - Service Worker for Mobile PWA & Offline Evidentiary Demonstration
- * Version: 0.32.17
+ * Version: 0.32.18
  *
  * Strategies:
- * 1. Network-first with cache fallback for all HTML, CSS, JS, and live data.
- *    Ensures fresh, updated code is served immediately when connected.
- * 2. Offline fallback to cache when disconnected.
+ * 1. Localhost / 127.0.0.1: NEVER intercepts or caches requests, ensuring native,
+ *    instant, 100% fresh loading without stale screen or unstyled flash.
+ * 2. Remote / Production: Network-first with cache fallback.
  */
 
-const CACHE_NAME = 'dharti-vault-v0.32.17';
+const CACHE_NAME = 'dharti-vault-v0.32.18';
 
 const PRECACHE_URLS = [
   './',
@@ -38,42 +38,40 @@ const PRECACHE_URLS = [
   './manifest.json'
 ];
 
-// Install Event: Pre-cache static assets
+// Install Event: Activate immediately
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log('[DHARTI SW] Pre-caching offline application shell...');
-      return cache.addAll(PRECACHE_URLS);
-    }).then(() => self.skipWaiting())
-  );
+  self.skipWaiting();
 });
 
-// Activate Event: Clean up stale caches & claim clients immediately
+// Activate Event: Purge all obsolete caches and take control
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            console.log('[DHARTI SW] Removing obsolete cache:', cacheName);
-            return caches.delete(cacheName);
-          }
+          console.log('[DHARTI SW] Purging cache:', cacheName);
+          return caches.delete(cacheName);
         })
       );
     }).then(() => self.clients.claim())
   );
 });
 
-// Fetch Event: Network-first for everything to eliminate stale cache regressions
+// Fetch Event: On localhost / 127.0.0.1, NEVER intercept or block requests!
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
+
+  // If on localhost or 127.0.0.1, do not intercept — allow direct native browser fetching!
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    return;
+  }
 
   // Ignore non-GET requests or external extensions
   if (event.request.method !== 'GET' || !url.protocol.startsWith('http')) {
     return;
   }
 
-  // Network-first with cache fallback
+  // Network-First with cache fallback for remote / production
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
@@ -85,7 +83,7 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => {
         console.warn('[DHARTI SW] Serving cached fallback for:', url.pathname);
-        return caches.match(event.request);
+        return caches.match(event.request, { ignoreSearch: true });
       })
   );
 });

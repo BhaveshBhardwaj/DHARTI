@@ -10,6 +10,10 @@ class WhatsAppKisanBot {
     this.isOpen = false;
     this.chatContainer = null;
     this.speechSynth = window.speechSynthesis || null;
+    this.isCallActive = false;
+    this.callTimerInterval = null;
+    this.callSeconds = 0;
+    this.recognition = null;
 
     // Database of authentic parcel records for instant intelligent lookup
     this.parcelsDB = {
@@ -124,7 +128,7 @@ class WhatsAppKisanBot {
             <div class="whatsapp-status-text">ऑनलाइन • MoRTH / NHAI अधिकृत बॉट</div>
           </div>
           <div class="whatsapp-header-actions">
-            <span class="wa-action-icon" title="Voice Call">📞</span>
+            <span class="wa-action-icon" id="wa-header-call-btn" onclick="window.whatsappKisanBot.toggleVoiceCall()" title="किसान सहायता वॉइस कॉल / Voice Assistance">📞</span>
             <span class="wa-action-icon" onclick="window.whatsappKisanBot.toggleModal()" title="Close">&times;</span>
           </div>
         </div>
@@ -167,7 +171,6 @@ class WhatsAppKisanBot {
 
         <!-- WhatsApp Input Footer -->
         <div class="whatsapp-footer">
-          <span class="wa-attach-icon">📎</span>
           <input type="text" id="whatsapp-input-field" class="whatsapp-input" placeholder="सर्वे नंबर या सवाल यहाँ लिखें..." />
           <button id="whatsapp-send-btn" class="whatsapp-send-btn" onclick="window.whatsappKisanBot.handleSend()">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff">
@@ -252,6 +255,11 @@ class WhatsAppKisanBot {
 
     container.appendChild(msgEl);
     container.scrollTop = container.scrollHeight;
+
+    // Automatic speech when voice assistance call is active
+    if (this.isCallActive && type === "received") {
+      this.speakText(audioText || text.replace(/<[^>]*>?/gm, ' '));
+    }
   }
 
   showTypingIndicator() {
@@ -333,6 +341,131 @@ class WhatsAppKisanBot {
     `;
     const voiceText = `कृपया अपना सही खसरा या सर्वे नंबर दर्ज करें, जैसे 187/2 या 118/2A।`;
     this.appendMessage(replyHtml, "received", voiceText);
+  }
+
+  toggleVoiceCall() {
+    if (this.isCallActive) {
+      this.endVoiceCall();
+    } else {
+      this.startVoiceCall();
+    }
+  }
+
+  startVoiceCall() {
+    this.isCallActive = true;
+    this.callSeconds = 0;
+
+    const callBtn = document.getElementById("wa-header-call-btn");
+    if (callBtn) {
+      callBtn.classList.add("wa-call-active");
+      callBtn.setAttribute("title", "वॉइस कॉल समाप्त करें (End Call)");
+    }
+
+    const container = document.getElementById("whatsapp-chat-messages");
+    if (container) {
+      const callCard = document.createElement("div");
+      callCard.id = "wa-active-call-msg";
+      callCard.className = "whatsapp-msg msg-received wa-call-active-card";
+      callCard.innerHTML = `
+        <div class="msg-bubble" style="background: linear-gradient(135deg, #064e3b 0%, #022c22 100%); color: #ffffff; border: 1.5px solid #10b981; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35); padding: 12px 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 1.4rem; display: inline-block; animation: pulse-install 1s infinite alternate;">📞</span>
+              <div>
+                <div style="font-weight: 800; font-size: 0.88rem; color: #a7f3d0;">धरती किसान वॉइस सहायता कनेक्टेड</div>
+                <div id="wa-call-status-timer" style="font-size: 0.74rem; color: #6ee7b7; font-weight: 600;">कॉल चालू • 00:01 • बोलकर पूछें (Listening...)</div>
+              </div>
+            </div>
+            <button onclick="window.whatsappKisanBot.endVoiceCall()" style="background: #ef4444; color: #ffffff; border: none; border-radius: 20px; padding: 4px 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);">कॉल समाप्त ✕</button>
+          </div>
+          <div style="font-size: 0.80rem; color: #e2e8f0; line-height: 1.45; border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 6px;">
+            🎙️ <em>वॉइस असिस्टेंट सक्रिय है। आप अपना <strong>सर्वे नंबर</strong> या <strong>मुआवजा स्थिति</strong> बोलकर पूछें अथवा नीचे दिए गए विकल्पों पर क्लिक करें।</em>
+          </div>
+        </div>
+      `;
+      container.appendChild(callCard);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    if (this.callTimerInterval) clearInterval(this.callTimerInterval);
+    this.callTimerInterval = setInterval(() => {
+      this.callSeconds++;
+      const mins = String(Math.floor(this.callSeconds / 60)).padStart(2, '0');
+      const secs = String(this.callSeconds % 60).padStart(2, '0');
+      const timerEl = document.getElementById("wa-call-status-timer");
+      if (timerEl) {
+        timerEl.innerText = `कॉल चालू • ${mins}:${secs} • बोलकर पूछें (Listening...)`;
+      }
+    }, 1000);
+
+    const greeting = "नमस्ते किसान भाई! मैं धरती किसान सहायता वॉइस असिस्टेंट हूँ। आपका स्वागत है। आप अपनी भूमि या मुआवजे के बारे में पूछ सकते हैं।";
+    this.speakText(greeting);
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      try {
+        this.recognition = new SpeechRec();
+        this.recognition.lang = "hi-IN";
+        this.recognition.interimResults = false;
+        this.recognition.continuous = true;
+
+        this.recognition.onresult = (e) => {
+          if (!this.isCallActive) return;
+          const transcript = e.results[e.results.length - 1][0].transcript.trim();
+          if (transcript) {
+            const inputField = document.getElementById("whatsapp-input-field");
+            if (inputField) inputField.value = transcript;
+            this.handleSend();
+          }
+        };
+
+        this.recognition.onerror = (err) => {
+          console.warn("[DHARTI Voice Bot] Speech recognition error:", err);
+        };
+
+        this.recognition.onend = () => {
+          if (this.isCallActive && this.recognition) {
+            try { this.recognition.start(); } catch (e) {}
+          }
+        };
+
+        this.recognition.start();
+      } catch (err) {
+        console.warn("[DHARTI Voice Bot] Speech recognition start failed:", err);
+      }
+    }
+  }
+
+  endVoiceCall() {
+    this.isCallActive = false;
+
+    if (this.callTimerInterval) {
+      clearInterval(this.callTimerInterval);
+      this.callTimerInterval = null;
+    }
+
+    if (this.speechSynth) {
+      this.speechSynth.cancel();
+    }
+
+    if (this.recognition) {
+      try { this.recognition.stop(); } catch (e) {}
+      this.recognition = null;
+    }
+
+    const callBtn = document.getElementById("wa-header-call-btn");
+    if (callBtn) {
+      callBtn.classList.remove("wa-call-active");
+      callBtn.setAttribute("title", "वॉइस सहायता कॉल / Voice Assistance");
+    }
+
+    const timerEl = document.getElementById("wa-call-status-timer");
+    if (timerEl) {
+      const mins = String(Math.floor(this.callSeconds / 60)).padStart(2, '0');
+      const secs = String(this.callSeconds % 60).padStart(2, '0');
+      timerEl.innerText = `कॉल समाप्त • कुल समय ${mins}:${secs} (Call Ended)`;
+      timerEl.style.color = "#f87171";
+    }
   }
 
   speakText(encodedText) {

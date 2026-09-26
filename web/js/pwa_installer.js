@@ -7,19 +7,34 @@
 (function () {
   let deferredPrompt = null;
 
-  // 1. Register Service Worker with instant update checking
+  // 1. Service Worker Management (Bypassed on localhost to prevent stale cache blocking)
+  const isLocalhost = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./service-worker.js')
-        .then((reg) => {
-          console.log('[DHARTI PWA] Service Worker successfully registered. Scope:', reg.scope);
-          // Always check for latest updates on load
-          reg.update();
-        })
-        .catch((err) => {
-          console.warn('[DHARTI PWA] Service Worker registration failed:', err);
+    if (isLocalhost) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (const reg of registrations) {
+          reg.unregister();
+        }
+      });
+      if ('caches' in window) {
+        caches.keys().then((keys) => {
+          for (const key of keys) {
+            caches.delete(key);
+          }
         });
-    });
+      }
+    } else {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then((reg) => {
+            console.log('[DHARTI PWA] Service Worker successfully registered. Scope:', reg.scope);
+            reg.update();
+          })
+          .catch((err) => {
+            console.warn('[DHARTI PWA] Service Worker registration failed:', err);
+          });
+      });
+    }
   }
 
   // 2. Intercept BeforeInstallPrompt Event
