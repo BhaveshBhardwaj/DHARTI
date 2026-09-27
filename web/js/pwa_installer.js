@@ -120,7 +120,7 @@
               National Land Acquisition Evidentiary Vault
             </p>
             <p style="margin-bottom: 14px; font-size: 0.82rem; color: #64748b;">
-              Official Ministry of Road Transport & Highways Control Plane (MoRTH / NHAI / PM GatiShakti)
+              Department of Land Resources (DoLR), Ministry of Rural Development | PM GatiShakti
             </p>
             <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; text-align: left; font-size: 0.82rem; margin-bottom: 16px;">
               <strong>On Android (Chrome / Edge):</strong><br>
