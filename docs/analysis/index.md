@@ -20,6 +20,7 @@ This directory contains in-depth architectural feasibility studies, mathematical
 | **[DHARTI-ANALYSIS-010](10_authoritative_adapter_vs_screen_scraping.md)** | Federated Authoritative Adapters vs. Fragile Screen Scraping in Production Government IT | MeghRaj & DILRMP federated ingestion architecture, NIC WAF / CAPTCHA bypass avoidance, RFC 6234 SHA-256 Merkle provenance, and 7-rule evidence circuit breakers. |
 | **[DHARTI-ANALYSIS-011](11_real_world_scraping_and_data_pipeline_feasibility.md)** | Real-World Web Scraping vs Authoritative REST Ingestion Feasibility | Hybrid token extraction pipeline, text-to-JSON parsing resilience, deterministic WGS84 boundary synthesis, and sub-50ms parsing throughput. |
 | **[DHARTI-ANALYSIS-012](12_real_data_universal_crosscheck_analysis.md)** | Real-World Data Harmonization & Elimination of Prototype Shortcuts | Side-by-side analysis of transitioning from static prototype mock data to universal real-world administrative datasets across all 9 features and citizen tools. |
+| **[DHARTI-ANALYSIS-013](13_feasibility_viability_risks_and_mitigation.md)** | Feasibility, Viability, Operational Risks & Mitigation Framework | Multi-dimensional feasibility (technical, economic, legal, operational), 5 critical risk categories, architectural mitigations, and differentiators vs legacy portals. |
 
 ---
 
