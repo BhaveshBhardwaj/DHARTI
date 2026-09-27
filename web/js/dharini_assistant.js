@@ -1524,7 +1524,7 @@ function acousticIndianPhonetics(text, lang) {
 
 /* ─── Voice helpers: strict gender filtering ─────────────── */
 const MALE_VOICE_REGEX = /\b(male|mohan|valluvar|hemant|madhur|manohar|ravi|prabhat|david|mark|george|guy|stefan|richard|james|gagan|niranjan|midhun|bashkar)\b/i;
-const FEMALE_VOICE_REGEX = /\b(female|shruti|chitra|swara|kalpana|ananya|pallavi|saranya|aarohi|harpreet|raavi|neerja|heera|veena|raveena|kavya|geetha|priya|zira|hazel|susan|catherine|jenny|aria|sonia)\b/i;
+const FEMALE_VOICE_REGEX = /\b(female|shruti|chitra|swara|kalpana|ananya|pallavi|saranya|aarohi|harpreet|raavi|neerja|heera|veena|raveena|kavya|geetha|priya|zira|hazel|susan|catherine|jenny|aria|sonia|libby|natasha|victoria|stephanie|ava|emma|samantha|karen|linda)\b/i;
 
 function isMaleVoice(v) {
   if (!v || !v.name) return false;
@@ -1541,26 +1541,25 @@ const NICCI_VOICE_PREFS = {
   'en-IN': [
     // 1. Sweet, youthful Indian English female voices (Microsoft Neerja Online/Natural, Kavya, Ananya, Priya)
     v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && /neerja|kavya|ananya|priya|shruti|aarohi/i.test(v.name) && isFemaleVoice(v),
-    // 2. All authentic Indian English female voices (Heera, Veena, Raveena, Google English India)
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && isFemaleVoice(v),
-    // 3. Sweet, youthful Natural English female voices (Aria, Jenny, Sonia, Libby)
+    // 2. Sweet, youthful Natural English female voices (Aria, Jenny, Sonia, Libby)
     v => /aria|jenny|sonia|libby/i.test(v.name) && (v.lang || '').startsWith('en') && isFemaleVoice(v),
-    // 4. Any Indian English non-male voice
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && !isMaleVoice(v),
-    // 5. Any Indian English voice
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
-    // 6. Soft British / Commonwealth English female voices (Hazel, Sonia, Libby, Google UK English Female)
+    // 3. All authentic Indian English female voices (Heera, Veena, Raveena, Google English India)
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && isFemaleVoice(v),
+    // 4. Soft British / Commonwealth English female voices (Hazel, Sonia, Libby, Google UK English Female)
     v => (/en-GB|en_GB|en-IE|en-AU|en-NZ/i.test(v.lang) || /hazel|sonia|libby|uk english|british|great britain/i.test(v.name)) && isFemaleVoice(v),
-    // 7. Natural / Neural English female voices
+    // 5. Natural / Neural English female voices
     v => (/natural|neural/i.test(v.name)) && (v.lang || '').startsWith('en') && isFemaleVoice(v),
-    // 8. Standard English female voices (e.g. Zira, calibrated to girlish pitch)
+    // 6. Standard English female voices (e.g. Zira, calibrated to sweet girlish pitch)
     v => (v.lang || '').startsWith('en') && isFemaleVoice(v),
+    // 7. Any female voice on system
+    v => isFemaleVoice(v),
+    // 8. Any Indian English non-male voice
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && !isMaleVoice(v),
     // 9. Non-male English voices
     v => (v.lang || '').startsWith('en') && !isMaleVoice(v),
-    // 10. Any English voice
-    v => (v.lang || '').startsWith('en'),
+    // 10. Any non-male voice
+    v => !isMaleVoice(v),
     // 11. Absolute fallback
-    v => isFemaleVoice(v),
     v => true,
   ],
   'hi-IN': [
@@ -2464,33 +2463,34 @@ class NicciAssistant {
     } else if (isEng) {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
       // Sweet, soft, girlish Indian English tone:
-      // Higher pitch (~1.18 - 1.24) lifts the fundamental formant into a pleasant, light, feminine, youthful register,
+      // Elevated pitch (~1.26 - 1.34) lifts the fundamental formant into a pleasant, light, feminine, youthful register,
       // completely removing the "hard", deep, heavy, or stern robotic tone.
-      // Rate ~0.92 - 0.94 provides a natural, sweet, cheerful conversational cadence.
+      // Rate ~0.94 - 0.96 provides a lively, sweet, friendly conversational cadence.
+      utt.volume = 0.95; // Prevents harsh clipping distortion
       if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
-        utt.rate = 0.92;
-        utt.pitch = 1.38; // pitch-shift male to feminine
+        utt.rate = 0.94;
+        utt.pitch = 1.48; // pitch-shift male to feminine
       } else if (/neerja|kavya|ananya|priya|shruti|aarohi/i.test(vName)) {
         // Naturally youthful Indian female voice: sweet and cheerful
-        utt.rate = 0.94;
-        utt.pitch = 1.18;
+        utt.rate = 0.95;
+        utt.pitch = 1.26;
       } else if (/heera|veena|raveena|india/i.test(vName) || vLang.includes('en-in')) {
-        // Native Indian English female voice (Heera): light, sweet, girlish
-        utt.rate = 0.93;
-        utt.pitch = 1.20;
-      } else if (/sonia|libby|aria|jenny/i.test(vName)) {
+        // Native Indian English female voice (Heera/Veena): elevate pitch to eliminate rasp
+        utt.rate = 0.94;
+        utt.pitch = 1.28;
+      } else if (/aria|jenny|sonia|libby/i.test(vName)) {
         // Naturally sweet, youthful female voice
-        utt.rate = 0.93;
-        utt.pitch = 1.18;
+        utt.rate = 0.95;
+        utt.pitch = 1.26;
       } else if (/hazel|george|uk|great britain/i.test(vName) || vLang.includes('en-gb')) {
         // Commonwealth / British English female voice: gentle, sweet, non-rhotic
-        utt.rate = 0.92;
-        utt.pitch = 1.20;
+        utt.rate = 0.93;
+        utt.pitch = 1.28;
       } else {
         // Standard Desktop English female voice (e.g. Microsoft Zira):
-        // Pitch 1.22 and rate 0.93 transforms Zira from a hard, flat robotic voice into a sweet, soft, girlish tone
-        utt.rate = 0.93;
-        utt.pitch = 1.22;
+        // Pitch 1.32 and rate 0.94 completely transforms Zira from a hard, flat robotic voice into a sweet, soft, girlish tone
+        utt.rate = 0.94;
+        utt.pitch = 1.32;
       }
     } else {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : this.currentLang;
