@@ -16,7 +16,7 @@
 
 ---
 
-## 🏛️ Executive Summary
+## ️ Executive Summary
 
 Linear infrastructure mega-projects (Expressways, High-Speed Rail, Freight Corridors) in India frequently suffer from multi-year delays and multi-thousand-crore cost escalations due to **fragmented, non-continuous land acquisition**. A corridor might be 95% acquired by area, yet rendered **0% usable** because critical 100-meter parcels remain contested in High Court litigation, stalled in environmental clearance, or held back by unmapped Social Impact Assessment (SIA) claims.
 
@@ -24,7 +24,7 @@ Linear infrastructure mega-projects (Expressways, High-Speed Rail, Freight Corri
 
 ---
 
-## ⚡ The Five Non-Negotiable Invariants
+## The Five Non-Negotiable Invariants
 
 | # | Invariant | Statutory & Engineering Guarantee |
 |---|---|---|
@@ -36,7 +36,7 @@ Linear infrastructure mega-projects (Expressways, High-Speed Rail, Freight Corri
 
 ---
 
-## 🏗️ High-Level System Architecture
+## ️ High-Level System Architecture
 
 ```mermaid
 flowchart TD
@@ -92,19 +92,19 @@ flowchart TD
 
 ---
 
-## 🌟 Comprehensive Platform Capabilities & Features
+## Comprehensive Platform Capabilities & Features
 
 DHARTI unifies all aspects of linear land acquisition across statutory bodies, revenue collectors, project directors, and citizens:
 
-### 1. 🛣️ "The Broken Highway" PCI Visual Ribbon & 1-Click Paving Unlock
+### 1. ️ "The Broken Highway" PCI Visual Ribbon & 1-Click Paving Unlock
 - Real-time linear highway ribbon that visually maps every single linear meter of the corridor (Km 0.0 to Km 12.0).
 - Color-coded possession statuses: 
-  - 🟢 **Green**: Acquired, fully possessed, and evidence-ready.
-  - 🟡 **Amber**: Quarantined by the 7-Rule Evidence Gate (disputed/missing docs).
-  - 🔴 **Red**: Severe bottleneck / High Court injunction stay order (Parcel P-118, Km 5.0 to 6.5).
+  -  **Green**: Acquired, fully possessed, and evidence-ready.
+  -  **Amber**: Quarantined by the 7-Rule Evidence Gate (disputed/missing docs).
+  -  **Red**: Severe bottleneck / High Court injunction stay order (Parcel P-118, Km 5.0 to 6.5).
 - **Interactive 1-Click Paving Unlock**: With a single button click, resolves the stay order via Section 3H Escrow Dissolution; the road ribbon turns green, continuous frontage jumps live from **41.7% to 100.0%**, and a road paving machine animation sweeps through the corridor.
 
-### 2. 🌊 Animated Public Money Flow (PFMS ₹800 Cr Particle Physics Sankey)
+### 2.  Animated Public Money Flow (PFMS ₹800 Cr Particle Physics Sankey)
 - Interactive HTML5 Canvas Sankey diagram tracking **₹800 Crore Central Infrastructure Outlay**.
 - Visualizes the complete financial journey across 3 statutory stages:
   1. `MoRTH Treasury Capex Allocation`
@@ -114,7 +114,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 - **Escrow Lockup Simulation**: Visually highlights ₹4.50 Crore frozen in escrow due to High Court stay WP 4021/2023.
 - **Instant Escrow Dissolution**: A live action button immediately releases the locked escrow funds and dispatches DBT payments to 28 farmer bank accounts in real time.
 
-### 3. 🗺️ Cadastral GIS Alignment Map (Sub-Meter Revenue Polygons)
+### 3. ️ Cadastral GIS Alignment Map (Sub-Meter Revenue Polygons)
 - High-performance Leaflet GIS engine rendering authoritative sub-meter WGS84 cadastral plots directly over high-resolution satellite imagery.
 - **Multi-Corridor Coverage across 6 National Expressways**:
   1. *Bengaluru-Chennai Expressway (NE-7) Package IV* (Main 12.0 Km demonstration corridor)
@@ -127,7 +127,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 - **Macro Zoom Navigation**: Single-click All-India overview that smoothly zooms directly to village-level cadastral plots.
 - **Native Browser Fullscreen Mode**: Dedicated button to expand the GIS map into an immersive full-window operational mode.
 
-### 4. 🧮 RFCTLARR 2013 Statutory Award & Solatium Calculator
+### 4.  RFCTLARR 2013 Statutory Award & Solatium Calculator
 - Automated statutory compensation calculation strictly implementing **First Schedule (Sections 26 to 30)** of the RFCTLARR Act 2013:
   - **Base Market Value**: Calculated from registered circle rates and registered stamp-duty sale precedents.
   - **Rural Multiplication Factor**: Automatically scales from $1.0\times$ to $2.0\times$ based on radial distance from urban limits.
@@ -136,7 +136,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - **Asset Valuation**: Breakdown for standing timber, borewells, farm houses, and crop damages.
 - **Printable Form-VII Statutory Award Notice**: Single-click generates a clean, official, itemized award certificate ready for printing or court submission.
 
-### 5. 📝 e-Adhigrahan National Proposal Requisition & Scrutiny Gateway (PS 26016 Core)
+### 5.  e-Adhigrahan National Proposal Requisition & Scrutiny Gateway (PS 26016 Core)
 - Digital requisition portal implementing PS 26016 Core Requirements 1 & 2.
 - Automated **5-Gate Quasi-Judicial Clearance Pipeline**:
   - *Gate 1*: Alignment DPR & PARIVESH Eco-Check (cross-referencing MoEFCC wildlife/forest data).
@@ -146,7 +146,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - *Gate 5*: Direct PFMS Compensation Disbursement & Field Possession Handover.
 - Interactive submission gateway where requiring agencies can draft, validate, and track proposals through digital scrutiny.
 
-### 6. 🔀 Interactive Statutory Process Flowchart Modal
+### 6.  Interactive Statutory Process Flowchart Modal
 - An end-to-end visual workflow modal displaying the entire acquisition lifecycle across **5 major milestones and 8 regulatory gates**.
 - Maps out **4 parallel agency tracks**:
   - *Project Requiring Body* (NHAI/MoRTH)
@@ -155,7 +155,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - *Citizen & Landowner Safeguards* (R&R entitlements & DBT)
 - Every node in the flowchart contains interactive deep-link action buttons that immediately open the corresponding tool.
 
-### 7. 🤖 NICCI Multilingual Indic Voice AI Legal Assistant
+### 7.  NICCI Multilingual Indic Voice AI Legal Assistant
 - Dual-engine speech assistant equipped with Speech-to-Text (STT) and Text-to-Speech (TTS).
 - Operates in **6 Indian Languages**: Hindi (`hi-IN`), Indian English (`en-IN`), Punjabi (`pa-IN`), Tamil (`ta-IN`), Marathi (`mr-IN`), and Telugu (`te-IN`).
 - **Indian Legal Phonetic Normalization**: Specifically corrects pronunciations for complex statutory terms like *RFCTLARR, DGPS, CALA, NHAI, PFMS, ULPIN, Solatium, WP 4021/2023, and P-118*.
@@ -163,20 +163,20 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 - **Strict Female Voice Priority**: Automatically matches authoritative Indian female neural voices (`Microsoft Neerja`, `Microsoft Swara`, `Google हिन्दी`).
 - Answers questions on Land Acquisition law, court stay precedents, compensation formulas, and survey dockets.
 
-### 8. 🌾 WhatsApp Kisan Seva Kendra & Kisan Bot
+### 8.  WhatsApp Kisan Seva Kendra & Kisan Bot
 - Direct touchpoint tailored for rural landowners and farmers.
-- **Live Telephone Voice Call Mode (`📞`)**: Farmers can speak directly into the bot using continuous Hindi speech recognition and receive spoken responses.
+- **Live Telephone Voice Call Mode (``)**: Farmers can speak directly into the bot using continuous Hindi speech recognition and receive spoken responses.
 - **Instant Survey Number Lookup**: Entering a survey number (e.g. Survey No. 101/2A) instantly returns total land area, acquired portion, compensation due, and possession status.
 - **Hissa-Phani Residual Land Certificate**: Digital verification and generation of certificates for unacquired residual land parcels.
 - **15-Day Statutory Grievance SLA Tracker**: Auto-generates a time-stamped grievance docket with a countdown timer to ensure compliance with statutory hearing timelines.
 
-### 9. 👤 Citizen Self-Service Corner (Unified Public Transparency Hub)
+### 9.  Citizen Self-Service Corner (Unified Public Transparency Hub)
 - A dedicated 3-in-1 public transparency portal:
   - **Claim Status & Bank Verification Desk**: Allows citizens to check whether their Aadhaar/PAN is linked to PFMS escrow for direct compensation.
   - **CALA Grievance Desk**: Direct portal for filing Section 15(2) and Section 3C objections regarding compensation amounts or boundary demarcations.
   - **Interactive FAQ & NyayaBot**: Automated statutory guidance for affected landowners.
 
-### 10. 📋 Final MIS Executive Audit Report
+### 10.  Final MIS Executive Audit Report
 - Print-ready official Government briefing dossier.
 - Automatically compiles:
   - Corridor physical continuity index and chainage completion.
@@ -185,7 +185,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - CAG statutory compliance declarations.
 - Formatted with dedicated print CSS for single-click clean printing (`Ctrl + P`).
 
-### 11. ☁️ Custom Dataset Ingestion & Live Connect Suite
+### 11. ️ Custom Dataset Ingestion & Live Connect Suite
 - Federated interoperability hub testing real-time connectivity across 4 major sources:
   1. *Open Government Data (OGD India API)*
   2. *Google Drive Immutable Evidence Vault*
@@ -193,12 +193,12 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   4. *Custom External REST Gateways*
 - Displays real-time ping latency and allows evaluators to input custom JSON/GeoJSON files for schema validation.
 
-### 12. ⚡ Quick Go-Through Priority Feature Navigator
-- Executive distraction-free launcher located on the bottom-left of the screen (`⚡ Quick Go-Through`).
+### 12.  Quick Go-Through Priority Feature Navigator
+- Executive distraction-free launcher located on the bottom-left of the screen (` Quick Go-Through`).
 - Opens a clean Government of India modal featuring **10 priority feature cards** with official vector SVG emblems.
 - Zero horizontal overflow and instant 1-click redirection to all primary platform modules.
 
-### 13. 🏛️ National Executive Cockpit & 5-Role Persona Switching
+### 13. ️ National Executive Cockpit & 5-Role Persona Switching
 - Instant role-based synchronization across 5 official personas:
   1. **Project Director (NHAI PIU)**: Focuses on physical continuous frontage, contractor mobilization, and construction risks.
   2. **CALA / Competent Authority**: Focuses on inquiry hearings, section 3G awards, and statutory notice deadlines.
@@ -207,7 +207,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   5. **CAG / Statutory Auditor**: Cryptographic hash ledger, escrow audits, and payment trace integrity.
 - Switching roles instantly recalibrates metrics, banner mandates, and map overlays with zero page reloads.
 
-### 14. 🛡️ 7-Rule Quasi-Judicial Evidence Gate (Accept / Quarantine Engine)
+### 14. ️ 7-Rule Quasi-Judicial Evidence Gate (Accept / Quarantine Engine)
 - High-performance verification gate that evaluates every land record across 7 statutory rules:
   - *Rule 1*: Cryptographic SHA-256 hash validation.
   - *Rule 2*: Survey number concordance against State Land Records (Bhoomi/RoR).
@@ -218,7 +218,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - *Rule 7*: Social Impact Assessment (SIA) family inclusion match.
 - Automatically marks clean parcels as **ACCEPTED** and sends conflicting records to a quasi-judicial **QUARANTINE** ledger.
 
-### 15. ⚡ Pure C++17 Physical Continuity Invariant (PCI) Engine
+### 15.  Pure C++17 Physical Continuity Invariant (PCI) Engine
 - Low-level native algorithmic core (`pci_engine.cpp`).
 - Performs interval merging on corridor chainages $[K_{\text{start}}, K_{\text{end}}]$ in $O(N \log N)$ time.
 - Evaluates total ready chainage versus the longest unbroken continuous run.
@@ -229,7 +229,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 - Eliminates retroactive backdating or tampering of government records.
 - Every state transition is cryptographically chained using SHA-256 hashes, producing an unbroken audit log for CAG statutory inspectors.
 
-### 17. 🧪 Interactive Manual Testing Sandbox & Anomaly Simulator
+### 17.  Interactive Manual Testing Sandbox & Anomaly Simulator
 - Step-by-step interactive testing panel built for evaluators and judges.
 - Lets users inject synthetic test anomalies:
   - Invalidate a title deed to trigger Rule 2.
@@ -237,16 +237,16 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - Attempt an award declaration while leaving an SIA family unmapped.
 - Displays real-time diagnostic advisories, field verification checklists, and circuit-breaker activations.
 
-### 18. 👨‍👩‍👧‍👦 "No-Family-Invisible" Social Impact Assessment (SIA) Engine
+### 18. ‍‍‍ "No-Family-Invisible" Social Impact Assessment (SIA) Engine
 - Implements RFCTLARR Section 16(1) statutory protection for vulnerable, landless, and tenant families.
 - Automatically cross-checks the SIA baseline census against Section 23 compensation awards.
 - If any identified tenant or agricultural laborer family is omitted from rehabilitation packages, the system engages a **hard circuit breaker** blocking award finalization.
 
-### 19. 💾 Dual-Tier Hybrid Storage Architecture (Neon PostGIS + Google Drive Vault)
+### 19.  Dual-Tier Hybrid Storage Architecture (Neon PostGIS + Google Drive Vault)
 - **Control Plane Database**: Neon Serverless PostgreSQL with PostGIS extension for spatial queries, parcel boundaries, ULPIN indexes, and bitemporal transaction logs.
 - **Immutable Evidence Vault**: Google Drive API v3 structured vault (`dharti_vault/projects/{corridor_id}/{date}/`) holding unmodifiable signed Gazette PDFs, DGPS survey dockets, and bank transaction advices.
 
-### 20. 🔌 Python-C++ REST API Server (`scripts/dharti_api_server.py`)
+### 20.  Python-C++ REST API Server (`scripts/dharti_api_server.py`)
 - High-concurrency asynchronous API server bridging native C++ binaries with the web presentation layer.
 - Serves live endpoints:
   - `/api/health`: System health and component status.
@@ -255,11 +255,11 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
   - `/api/pci/calculate`: Real-time C++ interval merging calculation.
   - `/api/proposals`: Digital requisition submission and multi-gate scrutiny.
 
-### 21. 📱 Progressive Web App (PWA) & Native Android APK
+### 21.  Progressive Web App (PWA) & Native Android APK
 - Service Worker implementation enabling field revenue officers to access cadastral surveys and parcel records completely offline in remote rural areas.
-- Direct download access for the standalone native Android APK package (`📲 APK डाउनलोड करें`) directly from the top navigation bar.
+- Direct download access for the standalone native Android APK package (` APK डाउनलोड करें`) directly from the top navigation bar.
 
-### 22. 🇮🇳 GIGW 3.0 Government Design System & Bilingual Accessibility
+### 22.  GIGW 3.0 Government Design System & Bilingual Accessibility
 - Official Ashoka Navy (`#002147`), Indian Saffron (`#ff9933`), and India Green (`#138808`) palette.
 - Inter font stack for English UI, Noto Sans Devanagari for Indic text, and JetBrains Mono for ULPINs and hashes.
 - Full bilingual parity across English and Hindi with **strictly 1,408 Devanagari characters and zero mojibake**.
@@ -267,7 +267,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 
 ---
 
-## 💻 Tech Stack & Engineering Specifications
+## Tech Stack & Engineering Specifications
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -282,7 +282,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start Guide
 
 ### Prerequisites
 - Python 3.9 or higher
@@ -311,7 +311,7 @@ Execute the pre-compiled C++ core engine directly against real data assets:
 
 ---
 
-## 📁 Repository Directory Structure
+## Repository Directory Structure
 
 ```
 DHARTI/
@@ -365,7 +365,7 @@ DHARTI/
 
 ---
 
-## 👥 Authors & Core Team
+## Authors & Core Team
 
 **DHARTI Project Core Engineering Team**  
 Smart India Hackathon (SIH) 2026 · Grand Finale Team  

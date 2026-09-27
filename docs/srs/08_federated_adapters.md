@@ -66,13 +66,13 @@ To integrate Ministry of Environment, Forest and Climate Change (MoEFCC) statuto
 ### 2. The 7 Non-Negotiable Evidence Acceptance Rules
 Before any external clearance snapshot modifies state or triggers canonical workflow events, it is evaluated by the deterministic **Evidence Engine** (`include/dharti/services/evidence_engine.hpp`):
 
-1. **Rule 1 — Trusted Authority Verification**: Originating authority must equal `GOVERNMENT` or authenticated `MOCK`. Untrusted sources are trapped in `QUARANTINE`.
-2. **Rule 2 — Stable Source Record ID**: Enforces valid, stable proposal/file numbers (e.g. `IA/KA/NHA/10482/2026`).
-3. **Rule 3 — Valid Schema Conformance**: All mandatory attributes (clearance type, diversion area, issuing authority) must be present and well-formed.
-4. **Rule 4 — Cryptographic Hash Integrity**: Verifies presence and format of RFC 6234 SHA-256 digest.
-5. **Rule 5 — Impossible Jump Detection**: Traps anomalies (e.g. forest diversion area jumping $> 1000\%$ or negative area) into `QUARANTINED` with `RULE_5_IMPOSSIBLE_AREA_JUMP`.
-6. **Rule 6 — Identity Conflict Detection**: Validates hierarchical partition formatting across states and projects.
-7. **Rule 7 — Cross-Source Contradiction**: Validates clearance footprint against corridor alignment and RoR boundary definitions.
+1. **Rule 1  -  Trusted Authority Verification**: Originating authority must equal `GOVERNMENT` or authenticated `MOCK`. Untrusted sources are trapped in `QUARANTINE`.
+2. **Rule 2  -  Stable Source Record ID**: Enforces valid, stable proposal/file numbers (e.g. `IA/KA/NHA/10482/2026`).
+3. **Rule 3  -  Valid Schema Conformance**: All mandatory attributes (clearance type, diversion area, issuing authority) must be present and well-formed.
+4. **Rule 4  -  Cryptographic Hash Integrity**: Verifies presence and format of RFC 6234 SHA-256 digest.
+5. **Rule 5  -  Impossible Jump Detection**: Traps anomalies (e.g. forest diversion area jumping $> 1000\%$ or negative area) into `QUARANTINED` with `RULE_5_IMPOSSIBLE_AREA_JUMP`.
+6. **Rule 6  -  Identity Conflict Detection**: Validates hierarchical partition formatting across states and projects.
+7. **Rule 7  -  Cross-Source Contradiction**: Validates clearance footprint against corridor alignment and RoR boundary definitions.
 
 ### 3. Canonical Events Emitted
 - `CLEARANCE_STATUS_CHANGED`: Emitted upon accepted status or mitigation condition modifications.
