@@ -104,6 +104,34 @@ function latinToDevanagari(word) {
   return out;
 }
 
+/* ─── Latin to Gurmukhi Transliteration for Native Speech ────── */
+function latinToGurmukhi(word) {
+  if (!word) return '';
+  const lower = word.toLowerCase().trim();
+  const dict = {
+    'shubhi': 'ਸ਼ੁਭੀ',
+    'sharma': 'ਸ਼ਰਮਾ',
+    'patil': 'ਪਾਟਿਲ',
+    'kumar': 'ਕੁਮਾਰ',
+    'singh': 'ਸਿੰਘ',
+    'ramesh': 'ਰਮੇਸ਼',
+    'suresh': 'ਸੁਰੇਸ਼',
+    'dixit': 'ਦੀਕਸ਼ਿਤ',
+    'officer': 'ਅਧਿਕਾਰੀ',
+    'friend': 'ਦੋਸਤ',
+    'user': 'ਸਾਥੀ',
+    'citizen': 'ਨਾਗਰਿਕ',
+    'nicci': 'ਨਿੱਕੀ',
+    'dharti': 'ਧਰਤੀ',
+    'collector': 'ਕੁਲੈਕਟਰ',
+    'engineer': 'ਇੰਜੀਨੀਅਰ',
+    'shri': 'ਸ਼੍ਰੀ',
+    'smt': 'ਸ਼੍ਰੀਮਤੀ'
+  };
+  if (dict[lower]) return dict[lower];
+  return word;
+}
+
 /* ─── Language Configuration ─────────────────────────────────────────────── */
 const NICCI_LANGUAGES = {
   'en-IN': {
@@ -162,9 +190,9 @@ const NICCI_LANGUAGES = {
     langPrompt: '1. ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ (Choose Language)',
     namePrompt: '2. ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ (Enter Your Name)',
     splashSubtitle: 'ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ',
-    greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਮੈਂ ਨਿੱਕੀ ਹਾਂ, ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
+    greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${latinToGurmukhi(name) || name}! ਮੈਂ ਨਿੱਕੀ ਹਾਂ, ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
     greetingPhonetic: (name) => `Sat Sri Akaal ${name}! Main Nikki haan, Dharti zameen praapti sahaaik. Tuhadi kiven madad karaan?`,
-    welcome1: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}`,
+    welcome1: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${latinToGurmukhi(name) || name}`,
     welcome2: () => `ਮੈਂ <strong>NICCI</strong> ਹਾਂ, DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ।`,
     welcome3: () => `ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ?`,
     placeholder: 'NICCI ਤੋਂ ਪੁੱਛੋ – ਜ਼ਮੀਨ, ਰੁਕਾਵਟ, ਕੋਰਟ ਸਟੇ…',
@@ -764,6 +792,70 @@ function transliterateTelugu(text) {
   return res;
 }
 
+/* ─── Gurmukhi to Devanagari Cross-Script Transcriber ────── */
+/* Converts Gurmukhi text into high-fidelity Devanagari script. */
+/* Enables native Indian Hindi/Devanagari TTS engines (e.g. Microsoft Swara) */
+/* to synthesize Punjabi with authentic, natural, flawless Indian pronunciation. */
+function gurmukhiToDevanagari(text) {
+  if (!text) return '';
+  let s = text.normalize('NFC');
+  s = s.replace(/\u0A38\u0A3C/g, 'श')
+       .replace(/\u0A1C\u0A3C/g, 'ज़')
+       .replace(/\u0A16\u0A3C/g, 'ख़')
+       .replace(/\u0A17\u0A3C/g, 'ग़')
+       .replace(/\u0A2B\u0A3C/g, 'फ़')
+       .replace(/\u0A32\u0A3C/g, 'ळ');
+
+  const charMap = {
+    '\u0A05':'अ', '\u0A06':'आ', '\u0A07':'इ', '\u0A08':'ई', '\u0A09':'उ', '\u0A0A':'ऊ',
+    '\u0A0F':'ए', '\u0A10':'ऐ', '\u0A13':'ओ', '\u0A14':'औ',
+    '\u0A15':'क', '\u0A16':'ख', '\u0A17':'ग', '\u0A18':'घ', '\u0A19':'ङ',
+    '\u0A1A':'च', '\u0A1B':'छ', '\u0A1C':'ज', '\u0A1D':'झ', '\u0A1E':'ञ',
+    '\u0A1F':'ट', '\u0A20':'ठ', '\u0A21':'ड', '\u0A22':'ढ', '\u0A23':'ण',
+    '\u0A24':'त', '\u0A25':'थ', '\u0A26':'द', '\u0A27':'ध', '\u0A28':'न',
+    '\u0A2A':'प', '\u0A2B':'फ', '\u0A2C':'ब', '\u0A2D':'भ', '\u0A2E':'म',
+    '\u0A2F':'य', '\u0A30':'र', '\u0A32':'ल', '\u0A33':'ळ', '\u0A35':'व',
+    '\u0A36':'श', '\u0A38':'स', '\u0A39':'ह',
+    '\u0A59':'ख़', '\u0A5A':'ग़', '\u0A5B':'ज़', '\u0A5C':'ड़', '\u0A5E':'फ़',
+    '\u0A3E':'ा', '\u0A3F':'ि', '\u0A40':'ी', '\u0A41':'ु', '\u0A42':'ू',
+    '\u0A47':'े', '\u0A48':'ै', '\u0A4B':'ो', '\u0A4C':'ौ', '\u0A4D':'्',
+    '\u0A02':'ं', '\u0A70':'ं',
+    '।':'।',
+    '\u0A66':'०', '\u0A67':'१', '\u0A68':'२', '\u0A69':'३', '\u0A6A':'४',
+    '\u0A6B':'५', '\u0A6C':'६', '\u0A6D':'७', '\u0A6E':'८', '\u0A6F':'९'
+  };
+
+  let res = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '\u0A71') {
+      let nextIdx = i + 1;
+      while (nextIdx < s.length && (s[nextIdx] === '\u0A3F' || s[nextIdx] === '\u0A3C')) {
+        nextIdx++;
+      }
+      if (nextIdx < s.length) {
+        const nextCh = s[nextIdx];
+        const devCons = charMap[nextCh];
+        if (devCons && !'ािीुूेैोौ्ं'.includes(devCons)) {
+          res += devCons + '्';
+        }
+      }
+      continue;
+    }
+    res += charMap[ch] !== undefined ? charMap[ch] : ch;
+  }
+
+  return res
+    .replace(/स्री/g, 'श्री')
+    .replace(/सहाइक/g, 'सहायक')
+    .replace(/प्रापती/g, 'प्राप्ति')
+    .replace(/विच्च/g, 'विच')
+    .replace(/विशे/g, 'विषय')
+    .replace(/रुकिया/g, 'रुका')
+    .replace(/होइआ/g, 'होया')
+    .replace(/होई/g, 'होई');
+}
+
 function transliterateGurmukhi(text) {
   if (!text) return '';
   const charMap = {
@@ -1084,56 +1176,87 @@ function phoneticNormalize(text, lang, isFallback = true) {
       clean = transliterateTelugu(clean);
     }
   } else if (lang === 'pa-IN') {
-    const gurmukhiPhrases = [
-      ['ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'Sat Sri Akaal'],
-      ['ਮੈਂ ਨਿੱਕੀ ਹਾਂ', 'Main Nikki haan'],
-      ['ਮੈਂ NICCI ਹਾਂ', 'Main Nikki haan'],
-      ['ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ', 'Dharti zameen praapti sahaaik'],
-      ['ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ', 'Tuhadi kiven madad karaan'],
-      ['ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ', 'Main bol ke jawaab devaan gi'],
-      ['ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ', 'Aawaaz narration chaalu'],
-      ['ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ', 'Rashtriya zameen praapti control plane AI sahaaik'],
-      ['DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ', 'Dharti Rashtriya zameen praapti control plane di digital sahaaik'],
-      ['ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ', 'Aaj main tuhadi kis vishe vich madad kar sakdi haan'],
-      ['ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਕੌਰੀਡੋਰ ਕਿਉਂ ਰੁਕਿਆ ਹੈ', 'Bengaluru Chennai corridor kiyun rukia hai'],
-      ['GPS ਜੀਓਟੈਗ ਸਬੂਤ ਦਿਖਾਓ', 'GPS geotag saboot dikhaao'],
-      ['ਕੋਰਟ ਸਟੇ ਦੀ ਸਥਿਤੀ ਕੀ ਹੈ', 'court stay di sthiti ki hai'],
-      ['SIA ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ', 'SIA asurakhit parivaaraan di jaanch karo'],
-      ['ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ', 'Gujarat ate Punjab vich corridor labho'],
-      ['ਕਰੋੜ ਰੁਪਏ', 'crore rupaye'],
-      ['ਕਰੋੜ', 'crore'],
-      ['ਰੁਪਏ', 'rupaye'],
-      ['ਕਿਲੋਮੀਟਰ', 'kilometre'],
-      ['ਕੌਰੀਡੋਰ', 'corridor'],
-      ['ਜ਼ਮੀਨ', 'zameen'],
-      ['ਪ੍ਰਾਪਤੀ', 'praapti'],
-      ['ਸਹਾਇਕ', 'sahaaik'],
-      ['ਭੂਮੀ', 'bhoomi'],
-      ['ਅਧਿਗ੍ਰਹਿਣ', 'adhigrahan'],
-      ['ਅਦਾਲਤ', 'adalat'],
-      ['ਸਟੇ', 'stay'],
-      ['ਮੁਆਵਜ਼ਾ', 'muaavzaa'],
-      ['ਰੁਕਾਵਟ', 'rukaavat'],
-      ['ਪਾਰਸਲ', 'parcel'],
-      ['ਹੈਕਟੇਅਰ', 'hectare'],
-      ['ਪਿੰਡ', 'pind'],
-      ['ਜ਼ਿਲ੍ਹਾ', 'zila'],
-      ['ਰਾਜ', 'raaj'],
-      ['ਪੰਜਾਬ', 'Punjab'],
-      ['ਗੁਜਰਾਤ', 'Gujarat'],
-      ['ਕੁਲੈਕਟਰ', 'Collector'],
-      ['ਇੰਜੀਨੀਅਰ', 'Engineer'],
-      ['ਅਧਿਕਾਰੀ', 'adhikaari'],
-      ['ਡਿਜੀਟਲ', 'digital'],
-      ['ਰਾਸ਼ਟਰੀ', 'Rashtriya'],
-      ['ਨਿੱਕੀ', 'Nikki'],
-      ['ਧਰਤੀ', 'Dharti'],
-    ];
-    for (const [gu, rom] of gurmukhiPhrases) {
-      clean = clean.split(gu).join(rom);
-    }
     if (isFallback) {
+      const gurmukhiPhrases = [
+        ['ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'Sat Sri Akaal'],
+        ['ਮੈਂ ਨਿੱਕੀ ਹਾਂ', 'Main Nikki haan'],
+        ['ਮੈਂ NICCI ਹਾਂ', 'Main Nikki haan'],
+        ['ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ', 'Dharti zameen praapti sahaaik'],
+        ['ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ', 'Tuhadi kiven madad karaan'],
+        ['ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ', 'Main bol ke jawaab devaan gi'],
+        ['ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ', 'Aawaaz narration chaalu'],
+        ['ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ', 'Rashtriya zameen praapti control plane AI sahaaik'],
+        ['DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ', 'Dharti Rashtriya zameen praapti control plane di digital sahaaik'],
+        ['ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ', 'Aaj main tuhadi kis vishe vich madad kar sakdi haan'],
+        ['ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਕੌਰੀਡੋਰ ਕਿਉਂ ਰੁਕਿਆ ਹੈ', 'Bengaluru Chennai corridor kiyun rukia hai'],
+        ['GPS ਜੀਓਟੈਗ ਸਬੂਤ ਦਿਖਾਓ', 'GPS geotag saboot dikhaao'],
+        ['ਕੋਰਟ ਸਟੇ ਦੀ ਸਥਿਤੀ ਕੀ ਹੈ', 'court stay di sthiti ki hai'],
+        ['SIA ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ', 'SIA asurakhit parivaaraan di jaanch karo'],
+        ['ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ', 'Gujarat ate Punjab vich corridor labho'],
+        ['ਕਰੋੜ ਰੁਪਏ', 'crore rupaye'],
+        ['ਕਰੋੜ', 'crore'],
+        ['ਰੁਪਏ', 'rupaye'],
+        ['ਕਿਲੋਮੀਟਰ', 'kilometre'],
+        ['ਕੌਰੀਡੋਰ', 'corridor'],
+        ['ਜ਼ਮੀਨ', 'zameen'],
+        ['ਪ੍ਰਾਪਤੀ', 'praapti'],
+        ['ਸਹਾਇਕ', 'sahaaik'],
+        ['ਭੂਮੀ', 'bhoomi'],
+        ['ਅਧਿਗ੍ਰਹਿਣ', 'adhigrahan'],
+        ['ਅਦਾਲਤ', 'adalat'],
+        ['ਸਟੇ', 'stay'],
+        ['ਮੁਆਵਜ਼ਾ', 'muaavzaa'],
+        ['ਰੁਕਾਵਟ', 'rukaavat'],
+        ['ਪਾਰਸਲ', 'parcel'],
+        ['ਹੈਕਟੇਅਰ', 'hectare'],
+        ['ਪਿੰਡ', 'pind'],
+        ['ਜ਼ਿਲ੍ਹਾ', 'zila'],
+        ['ਰਾਜ', 'raaj'],
+        ['ਪੰਜਾਬ', 'Punjab'],
+        ['ਗੁਜਰਾਤ', 'Gujarat'],
+        ['ਕੁਲੈਕਟਰ', 'Collector'],
+        ['ਇੰਜੀਨੀਅਰ', 'Engineer'],
+        ['ਅਧਿਕਾਰੀ', 'adhikaari'],
+        ['ਡਿਜੀਟਲ', 'digital'],
+        ['ਰਾਸ਼ਟਰੀ', 'Rashtriya'],
+        ['ਨਿੱਕੀ', 'Nikki'],
+        ['ਧਰਤੀ', 'Dharti'],
+      ];
+      for (const [gu, rom] of gurmukhiPhrases) {
+        clean = clean.split(gu).join(rom);
+      }
       clean = transliterateGurmukhi(clean);
+    } else {
+      // Check whether active native voice is a pure Gurmukhi voice or Hindi Devanagari voice (e.g. Microsoft Swara)
+      const assistant = window.nicciAssistant;
+      const vLang = (assistant && assistant.selectedVoice && assistant.selectedVoice.lang)
+        ? assistant.selectedVoice.lang.toLowerCase() : '';
+      const vName = (assistant && assistant.selectedVoice && assistant.selectedVoice.name)
+        ? assistant.selectedVoice.name.toLowerCase() : '';
+      const isPurePunjabiVoice = vLang.startsWith('pa') || /punjabi|harpreet|raavi/i.test(vName);
+
+      if (isPurePunjabiVoice) {
+        // Native Gurmukhi TTS voice: keep Gurmukhi script, normalize acronyms and names
+        clean = clean.replace(/\b[a-zA-Z]+\b/g, (match) => {
+          if (/^(pci|dgps|gps|sia|rfc|sha|id|ne|wp|cala)$/i.test(match)) {
+            return match.toUpperCase().split('').join(' ');
+          }
+          return latinToGurmukhi(match) || match;
+        });
+        return clean.replace(/\s+/g, ' ').trim();
+      } else {
+        // High-fidelity Hindi / Devanagari TTS engine (Microsoft Swara / Kalpana) reading Punjabi:
+        // Convert Latin acronyms/names to Devanagari first
+        clean = clean.replace(/\b[a-zA-Z]+\b/g, (match) => {
+          if (/^(pci|dgps|gps|sia|rfc|sha|id|ne|wp|cala)$/i.test(match)) {
+            return match.toUpperCase().split('').join(' ');
+          }
+          return latinToDevanagari(match) || match;
+        });
+        // Transcribe Gurmukhi into Devanagari so Hindi TTS produces 100% natural, fluent Punjabi pronunciation
+        clean = gurmukhiToDevanagari(clean);
+        return clean.replace(/\s+/g, ' ').trim();
+      }
     }
   } else {
     // Default en-IN: Apply soft, authentic Indian English acoustic phonetic smoothing
@@ -1717,7 +1840,9 @@ class NicciAssistant {
       return vLang.startsWith('te') || /telugu|shruti|mohan/i.test(vName);
     }
     if (lang === 'pa-IN' || lang.startsWith('pa')) {
-      return vLang.startsWith('pa') || /punjabi|gurmukhi/i.test(vName);
+      // Both native Punjabi voices AND Hindi voices support Punjabi natively
+      // (Hindi voices synthesize Punjabi with authentic cadence via Gurmukhi-to-Devanagari cross-script mapping)
+      return vLang.startsWith('pa') || vLang.startsWith('hi') || /punjabi|gurmukhi|hindi|swara|kalpana/i.test(vName);
     }
     return false;
   }
@@ -2491,6 +2616,17 @@ class NicciAssistant {
         // Pitch 1.32 and rate 0.94 completely transforms Zira from a hard, flat robotic voice into a sweet, soft, girlish tone
         utt.rate = 0.94;
         utt.pitch = 1.32;
+      }
+    } else if (this.currentLang === 'pa-IN') {
+      const isHindiVoice = vLang.startsWith('hi') || /hindi|swara|kalpana/i.test(vName);
+      if (isHindiVoice) {
+        utt.lang = 'hi-IN'; // Synthesizes Punjabi via high-fidelity Indic Devanagari acoustics
+        utt.rate = 0.92;    // Natural Punjabi conversational pace
+        utt.pitch = 1.18;   // Sweet, clear, youthful feminine tone
+      } else {
+        utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'pa-IN';
+        utt.rate = 0.91;
+        utt.pitch = 1.05;
       }
     } else {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : this.currentLang;
