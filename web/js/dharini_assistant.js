@@ -1658,6 +1658,12 @@ class NicciAssistant {
           <button class="nicci-action-btn" data-action="OPEN_CURRENT_PROOF">📜 Open Official Geotagged Proof &amp; Seal</button>
           <button class="nicci-action-btn btn-sec" data-action="SWITCH_GIS_MAP">🗺️ Open GIS Corridor Map</button>
         </div>`;
+    } else if (resp.category === 'LEGAL_DOCUMENT_DRAFTING' || resp.action_type === 'OPEN_NYAYABOT') {
+      actionsHtml = `
+        <div class="nicci-action-cluster">
+          <button class="nicci-action-btn" data-action="OPEN_NYAYABOT">⚖️ Launch NyayaBot Legal Studio</button>
+          <button class="nicci-action-btn btn-sec" data-action="OPEN_CURRENT_PROOF">📜 View Reference Evidence</button>
+        </div>`;
     } else if (resp.category === 'LEGAL_LITIGATION') {
       actionsHtml = `
         <div class="nicci-action-cluster">
@@ -1756,6 +1762,9 @@ class NicciAssistant {
         };
         window.documentProofModal.open(proof, p);
       }
+    } else if (action === 'OPEN_NYAYABOT' || action === 'OPEN_NYAYABOT_WORKSPACE') {
+      if (window.nyayaBot) window.nyayaBot.open();
+      else if (window.openNyayaBot) window.openNyayaBot();
     }
   }
 

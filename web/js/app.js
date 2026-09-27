@@ -52,6 +52,9 @@ class AppController {
     if (window.proposalGateway) {
       window.proposalGateway.init();
     }
+    if (window.nyayaBot) {
+      window.nyayaBot.init();
+    }
   }
 
   bindEvents() {
@@ -133,6 +136,15 @@ class AppController {
         }
         if (window.documentProofModal && typeof window.documentProofModal.close === 'function') {
           window.documentProofModal.close();
+        }
+        if (window.proposalGateway && typeof window.proposalGateway.close === 'function') {
+          window.proposalGateway.close();
+        }
+        if (window.nyayaBot && typeof window.nyayaBot.close === 'function') {
+          window.nyayaBot.close();
+        }
+        if (typeof window.closeCitizenCorner === 'function') {
+          window.closeCitizenCorner();
         }
         if (typeof window.toggleToolsMenu === 'function') {
           window.toggleToolsMenu(false);

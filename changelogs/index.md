@@ -1,4 +1,4 @@
-﻿# DHARTI Project Change History Index
+# DHARTI Project Change History Index
 
 This directory maintains the chronological history of all structural and functional changes made across iterations of the **DHARTI** platform.
 
@@ -10,6 +10,7 @@ Every iteration that introduces, modifies, or removes functions, models, or arch
 
 | Version | Date | Title / Milestone | Key Highlights |
 | :--- | :--- | :--- | :--- |
+| **[v0.32.60](v0.32.60_nyayabot_workspace_modal_integration.md)** | 2026-09-27 | NyayaBot AI Legal Document & Statutory Petition Drafting Studio | (1) Built dedicated full-featured NyayaBot Legal Workspace modal (`#nyayabot-modal`) and manager (`nyayabot_workspace.js`); (2) Integrated ReAct agent workflow with live reasoning trace and judicial pleading formatting; (3) Added 5 pre-engineered statutory templates (Section 15 objections, Section 64 enhancement, Art 226 stays, Section 76 dispute reference, RTI 6(1)); (4) Wired Citizen Corner and top Tools dropdown for instant launch. |
 | **[v0.32.59](v0.32.59_multilingual_tts_phonetic_engine.md)** | 2026-09-27 | NICCI Multilingual SpeechSynthesis & Dual-Layer Phonetic Fallback Engine | (1) Built dual-layer transliteration engine in `dharini_assistant.js` covering Devanagari, Tamil, Telugu, and Gurmukhi; (2) Added phonetic Roman greetings, operational notices, and response categories to eliminate single-word voice truncation when English TTS voices run on host OS; (3) Added dynamic fallback voice detection (`isFallbackVoice`); (4) Bumped assistant version cache to `v0.32.59`. |
 | **[v0.32.58](v0.32.58_nyayabot_legal_document_automation.md)** | 2026-09-27 | NyayaBot AI Legal Document & Petition Drafting Workspace | (1) Added NyayaBot legal document automation in `README.md` and SRS Chapter 13 (`FR-NYAYA-01`); (2) Upgraded Citizen Corner with dedicated NyayaBot Legal Workspace card; (3) Added `LEGAL_DOCUMENT_DRAFTING` knowledge entry in `explanatory_engine.js` and prompt chips in `dharini_assistant.js`. |
 | **[v0.32.57](v0.32.57_compact_app_badges_and_logo_elevation.md)** | 2026-09-27 | Compact Mobile App Badges & Official DHARTI App Logo | (1) Embedded official DHARTI application logo (`assets/icons/icon-192.png`) directly into top bar action buttons; (2) Reduced button width by >50% and eliminated 2-line wrapping with concise typography (`Download APK` and `Install App`); (3) Added dynamic i18n support in `i18n.js` and `i18n.json`; (4) Bumped cache to `v0.32.57`. |
