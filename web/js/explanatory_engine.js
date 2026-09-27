@@ -151,6 +151,32 @@ class ExplanatoryEngine {
           "ISRO Bhuvan (bhuvan.nrsc.gov.in) & PFMS (pfms.nic.in)"
         ],
         action_type: "TRIGGER_SCRAPER_HUB"
+      },
+      {
+        keywords: ["nyayabot", "nyaya", "draft", "drafting", "petition", "document", "affidavit", "objection", "format", "दस्तावेज", "प्रारूप", "याचिका", "ड्राफ्ट"],
+        category: "LEGAL_DOCUMENT_DRAFTING",
+        title: "NyayaBot AI Legal Document & Petition Drafting Workspace",
+        statutory_authority: "RFCTLARR Act 2013 Section 15(1) (Objection Hearings); Section 64 (LARR Reference); Constitution of India Art 226",
+        direct_answer: "NyayaBot is DHARTI's specialized AI legal assistance and document automation platform. While NICCI handles voice Q&A, NyayaBot functions as an intelligent drafting workspace: it ingests case facts, cadastral parcel records, and compensation disputes to convert them into structured statutory documents, including Section 15(1) objection petitions, CALA compensation dispute applications, stay vacation rejoinders, affidavits, and RTI notices with verified statutory citations rather than manual formatting from scratch.",
+        metrics: {
+          drafting_engine: "NyayaBot ReAct Agent",
+          supported_drafts: "Petitions, Applications, Affidavits, RTI",
+          citation_verification: "100% Statutory Traceability",
+          manual_formatting: "Zero (Auto-Structured)"
+        },
+        remediation_steps: [
+          "Select required document template: Section 15(1) Objection, Section 64 Reference, or Stay Vacation.",
+          "NyayaBot automatically populates Khatedar name, survey number, chainage, and compensation data.",
+          "Verifies relevant RFCTLARR / NH Act citations and formats structured legal paragraphs.",
+          "Exports ready-to-file legal draft for submission before CALA, District Collector, or High Court."
+        ],
+        citations: [
+          "RFCTLARR Act 2013 Section 15(1) Hearing of Objections",
+          "RFCTLARR Act 2013 Section 64 Reference to Authority",
+          "High Court of Karnataka WP No. 4021/2023 Vacation Precedent",
+          "Right to Information Act 2005 Section 6(1)"
+        ],
+        action_type: "OPEN_DOCUMENT_PROOF"
       }
     ];
   }

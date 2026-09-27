@@ -30,6 +30,7 @@ const NICCI_LANGUAGES = {
     placeholder: 'Ask NICCI about land bottlenecks, stays, geotags…',
     chips: [
       { q: 'Why is Bengaluru-Chennai corridor blocked?',     label: '🎯 Why is NE-7 blocked?' },
+      { q: 'Draft Section 15 objection petition using NyayaBot', label: '📜 NyayaBot: Legal Document Drafting' },
       { q: 'Show me geotagged proof with GPS coordinates',   label: '📍 Geotagged Proof & GPS' },
       { q: 'What is the legal court stay status?',           label: '⚖️ Court Stay Orders' },
       { q: 'Audit SIA vulnerable families and census',       label: '👥 SIA Vulnerable Families' },
@@ -52,6 +53,7 @@ const NICCI_LANGUAGES = {
     placeholder: 'NICCI से पूछें – भूमि, जमीन, रुकावट, कोर्ट स्टे…',
     chips: [
       { q: 'बेंगलुरु-चेन्नई कॉरिडोर क्यों रुका है?',    label: '🎯 NE-7 क्यों रुका?' },
+      { q: 'NyayaBot से धारा 15 आपत्ति याचिका ड्राफ्ट करें', label: '📜 NyayaBot: कानूनी दस्तावेज प्रारूप' },
       { q: 'GPS जियोटैग प्रमाण दिखाएं',                   label: '📍 जियोटैग प्रमाण' },
       { q: 'न्यायालय स्टे आदेश की स्थिति क्या है?',       label: '⚖️ कोर्ट स्टे' },
       { q: 'SIA असुरक्षित परिवारों की जाँच करें',         label: '👥 SIA परिवार' },
