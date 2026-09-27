@@ -782,6 +782,106 @@ function transliterateGurmukhi(text) {
   return text.split('').map(ch => charMap[ch] !== undefined ? charMap[ch] : ch).join('');
 }
 
+/* ─── Soft Indian English Phonetics Transformer ─────────────────────────── */
+/* Converts Indian salutations, personal names, places, statutory terms, and */
+/* numbers into phonetically soft, authentic Indian English pronunciations. */
+function softIndianEnglishPhonetics(text) {
+  if (!text) return '';
+  let s = text;
+
+  // 1. Salutations & Cultural Greetings (soft, polite, non-harsh)
+  s = s
+    .replace(/\bNamaskar\b/gi, 'Num-us-kaar')
+    .replace(/\bNamaskaar\b/gi, 'Num-us-kaar')
+    .replace(/\bNamaskaram\b/gi, 'Num-us-kaa-rum')
+    .replace(/\bNamaste\b/gi, 'Num-us-tay')
+    .replace(/\bSat Sri Akal\b/gi, 'Sut Shree Uh-kaal')
+    .replace(/\bSat Sri Akaal\b/gi, 'Sut Shree Uh-kaal')
+    .replace(/\bVanakkam\b/gi, 'Vuh-nuk-kum');
+
+  // 2. Personal Names & Titles (avoids western mispronunciations like "Shub-eye")
+  s = s
+    .replace(/\bShubhi\b/gi, 'Shoob-hee')
+    .replace(/\bSharma\b/gi, 'Shur-maa')
+    .replace(/\bPatil\b/gi, 'Paa-teel')
+    .replace(/\bSingh\b/gi, 'Sing')
+    .replace(/\bKumar\b/gi, 'Koo-maar')
+    .replace(/\bDixit\b/gi, 'Deek-sheet')
+    .replace(/\bReddy\b/gi, 'Red-dee')
+    .replace(/\bRao\b/gi, 'Raao')
+    .replace(/\bGupta\b/gi, 'Goop-tuh')
+    .replace(/\bVerma\b/gi, 'Vur-maa')
+    .replace(/\bJoshi\b/gi, 'Joh-shee')
+    .replace(/\bMehta\b/gi, 'May-tuh')
+    .replace(/\bYadav\b/gi, 'Yaa-duv')
+    .replace(/\bChauhan\b/gi, 'Chaw-haan')
+    .replace(/\bSrivastava\b/gi, 'Shree-vaas-tuv')
+    .replace(/\bMishra\b/gi, 'Meesh-ruh')
+    .replace(/\bTripathi\b/gi, 'Tree-paa-thee')
+    .replace(/\bPooja\b/gi, 'Poo-jaa')
+    .replace(/\bPriya\b/gi, 'Pree-yaa')
+    .replace(/\bAnanya\b/gi, 'Uh-nun-yaa')
+    .replace(/\bAarav\b/gi, 'Aah-ruv')
+    .replace(/\bAditya\b/gi, 'Aa-deet-yuh');
+
+  // 3. Platform & Assistant Brand
+  s = s
+    .replace(/\bDHARTI\b/g, 'Dhur-tee')
+    .replace(/\bDharti\b/gi, 'Dhur-tee')
+    .replace(/\bNICCI\b/g, 'Nick-ee')
+    .replace(/\bnicci\b/gi, 'Nick-ee')
+    .replace(/\bNyayaBot\b/gi, 'Nyaa-yuh Bot')
+    .replace(/\bNyaya\b/gi, 'Nyaa-yuh')
+    .replace(/\bDharini\b/gi, 'Dhaa-ree-nee');
+
+  // 4. Geographic Corridors & Places in DHARTI
+  s = s
+    .replace(/\bBengaluru\b/gi, 'Beng-guh-loo-roo')
+    .replace(/\bBangalore\b/gi, 'Beng-guh-loor')
+    .replace(/\bChennai\b/gi, 'Chen-nye')
+    .replace(/\bVadodara\b/gi, 'Vuh-doh-duh-raa')
+    .replace(/\bMumbai\b/gi, 'Moom-bye')
+    .replace(/\bAmritsar\b/gi, 'Um-rit-sur')
+    .replace(/\bJamnagar\b/gi, 'Jaam-nuh-gur')
+    .replace(/\bKolar\b/gi, 'Koh-laar')
+    .replace(/\bChittoor\b/gi, 'Chit-toor')
+    .replace(/\bKanchipuram\b/gi, 'Kaan-chee-poo-rum')
+    .replace(/\bSriperumbudur\b/gi, 'Sree-peh-room-boo-dur')
+    .replace(/\bKatra\b/gi, 'Kut-raa')
+    .replace(/\bGujarat\b/gi, 'Goo-juh-raat')
+    .replace(/\bPunjab\b/gi, 'Poon-jaab')
+    .replace(/\bKarnataka\b/gi, 'Kur-naa-tuh-kuh')
+    .replace(/\bTamil Nadu\b/gi, 'Tuh-mil Naa-doo')
+    .replace(/\bAndhra\b/gi, 'Aan-dhruh');
+
+  // 5. Units & Indian Land Administration Terms
+  s = s
+    .replace(/\bcrores?\b/gi, 'krore')
+    .replace(/\blakhs?\b/gi, 'laakh')
+    .replace(/\brupees\b/gi, 'roo-peez')
+    .replace(/\brupee\b/gi, 'roo-pee')
+    .replace(/\bkhasra\b/gi, 'khus-raa')
+    .replace(/\bpatwari\b/gi, 'put-waa-ree')
+    .replace(/\btehsildar\b/gi, 'teh-seel-daar')
+    .replace(/\btehsil\b/gi, 'teh-seel')
+    .replace(/\bbhoomi\b/gi, 'bhoo-mee')
+    .replace(/\bhectares?\b/gi, 'hek-tayr');
+
+  // 6. Statutory Acronyms Spaced for Clear Soft Articulation
+  s = s
+    .replace(/\bMoRTH\b/g, 'M-O-R-T-H')
+    .replace(/\bNHAI\b/g, 'N-H-A-I')
+    .replace(/\bRFCTLARR\b/g, 'R-F-C-T-L-A-R-R')
+    .replace(/\bDGPS\b/g, 'D-G-P-S')
+    .replace(/\bPCI\b/g, 'P-C-I')
+    .replace(/\bSIA\b/g, 'S-I-A')
+    .replace(/\bNE-(\d+)\b/gi, 'N-E $1')
+    .replace(/\bWP-(\d+)\b/gi, 'W-P $1')
+    .replace(/\bP-(\d+)\b/gi, 'Parcel $1');
+
+  return s;
+}
+
 function phoneticNormalize(text, lang, isFallback = true) {
   if (!text) return '';
   let clean = text
@@ -1036,15 +1136,14 @@ function phoneticNormalize(text, lang, isFallback = true) {
       clean = transliterateGurmukhi(clean);
     }
   } else {
-    // Default en-IN
+    // Default en-IN: Apply soft, authentic Indian English acoustic phonetic smoothing
     clean = clean
       .replace(/₹\s*([\d.]+)\s*Cr\b/gi, '$1 crore rupees')
       .replace(/₹\s*([\d.]+)\s*L\b/gi, '$1 lakh rupees')
       .replace(/₹/g, 'rupees ')
-      .replace(/\bNICCI\b/gi, 'Nick-ee')
-      .replace(/\bDHARTI\b/gi, 'Dhar-tee')
       .replace(/\bHa\b/gi, 'hectares')
       .replace(/\bkm\b/gi, 'kilometers');
+    clean = softIndianEnglishPhonetics(clean);
   }
 
   // If using an English fallback voice, ensure NO unrenderable non-ASCII glyphs remain
@@ -1440,13 +1539,25 @@ function isFemaleVoice(v) {
 /* ─── Voice preference per language (ordered by preference) ─────────────── */
 const NICCI_VOICE_PREFS = {
   'en-IN': [
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && isFemaleVoice(v),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && !isMaleVoice(v),
+    // 1. Authentic Indian English female voices (Natural/Cloud/SAPI: Neerja, Heera, Veena, Raveena)
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && isFemaleVoice(v),
+    // 2. Any Indian English non-male voice
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && !isMaleVoice(v),
+    // 3. Any Indian English voice
     v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
-    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && isFemaleVoice(v),
-    v => v.lang.startsWith('en') && isFemaleVoice(v),
+    // 4. Soft British / Commonwealth English female voices (Hazel, Sonia, Libby, Google UK English Female).
+    // Commonwealth English cadence & rounded vowels are polite, non-rhotic, and acoustically the closest match to educated Indian English.
+    v => (/en-GB|en_GB|en-IE|en-AU|en-NZ/i.test(v.lang) || /hazel|sonia|libby|uk english|british|great britain/i.test(v.name)) && isFemaleVoice(v),
+    // 5. Natural / Neural English female voices (Edge Natural Jenny / Aria)
+    v => (/natural|neural/i.test(v.name)) && (v.lang || '').startsWith('en') && isFemaleVoice(v),
+    // 6. Standard English female voices
+    v => (v.lang || '').startsWith('en') && isFemaleVoice(v),
+    // 7. Non-male English voices
+    v => (v.lang || '').startsWith('en') && !isMaleVoice(v),
+    // 8. Any English voice
+    v => (v.lang || '').startsWith('en'),
+    // 9. Absolute fallback
     v => isFemaleVoice(v),
-    v => !isMaleVoice(v),
     v => true,
   ],
   'hi-IN': [
@@ -1557,14 +1668,24 @@ class NicciAssistant {
     if (!this.allVoices || this.allVoices.length === 0) {
       if (this.speechSynth) this.allVoices = this.speechSynth.getVoices() || [];
     }
+    const isEng = (lang === 'en-IN' || (lang && lang.startsWith('en')));
     const prefs = NICCI_VOICE_PREFS[lang] || NICCI_VOICE_PREFS['en-IN'];
     for (const test of prefs) {
       const v = this.allVoices.find(test);
       if (v) { this.selectedVoice = v; return; }
     }
-    // Search any Indian voice (en-IN, hi-IN, etc.) before falling back to US/UK English!
-    const anyIndianVoice = this.allVoices.find(v => /-IN\b/i.test(v.lang) || /india|hindi|marathi|tamil|telugu|punjabi|swara|kalpana|neerja|heera|prabhat/i.test(v.name));
-    if (anyIndianVoice) { this.selectedVoice = anyIndianVoice; return; }
+
+    if (isEng) {
+      // For English, prioritize soft English voices and never select a Hindi/Regional Indic voice
+      const anyEngFemale = this.allVoices.find(v => (v.lang || '').startsWith('en') && isFemaleVoice(v));
+      if (anyEngFemale) { this.selectedVoice = anyEngFemale; return; }
+      const anyEng = this.allVoices.find(v => (v.lang || '').startsWith('en'));
+      if (anyEng) { this.selectedVoice = anyEng; return; }
+    } else {
+      // For Indic languages without specific match, try finding an Indian regional voice
+      const anyIndianVoice = this.allVoices.find(v => /-IN\b/i.test(v.lang) || /india|hindi|marathi|tamil|telugu|punjabi|swara|kalpana|neerja|heera|prabhat/i.test(v.name));
+      if (anyIndianVoice) { this.selectedVoice = anyIndianVoice; return; }
+    }
 
     const anyFemale = this.allVoices.find(isFemaleVoice);
     if (anyFemale) { this.selectedVoice = anyFemale; return; }
@@ -2325,28 +2446,41 @@ class NicciAssistant {
 
     const utt = new SpeechSynthesisUtterance(clean);
 
-    // ── Female Voice & Pitch Calibration ──
-    let targetPitch = 1.08;
-    if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
-      // If forced to use a male voice because no female voice is installed on OS,
-      // pitch-shift it into a natural feminine register (1.34)
-      targetPitch = 1.34;
-    } else if (this.selectedVoice && isFemaleVoice(this.selectedVoice)) {
-      targetPitch = 1.06;
-    } else {
-      targetPitch = 1.18;
-    }
+    // ── Female Voice & Pitch/Rate Calibration ──
+    const isEng = (this.currentLang === 'en-IN' || (this.currentLang && this.currentLang.startsWith('en')));
+    const vName = (this.selectedVoice && this.selectedVoice.name) ? this.selectedVoice.name.toLowerCase() : '';
+    const vLang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang.toLowerCase() : '';
 
-    // When using an English fallback voice for Indic languages, set utterance language
-    // to the voice's native language (e.g. en-IN or en-US) so the synthesizer doesn't reject or filter it.
     if (isFallback) {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
       // Measured cadence (0.88) allows acoustic Indian syllables to articulate naturally without American phonetic slur
       utt.rate = 0.88;
-      utt.pitch = 1.12;
+      utt.pitch = 1.04;
+    } else if (isEng) {
+      utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
+      // Soft, warm, polite Indian English cadence:
+      // Rate ~0.88 gives a calm, respectful tempo (avoids fast, clipped robotic delivery)
+      // Pitch ~0.98 gives gentle warmth and removes harsh treble/nasal twang
+      if (/heera|neerja|veena|raveena|india/i.test(vName) || vLang.includes('en-in')) {
+        // Native Indian English female voice (Heera, Neerja, Google Indian English): clear, melodious, soft
+        utt.rate = 0.89;
+        utt.pitch = 1.0;
+      } else if (/hazel|sonia|libby|george|uk|great britain/i.test(vName) || vLang.includes('en-gb')) {
+        // Commonwealth / British English voice: gentle, soft, polite non-rhotic cadence
+        utt.rate = 0.88;
+        utt.pitch = 0.98;
+      } else if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
+        utt.rate = 0.88;
+        utt.pitch = 1.22;
+      } else {
+        // Standard / US English female voice (e.g. Zira, Jenny): soften pitch and pace to remove harsh American twang
+        utt.rate = 0.87;
+        utt.pitch = 0.96;
+      }
     } else {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : this.currentLang;
-      utt.rate  = (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) ? 0.94 : 0.92;
+      utt.rate = 0.91;
+      utt.pitch = 1.0;
     }
 
     if (this.selectedVoice) utt.voice = this.selectedVoice;
