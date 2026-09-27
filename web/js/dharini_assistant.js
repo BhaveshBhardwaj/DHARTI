@@ -15,6 +15,95 @@
  *   court stays, and PCI simulator
  */
 
+/* ─── Latin to Devanagari Transliteration for Native Speech ────── */
+function latinToDevanagari(word) {
+  if (!word) return '';
+  const lower = word.toLowerCase().trim();
+  const dict = {
+    'shubhi': 'शुभी',
+    'sharma': 'शर्मा',
+    'patil': 'पाटील',
+    'kumar': 'कुमार',
+    'singh': 'सिंह',
+    'ramesh': 'रमेश',
+    'suresh': 'सुरेश',
+    'dixit': 'दीक्षित',
+    'officer': 'अधिकारी',
+    'friend': 'मित्र',
+    'user': 'साथी',
+    'citizen': 'नागरिक',
+    'nicci': 'निक्की',
+    'dharti': 'धरती',
+    'collector': 'कलेक्टर',
+    'engineer': 'इंजीनियर',
+    'shri': 'श्री',
+    'smt': 'श्रीमती'
+  };
+  if (dict[lower]) return dict[lower];
+
+  // Algorithmic phonetic mapping for general Indian names
+  let s = lower;
+  const cons = [
+    ['ksha', 'क्ष'], ['shra', 'श्र'], ['gya', 'ज्ञ'],
+    ['ksh', 'क्ष'], ['sh', 'श'], ['ch', 'च'], ['th', 'थ'],
+    ['dh', 'ध'], ['kh', 'ख'], ['gh', 'घ'], ['bh', 'भ'],
+    ['ph', 'फ'], ['jh', 'झ'], ['gn', 'ग्न'],
+    ['k', 'क'], ['g', 'ग'], ['c', 'क'], ['j', 'ज'],
+    ['t', 'त'], ['d', 'द'], ['n', 'न'], ['p', 'प'],
+    ['b', 'ब'], ['m', 'म'], ['y', 'य'], ['r', 'र'],
+    ['l', 'ल'], ['v', 'व'], ['w', 'व'], ['s', 'स'],
+    ['h', 'ह'], ['z', 'ज़'], ['f', 'फ़'], ['x', 'क्स']
+  ];
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    let matchedCons = null;
+    for (const [c, dev] of cons) {
+      if (s.startsWith(c, i)) {
+        matchedCons = { len: c.length, dev };
+        break;
+      }
+    }
+    if (matchedCons) {
+      i += matchedCons.len;
+      if (s.startsWith('aa', i)) { out += matchedCons.dev + 'ा'; i += 2; }
+      else if (s.startsWith('ai', i)) { out += matchedCons.dev + 'ै'; i += 2; }
+      else if (s.startsWith('au', i)) { out += matchedCons.dev + 'ौ'; i += 2; }
+      else if (s.startsWith('ee', i)) { out += matchedCons.dev + 'ी'; i += 2; }
+      else if (s.startsWith('oo', i)) { out += matchedCons.dev + 'ू'; i += 2; }
+      else if (s.startsWith('a', i)) {
+        if (i + 1 === s.length) out += matchedCons.dev + 'ा';
+        else out += matchedCons.dev;
+        i += 1;
+      }
+      else if (s.startsWith('i', i)) { out += matchedCons.dev + 'ी'; i += 1; }
+      else if (s.startsWith('u', i)) { out += matchedCons.dev + 'ु'; i += 1; }
+      else if (s.startsWith('e', i)) { out += matchedCons.dev + 'े'; i += 1; }
+      else if (s.startsWith('o', i)) { out += matchedCons.dev + 'ो'; i += 1; }
+      else {
+        if (i < s.length && /[a-z]/i.test(s[i]) && !/[aeiou]/i.test(s[i])) {
+          out += matchedCons.dev + '्';
+        } else {
+          out += matchedCons.dev;
+        }
+      }
+    } else {
+      if (s.startsWith('aa', i)) { out += 'आ'; i += 2; }
+      else if (s.startsWith('ai', i)) { out += 'ऐ'; i += 2; }
+      else if (s.startsWith('au', i)) { out += 'औ'; i += 2; }
+      else if (s.startsWith('ee', i)) { out += 'ई'; i += 2; }
+      else if (s.startsWith('oo', i)) { out += 'ऊ'; i += 2; }
+      else if (s.startsWith('a', i)) { out += 'अ'; i += 1; }
+      else if (s.startsWith('i', i)) { out += 'इ'; i += 1; }
+      else if (s.startsWith('u', i)) { out += 'उ'; i += 1; }
+      else if (s.startsWith('e', i)) { out += 'ए'; i += 1; }
+      else if (s.startsWith('o', i)) { out += 'ओ'; i += 1; }
+      else { out += s[i]; i += 1; }
+    }
+  }
+  return out;
+}
+
 /* ─── Language Configuration ─────────────────────────────────────────────── */
 const NICCI_LANGUAGES = {
   'en-IN': {
@@ -48,7 +137,7 @@ const NICCI_LANGUAGES = {
     langPrompt: '1. भाषा का चयन करें (Choose Language)',
     namePrompt: '2. अपना नाम दर्ज करें (Enter Your Name)',
     splashSubtitle: 'राष्ट्रीय भूमि अधिग्रहण एवं आधारभूत संरचना नियंत्रण कक्ष AI',
-    greeting: (name) => `नमस्कार ${name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
+    greeting: (name) => `नमस्कार ${latinToDevanagari(name) || name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
     greetingPhonetic: (name) => `Namaskaar ${name}! Main Nikki hoon, Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak. Aapki kya seva karoon?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मैं <strong>NICCI</strong> हूँ, DHARTI राष्ट्रीय भूमि अधिग्रहण नियंत्रण केन्द्र की डिजिटल सहायक।`,
@@ -121,7 +210,7 @@ const NICCI_LANGUAGES = {
     langPrompt: '1. भाषा निवडा (Choose Language)',
     namePrompt: '2. आपले नाव प्रविष्ट करा (Enter Your Name)',
     splashSubtitle: 'राष्ट्रीय भूमी संपादन नियंत्रण केंद्र AI सहाय्यक',
-    greeting: (name) => `नमस्कार ${name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
+    greeting: (name) => `नमस्कार ${latinToDevanagari(name) || name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
     greetingPhonetic: (name) => `Namaskar ${name}! Mee Nikki aahe, Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak. Mee tumchi kashi madat karoo?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मी <strong>NICCI</strong> आहे, DHARTI राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक.`,
@@ -722,86 +811,106 @@ function phoneticNormalize(text, lang, isFallback = true) {
     .replace(/\bP-(\d+)\b/gi, 'parcel P $1');
 
   if (lang === 'hi-IN') {
-    const hindiPhrases = [
-      ['नमस्कार', 'Namaskaar'],
-      ['मैं निक़्क़ी हूँ', 'Main Nikki hoon'],
-      ['मैं निक्की हूँ', 'Main Nikki hoon'],
-      ['धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक', 'Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak'],
-      ['आपकी क्या सेवा करूँ', 'Aapki kya seva karoon'],
-      ['वॉइस नैरेशन सक्रिय', 'Voice narration sakriya'],
-      ['मैं अपने उत्तर बोलकर दूँगी', 'Main apne uttar bolkar doongi'],
-      ['बेंगलुरु-चेन्नई कॉरिडोर क्यों रुका है', 'Bengaluru Chennai corridor kyon ruka hai'],
-      ['GPS जियोटैग प्रमाण दिखाएं', 'GPS geotag pramaan dikhayein'],
-      ['न्यायालय स्टे आदेश की स्थिति क्या है', 'Nyayalaya stay aadesh ki sthiti kya hai'],
-      ['SIA असुरक्षित परिवारों की जाँच करें', 'SIA asurakshit parivaaron ki jaanch karein'],
-      ['गुजरात और पंजाब में कॉरिडोर खोजें', 'Gujarat aur Punjab mein corridor khojein'],
-      ['करोड़ रुपये', 'crore rupaye'],
-      ['लाख रुपये', 'lakh rupaye'],
-      ['रुपये', 'rupaye'],
-      ['किलोमीटर', 'kilometre'],
-      ['हेक्टेयर', 'hectare'],
-      ['पार्सल', 'parcel'],
-      ['कब्ज़ा', 'kabza'],
-      ['रुकावट', 'rukaavat'],
-      ['अधिग्रहण', 'adhigrahan'],
-      ['मुआवज़ा', 'muaavza'],
-      ['अदालत', 'adalat'],
-      ['न्यायालय', 'nyayalaya'],
-      ['स्थगन', 'sthagan'],
-      ['सत्यापित', 'satyapit'],
-      ['डिजिटल', 'digital'],
-      ['सड़क परिवहन मंत्रालय', 'Sadak Parivahan Mantralaya'],
-      ['नियम', 'niyam'],
-      ['साक्ष्य', 'saakshya'],
-      ['क्वारंटीन', 'quarantine'],
-      ['धरती', 'Dharti'],
-      ['निक़्क़ी', 'Nikki'],
-      ['निक्की', 'Nikki'],
-    ];
-    for (const [hi, rom] of hindiPhrases) {
-      clean = clean.split(hi).join(rom);
-    }
     if (isFallback) {
+      const hindiPhrases = [
+        ['नमस्कार', 'Namaskaar'],
+        ['मैं निक़्क़ी हूँ', 'Main Nikki hoon'],
+        ['मैं निक्की हूँ', 'Main Nikki hoon'],
+        ['धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक', 'Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak'],
+        ['आपकी क्या सेवा करूँ', 'Aapki kya seva karoon'],
+        ['वॉइस नैरेशन सक्रिय', 'Voice narration sakriya'],
+        ['मैं अपने उत्तर बोलकर दूँगी', 'Main apne uttar bolkar doongi'],
+        ['बेंगलुरु-चेन्नई कॉरिडोर क्यों रुका है', 'Bengaluru Chennai corridor kyon ruka hai'],
+        ['GPS जियोटैग प्रमाण दिखाएं', 'GPS geotag pramaan dikhayein'],
+        ['न्यायालय स्टे आदेश की स्थिति क्या है', 'Nyayalaya stay aadesh ki sthiti kya hai'],
+        ['SIA असुरक्षित परिवारों की जाँच करें', 'SIA asurakshit parivaaron ki jaanch karein'],
+        ['गुजरात और पंजाब में कॉरिडोर खोजें', 'Gujarat aur Punjab mein corridor khojein'],
+        ['करोड़ रुपये', 'crore rupaye'],
+        ['लाख रुपये', 'lakh rupaye'],
+        ['रुपये', 'rupaye'],
+        ['किलोमीटर', 'kilometre'],
+        ['हेक्टेयर', 'hectare'],
+        ['पार्सल', 'parcel'],
+        ['कब्ज़ा', 'kabza'],
+        ['रुकावट', 'rukaavat'],
+        ['अधिग्रहण', 'adhigrahan'],
+        ['मुआवज़ा', 'muaavza'],
+        ['अदालत', 'adalat'],
+        ['न्यायालय', 'nyayalaya'],
+        ['स्थगन', 'sthagan'],
+        ['सत्यापित', 'satyapit'],
+        ['डिजिटल', 'digital'],
+        ['सड़क परिवहन मंत्रालय', 'Sadak Parivahan Mantralaya'],
+        ['नियम', 'niyam'],
+        ['साक्ष्य', 'saakshya'],
+        ['क्वारंटीन', 'quarantine'],
+        ['धरती', 'Dharti'],
+        ['निक़्क़ी', 'Nikki'],
+        ['निक्की', 'Nikki'],
+      ];
+      for (const [hi, rom] of hindiPhrases) {
+        clean = clean.split(hi).join(rom);
+      }
       clean = transliterateDevanagari(clean);
+    } else {
+      // Native Devanagari voice: convert any embedded Latin names/words into Devanagari
+      // so the native voice pronounces them as fluid words rather than spelling out letters (S-H-U-B-H-I)!
+      clean = clean.replace(/\b[a-zA-Z]+\b/g, (match) => {
+        if (/^(pci|dgps|gps|sia|rfc|sha|id|ne|wp|cala)$/i.test(match)) {
+          return match.toUpperCase().split('').join(' ');
+        }
+        return latinToDevanagari(match);
+      });
+      return clean.replace(/\s+/g, ' ').trim();
     }
   } else if (lang === 'mr-IN') {
-    const marathiPhrases = [
-      ['नमस्कार', 'Namaskar'],
-      ['मी निक्की आहे', 'Mee Nikki aahe'],
-      ['धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक', 'Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak'],
-      ['मी तुमची कशी मदत करू', 'Mee tumchi kashi madat karoo'],
-      ['व्हॉइस नॅरेशन सुरू', 'Voice narration suru'],
-      ['मी माझ्या उत्तरे बोलेन', 'Mee maajhi uttare boleen'],
-      ['बेंगळुरू-चेन्नई कॉरिडॉर का थांबला', 'Bengaluru Chennai corridor kaa thaambla'],
-      ['GPS जिओटॅग पुरावा दाखवा', 'GPS geotag purava daakhva'],
-      ['न्यायालय स्टे आदेशाची स्थिती काय आहे', 'Nyayalay stay aadeshachi sthiti kaay aahe'],
-      ['SIA असुरक्षित कुटुंबांचे ऑडिट करा', 'SIA asurakshit kutumbaanché audit kara'],
-      ['गुजरात आणि पंजाबमधील कॉरिडॉर शोधा', 'Gujarat aani Punjab-madheel corridor shodha'],
-      ['कोटी रुपये', 'crore rupaye'],
-      ['रुपये', 'rupaye'],
-      ['किलोमीटर', 'kilometre'],
-      ['हेक्टर', 'hectare'],
-      ['पार्सल', 'parcel'],
-      ['ताबा', 'taaba'],
-      ['अडथळा', 'adthala'],
-      ['संपादन', 'sampadan'],
-      ['मोबदला', 'mobadla'],
-      ['न्यायालय', 'nyayalay'],
-      ['स्थगिती', 'sthagitee'],
-      ['प्रमाणित', 'pramaanit'],
-      ['डिजिटल', 'digital'],
-      ['रस्ते वाहतूक मंत्रालय', 'Raste Vaahatuk Mantralaya'],
-      ['नियम', 'niyam'],
-      ['पुरावा', 'purava'],
-      ['क्वारंटाइन', 'quarantine'],
-      ['धरती', 'Dharti'],
-      ['निक्की', 'Nikki'],
-    ];
-    for (const [mr, rom] of marathiPhrases) {
-      clean = clean.split(mr).join(rom);
-    }
     if (isFallback) {
+      const marathiPhrases = [
+        ['नमस्कार', 'Namaskar'],
+        ['मी निक्की आहे', 'Mee Nikki aahe'],
+        ['धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक', 'Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak'],
+        ['मी तुमची कशी मदत करू', 'Mee tumchi kashi madat karoo'],
+        ['व्हॉइस नॅरेशन सुरू', 'Voice narration suru'],
+        ['मी माझ्या उत्तरे बोलेन', 'Mee maajhi uttare boleen'],
+        ['बेंगळुरू-चेन्नई कॉरिडॉर का थांबला', 'Bengaluru Chennai corridor kaa thaambla'],
+        ['GPS जिओटॅग पुरावा दाखवा', 'GPS geotag purava daakhva'],
+        ['न्यायालय स्टे आदेशाची स्थिती काय आहे', 'Nyayalay stay aadeshachi sthiti kaay aahe'],
+        ['SIA असुरक्षित कुटुंबांचे ऑडिट करा', 'SIA asurakshit kutumbaanché audit kara'],
+        ['गुजरात आणि पंजाबमधील कॉरिडॉर शोधा', 'Gujarat aani Punjab-madheel corridor shodha'],
+        ['कोटी रुपये', 'crore rupaye'],
+        ['रुपये', 'rupaye'],
+        ['किलोमीटर', 'kilometre'],
+        ['हेक्टर', 'hectare'],
+        ['पार्सल', 'parcel'],
+        ['ताबा', 'taaba'],
+        ['अडथळा', 'adthala'],
+        ['संपादन', 'sampadan'],
+        ['मोबदला', 'mobadla'],
+        ['न्यायालय', 'nyayalay'],
+        ['स्थगिती', 'sthagitee'],
+        ['प्रमाणित', 'pramaanit'],
+        ['डिजिटल', 'digital'],
+        ['रस्ते वाहतूक मंत्रालय', 'Raste Vaahatuk Mantralaya'],
+        ['नियम', 'niyam'],
+        ['पुरावा', 'purava'],
+        ['क्वारंटाइन', 'quarantine'],
+        ['धरती', 'Dharti'],
+        ['निक्की', 'Nikki'],
+      ];
+      for (const [mr, rom] of marathiPhrases) {
+        clean = clean.split(mr).join(rom);
+      }
       clean = transliterateDevanagari(clean);
+    } else {
+      // Native Devanagari voice speaking Marathi: convert any embedded Latin names/words into Devanagari
+      // so the native voice pronounces them as fluid words rather than spelling out letters (S-H-U-B-H-I)!
+      clean = clean.replace(/\b[a-zA-Z]+\b/g, (match) => {
+        if (/^(pci|dgps|gps|sia|rfc|sha|id|ne|wp|cala)$/i.test(match)) {
+          return match.toUpperCase().split('').join(' ');
+        }
+        return latinToDevanagari(match);
+      });
+      return clean.replace(/\s+/g, ' ').trim();
     }
   } else if (lang === 'ta-IN') {
     const tamilPhrases = [
