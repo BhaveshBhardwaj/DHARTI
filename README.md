@@ -5,8 +5,7 @@
 
 ---
 
-[![GitHub Repo - BhaveshBhardwaj/DHARTI](https://img.shields.io/badge/GitHub-BhaveshBhardwaj%2FDHARTI-002147.svg?style=flat&logo=github)](https://github.com/BhaveshBhardwaj/DHARTI)
-[![GitHub Fork - ShubhiDixit09/DHARTI](https://img.shields.io/badge/Fork-ShubhiDixit09%2FDHARTI-1e3a8a.svg?style=flat&logo=github)](https://github.com/ShubhiDixit09/DHARTI)
+[![GitHub Repo - ShubhiDixit09/DHARTI](https://img.shields.io/badge/GitHub-ShubhiDixit09%2FDHARTI-002147.svg?style=flat&logo=github)](https://github.com/ShubhiDixit09/DHARTI)
 [![Core Engine](https://img.shields.io/badge/Core%20Engine-C%2B%2B17%20%2F%20C%2B%2B20-ea580c.svg?style=flat&logo=c%2B%2B)](include/dharti/)
 [![Control Plane DB](https://img.shields.io/badge/Control%20Plane-Neon%20PostgreSQL%20%2B%20PostGIS-0284c7.svg?style=flat&logo=postgresql)](scripts/init_neon_db.py)
 [![Evidence Vault](https://img.shields.io/badge/Evidence%20Vault-Google%20Drive%20API%20v3-059669.svg?style=flat&logo=googledrive)](scripts/gdrive_client.py)
@@ -291,7 +290,7 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/BhaveshBhardwaj/DHARTI.git
+git clone https://github.com/ShubhiDixit09/DHARTI.git
 cd DHARTI
 ```
 
@@ -368,9 +367,9 @@ DHARTI/
 ## Authors & Core Team
 
 **DHARTI Project Core Engineering Team**  
-Smart India Hackathon (SIH) 2026 · Grand Finale Team  
-Main Repository: [BhaveshBhardwaj/DHARTI](https://github.com/BhaveshBhardwaj/DHARTI)  
-Fork Repository: [ShubhiDixit09/DHARTI](https://github.com/ShubhiDixit09/DHARTI)
+Lead Developer: [Shubhi Dixit](https://github.com/ShubhiDixit09)  
+Repository: [ShubhiDixit09/DHARTI](https://github.com/ShubhiDixit09/DHARTI)  
+Smart India Hackathon (SIH) 2026 · Grand Finale Team
 
 ---
 *Developed under the guidance of Ministry of Rural Development (DoLR) and National Infrastructure Requiring Bodies.*
