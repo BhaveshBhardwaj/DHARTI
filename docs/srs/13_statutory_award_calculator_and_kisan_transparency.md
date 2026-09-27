@@ -41,3 +41,6 @@ The citizen portal MUST provide online grievance submission with automated track
 
 ### FR-STEP-01: 5-Stage Lifecycle Stepper
 The Executive Cockpit MUST render an interactive 5-stage stepper (Requisition &rarr; Cadastral JMS &rarr; SIA R&R &rarr; Award &rarr; PFMS Handover) linked to regulatory tools.
+
+### FR-NYAYA-01: NyayaBot AI Legal Document & Petition Drafting Workspace
+The system MUST provide the NyayaBot legal document automation workspace to convert raw parcel facts, survey records, and dispute grounds into structured statutory documents (Section 15(1) objection petitions, compensation dispute applications, stay vacation rejoinders, affidavits, and RTI notices) with verified statutory citations and versioned export rather than requiring manual formatting from scratch.

@@ -169,11 +169,11 @@ DHARTI unifies all aspects of linear land acquisition across statutory bodies, r
 - **Hissa-Phani Residual Land Certificate**: Digital verification and generation of certificates for unacquired residual land parcels.
 - **15-Day Statutory Grievance SLA Tracker**: Auto-generates a time-stamped grievance docket with a countdown timer to ensure compliance with statutory hearing timelines.
 
-### 9.  Citizen Self-Service Corner (Unified Public Transparency Hub)
-- A dedicated 3-in-1 public transparency portal:
+### 9.  Citizen Self-Service Corner & NyayaBot Legal Workspace
+- A unified public transparency and automated legal drafting portal:
   - **Claim Status & Bank Verification Desk**: Allows citizens to check whether their Aadhaar/PAN is linked to PFMS escrow for direct compensation.
-  - **CALA Grievance Desk**: Direct portal for filing Section 15(2) and Section 3C objections regarding compensation amounts or boundary demarcations.
-  - **Interactive FAQ & NyayaBot**: Automated statutory guidance for affected landowners.
+  - **CALA Grievance Desk**: Direct portal for filing Section 15(2) and Section 3C objections with a guaranteed 15-day statutory resolution SLA.
+  - **NyayaBot AI Legal Document & Petition Drafting**: While NICCI provides conversational voice Q&A, **NyayaBot** operates as an intelligent legal drafting workspace powered by a ReAct-style agent. Instead of manual formatting from scratch, it converts raw case facts and land records into structured legal documents including Section 15(1) objection petitions, compensation dispute applications, stay vacation rejoinders, affidavits, and RTI notices with verified citations and reusable templates.
 
 ### 10.  Final MIS Executive Audit Report
 - Print-ready official Government briefing dossier.

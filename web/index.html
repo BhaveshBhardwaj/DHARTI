@@ -2800,11 +2800,11 @@
             <span class="cc-hub-card-arrow">›</span>
           </button>
 
-          <button class="cc-hub-card" onclick="window.closeCitizenCorner();setTimeout(()=>{const n=document.getElementById('nicci-chat-widget');if(n)n.classList.toggle('nicci-hidden');else if(window.nicci)window.nicci.toggle();},120)">
+          <button class="cc-hub-card" onclick="window.closeCitizenCorner();setTimeout(()=>{const n=document.getElementById('nicci-chat-widget');if(n){n.classList.remove('nicci-hidden');const inp=document.getElementById('nicci-chat-input');if(inp){inp.value='Draft Section 15 objection petition using NyayaBot';if(window.dhariniAssistant)window.dhariniAssistant.handleSend();}}else if(window.nicci)window.nicci.toggle();},120)">
             <div class="cc-hub-card-icon" style="background:#eef2ff; color:#4338ca;">⚖️</div>
             <div class="cc-hub-card-body">
-              <div class="cc-hub-card-title">NyayaBot / NICCI AI</div>
-              <div class="cc-hub-card-sub">Legal Assistance &amp; Land Rights</div>
+              <div class="cc-hub-card-title">NyayaBot Legal Workspace</div>
+              <div class="cc-hub-card-sub">AI Legal Document Drafting, Petitions &amp; Verified Citations</div>
             </div>
             <span class="cc-hub-card-arrow">›</span>
           </button>
