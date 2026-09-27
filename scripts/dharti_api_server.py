@@ -17,6 +17,7 @@ import time
 from urllib.parse import urlparse, parse_qs
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "*")
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WEB_DIR = os.path.join(ROOT_DIR, "web")
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -97,7 +98,7 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
         super().__init__(*args, directory=WEB_DIR, **kwargs)
 
     def end_headers(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Origin", FRONTEND_ORIGIN)
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT, DELETE")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key, api-key")
         self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")

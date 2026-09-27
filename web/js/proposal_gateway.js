@@ -26,7 +26,7 @@ class ProposalGatewayManager {
   async loadProposals() {
     // 1. Try to fetch from live REST API
     try {
-      const res = await fetch("/api/proposals");
+      const res = await fetch(window.DHARTI_API_URL + "/api/proposals");
       if (res.ok) {
         const data = await res.json();
         if (data.proposals && data.proposals.length > 0) {
@@ -158,7 +158,7 @@ class ProposalGatewayManager {
     // Try posting to live REST API
     let created = null;
     try {
-      const res = await fetch("/api/proposals/submit", {
+      const res = await fetch(window.DHARTI_API_URL + "/api/proposals/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newProposal)
@@ -220,7 +220,7 @@ class ProposalGatewayManager {
 
     // Try posting to API
     try {
-      await fetch("/api/proposals/scrutiny", {
+      await fetch(window.DHARTI_API_URL + "/api/proposals/scrutiny", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
