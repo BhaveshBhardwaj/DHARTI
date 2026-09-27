@@ -59,7 +59,29 @@ if (-not $BackendOnly) {
             $WebDir = Join-Path $PSScriptRoot "web"
             Start-Process powershell -ArgumentList "-WindowStyle", "Hidden", "-Command", "Set-Location '$WebDir'; npx -y serve -l $Port ."
         }
-        Start-Sleep -Seconds 1
+        # Actively poll port until the TCP socket is verified open and ready
+        Write-Host "  --> Verifying server readiness on port $Port..." -ForegroundColor Yellow
+        $serverReady = $false
+        $retries = 0
+        while (-not $serverReady -and $retries -lt 30) {
+            Start-Sleep -Milliseconds 250
+            $retries++
+            try {
+                $client = New-Object System.Net.Sockets.TcpClient
+                $connectTask = $client.ConnectAsync("127.0.0.1", $Port)
+                if ($connectTask.Wait(400) -and $client.Connected) {
+                    $client.Close()
+                    $serverReady = $true
+                }
+            } catch {
+                # Keep waiting for server initialization
+            }
+        }
+        if ($serverReady) {
+            Write-Host "  --> Server is verified ONLINE and ready to accept traffic!" -ForegroundColor Green
+        } else {
+            Write-Host "  --> [WARN] Server initialization took longer than usual, proceeding..." -ForegroundColor Yellow
+        }
     }
 
     $appUrl = "http://localhost:$Port"

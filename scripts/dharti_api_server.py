@@ -395,12 +395,17 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
         else:
             self.send_json({"error": "POST Endpoint not found", "path": path}, status_code=404)
 
+class ThreadedTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
 def run():
     handler = DhartiRequestHandler
-    with socketserver.TCPServer(("", PORT), handler) as httpd:
+    socketserver.TCPServer.allow_reuse_address = True
+    with ThreadedTCPServer(("0.0.0.0", PORT), handler) as httpd:
         print(f"================================================================================")
-        print(f"   DHARTI: Integrated C++ & REST API Server (SIH 26016)                         ")
-        print(f"   Listening on: http://localhost:{PORT}                                        ")
+        print(f"   DHARTI: High-Concurrency Threaded C++ & REST API Server (SIH 26016)          ")
+        print(f"   Listening on: http://localhost:{PORT} (0.0.0.0:{PORT})                       ")
         print(f"   REST Endpoints Active: /api/health, /api/projects, /api/parcels, /api/proposals")
         print(f"================================================================================")
         try:
