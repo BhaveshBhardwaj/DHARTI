@@ -1,7 +1,7 @@
 # Software Requirements Specification (SRS)
 ## Project Name: DHARTI (Evidence-Backed National Land Acquisition Control Plane)
 **Problem Statement ID:** SIH 26016  
-**Repository:** [https://github.com/ShubhiDixit09/DHARTI](https://github.com/ShubhiDixit09/DHARTI)  
+**Repository:** [https://github.com/ShubhiDixit09/DHARTI.](https://github.com/ShubhiDixit09/DHARTI.)  
 **Version:** 1.3.0-modular  
 **Status:** Approved Living Specification  
 **Architecture:** Pure Modern C++17 Modular Control Plane  
