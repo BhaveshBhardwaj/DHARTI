@@ -15,15 +15,105 @@
  *   court stays, and PCI simulator
  */
 
+/* ─── Latin to Devanagari Transliteration for Native Speech ────── */
+function latinToDevanagari(word) {
+  if (!word) return '';
+  const lower = word.toLowerCase().trim();
+  const dict = {
+    'shubhi': 'शुभी',
+    'sharma': 'शर्मा',
+    'patil': 'पाटील',
+    'kumar': 'कुमार',
+    'singh': 'सिंह',
+    'ramesh': 'रमेश',
+    'suresh': 'सुरेश',
+    'dixit': 'दीक्षित',
+    'officer': 'अधिकारी',
+    'friend': 'मित्र',
+    'user': 'साथी',
+    'citizen': 'नागरिक',
+    'nicci': 'निक्की',
+    'dharti': 'धरती',
+    'collector': 'कलेक्टर',
+    'engineer': 'इंजीनियर',
+    'shri': 'श्री',
+    'smt': 'श्रीमती'
+  };
+  if (dict[lower]) return dict[lower];
+
+  // Algorithmic phonetic mapping for general Indian names
+  let s = lower;
+  const cons = [
+    ['ksha', 'क्ष'], ['shra', 'श्र'], ['gya', 'ज्ञ'],
+    ['ksh', 'क्ष'], ['sh', 'श'], ['ch', 'च'], ['th', 'थ'],
+    ['dh', 'ध'], ['kh', 'ख'], ['gh', 'घ'], ['bh', 'भ'],
+    ['ph', 'फ'], ['jh', 'झ'], ['gn', 'ग्न'],
+    ['k', 'क'], ['g', 'ग'], ['c', 'क'], ['j', 'ज'],
+    ['t', 'त'], ['d', 'द'], ['n', 'न'], ['p', 'प'],
+    ['b', 'ब'], ['m', 'म'], ['y', 'य'], ['r', 'र'],
+    ['l', 'ल'], ['v', 'व'], ['w', 'व'], ['s', 'स'],
+    ['h', 'ह'], ['z', 'ज़'], ['f', 'फ़'], ['x', 'क्स']
+  ];
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    let matchedCons = null;
+    for (const [c, dev] of cons) {
+      if (s.startsWith(c, i)) {
+        matchedCons = { len: c.length, dev };
+        break;
+      }
+    }
+    if (matchedCons) {
+      i += matchedCons.len;
+      if (s.startsWith('aa', i)) { out += matchedCons.dev + 'ा'; i += 2; }
+      else if (s.startsWith('ai', i)) { out += matchedCons.dev + 'ै'; i += 2; }
+      else if (s.startsWith('au', i)) { out += matchedCons.dev + 'ौ'; i += 2; }
+      else if (s.startsWith('ee', i)) { out += matchedCons.dev + 'ी'; i += 2; }
+      else if (s.startsWith('oo', i)) { out += matchedCons.dev + 'ू'; i += 2; }
+      else if (s.startsWith('a', i)) {
+        if (i + 1 === s.length) out += matchedCons.dev + 'ा';
+        else out += matchedCons.dev;
+        i += 1;
+      }
+      else if (s.startsWith('i', i)) { out += matchedCons.dev + 'ी'; i += 1; }
+      else if (s.startsWith('u', i)) { out += matchedCons.dev + 'ु'; i += 1; }
+      else if (s.startsWith('e', i)) { out += matchedCons.dev + 'े'; i += 1; }
+      else if (s.startsWith('o', i)) { out += matchedCons.dev + 'ो'; i += 1; }
+      else {
+        if (i < s.length && /[a-z]/i.test(s[i]) && !/[aeiou]/i.test(s[i])) {
+          out += matchedCons.dev + '्';
+        } else {
+          out += matchedCons.dev;
+        }
+      }
+    } else {
+      if (s.startsWith('aa', i)) { out += 'आ'; i += 2; }
+      else if (s.startsWith('ai', i)) { out += 'ऐ'; i += 2; }
+      else if (s.startsWith('au', i)) { out += 'औ'; i += 2; }
+      else if (s.startsWith('ee', i)) { out += 'ई'; i += 2; }
+      else if (s.startsWith('oo', i)) { out += 'ऊ'; i += 2; }
+      else if (s.startsWith('a', i)) { out += 'अ'; i += 1; }
+      else if (s.startsWith('i', i)) { out += 'इ'; i += 1; }
+      else if (s.startsWith('u', i)) { out += 'उ'; i += 1; }
+      else if (s.startsWith('e', i)) { out += 'ए'; i += 1; }
+      else if (s.startsWith('o', i)) { out += 'ओ'; i += 1; }
+      else { out += s[i]; i += 1; }
+    }
+  }
+  return out;
+}
+
 /* ─── Language Configuration ─────────────────────────────────────────────── */
 const NICCI_LANGUAGES = {
   'en-IN': {
     label: 'English',
     flag:  '🇮🇳',
     langPrompt: '1. Select Your Language / भाषा चुनें',
-    namePrompt: '2. Officer Name & Designation',
+    namePrompt: '2. Enter Your Name / अपना नाम दर्ज करें',
     splashSubtitle: 'National Land Acquisition & Infrastructure Control Plane AI',
     greeting: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
+    greetingPhonetic: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
     welcome1: (name) => `Namaskaar ${name}`,
     welcome2: () => `This is <strong>NICCI</strong>, your digital assistant for any query related to Open Government Data and the DHARTI National Land Acquisition Control Plane.`,
     welcome3: () => `What can I do for you today?`,
@@ -37,16 +127,18 @@ const NICCI_LANGUAGES = {
       { q: 'Search corridors in Gujarat and Punjab',         label: '🔍 Search Corridors (NE-4, NE-5)' },
     ],
     voiceOn:  'Voice narration activated. I will speak my answers aloud.',
-    namePlaceholder: 'e.g. Collector Sharma / Executive Engineer',
+    voiceOnPhonetic: 'Voice narration activated. I will speak my answers aloud.',
+    namePlaceholder: 'Enter your name (e.g. Shubhi / Citizen / Officer)',
     startBtn: 'Start Assistant →',
   },
   'hi-IN': {
     label: 'हिन्दी',
     flag:  '🇮🇳',
     langPrompt: '1. भाषा का चयन करें (Choose Language)',
-    namePrompt: '2. अधिकारी का नाम एवं पद दर्ज करें',
+    namePrompt: '2. अपना नाम दर्ज करें (Enter Your Name)',
     splashSubtitle: 'राष्ट्रीय भूमि अधिग्रहण एवं आधारभूत संरचना नियंत्रण कक्ष AI',
-    greeting: (name) => `नमस्कार ${name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
+    greeting: (name) => `नमस्कार ${latinToDevanagari(name) || name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
+    greetingPhonetic: (name) => `Namaskaar ${name}! Main Nikki hoon, Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak. Aapki kya seva karoon?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मैं <strong>NICCI</strong> हूँ, DHARTI राष्ट्रीय भूमि अधिग्रहण नियंत्रण केन्द्र की डिजिटल सहायक।`,
     welcome3: () => `आज मैं आपकी किस विषय में मदद कर सकती हूँ?`,
@@ -60,16 +152,18 @@ const NICCI_LANGUAGES = {
       { q: 'गुजरात और पंजाब में कॉरिडोर खोजें',           label: '🔍 कॉरिडोर खोज' },
     ],
     voiceOn:  'वॉइस नैरेशन सक्रिय। मैं अपने उत्तर बोलकर दूँगी।',
-    namePlaceholder: 'उदा. कलेक्टर शर्मा / अधिशासी अभियंता',
+    voiceOnPhonetic: 'Voice narration sakriya. Main apne uttar bolkar doongi.',
+    namePlaceholder: 'अपना नाम लिखें (उदा. शुभी / नागरिक / अधिकारी)',
     startBtn: 'सहायक शुरू करें →',
   },
   'pa-IN': {
     label: 'ਪੰਜਾਬੀ',
     flag:  '🇮🇳',
     langPrompt: '1. ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ (Choose Language)',
-    namePrompt: '2. ਅਧਿਕਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਅਹੁਦਾ ਦਰਜ ਕਰੋ',
+    namePrompt: '2. ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ (Enter Your Name)',
     splashSubtitle: 'ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ',
     greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਮੈਂ ਨਿੱਕੀ ਹਾਂ, ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
+    greetingPhonetic: (name) => `Sat Sri Akaal ${name}! Main Nikki haan, Dharti zameen praapti sahaaik. Tuhadi kiven madad karaan?`,
     welcome1: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}`,
     welcome2: () => `ਮੈਂ <strong>NICCI</strong> ਹਾਂ, DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ।`,
     welcome3: () => `ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ?`,
@@ -82,16 +176,18 @@ const NICCI_LANGUAGES = {
       { q: 'ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ',       label: '🔍 ਕੌਰੀਡੋਰ ਖੋਜ' },
     ],
     voiceOn:  'ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ। ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ।',
-    namePlaceholder: 'ਜਿਵੇਂ ਕੁਲੈਕਟਰ ਸ਼ਰਮਾ / ਕਾਰਜਕਾਰੀ ਇੰਜੀਨੀਅਰ',
+    voiceOnPhonetic: 'Aawaaz narration chaalu. Main bol ke jawaab devaan gi.',
+    namePlaceholder: 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ (ਜਿਵੇਂ ਸ਼ੁਭੀ / ਨਾਗਰਿਕ / ਅਧਿਕਾਰੀ)',
     startBtn: 'ਸਹਾਇਕ ਸ਼ੁਰੂ ਕਰੋ →',
   },
   'ta-IN': {
     label: 'தமிழ்',
     flag:  '🇮🇳',
     langPrompt: '1. மொழியைத் தேர்ந்தெடுக்கவும்',
-    namePrompt: '2. அதிகாரி பெயர் மற்றும் பதவியை உள்ளிடவும்',
+    namePrompt: '2. உங்கள் பெயரை உள்ளிடவும் (Enter Your Name)',
     splashSubtitle: 'தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையம் AI',
     greeting: (name) => `வணக்கம் ${name}! நான் நிக்கி, தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர். உங்களுக்கு எப்படி உதவலாம்?`,
+    greetingPhonetic: (name) => `Vanakkam ${name}! Naan Nikki, Dharti nila kaiyagappaduthal kattupaattu maiyatthin digital udhavi-yaalar. Ungalukku eppadi udhavalaam?`,
     welcome1: (name) => `வணக்கம் ${name}`,
     welcome2: () => `நான் <strong>NICCI</strong>, DHARTI தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் டிஜிட்டல் உதவியாளர்.`,
     welcome3: () => `இன்று நான் உங்களுக்கு எவ்வாறு உதவலாம்?`,
@@ -104,16 +200,18 @@ const NICCI_LANGUAGES = {
       { q: 'குஜராத் மற்றும் பஞ்சாபில் நெடுஞ்சாலை தேடு',          label: '🔍 நெடுஞ்சாலை தேடல்' },
     ],
     voiceOn:  'குரல் இயக்கப்பட்டது. நான் பதில்களை சத்தமாகச் சொல்வேன்.',
-    namePlaceholder: 'எ.கா. ஆட்சியர் சர்மா / நிர்வாக பொறியாளர்',
+    voiceOnPhonetic: 'Kural iyakkappattadhu. Naan badhilgalai satthamaaga solvayn.',
+    namePlaceholder: 'உங்கள் பெயரை உள்ளிடவும் (எ.கா. சுபி / குடிமகன் / அதிகாரி)',
     startBtn: 'உதவியாளரைத் தொடங்கு →',
   },
   'mr-IN': {
     label: 'मराठी',
     flag:  '🇮🇳',
     langPrompt: '1. भाषा निवडा (Choose Language)',
-    namePrompt: '2. अधिकाऱ्याचे नाव व पद प्रविष्ट करा',
+    namePrompt: '2. आपले नाव प्रविष्ट करा (Enter Your Name)',
     splashSubtitle: 'राष्ट्रीय भूमी संपादन नियंत्रण केंद्र AI सहाय्यक',
-    greeting: (name) => `नमस्कार ${name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
+    greeting: (name) => `नमस्कार ${latinToDevanagari(name) || name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
+    greetingPhonetic: (name) => `Namaskar ${name}! Mee Nikki aahe, Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak. Mee tumchi kashi madat karoo?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मी <strong>NICCI</strong> आहे, DHARTI राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक.`,
     welcome3: () => `आज मी तुमची कोणत्या विषयावर मदत करू?`,
@@ -126,16 +224,18 @@ const NICCI_LANGUAGES = {
       { q: 'गुजरात आणि पंजाबमधील कॉरिडॉर शोधा',          label: '🔍 कॉरिडॉर शोध' },
     ],
     voiceOn:  'व्हॉइस नॅरेशन सुरू. मी माझ्या उत्तरे बोलेन.',
-    namePlaceholder: 'उदा. जिल्हाधिकारी शर्मा / कार्यकारी अभियंता',
+    voiceOnPhonetic: 'Voice narration suru. Mee maajhi uttare boleen.',
+    namePlaceholder: 'आपले नाव प्रविष्ट करा (उदा. शुभी / नागरिक / अधिकारी)',
     startBtn: 'सहाय्यक सुरू करा →',
   },
   'te-IN': {
     label: 'తెలుగు',
     flag:  '🇮🇳',
     langPrompt: '1. మీ భాషను ఎంచుకోండి (Choose Language)',
-    namePrompt: '2. అధికారి పేరు మరియు హోదా నమోదు చేయండి',
+    namePrompt: '2. మీ పేరు నమోదు చేయండి (Enter Your Name)',
     splashSubtitle: 'జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం AI సహాయకురాలు',
     greeting: (name) => `నమస్కారం ${name}! నేను నిక్కి, ధర్తి జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను. మీకు ఎలా సహాయపడగలను?`,
+    greetingPhonetic: (name) => `Namaskaram ${name}! Nenu Nikki, Dharti jaatheeya bhoo sekarana niyantrana kendram digital sahaayakuraalanu. Meeku ela sahaayapadagalanu?`,
     welcome1: (name) => `నమస్కారం ${name}`,
     welcome2: () => `నేను <strong>NICCI</strong>, DHARTI జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను.`,
     welcome3: () => `ఈ రోజు నేను మీకు ఎలా సహాయపడగలను?`,
@@ -148,7 +248,8 @@ const NICCI_LANGUAGES = {
       { q: 'గుజరాత్ మరియు పంజాబ్‌లో కారిడార్లు వెతకండి', label: '🔍 కారిడార్ శోధన' },
     ],
     voiceOn:  'వాయిస్ నేరేషన్ ప్రారంభమైంది. నేను సమాధానాలు పోలుస్తాను.',
-    namePlaceholder: 'ఉదా. కలెక్టర్ శర్మ / ఎగ్జిక్యూటివ్ ఇంజనీర్',
+    voiceOnPhonetic: 'Voice narration praarambhamaindi. Nenu samaadhaanaalu polusthaanu.',
+    namePlaceholder: 'మీ పేరు నమోదు చేయండి (ఉదా. శుభి / పౌరుడు / అధికారి)',
     startBtn: 'సహాయకురాలిని ప్రారంభించు →',
   },
 };
@@ -159,6 +260,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "कॉरिडोर कब्ज़ा रुकावट एवं पीसीआई अनलॉक विश्लेषण",
       direct_answer: "बेंगलुरु-चेन्नई पैकेज IV पर वर्तमान में भौतिक निरंतरता सूचकांक (PCI) 41.7% है। किमी 5.0 से 6.5 पर पार्सल P-118 के कारण कार्य रुका हुआ है। इस एक पार्सल के विवाद का समाधान होने से +5.00 किमी का निरंतर निर्माण रास्ता खुल जाएगा और पीसीआई 83.3% हो जाएगी।",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 par vartamaan mein bhautik nirantarata soochkaank P. C. I. 41.7% hai. Kilo-metre 5.0 se 6.5 par parcel P 118 ke kaaran kaarya ruka hua hai. Is ek parcel ke vivad ka samadhan hone se 5.00 kilo-metre ka nirantar nirmaan raasta khul jaayega aur P. C. I. 83.3% ho jaayegi.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 38 (कब्ज़े से पूर्व पूर्ण मुआवज़ा अनिवार्य); राष्ट्रीय राजमार्ग अधिनियम 1956 धारा 3D",
       category_tag: "रुकावट निवारण (PCI)",
       verified_tag: "✓ सत्यापित",
@@ -170,6 +272,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "न्यायालय स्थगन आदेश एवं विधिक स्थिति ऑडिट",
       direct_answer: "कर्नाटक उच्च न्यायालय की रिट याचिका संख्या 4021/2023 (सुरेश कुमार बनाम राज्य व NHAI) के अंतर्गत पार्सल P-118 (किमी 5.0 - 6.5) पर न्यायिक रोक लागू है। यह रोक उत्तराधिकार विवाद एवं राजस्व अभिलेख (10,000 वर्ग मी) व कैडस्ट्रल सर्वे (11,500 वर्ग मी) के बीच 15% विसंगति के कारण लगी है।",
+      spoken_phonetic: "Karnataka uchha nyayalaya ki writ petition sankhya 4021 of 2023 ke antargat parcel P 118 par nyayik rok laagu hai. Yeh rok uttaradhikar vivad evam revenue record aur cadastral survey ke beech 15 pratishat visangati ke kaaran lagi hai.",
       statutory_authority: "भारतीय संविधान अनुच्छेद 226; राष्ट्रीय राजमार्ग अधिनियम 1956 धारा 3C/3D",
       category_tag: "न्यायालय वाद (LITIGATION)",
       verified_tag: "✓ प्रमाणित आदेश",
@@ -180,6 +283,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA सामाजिक सुरक्षा एवं नियम-4 अनुपालन ऑडिट",
       direct_answer: "बेंगलुरु-चेन्नई पैकेज IV के सामाजिक प्रभाव आकलन (SIA) में 10 परिवारों का सर्वेक्षण किया गया। जहाँ 6 भू-स्वामियों को धारा 23 अवार्ड में शामिल किया गया है, वहीं 4 आजीविका-निर्भर असुरक्षित परिवार (HH-7 से HH-10) मसौदा अवार्ड में छूट गए थे। धरती नियम-4 के तहत असुरक्षित नागरिकों की सुरक्षा हेतु कब्ज़ा हस्तांतरण पर रोक लगाई गई है।",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 ke samajik prabhav aakalan mein 10 parivaaron ka survey kiya gaya. Jahaan 6 bhoo-swamiyon ko Section 23 award mein shaamil kiya gaya hai, vahin 4 ajeevika-nirbhar asurakshit parivaar draft award mein chhoot gaye the. Dharti Niyam 4 ke tehat kabza hastantaran par rok lagayi gayi hai.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 16 एवं धारा 31 (पुनर्वास एवं पुनर्स्थापन योजना); धरती नियम 4",
       category_tag: "सामाजिक सुरक्षा (SIA)",
       verified_tag: "✓ सुरक्षा कवच",
@@ -190,6 +294,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-सूत्रीय साक्ष्य गेट एवं विसंगति क्वारंटीन",
       direct_answer: "दिल्ली-अमृतसर-कटरा (NE-5) पर प्रस्ताव EC24B012PB109231 को 7-सूत्रीय साक्ष्य इंजन द्वारा क्वारंटीन किया गया है क्योंकि वन डायवर्जन क्षेत्र 52.4 हेक्टेयर से सीधे 5,240 हेक्टेयर (100 गुना वृद्धि) दर्ज हुआ था। गलत मुआवज़ा भुगतान रोकने के लिए ऑटोमेटेड सर्किट ब्रेकर सक्रिय किया गया है।",
+      spoken_phonetic: "Delhi-Amritsar-Katra expressway par prastaav ko 7-sootriye saakshya engine dwara quarantine kiya gaya hai, kyonki forest diversion area 52.4 hectare se seedhe 5,240 hectare darj hua tha. Automated circuit breaker sakriya kiya gaya hai.",
       statutory_authority: "धरती 7-सूत्रीय साक्ष्य गेट (नियम 5: क्षेत्रफल सीमा सुसंगतता; नियम 1: अधिकृत स्रोत)",
       category_tag: "साक्ष्य सत्यापन",
       verified_tag: "✓ क्वारंटीन सक्रिय",
@@ -200,6 +305,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "आधिकारिक जियोटैग्ड दस्तावेज प्रमाण एवं सीमा",
       direct_answer: "कुंदाना गाँव में पार्सल P-118 का जियोटैग्ड सर्वे प्रमाण DGPS निर्देशांक 13.2410° N, 77.6812° E पर सत्यापित है। सड़क परिवहन मंत्रालय के क्षेत्रीय कार्यालय द्वारा स्टेज-1 वन मंज़ूरी पत्र जारी किया गया है, जो RFC 6234 SHA-256 डिजिटल सील द्वारा प्रमाणित है।",
+      spoken_phonetic: "Kundana gaon mein parcel P 118 ka geotagged survey pramaan D. G. P. S. coordinates 13.2410 North, 77.6812 East par satyapit hai. Sadak Parivahan Mantralaya dwara Stage-1 forest clearance patra jari kiya gaya hai jo SHA-256 digital seal dwara pramanit hai.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 38 एवं वन संरक्षण अधिनियम 1980",
       category_tag: "जियोटैग प्रमाण",
       verified_tag: "✓ SHA-256 सील",
@@ -211,6 +317,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15-पोर्टल एकीकृत डेटा स्क्रैपर हब",
       direct_answer: "धरती मंच 15 राज्यों के भूमि रिकॉर्ड पोर्टल (भूमि कर्नाटक, AnyRoR गुजरात, PLRS पंजाब, भूलेख यूपी), ई-कोर्ट्स वाद पंजी एवं भूमिराशि से एक साथ डेटा प्राप्त करता है। सभी 6 राष्ट्रीय कॉरिडोर वास्तविक समय में समकालिक हैं।",
+      spoken_phonetic: "Dharti manch 15 rajyon ke bhoomi record portal, e-Courts vaad panji evam BhoomiRashi se ek saath data praapt karta hai. Sabhi 6 rashtriya corridor real-time mein samakalik hain.",
       statutory_authority: "डिजिटल इंडिया भूमि अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP) एवं भूमिराशि",
       category_tag: "एकीकृत स्क्रैपर",
       verified_tag: "✓ रीयल-टाइम सिंक",
@@ -222,6 +329,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "धरती वैधानिक मूल्यांकन",
       direct_answer: "धरती भारत का राष्ट्रीय भूमि अधिग्रहण एवं अवसंरचना नियंत्रण मंच है, जो धारा 3A से 3G तक की वैधानिक प्रक्रियाओं, 2013 अधिनियम के मुआवज़ा गणित एवं न्यायालयी स्टे की रीयल-टाइम निगरानी करता है।",
+      spoken_phonetic: "Dharti Bharat ka rashtriya bhoomi adhigrahan evam avasanrachna niyantran manch hai, jo Section 3A se 3G tak ki vaidhanik prakriyaon aur adalat stay ki real-time nigrani karta hai.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 एवं राष्ट्रीय राजमार्ग अधिनियम 1956",
       category_tag: "कंट्रोल प्लेन",
       verified_tag: "✓ अधिकृत",
@@ -234,6 +342,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "ਕੌਰੀਡੋਰ ਕਬਜ਼ਾ ਰੁਕਾਵਟ ਅਤੇ PCI ਅਨਲੌਕ ਆਡਿਟ",
       direct_answer: "ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਪੈਕੇਜ IV ਵਿੱਚ ਭੌਤਿਕ ਨਿਰੰਤਰਤਾ ਸੂਚਕਾਂਕ (PCI) ਇਸ ਵੇਲੇ 41.7% ਹੈ। ਕਿਲੋਮੀਟਰ 5.0 ਤੋਂ 6.5 ਤੱਕ ਪਾਰਸਲ P-118 ਕਾਰਨ ਕੰਮ ਰੁਕਿਆ ਹੋਇਆ ਹੈ। ਇਸ ਇੱਕ ਪਾਰਸਲ ਦੇ ਨਿਪਟਾਰੇ ਨਾਲ +5.00 ਕਿਲੋਮੀਟਰ ਦਾ ਲਗਾਤਾਰ ਨਿਰਮਾਣ ਰਸਤਾ ਖੁੱਲ੍ਹ ਜਾਵੇਗਾ ਅਤੇ PCI ਵਧ ਕੇ 83.3% ਹੋ ਜਾਵੇਗਾ।",
+      spoken_phonetic: "Bengaluru-Chennai package 4 vich bhautik nirantarta soochak P. C. I. is vele 41.7% hai. Kilometre 5.0 ton 6.5 tak parcel P 118 kaaran kamm rukia hoia hai. Is ikk parcel de nipatare naal panj kilometre da lagataar nirmaan rasta khull jaavega ate P. C. I. vadh ke 83.3% ho jaavega.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 38 (ਕਬਜ਼ੇ ਤੋਂ ਪਹਿਲਾਂ ਪੂਰਾ ਮੁਆਵਜ਼ਾ ਲਾਜ਼ਮੀ); ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956 ਧਾਰਾ 3D",
       category_tag: "ਰੁਕਾਵਟ ਨਿਵਾਰਨ (PCI)",
       verified_tag: "✓ ਪ੍ਰਮਾਣਿਤ",
@@ -245,6 +354,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "ਅਦਾਲਤੀ ਸਟੇਅ ਹੁਕਮ ਅਤੇ ਕਾਨੂੰਨੀ ਸਥਿਤੀ ਆਡਿਟ",
       direct_answer: "ਕਰਨਾਟਕ ਹਾਈ ਕੋਰਟ ਦੀ ਰਿੱਟ ਪਟੀਸ਼ਨ ਨੰਬਰ 4021/2023 (ਸੁਰੇਸ਼ ਕੁਮਾਰ ਬਨਾਮ ਸਰਕਾਰ ਅਤੇ NHAI) ਅਧੀਨ ਪਾਰਸਲ P-118 (ਕਿਲੋਮੀਟਰ 5.0 - 6.5) 'ਤੇ ਅਦਾਲਤੀ ਰੋਕ ਲੱਗੀ ਹੋਈ ਹੈ। ਇਹ ਰੋਕ ਮਾਲਕੀ ਵਿਵਾਦ ਅਤੇ ਰਿਕਾਰਡ ਆਫ਼ ਰਾਈਟਸ (10,000 ਵਰਗ ਮੀਟਰ) ਤੇ ਕੈਡਾਸਟ੍ਰਲ ਸਰਵੇਖਣ (11,500 ਵਰਗ ਮੀਟਰ) ਵਿਚਕਾਰ 15% ਫ਼ਰਕ ਕਾਰਨ ਦਿੱਤੀ ਗਈ ਹੈ।",
+      spoken_phonetic: "Karnataka High Court di writ petition 4021 of 2023 adheen parcel P 118 te adalti rok laggi hoi hai. Eh rok malki vivaad ate revenue record ate cadastral survey vichkaar 15% farak kaaran ditti gayi hai.",
       statutory_authority: "ਭਾਰਤੀ ਸੰਵਿਧਾਨ ਧਾਰਾ 226; ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956 ਧਾਰਾ 3C/3D",
       category_tag: "ਅਦਾਲਤੀ ਕੇਸ",
       verified_tag: "✓ ਸਟੇਅ ਆਰਡਰ",
@@ -255,6 +365,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਅਤੇ ਨਿਯਮ-4 ਪਾਲਣਾ ਆਡਿਟ",
       direct_answer: "ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਪੈਕੇਜ IV ਦੇ ਸਮਾਜਿਕ ਪ੍ਰਭਾਵ ਮੁਲਾਂਕਣ (SIA) ਵਿੱਚ 10 ਪਰਿਵਾਰਾਂ ਦਾ ਸਰਵੇਖਣ ਕੀਤਾ ਗਿਆ। ਜਿੱਥੇ 6 ਜ਼ਮੀਨ ਮਾਲਕਾਂ ਨੂੰ ਧਾਰਾ 23 ਐਵਾਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ, ਉੱਥੇ 4 ਰੋਜ਼ੀ-ਰੋਟੀ ਨਿਰਭਰ ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰ (HH-7 ਤੋਂ HH-10) ਡਰਾਫਟ ਐਵਾਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਸਨ। ਧਰਤੀ ਨਿਯਮ-4 ਤਹਿਤ ਅਸੁਰੱਖਿਅਤ ਨਾਗਰਿਕਾਂ ਦੀ ਰੱਖਿਆ ਲਈ ਕਬਜ਼ਾ ਸੌਂਪਣ 'ਤੇ ਰੋਕ ਲਗਾਈ ਗਈ ਹੈ।",
+      spoken_phonetic: "Bengaluru-Chennai package 4 de samaajik prabhaav mulankan vich 10 parivaaraan da survey kita gaya. Jithe 6 zameen malkaanoo Section 23 award vich shaamal kita gaya hai, uthe 4 asurakhit parivaar chhut gaye san. Dharti niyam 4 tehat kabza saunpan te rok lagayi gayi hai.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 16 ਅਤੇ ਧਾਰਾ 31 (ਮੁੜ-ਵਸੇਬਾ ਅਤੇ ਮੁੜ-ਸਥਾਪਨਾ ਯੋਜਨਾ); ਧਰਤੀ ਨਿਯਮ 4",
       category_tag: "ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ (SIA)",
       verified_tag: "✓ ਸੁਰੱਖਿਆ ਕਵਚ",
@@ -265,6 +376,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-ਨਿਯਮੀ ਸਬੂਤ ਗੇਟ ਅਤੇ ਅਸੰਗਤਤਾ ਕੁਆਰੰਟੀਨ",
       direct_answer: "ਦਿੱਲੀ-ਅੰਮ੍ਰਿਤਸਰ-ਕਟੜਾ (NE-5) 'ਤੇ ਤਜਵੀਜ਼ EC24B012PB109231 ਨੂੰ 7-ਨਿਯਮੀ ਸਬੂਤ ਇੰਜਣ ਦੁਆਰਾ ਕੁਆਰੰਟੀਨ ਕੀਤਾ ਗਿਆ ਹੈ ਕਿਉਂਕਿ ਜੰਗਲਾਤ ਖੇਤਰ 52.4 ਹੈਕਟੇਅਰ ਤੋਂ ਸਿੱਧਾ 5,240 ਹੈਕਟੇਅਰ (100 ਗੁਣਾ ਵਾਧਾ) ਹੋ ਗਿਆ ਸੀ। ਗ਼ਲਤ ਮੁਆਵਜ਼ਾ ਰੋਕਣ ਲਈ ਆਟੋਮੈਟਿਕ ਸਰਕਟ ਬ੍ਰੇਕਰ ਲਗਾਇਆ ਗਿਆ ਹੈ।",
+      spoken_phonetic: "Delhi-Amritsar-Katra te tajveez noo saat niyam saboot engine dwaara quarantine kita gaya hai, kyonki forest area 52.4 hectare ton sidha 5,240 hectare darj hoia si. Galat muaavza rokan layi automated circuit breaker lagaya gaya hai.",
       statutory_authority: "ਧਰਤੀ 7-ਨਿਯਮੀ ਸਬੂਤ ਗੇਟ (ਨਿਯਮ 5: ਰਕਬਾ ਸੀਮਾ ਜਾਂਚ; ਨਿਯਮ 1: ਅਧਿਕਾਰਤ ਸਰੋਤ)",
       category_tag: "ਸਬੂਤ ਜਾਂਚ",
       verified_tag: "✓ ਕੁਆਰੰਟੀਨ",
@@ -275,6 +387,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "ਅਧਿਕਾਰਤ ਜੀਓਟੈਗਡ ਦਸਤਾਵੇਜ਼ ਸਬੂਤ ਅਤੇ ਸੀਮਾ",
       direct_answer: "ਕੁੰਦਨਾ ਪਿੰਡ ਵਿੱਚ ਪਾਰਸਲ P-118 ਦਾ ਜੀਓਟੈਗਡ ਸਰਵੇਖਣ ਸਬੂਤ DGPS ਨਿਰਦੇਸ਼ਾਂਕ 13.2410° N, 77.6812° E 'ਤੇ ਤਸਦੀਕ ਕੀਤਾ ਗਿਆ ਹੈ। ਸੜਕੀ ਆਵਾਜਾਈ ਮੰਤਰਾਲੇ ਦੇ ਖੇਤਰੀ ਦਫ਼ਤਰ ਵੱਲੋਂ ਸਟੇਜ-1 ਜੰਗਲਾਤ ਪ੍ਰਵਾਨਗੀ ਪੱਤਰ ਜਾਰੀ ਕੀਤਾ ਗਿਆ ਹੈ, ਜੋ RFC 6234 SHA-256 ਡਿਜੀਟਲ ਸੀਲ ਦੁਆਰਾ ਸੁਰੱਖਿਅਤ ਹੈ।",
+      spoken_phonetic: "Kundana pind vich parcel P 118 da geotagged survey saboot D. G. P. S. coordinates 13.2410 North, 77.6812 East te tasdeeq kita gaya hai. MoRTH vallon Stage-1 forest clearance patra jaari kita gaya hai jo SHA-256 digital seal dwaara surakhit hai.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 38 ਅਤੇ ਜੰਗਲਾਤ ਸੁਰੱਖਿਆ ਐਕਟ 1980",
       category_tag: "ਜੀਓਟੈਗ ਸਬੂਤ",
       verified_tag: "✓ SHA-256 ਸੀਲ",
@@ -286,6 +399,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15-ਪੋਰਟਲ ਏਕੀਕ੍ਰਿਤ ਡਾਟਾ ਸਕ੍ਰੈਪਰ ਹੱਬ",
       direct_answer: "ਧਰਤੀ ਪਲੇਟਫਾਰਮ 15 ਰਾਜਾਂ ਦੇ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਪੋਰਟਲਾਂ (ਪੀ.ਐਲ.ਆਰ.ਐਸ ਪੰਜਾਬ, ਭੂਮੀ ਕਰਨਾਟਕ, AnyRoR ਗੁਜਰਾਤ, ਭੂਲੇਖ ਯੂ.ਪੀ.), ਈ-ਕੋਰਟਸ ਅਤੇ ਭੂਮੀਰਾਸ਼ੀ ਤੋਂ ਲਗਾਤਾਰ ਡਾਟਾ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ। ਸਾਰੇ 6 ਕੌਮੀ ਕੌਰੀਡੋਰ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਅੱਪਡੇਟ ਹਨ।",
+      spoken_phonetic: "Dharti platform 15 raajaan de zameeni record portalaan, e-Courts ate BhoomiRashi ton lagataar data praapt karda hai. Saare 6 rashtriya corridor real-time vich update han.",
       statutory_authority: "ਡਿਜੀਟਲ ਇੰਡੀਆ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਆਧੁਨਿਕੀਕਰਨ ਪ੍ਰੋਗਰਾਮ (DILRMP) ਅਤੇ ਭੂਮੀਰਾਸ਼ੀ",
       category_tag: "ਏਕੀਕ੍ਰਿਤ ਸਕ੍ਰੈਪਰ",
       verified_tag: "✓ ਰੀਅਲ-ਟਾਈਮ",
@@ -297,6 +411,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "ਧਰਤੀ ਕਾਨੂੰਨੀ ਮੁਲਾਂਕਣ",
       direct_answer: "ਧਰਤੀ ਭਾਰਤ ਦਾ ਕੌਮੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਅਤੇ ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਕੰਟਰੋਲ ਪਲੇਨ ਹੈ, ਜੋ ਧਾਰਾ 3A ਤੋਂ 3G ਤੱਕ ਦੀਆਂ ਕਾਨੂੰਨੀ ਪ੍ਰਕਿਰਿਆਵਾਂ, 2013 ਐਕਟ ਦੇ ਮੁਆਵਜ਼ਾ ਗਣਿਤ ਅਤੇ ਅਦਾਲਤੀ ਸਟੇਅ ਦੀ ਰੀਅਲ-ਟਾਈਮ ਨਿਗਰਾਨੀ ਕਰਦਾ ਹੈ।",
+      spoken_phonetic: "Dharti Bharat da rashtriya zameen praapti ate buniyaadi dhaancha control plane hai, jo Section 3A ton 3G tak di kanooni prakriya ate court stay di nigrani karda hai.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਅਤੇ ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956",
       category_tag: "ਕੰਟਰੋਲ ਪਲੇਨ",
       verified_tag: "✓ ਅਧਿਕਾਰਤ",
@@ -309,6 +424,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "நெடுஞ்சாலை கையகப்படுத்தல் தடை & PCI திறப்பு ஆய்வு",
       direct_answer: "பெங்களூரு-சென்னை நெடுஞ்சாலை தொகுப்பு IV இல் தொடர்ச்சி குறியீடு (PCI) தற்போது 41.7% ஆக உள்ளது. கி.மீ 5.0 முதல் 6.5 வரை சர்வே எண் P-118 காரணமாக பணிகள் முடங்கியுள்ளன. இந்த ஒரு நிலப்பகுதியை தீர்ப்பதன் மூலம் +5.00 கி.மீ தொடர் கட்டுமான பாதை திறக்கப்பட்டு PCI 83.3% ஆக உயரும்.",
+      spoken_phonetic: "Bengaluru-Chennai nedunjaalai thoguppu 4 il thodarchi kureeyeeddu P. C. I. tharpoadhu 41.7% aaga ulladhu. Kilo-meettar 5.0 mudhal 6.5 varai survey en P 118 kaaranamaaga panigal mudangiyullana. Indha oru nilappagudhiyai theerppadhan moolam 5.00 kilo-meettar thodar kattumaana paadhai thirakkappattu P. C. I. 83.3% aaga uyarum.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 38; தேசிய நெடுஞ்சாலைகள் சட்டம் 1956 பிரிவு 3D",
       category_tag: "தடை தீர்வு (PCI)",
       verified_tag: "✓ சரிபார்க்கப்பட்டது",
@@ -320,6 +436,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "நீதிமன்ற இடைக்கால தடை & சட்ட ஆய்வு",
       direct_answer: "கர்நாடக உயர்நீதிமன்ற ரிட் மனு 4021/2023 கீழ் சர்வே எண் P-118 இல் நீதிமன்ற தடை அமலில் உள்ளது. பட்டா உரிமை சர்ச்சை மற்றும் நில அளவீட்டில் 15% பரப்பளவு வேறுபாடு காரணமாக இந்த தடை உத்தரவு பிறப்பிக்கப்பட்டுள்ளது.",
+      spoken_phonetic: "Karnataka uyar needhimandram writ manu 4021 of 2023 keezh survey en P 118 il needhimandra thadai amallil ulladhu. Patta urimai sarchai matrum nila alaveettil 15% parappalavu vaerupaadu kaaranamaaga indha thadai utharavu pirapikkappattulladhu.",
       statutory_authority: "இந்திய அரசியலமைப்பு பிரிவு 226; தேசிய நெடுஞ்சாலைகள் சட்டம் 1956 பிரிவு 3C/3D",
       category_tag: "நீதிமன்ற வழக்கு",
       verified_tag: "✓ தடை ஆணை",
@@ -330,6 +447,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA சமூக பாதுகாப்பு மற்றும் விதி-4 தணிக்கை",
       direct_answer: "பெங்களூரு-சென்னை நெடுஞ்சாலைக்கான சமூக தாக்க மதிப்பீட்டில் (SIA) 10 குடும்பங்கள் ஆய்வு செய்யப்பட்டன. இதில் 6 பட்டாதாரர்கள் இழப்பீட்டு பட்டியலில் உள்ள நிலையில், வாழ்வாதாரத்தை மட்டுமே நம்பியுள்ள 4 எளிய குடும்பங்கள் (HH-7 முதல் HH-10) விடுபட்டுள்ளன. விதி 4 இன் கீழ் எளிய மக்களை பாதுகாக்க நிலம் கையகப்படுத்துதல் தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.",
+      spoken_phonetic: "Bengaluru-Chennai nedunjaalaikkaana samooga thaakka madhippeeddil 10 kudumbangal aayvu seyyappattana. Idhil 6 pattaadhaarangal izhappeeddu pattiyallil ulla nilaiyil, 4 eliya kudumbangal vidupattullana. Vidhi 4 keezh eliya makkalai paadhukaakka nilam kaiyagappaduthal nirutthappattulladhu.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 16 & 31; தர்த்தி விதி 4",
       category_tag: "சமூக பாதுகாப்பு",
       verified_tag: "✓ பாதுகாப்பு கவசம்",
@@ -340,6 +458,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-விதி சான்று சரிபார்ப்பு & முரண்பாடு தனிமைப்படுத்தல்",
       direct_answer: "டெல்லி-அமிர்தசரஸ் நெடுஞ்சாலையில் முன்மொழிவு EC24B012PB109231 இல் காடு பயன்பாட்டு பரப்பு 52.4 ஹெக்டேரிலிருந்து 5,240 ஹெக்டேராக (100 மடங்கு) தவறாக பதிவானதால் கணினி தானாகவே இழப்பீட்டு விடுவிப்பை நிறுத்தியுள்ளது.",
+      spoken_phonetic: "Delhi-Amritsar nedunjaalaiyil kaadu payanpaattu parappu 52.4 hectare il irundhu 5,240 hectare aaga thavaraaga padhivaana kaaranathaal kanini thaanagavae izhappeeddu viduvippai nirutthiyulladhu.",
       statutory_authority: "தர்த்தி 7-விதி சரிபார்ப்பு முறை",
       category_tag: "சான்று சரிபார்ப்பு",
       verified_tag: "✓ தனிமைப்படுத்தப்பட்டது",
@@ -350,6 +469,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "அதிகாரப்பூர்வ புவிசார் சான்று & எல்லை",
       direct_answer: "குந்தனா கிராமத்தில் சர்வே எண் P-118 க்கான DGPS அட்சரேகை 13.2410° N, 77.6812° E இல் உறுதி செய்யப்பட்டுள்ளது. சாலை போக்குவரத்து அமைச்சகத்தின் முதற்கட்ட வன அனுமதி கடிதம் RFC 6234 SHA-256 டிஜிட்டல் முத்திரையுடன் இணைக்கப்பட்டுள்ளது.",
+      spoken_phonetic: "Kundana kiraamatthil survey en P 118 kkaana D. G. P. S. coordinates 13.2410 North, 77.6812 East il urudhi seyyappattulladhu. Saalai pokkuvaratthu amaichagatthin mudharkatta vana anumadhi kadidham SHA-256 digital mutthirayudan inaikka-pattulladhu.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 38",
       category_tag: "புவிசார் சான்று",
       verified_tag: "✓ SHA-256 முத்திரை",
@@ -361,6 +481,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15 மாநில நில தகவல் மைய ஒருங்கிணைப்பு",
       direct_answer: "தர்த்தி தளம் 15 மாநிலங்களின் நில பதிவேடுகள் (பூமி கர்நாடகா, குஜராத், பஞ்சாப், உ.பி), நீதிமன்ற பதிவுகள் மற்றும் பூமி ராசி தளத்துடன் உடனுக்குடன் இணைந்து 6 தேசிய நெடுஞ்சாலைகளை கண்காணிக்கிறது.",
+      spoken_phonetic: "Dharti thalam 15 maanilangalin nila padhivaedugal, needhimandra padhivugal matrum BhoomiRashi thalatthudan udanukku udan inaindhu 6 thesiya nedunjaalaigalai kankaannikkiradhu.",
       statutory_authority: "டிஜிட்டல் இந்தியா நில ஆவண நவீனமயமாக்கல் திட்டம் (DILRMP)",
       category_tag: "ஒருங்கிணைந்த மையம்",
       verified_tag: "✓ நிகழ்நேர இணைப்பு",
@@ -372,6 +493,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "தர்த்தி சட்ட மதிப்பீடு",
       direct_answer: "தர்த்தி என்பது தேசிய நில கையகப்படுத்தல் மற்றும் கட்டமைப்பு கட்டுப்பாட்டு மையம். இது பிரிவு 3A முதல் 3G வரையிலான சட்ட நடைமுறைகள் மற்றும் இழப்பீட்டு கணக்கீடுகளை துல்லியமாக கண்காணிக்கிறது.",
+      spoken_phonetic: "Dharti enbadhu thesiya nila kaiyagappaduthal matrum kattamaippu kattupaattu maiyam. Idhu pirivu 3A mudhal 3G varaiyilaana satta nadavadikkaigalai thulliyamaaga kankaannikkiradhu.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013",
       category_tag: "கட்டுப்பாட்டு மையம்",
       verified_tag: "✓ அதிகாரப்பூர்வ",
@@ -384,6 +506,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "कॉरिडॉर ताबा अडथळा व PCI अनलॉक विश्लेषण",
       direct_answer: "बेंगळुरू-चेन्नई पॅकेज IV वर प्रत्यक्ष सातत्य निर्देशांक (PCI) सध्या 41.7% आहे. किमी 5.0 ते 6.5 दरम्यान पार्सल P-118 मुळे काम थांबले आहे. या एका पार्सलचा वाद सोडवल्यास +5.00 किमी सलग रस्ता मोकळा होईल आणि PCI 83.3% पर्यंत वाढेल.",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 var pratyaksha saatatya nirdeshank P. C. I. sadhya 41.7% aahe. Kilo-metre 5.0 te 6.5 darmiyan parcel P 118 mule kaam thamb-le aahe. Yaa eka parcel-chaa vaad sodavlyaas 5.00 kilo-metre salag rastaa mokla ho-eel aani P. C. I. 83.3% paryant vaadhel.",
       statutory_authority: "भूसंपादन कायदा 2013 कलम 38; राष्ट्रीय महामार्ग कायदा 1956 कलम 3D",
       category_tag: "अडथळा निवारण (PCI)",
       verified_tag: "✓ प्रमाणित",
@@ -395,6 +518,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "न्यायालयीन स्थगिती आदेश व कायदेशीर ऑडिट",
       direct_answer: "कर्नाटक उच्च न्यायालय रिट याचिका क्र. 4021/2023 अंतर्गत पार्सल P-118 वर न्यायालयीन स्थगिती लागू आहे. वारस हक्क वाद व 7/12 क्षेत्रफळ आणि मोजणी सर्वेक्षणात 15% तफावत आढळल्यामुळे हा स्थगिती आदेश देण्यात आला आहे.",
+      spoken_phonetic: "Karnataka uchha nyayalay writ yaachika kramank 4021 of 2023 antargat parcel P 118 var nyayaleen sthagitee laagu aahe. Vaaras hakka vaad aani saat-baara kshetraphal va mojani sarvekshanat 15% tafavat aadhal-lyamule haa sthagitee aadesh denyat aala aahe.",
       statutory_authority: "भारतीय संविधान कलम 226; राष्ट्रीय महामार्ग कायदा 1956 कलम 3C/3D",
       category_tag: "न्यायालयीन वाद",
       verified_tag: "✓ स्थगिती आदेश",
@@ -405,6 +529,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA सामाजिक सुरक्षा व नियम-4 अनुपालन ऑडिट",
       direct_answer: "बेंगळुरू-चेन्नई पॅकेज IV च्या सामाजिक प्रभाव मूल्यांकनात 10 कुटुंबांचे सर्वेक्षण झाले. 6 खातेदारांना कलम 23 निवाड्यात समाविष्ट केले असले तरी 4 उपजीविका अवलंबून असणारी दुर्बल कुटुंबे (HH-7 ते HH-10) वगळली गेली होती. धरती नियम-4 नुसार दुर्बल कुटुंबांच्या संरक्षणासाठी ताबा हस्तांतरणावर बंदी घालण्यात आली आहे.",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 chya samajik prabhav mulyankanat 10 kutumbaanché sarvekshan zhaale. Sahaa khaatedaaraanna Section 23 nivaadyaat samavishta kele asle tari 4 durbal kutumbé vagalli geli hoti. Dharti niyam 4 nusar taabaa hastantaranavar bandee ghalnyat aali aahe.",
       statutory_authority: "भूसंपादन कायदा 2013 कलम 16 व 31; धरती नियम 4",
       category_tag: "सामाजिक सुरक्षा (SIA)",
       verified_tag: "✓ सुरक्षा कवच",
@@ -415,6 +540,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-सूत्री पुरावा तपासणी व विसंगती क्वारंटाइन",
       direct_answer: "दिल्ली-अमृतसर-कटरा महामार्गावरील प्रस्ताव EC24B012PB109231 मध्ये वनक्षेत्र 52.4 हेक्टरवरून थेट 5,240 हेक्टर (100 पट वाढ) नोंदवले गेल्यामुळे प्रणालीने चुकीचे वाटप रोखण्यासाठी हा प्रस्ताव क्वारंटाइन केला आहे.",
+      spoken_phonetic: "Delhi-Amritsar-Katra mahamarga-vareel prastaav EC24B012PB109231 madhye van-kshetra 52.4 hectare varun thet 5,240 hectare nondavle gelyamule pranalinee haa prastaav quarantine kela aahe.",
       statutory_authority: "धरती 7-सूत्री पुरावा प्रणाली",
       category_tag: "पुरावा पडताळणी",
       verified_tag: "✓ क्वारंटाइन",
@@ -425,6 +551,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "अधिकृत जिओटॅग दस्तऐवज पुरावा व सीमा",
       direct_answer: "कुंदना गावातील पार्सल P-118 चा DGPS जिओटॅग पुरावा 13.2410° N, 77.6812° E वर प्रमाणित झाला आहे. रस्ते वाहतूक मंत्रालयाचे वन मंजुरी पत्र RFC 6234 SHA-256 डिजिटल सीलसह सुरक्षित आहे.",
+      spoken_phonetic: "Kundana gavaateel parcel P 118 chaa D. G. P. S. geotag purava 13.2410 North, 77.6812 East var pramaanit zhaala aahe. Raste Vaahatuk Mantralayache van manzoori patra SHA-256 digital sealsah surakshit aahe.",
       statutory_authority: "भूसंपादन कायदा 2013 कलम 38",
       category_tag: "जिओटॅग पुरावा",
       verified_tag: "✓ SHA-256 सील",
@@ -436,6 +563,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15-पोर्टल एकत्रित डेटा स्क्रॅपर केंद्र",
       direct_answer: "धरती प्लॅटफॉर्म 15 राज्यांचे भूमी अभिलेख (भूमी कर्नाटक, AnyRoR गुजरात, PLRS पंजाब, भूलेख यूपी), ई-कोर्ट्स व भूमीराशी पोर्टलशी रिअल-टाइममध्ये जोडलेले आहे.",
+      spoken_phonetic: "Dharti platform 15 rajyanchi bhoomi abhilekh, e-Courts va BhoomiRashi portal-shee real-time madhye jodlele aahe. Sarva 6 rashtriya corridor update aahet.",
       statutory_authority: "डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP)",
       category_tag: "एकत्रित स्क्रॅपर",
       verified_tag: "✓ रिअल-टाइम सिंक",
@@ -447,6 +575,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "धरती कायदेशीर मूल्यांकन",
       direct_answer: "धरती हे राष्ट्रीय भूसंपादन व पायाभूत सुविधा नियंत्रण केंद्र आहे, जे कलम 3A ते 3G वैधानिक प्रक्रिया व 2013 कायद्यानुसार मोबदल्याची रिअल-टाइम देखरेख करते.",
+      spoken_phonetic: "Dharti he rashtriya bhoosampadan va payabhoot suvidha niyantran kendra aahe, je kalam 3A te 3G vaidhanik prakriya va mobadlyachi real-time dekhrekh karte.",
       statutory_authority: "भूसंपादन कायदा 2013",
       category_tag: "नियंत्रण केंद्र",
       verified_tag: "✓ अधिकृत",
@@ -459,6 +588,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "కారిడార్ స్వాధీన అడ్డంకి & PCI అన్‌లాక్ విశ్లేషణ",
       direct_answer: "బెంగళూరు-చెన్నై ప్యాకేజీ IV లో భౌతిక నిరంతరత సూచిక (PCI) ప్రస్తుతం 41.7% గా ఉంది. కి.మీ 5.0 నుండి 6.5 వద్ద పార్సిల్ P-118 కారణంగా పనులు నిలిచిపోయాయి. ఈ ఒక్క పార్సిల్‌ను పరిష్కరించడం ద్వారా +5.00 కి.మీ నిరంతర నిర్మాణ రహదారి అందుబాటులోకి వచ్చి PCI 83.3% కి పెరుగుతుంది.",
+      spoken_phonetic: "Bengaluru-Chennai package 4 lo bhouthika nirantharatha soochika P. C. I. prasthutham 41.7% gaa undi. Kilo-meeter 5.0 nundi 6.5 vadda parcel P 118 kaaranangaa panulu nilichipoyaayi. Ee okka parcel-nu parishkarinchadam dwaara 5.00 kilo-meeter niranthara nirmaana rahadari andubaatuki vachi P. C. I. 83.3% ki peruguthundi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 38; జాతీయ రహదారుల చట్టం 1956 సెక్షన్ 3D",
       category_tag: "అడ్డంకి పరిష్కారం (PCI)",
       verified_tag: "✓ ధృవీకరించబడింది",
@@ -470,6 +600,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "న్యాయస్థాన స్టే ఆర్డర్లు & చట్టపరమైన ఆడిట్",
       direct_answer: "కర్ణాటక హైకోర్టు రిట్ పిటిషన్ నం. 4021/2023 కింద పార్సిల్ P-118 పై న్యాయస్థాన స్టే అమల్లో ఉంది. యాజమాన్య హక్కుల వివాదం మరియు రెవెన్యూ రికార్డులకు, సర్వే విస్తీర్ణానికి మధ్య 15% తేడా ఉండటం వల్ల ఈ స్టే ఆర్డర్ ఇవ్వబడింది.",
+      spoken_phonetic: "Karnataka High Court writ petition number 4021 of 2023 kinda parcel P 118 pai nyayasthana stay amalloo undi. Yaajamaanya hakkula vivaadam mariyu revenue record-laku survey visteernaniki madhya 15% theda undatam valla ee stay order ivvabadindi.",
       statutory_authority: "భారత రాజ్యాంగం ఆర్టికల్ 226; జాతీయ రహదారుల చట్టం 1956 సెక్షన్ 3C/3D",
       category_tag: "కోర్టు కేసు",
       verified_tag: "✓ స్టే ఆర్డర్",
@@ -480,6 +611,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA సామాజిక భద్రత & నియమం-4 ఆడిట్",
       direct_answer: "బెంగళూరు-చెన్నై ప్యాకేజీ IV సామాజిక ప్రభావ అంచనా (SIA) లో 10 కుటుంబాలను సర్వే చేశారు. 6 గురు భూ యజమానులకు సెక్షన్ 23 అవార్డును ఖరారు చేయగా, జీవనోపాధిపై ఆధారపడిన 4 బలహీన కుటుంబాలు (HH-7 నుండి HH-10) ముసాయిదా అవార్డులో చేర్చబడలేదు. నిబంధన 4 ప్రకారం బలహీన వర్గాల రక్షణ కోసం స్వాధీనం నిలిపివేయబడింది.",
+      spoken_phonetic: "Bengaluru-Chennai package 4 samaajika prabhaava anchana lo 10 kutumbaalanu survey chesaaru. Aruguru bhoo yajamaanulaku Section 23 award-nu kharaaru cheyaga, 4 balahoona kutumbaalu draft award-lo cherchabadaledu. Niyamam 4 prakaaram swaadheenam nilipivaeyabadindi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 16 & 31; ధర్తి నియమం 4",
       category_tag: "సామాజిక భద్రత (SIA)",
       verified_tag: "✓ రక్షణ కవచం",
@@ -490,6 +622,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-నిబంధనల సాక్ష్య ద్వారం & లోపాల నిర్బంధం",
       direct_answer: "ఢిల్లీ-అమృత్‌సర్-కత్రా హైవేపై ప్రతిపాదన EC24B012PB109231 లో అటవీ విస్తీర్ణం 52.4 హెక్టార్ల నుండి నేరుగా 5,240 హెక్టార్లు (100 రెట్లు) గా తప్పుగా నమోదు కావడం వల్ల వ్యవస్థ స్వయంచాలకంగా నిధుల విడుదలను నిలిపివేసింది.",
+      spoken_phonetic: "Delhi-Amritsar-Katra highway pai prathipaadana lo atavi visteernam 52.4 hectare nundi nerugaa 5,240 hectare gaa thappugaa namodu kaavadam valla vyavastha swayan-chaalangaa nidhula vidudalanu nilipivaesindi.",
       statutory_authority: "ధర్తి 7-నిబంధనల సాక్ష్య ద్వారం",
       category_tag: "సాక్ష్య పరిశీలన",
       verified_tag: "✓ నిర్బంధించబడింది",
@@ -500,6 +633,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "అధికారిక జియోట్యాగ్ పత్రం & సరిహద్దు",
       direct_answer: "కుందన గ్రామంలోని పార్సిల్ P-118 కొరకు DGPS కోఆర్డినేట్స్ 13.2410° N, 77.6812° E వద్ద ధృవీకరించబడింది. రోడ్డు రవాణా మంత్రిత్వ శాఖ జారీ చేసిన ఫారెస్ట్ క్లియరెన్స్ పత్రం RFC 6234 SHA-256 డిజిటల్ సీల్‌తో భద్రపరచబడింది.",
+      spoken_phonetic: "Kundana graamam-loni parcel P 118 koraku D. G. P. S. coordinates 13.2410 North, 77.6812 East vadda dhrveekarinchabadindi. Roddu Ravaana Mantrithva Shaakha jaaree chesina forest clearance pathram SHA-256 digital seal-tho bhadraparachabadindi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 38",
       category_tag: "జియోట్యాగ్ రుజువు",
       verified_tag: "✓ SHA-256 సీల్",
@@ -511,6 +645,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15 పోర్టల్ సమగ్ర డేటా స్క్రేపర్ హబ్",
       direct_answer: "ధర్తి ప్లాట్‌ఫారమ్ 15 రాష్ట్రాల భూ రికార్డులు (భూమి కర్ణాటక, గుజరాత్, పంజాబ్, యు.పి), ఈ-కోర్టులు మరియు భూమిరాశితో రియల్-టైమ్‌లో అనుసంధానించబడి 6 జాతీయ కారిడార్లను పర్యవేక్షిస్తుంది.",
+      spoken_phonetic: "Dharti platform 15 raashtraala bhoo record-lu, e-Courts mariyu BhoomiRashi-tho real-time-lo anusamdhaaninchabadi 6 jaatheeya corridor-lanu paryavekshisthundi.",
       statutory_authority: "డిజిటల్ ఇండియా ల్యాండ్ రికార్డ్స్ ఆధునీకరణ కార్యక్రమం (DILRMP)",
       category_tag: "సమగ్ర స్క్రేపర్",
       verified_tag: "✓ రియల్-టైమ్ సింక్",
@@ -522,6 +657,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "ధర్తి చట్టబద్ధమైన అంచనా",
       direct_answer: "ధర్తి భారతదేశపు జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం, ఇది సెక్షన్ 3A నుండి 3G వరకు చట్టబద్ధమైన ప్రక్రియలను మరియు పరిహార గణనలను పర్యవేక్షిస్తుంది.",
+      spoken_phonetic: "Dharti Bharatadesapu jaatheeya bhoo sekarana niyantrana kendram, idhi Section 3A nundi 3G varaku chattam-baddhamaina prakriyalanu paryavekshisthundi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013",
       category_tag: "నియంత్రణ కేంద్రం",
       verified_tag: "✓ అధికారిక",
@@ -532,45 +668,423 @@ const NICCI_RESPONSES = {
   }
 };
 
-/* ─── Phonetic Normalization for Natural Speech across Indian Languages ────── */
-function phoneticNormalize(text, lang) {
+/* ─── Phonetic Normalization & Transliteration for Natural Speech ────── */
+function transliterateDevanagari(text) {
+  if (!text) return '';
+  const charMap = {
+    'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au',
+    'क':'ka','ख':'kha','ग':'ga','घ':'gha','ङ':'nga',
+    'च':'cha','छ':'chha','ज':'ja','झ':'jha','ञ':'nya',
+    'ट':'ta','ठ':'tha','ड':'da','ढ':'dha','ण':'na',
+    'त':'ta','थ':'tha','द':'da','ध':'dha','न':'na',
+    'प':'pa','फ':'pha','ब':'ba','भ':'bha','म':'ma',
+    'य':'ya','र':'ra','ल':'la','व':'va','श':'sha','ष':'sha','स':'sa','ह':'ha','ळ':'la',
+    'क्ष':'ksha','ज्ञ':'gya','श्र':'shra',
+    'क़':'qa','ख़':'kha','ग़':'gha','ज़':'za','ड़':'da','ढ़':'dha','फ़':'fa',
+    'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au',
+    'ं':'n','ँ':'n','ः':'h','्':'',
+    '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9','।':'.'
+  };
+  const matras = new Set(['ा','ि','ी','ु','ू','ृ','े','ै','ो','ौ','्']);
+  let res = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const nextCh = text[i + 1];
+    let mapped = charMap[ch];
+    if (mapped !== undefined) {
+      if (nextCh && matras.has(nextCh) && mapped.endsWith('a')) {
+        mapped = mapped.slice(0, -1);
+      }
+      res += mapped;
+    } else {
+      res += ch;
+    }
+  }
+  return res;
+}
+
+function transliterateTamil(text) {
+  if (!text) return '';
+  const charMap = {
+    'அ':'a','ஆ':'aa','இ':'i','ஈ':'ee','உ':'u','ஊ':'oo','எ':'e','ஏ':'ae','ஐ':'ai','ஒ':'o','ஓ':'oa','ஔ':'au',
+    'க':'ka','ங':'nga','ச':'cha','ஞ':'nya','ட':'ta','ண':'na','த':'tha','ந':'na','ப':'pa','ம':'ma',
+    'ய':'ya','ர':'ra','ல':'la','வ':'va','ழ':'zha','ள':'la','ற':'ra','ன':'na',
+    'ஜ':'ja','ஷ':'sha','ஸ':'sa','ஹ':'ha','க்ஷ':'ksha',
+    'ா':'aa','ி':'i','ீ':'ee','ு':'u','ூ':'oo','ெ':'e','ே':'ae','ை':'ai','ொ':'o','ோ':'oa','ௌ':'au',
+    '்':'','ஃ':'ah',
+    '௦':'0','௧':'1','௨':'2','௩':'3','௪':'4','௫':'5','௬':'6','௭':'7','௮':'8','௯':'9'
+  };
+  const matras = new Set(['ா','ி','ீ','ு','ூ','ெ','ே','ை','ொ','ோ','ௌ','்']);
+  let res = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const nextCh = text[i + 1];
+    let mapped = charMap[ch];
+    if (mapped !== undefined) {
+      if (nextCh && matras.has(nextCh) && mapped.endsWith('a')) {
+        mapped = mapped.slice(0, -1);
+      }
+      res += mapped;
+    } else {
+      res += ch;
+    }
+  }
+  return res;
+}
+
+function transliterateTelugu(text) {
+  if (!text) return '';
+  const charMap = {
+    'అ':'a','ఆ':'aa','ఇ':'i','ఈ':'ee','ఉ':'u','ఊ':'oo','ఋ':'ru','ఎ':'e','ఏ':'ae','ఐ':'ai','ఒ':'o','ఓ':'oa','ఔ':'au',
+    'క':'ka','ఖ':'kha','గ':'ga','ఘ':'gha','ఙ':'nga',
+    'చ':'cha','ఛ':'chha','జ':'ja','ఝ':'jha','ఞ':'nya',
+    'ట':'ta','ఠ':'tha','డ':'da','ఢ':'dha','ణ':'na',
+    'త':'tha','థ':'thha','ద':'da','ధ':'dha','న':'na',
+    'ప':'pa','ఫ':'pha','బ':'ba','భ':'bha','మ':'ma',
+    'య':'ya','ర':'ra','ల':'la','ව':'va','శ':'sha','ష':'sha','స':'sa','హ':'ha','ళ':'la','క్ష':'ksha',
+    'ా':'aa','ి':'i','ీ':'ee','ు':'u','ూ':'oo','ృ':'ru','ె':'e','ే':'ae','ై':'ai','ొ':'o','ో':'oa','ౌ':'au',
+    'ం':'m','ః':'h','్':'',
+    '౦':'0','౧':'1','౨':'2','౩':'3','౪':'4','౵':'5','౬':'6','౭':'7','౮':'8','౯':'9'
+  };
+  const matras = new Set(['ా','ి','ీ','ు','ూ','ృ','ె','ే','ై','ొ','ో','ౌ','్']);
+  let res = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const nextCh = text[i + 1];
+    let mapped = charMap[ch];
+    if (mapped !== undefined) {
+      if (nextCh && matras.has(nextCh) && mapped.endsWith('a')) {
+        mapped = mapped.slice(0, -1);
+      }
+      res += mapped;
+    } else {
+      res += ch;
+    }
+  }
+  return res;
+}
+
+function transliterateGurmukhi(text) {
+  if (!text) return '';
+  const charMap = {
+    'ਅ':'a','ਆ':'aa','ਇ':'i','ਈ':'ee','ਉ':'u','ਊ':'oo','ਏ':'e','ਐ':'ai',
+    'ਓ':'o','ਔ':'au','ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਙ':'ng',
+    'ਚ':'ch','ਛ':'chh','ਜ':'j','ਝ':'jh','ਞ':'ny','ਟ':'t','ਠ':'th',
+    'ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh',
+    'ਨ':'n','ਪ':'p','ਫ':'ph','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y',
+    'ਰ':'r','ਲ':'l','ਵ':'v','ਸ':'s','ਹ':'h','ਸ਼':'sh','ਜ਼':'z',
+    'ਲ਼':'l','ਣ਼':'n','ੲ':'i','ੳ':'u','ਾ':'aa','ਿ':'i','ੀ':'ee',
+    'ੁ':'u','ੂ':'oo','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','਼':'',
+    'ੰ':'n','ੱ':'','ਂ':'n','।':'.','੍':'','ੵ':'y',
+    '੦':'0','੧':'1','੨':'2','੩':'3','੪':'4','੫':'5',
+    '੬':'6','੭':'7','੮':'8','੯':'9'
+  };
+  return text.split('').map(ch => charMap[ch] !== undefined ? charMap[ch] : ch).join('');
+}
+
+/* ─── Soft Indian English Phonetics Transformer ─────────────────────────── */
+/* Converts Indian salutations, personal names, places, statutory terms, and */
+/* numbers into phonetically soft, authentic Indian English pronunciations. */
+function softIndianEnglishPhonetics(text) {
+  if (!text) return '';
+  let s = text;
+
+  // 1. Salutations & Cultural Greetings (soft, polite, non-harsh)
+  s = s
+    .replace(/\bNamaskar\b/gi, 'Num-us-kaar')
+    .replace(/\bNamaskaar\b/gi, 'Num-us-kaar')
+    .replace(/\bNamaskaram\b/gi, 'Num-us-kaa-rum')
+    .replace(/\bNamaste\b/gi, 'Num-us-tay')
+    .replace(/\bSat Sri Akal\b/gi, 'Sut Shree Uh-kaal')
+    .replace(/\bSat Sri Akaal\b/gi, 'Sut Shree Uh-kaal')
+    .replace(/\bVanakkam\b/gi, 'Vuh-nuk-kum');
+
+  // 2. Personal Names & Titles (avoids western mispronunciations like "Shub-eye")
+  s = s
+    .replace(/\bShubhi\b/gi, 'Shoob-hee')
+    .replace(/\bSharma\b/gi, 'Shur-maa')
+    .replace(/\bPatil\b/gi, 'Paa-teel')
+    .replace(/\bSingh\b/gi, 'Sing')
+    .replace(/\bKumar\b/gi, 'Koo-maar')
+    .replace(/\bDixit\b/gi, 'Deek-sheet')
+    .replace(/\bReddy\b/gi, 'Red-dee')
+    .replace(/\bRao\b/gi, 'Raao')
+    .replace(/\bGupta\b/gi, 'Goop-tuh')
+    .replace(/\bVerma\b/gi, 'Vur-maa')
+    .replace(/\bJoshi\b/gi, 'Joh-shee')
+    .replace(/\bMehta\b/gi, 'May-tuh')
+    .replace(/\bYadav\b/gi, 'Yaa-duv')
+    .replace(/\bChauhan\b/gi, 'Chaw-haan')
+    .replace(/\bSrivastava\b/gi, 'Shree-vaas-tuv')
+    .replace(/\bMishra\b/gi, 'Meesh-ruh')
+    .replace(/\bTripathi\b/gi, 'Tree-paa-thee')
+    .replace(/\bPooja\b/gi, 'Poo-jaa')
+    .replace(/\bPriya\b/gi, 'Pree-yaa')
+    .replace(/\bAnanya\b/gi, 'Uh-nun-yaa')
+    .replace(/\bAarav\b/gi, 'Aah-ruv')
+    .replace(/\bAditya\b/gi, 'Aa-deet-yuh');
+
+  // 3. Platform & Assistant Brand
+  s = s
+    .replace(/\bDHARTI\b/g, 'Dhur-tee')
+    .replace(/\bDharti\b/gi, 'Dhur-tee')
+    .replace(/\bNICCI\b/g, 'Nick-ee')
+    .replace(/\bnicci\b/gi, 'Nick-ee')
+    .replace(/\bNyayaBot\b/gi, 'Nyaa-yuh Bot')
+    .replace(/\bNyaya\b/gi, 'Nyaa-yuh')
+    .replace(/\bDharini\b/gi, 'Dhaa-ree-nee');
+
+  // 4. Geographic Corridors & Places in DHARTI
+  s = s
+    .replace(/\bBengaluru\b/gi, 'Beng-guh-loo-roo')
+    .replace(/\bBangalore\b/gi, 'Beng-guh-loor')
+    .replace(/\bChennai\b/gi, 'Chen-nye')
+    .replace(/\bVadodara\b/gi, 'Vuh-doh-duh-raa')
+    .replace(/\bMumbai\b/gi, 'Moom-bye')
+    .replace(/\bAmritsar\b/gi, 'Um-rit-sur')
+    .replace(/\bJamnagar\b/gi, 'Jaam-nuh-gur')
+    .replace(/\bKolar\b/gi, 'Koh-laar')
+    .replace(/\bChittoor\b/gi, 'Chit-toor')
+    .replace(/\bKanchipuram\b/gi, 'Kaan-chee-poo-rum')
+    .replace(/\bSriperumbudur\b/gi, 'Sree-peh-room-boo-dur')
+    .replace(/\bKatra\b/gi, 'Kut-raa')
+    .replace(/\bGujarat\b/gi, 'Goo-juh-raat')
+    .replace(/\bPunjab\b/gi, 'Poon-jaab')
+    .replace(/\bKarnataka\b/gi, 'Kur-naa-tuh-kuh')
+    .replace(/\bTamil Nadu\b/gi, 'Tuh-mil Naa-doo')
+    .replace(/\bAndhra\b/gi, 'Aan-dhruh');
+
+  // 5. Units & Indian Land Administration Terms
+  s = s
+    .replace(/\bcrores?\b/gi, 'krore')
+    .replace(/\blakhs?\b/gi, 'laakh')
+    .replace(/\brupees\b/gi, 'roo-peez')
+    .replace(/\brupee\b/gi, 'roo-pee')
+    .replace(/\bkhasra\b/gi, 'khus-raa')
+    .replace(/\bpatwari\b/gi, 'put-waa-ree')
+    .replace(/\btehsildar\b/gi, 'teh-seel-daar')
+    .replace(/\btehsil\b/gi, 'teh-seel')
+    .replace(/\bbhoomi\b/gi, 'bhoo-mee')
+    .replace(/\bhectares?\b/gi, 'hek-tayr');
+
+  // 6. Statutory Acronyms Spaced for Clear Soft Articulation
+  s = s
+    .replace(/\bMoRTH\b/g, 'M-O-R-T-H')
+    .replace(/\bNHAI\b/g, 'N-H-A-I')
+    .replace(/\bRFCTLARR\b/g, 'R-F-C-T-L-A-R-R')
+    .replace(/\bDGPS\b/g, 'D-G-P-S')
+    .replace(/\bPCI\b/g, 'P-C-I')
+    .replace(/\bSIA\b/g, 'S-I-A')
+    .replace(/\bNE-(\d+)\b/gi, 'N-E $1')
+    .replace(/\bWP-(\d+)\b/gi, 'W-P $1')
+    .replace(/\bP-(\d+)\b/gi, 'Parcel $1');
+
+  return s;
+}
+
+function phoneticNormalize(text, lang, isFallback = true) {
   if (!text) return '';
   let clean = text
     .replace(/[*_#`[\]()]/g, ' ')
     .replace(/https?:\/\/\S+/g, '')
     .replace(/<[^>]*>/g, ' ');
 
-  if (lang === 'hi-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 करोड़ रुपये')
-      .replace(/₹\s*([\d.]+)\s*(L|lakh)?/gi, '$1 लाख रुपये')
-      .replace(/₹/g, 'रुपये ')
-      .replace(/Ha\b/gi, 'हेक्टेयर')
-      .replace(/km\b/gi, 'किलोमीटर')
-      .replace(/\bNE-7\b/gi, 'एन ई सात एक्सप्रेसवे')
-      .replace(/\bNE-4\b/gi, 'एन ई चार')
-      .replace(/\bNE-5\b/gi, 'एन ई पांच')
-      .replace(/\bNE-2\b/gi, 'एन ई दो')
-      .replace(/\bNH-319B\b/gi, 'एन एच 319 बी')
-      .replace(/\bNHAI\b/gi, 'एन एच ए आई')
-      .replace(/\bPCI\b/gi, 'पी सी आई')
-      .replace(/\bMoRTH\b/gi, 'सड़क परिवहन मंत्रालय')
-      .replace(/\bNICCI\b/gi, 'निक़्क़ी')
-      .replace(/\bDHARTI\b/gi, 'धरती')
-      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'रिट याचिका संख्या $1 बटा $2')
-      .replace(/\bP-118\b/gi, 'पार्सल पी 118')
-      .replace(/\bP-(\d+)\b/gi, 'पार्सल पी $1')
-      .replace(/\bRFCTLARR\b/gi, 'भूमि अधिग्रहण कानून')
-      .replace(/\bDGPS\b/gi, 'डी जी पी एस')
-      .replace(/\bCALA\b/gi, 'सक्षम प्राधिकारी काला');
-  } else if (lang === 'pa-IN') {
-    // ── Gurmukhi → Roman phonetic transliteration ──
-    // Windows has only en-US voices; we must transliterate all Gurmukhi so
-    // the English TTS engine can speak Punjabi text correctly and fully.
+  // Standard abbreviations & acronyms for clean English phonetics
+  clean = clean
+    .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 crore rupees ')
+    .replace(/₹\s*([\d.]+)\s*(L|lakh)?/gi, '$1 lakh rupees ')
+    .replace(/₹/g, 'rupees ')
+    .replace(/\bNE-7\b/gi, 'N. E. 7 expressway')
+    .replace(/\bNE-4\b/gi, 'N. E. 4 expressway')
+    .replace(/\bNE-5\b/gi, 'N. E. 5 expressway')
+    .replace(/\bNE-2\b/gi, 'N. E. 2 expressway')
+    .replace(/\bNH-319B\b/gi, 'National Highway 319 B')
+    .replace(/\bNHAI\b/gi, 'N H A I')
+    .replace(/\bPCI\b/gi, 'P. C. I.')
+    .replace(/\bMoRTH\b/gi, 'MoRTH')
+    .replace(/\bRFCTLARR\b/gi, 'R F C T L A R R Act')
+    .replace(/\bDGPS\b/gi, 'D. G. P. S.')
+    .replace(/\bCALA\b/gi, 'CALA')
+    .replace(/\bSIA\b/gi, 'S I A')
+    .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'Writ Petition $1 of $2')
+    .replace(/\bP-118\b/gi, 'parcel P one eighteen')
+    .replace(/\bP-(\d+)\b/gi, 'parcel P $1');
 
-    // 1. Full phrase replacements (most specific first)
+  if (lang === 'hi-IN') {
+    if (isFallback) {
+      const hindiPhrases = [
+        ['नमस्कार', 'Namaskaar'],
+        ['मैं निक़्क़ी हूँ', 'Main Nikki hoon'],
+        ['मैं निक्की हूँ', 'Main Nikki hoon'],
+        ['धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक', 'Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak'],
+        ['आपकी क्या सेवा करूँ', 'Aapki kya seva karoon'],
+        ['वॉइस नैरेशन सक्रिय', 'Voice narration sakriya'],
+        ['मैं अपने उत्तर बोलकर दूँगी', 'Main apne uttar bolkar doongi'],
+        ['बेंगलुरु-चेन्नई कॉरिडोर क्यों रुका है', 'Bengaluru Chennai corridor kyon ruka hai'],
+        ['GPS जियोटैग प्रमाण दिखाएं', 'GPS geotag pramaan dikhayein'],
+        ['न्यायालय स्टे आदेश की स्थिति क्या है', 'Nyayalaya stay aadesh ki sthiti kya hai'],
+        ['SIA असुरक्षित परिवारों की जाँच करें', 'SIA asurakshit parivaaron ki jaanch karein'],
+        ['गुजरात और पंजाब में कॉरिडोर खोजें', 'Gujarat aur Punjab mein corridor khojein'],
+        ['करोड़ रुपये', 'crore rupaye'],
+        ['लाख रुपये', 'lakh rupaye'],
+        ['रुपये', 'rupaye'],
+        ['किलोमीटर', 'kilometre'],
+        ['हेक्टेयर', 'hectare'],
+        ['पार्सल', 'parcel'],
+        ['कब्ज़ा', 'kabza'],
+        ['रुकावट', 'rukaavat'],
+        ['अधिग्रहण', 'adhigrahan'],
+        ['मुआवज़ा', 'muaavza'],
+        ['अदालत', 'adalat'],
+        ['न्यायालय', 'nyayalaya'],
+        ['स्थगन', 'sthagan'],
+        ['सत्यापित', 'satyapit'],
+        ['डिजिटल', 'digital'],
+        ['सड़क परिवहन मंत्रालय', 'Sadak Parivahan Mantralaya'],
+        ['नियम', 'niyam'],
+        ['साक्ष्य', 'saakshya'],
+        ['क्वारंटीन', 'quarantine'],
+        ['धरती', 'Dharti'],
+        ['निक़्क़ी', 'Nikki'],
+        ['निक्की', 'Nikki'],
+      ];
+      for (const [hi, rom] of hindiPhrases) {
+        clean = clean.split(hi).join(rom);
+      }
+      clean = transliterateDevanagari(clean);
+    } else {
+      // Native Devanagari voice: convert any embedded Latin names/words into Devanagari
+      // so the native voice pronounces them as fluid words rather than spelling out letters (S-H-U-B-H-I)!
+      clean = clean.replace(/\b[a-zA-Z]+\b/g, (match) => {
+        if (/^(pci|dgps|gps|sia|rfc|sha|id|ne|wp|cala)$/i.test(match)) {
+          return match.toUpperCase().split('').join(' ');
+        }
+        return latinToDevanagari(match);
+      });
+      return clean.replace(/\s+/g, ' ').trim();
+    }
+  } else if (lang === 'mr-IN') {
+    if (isFallback) {
+      const marathiPhrases = [
+        ['नमस्कार', 'Namaskar'],
+        ['मी निक्की आहे', 'Mee Nikki aahe'],
+        ['धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक', 'Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak'],
+        ['मी तुमची कशी मदत करू', 'Mee tumchi kashi madat karoo'],
+        ['व्हॉइस नॅरेशन सुरू', 'Voice narration suru'],
+        ['मी माझ्या उत्तरे बोलेन', 'Mee maajhi uttare boleen'],
+        ['बेंगळुरू-चेन्नई कॉरिडॉर का थांबला', 'Bengaluru Chennai corridor kaa thaambla'],
+        ['GPS जिओटॅग पुरावा दाखवा', 'GPS geotag purava daakhva'],
+        ['न्यायालय स्टे आदेशाची स्थिती काय आहे', 'Nyayalay stay aadeshachi sthiti kaay aahe'],
+        ['SIA असुरक्षित कुटुंबांचे ऑडिट करा', 'SIA asurakshit kutumbaanché audit kara'],
+        ['गुजरात आणि पंजाबमधील कॉरिडॉर शोधा', 'Gujarat aani Punjab-madheel corridor shodha'],
+        ['कोटी रुपये', 'crore rupaye'],
+        ['रुपये', 'rupaye'],
+        ['किलोमीटर', 'kilometre'],
+        ['हेक्टर', 'hectare'],
+        ['पार्सल', 'parcel'],
+        ['ताबा', 'taaba'],
+        ['अडथळा', 'adthala'],
+        ['संपादन', 'sampadan'],
+        ['मोबदला', 'mobadla'],
+        ['न्यायालय', 'nyayalay'],
+        ['स्थगिती', 'sthagitee'],
+        ['प्रमाणित', 'pramaanit'],
+        ['डिजिटल', 'digital'],
+        ['रस्ते वाहतूक मंत्रालय', 'Raste Vaahatuk Mantralaya'],
+        ['नियम', 'niyam'],
+        ['पुरावा', 'purava'],
+        ['क्वारंटाइन', 'quarantine'],
+        ['धरती', 'Dharti'],
+        ['निक्की', 'Nikki'],
+      ];
+      for (const [mr, rom] of marathiPhrases) {
+        clean = clean.split(mr).join(rom);
+      }
+      clean = transliterateDevanagari(clean);
+    } else {
+      // Native Devanagari voice speaking Marathi: convert any embedded Latin names/words into Devanagari
+      // so the native voice pronounces them as fluid words rather than spelling out letters (S-H-U-B-H-I)!
+      clean = clean.replace(/\b[a-zA-Z]+\b/g, (match) => {
+        if (/^(pci|dgps|gps|sia|rfc|sha|id|ne|wp|cala)$/i.test(match)) {
+          return match.toUpperCase().split('').join(' ');
+        }
+        return latinToDevanagari(match);
+      });
+      return clean.replace(/\s+/g, ' ').trim();
+    }
+  } else if (lang === 'ta-IN') {
+    const tamilPhrases = [
+      ['வணக்கம்', 'Vanakkam'],
+      ['நான் நிக்கி', 'Naan Nikki'],
+      ['தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர்', 'Dharti nila kaiyagappaduthal kattupaattu maiyatthin udhavi-yaalar'],
+      ['தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் டிஜிட்டல் உதவியாளர்', 'Dharti thesiya nila kaiyagappaduthal kattupaattu maiyatthin digital udhavi-yaalar'],
+      ['உங்களுக்கு எப்படி உதவலாம்', 'Ungalukku eppadi udhavalaam'],
+      ['குரல் இயக்கப்பட்டது', 'Kural iyakkappattadhu'],
+      ['நான் பதில்களை சத்தமாகச் சொல்வேன்', 'Naan badhilgalai satthamaaga solvayn'],
+      ['பெங்களூரு-சென்னை நெடுஞ்சாலை ஏன் நிறுத்தப்பட்டது', 'Bengaluru Chennai nedunjaalai aen nirutthappattadhu'],
+      ['GPS ஜியோடேக் சான்று காட்டுங்கள்', 'GPS geotag saandru kaattungal'],
+      ['நீதிமன்ற தடை நிலை என்ன', 'Needhimandra thadai nilai enna'],
+      ['SIA குடும்பங்கள் ஆய்வு', 'SIA kudumbangal aayvu'],
+      ['குஜராத் மற்றும் பஞ்சாபில் நெடுஞ்சாலை தேடு', 'Gujarat matrum Punjab-il nedunjaalai thaedu'],
+      ['கோடி ரூபாய்', 'crore roobai'],
+      ['ரூபாய்', 'roobai'],
+      ['கிலோமீட்டர்', 'kilo-meettar'],
+      ['ஹெக்டேர்', 'hectare'],
+      ['சர்வே எண்', 'survey en'],
+      ['தடை', 'thadai'],
+      ['நீதிமன்றம்', 'needhimandram'],
+      ['இழப்பீடு', 'izhappeeddu'],
+      ['சரிபார்க்கப்பட்டது', 'saripaarkkappattadhu'],
+      ['பாதுகாப்பு', 'paadhukaappu'],
+      ['தனிமைப்படுத்தப்பட்டது', 'thanimaippadutthappattadhu'],
+      ['நிகழ்நேர', 'real-time'],
+      ['தர்த்தி', 'Dharti'],
+      ['நிக்கி', 'Nikki'],
+    ];
+    for (const [ta, rom] of tamilPhrases) {
+      clean = clean.split(ta).join(rom);
+    }
+    if (isFallback) {
+      clean = transliterateTamil(clean);
+    }
+  } else if (lang === 'te-IN') {
+    const teluguPhrases = [
+      ['నమస్కారం', 'Namaskaram'],
+      ['నేను నిక్కి', 'Nenu Nikki'],
+      ['ధర్తి జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను', 'Dharti jaatheeya bhoo sekarana niyantrana kendram digital sahaayakuraalanu'],
+      ['మీకు ఎలా సహాయపడగలను', 'Meeku ela sahaayapadagalanu'],
+      ['వాయిస్ నేరేషన్ ప్రారంభమైంది', 'Voice narration praarambhamaindi'],
+      ['నేను సమాధానాలు పోలుస్తాను', 'Nenu samaadhaanaalu polusthaanu'],
+      ['బెంగళూరు-చెన్నై కారిడార్ ఎందుకు ఆగింది', 'Bengaluru Chennai corridor endhuku aagindi'],
+      ['GPS జియోటాగ్ ప్రమాణం చూపించు', 'GPS geotag pramaanam choopinchu'],
+      ['కోర్టు స్టే ఆర్డర్ స్థితి ఏమిటి', 'Court stay order sthiti emiti'],
+      ['SIA హాని గ్రస్తుల ఆడిట్', 'SIA haani grasthula audit'],
+      ['గుజరాత్ మరియు పంజాబ్‌లో కారిడార్లు వెతకండి', 'Gujarat mariyu Punjab-lo corridor-lu vethakandi'],
+      ['కోట్ల రూపాయలు', 'crore roopaayalu'],
+      ['రూపాయలు', 'roopaayalu'],
+      ['కిలోమీటర్లు', 'kilo-meeterlu'],
+      ['హెక్టార్లు', 'hectares'],
+      ['పార్సిల్', 'parcel'],
+      ['స్వాధీనం', 'swaadheenam'],
+      ['అడ్డంకి', 'addanki'],
+      ['పరిహారం', 'parihaaram'],
+      ['కోర్టు', 'court'],
+      ['న్యాయస్థాన', 'nyayasthana'],
+      ['స్టే', 'stay'],
+      ['ధృవీకరించబడింది', 'dhrveekarinchabadindi'],
+      ['భద్రత', 'bhadrathe'],
+      ['నిర్బంధించబడింది', 'nirbandhinchabadindi'],
+      ['ధర్తి', 'Dharti'],
+      ['నిక్కి', 'Nikki'],
+    ];
+    for (const [te, rom] of teluguPhrases) {
+      clean = clean.split(te).join(rom);
+    }
+    if (isFallback) {
+      clean = transliterateTelugu(clean);
+    }
+  } else if (lang === 'pa-IN') {
     const gurmukhiPhrases = [
-      // Greetings & NICCI identity
       ['ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'Sat Sri Akaal'],
       ['ਮੈਂ ਨਿੱਕੀ ਹਾਂ', 'Main Nikki haan'],
       ['ਮੈਂ NICCI ਹਾਂ', 'Main Nikki haan'],
@@ -578,17 +1092,14 @@ function phoneticNormalize(text, lang) {
       ['ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ', 'Tuhadi kiven madad karaan'],
       ['ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ', 'Main bol ke jawaab devaan gi'],
       ['ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ', 'Aawaaz narration chaalu'],
-      // Welcome messages
       ['ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ', 'Rashtriya zameen praapti control plane AI sahaaik'],
       ['DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ', 'Dharti Rashtriya zameen praapti control plane di digital sahaaik'],
       ['ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ', 'Aaj main tuhadi kis vishe vich madad kar sakdi haan'],
-      // Chip labels & questions
       ['ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਕੌਰੀਡੋਰ ਕਿਉਂ ਰੁਕਿਆ ਹੈ', 'Bengaluru Chennai corridor kiyun rukia hai'],
       ['GPS ਜੀਓਟੈਗ ਸਬੂਤ ਦਿਖਾਓ', 'GPS geotag saboot dikhaao'],
       ['ਕੋਰਟ ਸਟੇ ਦੀ ਸਥਿਤੀ ਕੀ ਹੈ', 'court stay di sthiti ki hai'],
       ['SIA ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ', 'SIA asurakhit parivaaraan di jaanch karo'],
       ['ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ', 'Gujarat ate Punjab vich corridor labho'],
-      // Common domain words
       ['ਕਰੋੜ ਰੁਪਏ', 'crore rupaye'],
       ['ਕਰੋੜ', 'crore'],
       ['ਰੁਪਏ', 'rupaye'],
@@ -621,98 +1132,394 @@ function phoneticNormalize(text, lang) {
     for (const [gu, rom] of gurmukhiPhrases) {
       clean = clean.split(gu).join(rom);
     }
-
-    // 2. Money / units
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 crore rupaye')
-      .replace(/₹/g, 'rupaye ')
-      .replace(/\bHa\b/gi, 'hectare')
-      .replace(/km\b/gi, 'kilometre');
-
-    // 3. Project codes
-    clean = clean
-      .replace(/\bNE-7\b/gi, 'N E 7 expressway')
-      .replace(/\bNE-4\b/gi, 'N E 4')
-      .replace(/\bNE-5\b/gi, 'N E 5')
-      .replace(/\bNE-2\b/gi, 'N E 2')
-      .replace(/\bNH-319B\b/gi, 'N H 319 B')
-      .replace(/\bNHAI\b/gi, 'N H A I')
-      .replace(/\bPCI\b/gi, 'P C I')
-      .replace(/\bNICCI\b/gi, 'Nikki')
-      .replace(/\bDHARTI\b/gi, 'Dharti')
-      .replace(/\bRFCTLARR\b/gi, 'zameen adhigrahan kaanoon')
-      .replace(/\bDGPS\b/gi, 'D G P S')
-      .replace(/\bMoRTH\b/gi, 'sadak vibhaag')
-      .replace(/\bCALA\b/gi, 'CALA')
-      .replace(/\bSIA\b/gi, 'S I A')
-      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'writ yaachika $1 by $2')
-      .replace(/\bP-(\d+)\b/gi, 'parcel P $1');
-
-    // 4. Character-level Gurmukhi → Roman fallback for any remaining Gurmukhi
-    const gurmukhiCharMap = {
-      'ਅ':'a','ਆ':'aa','ਇ':'i','ਈ':'ee','ਉ':'u','ਊ':'oo','ਏ':'e','ਐ':'ai',
-      'ਓ':'o','ਔ':'au','ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਙ':'ng',
-      'ਚ':'ch','ਛ':'chh','ਜ':'j','ਝ':'jh','ਞ':'ny','ਟ':'t','ਠ':'th',
-      'ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh',
-      'ਨ':'n','ਪ':'p','ਫ':'ph','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y',
-      'ਰ':'r','ਲ':'l','ਵ':'v','ਸ':'s','ਹ':'h','ਸ਼':'sh','ਜ਼':'z',
-      'ਲ਼':'l','ਣ਼':'n','ੲ':'i','ੳ':'u','ਾ':'aa','ਿ':'i','ੀ':'ee',
-      'ੁ':'u','ੂ':'oo','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','਼':'',
-      'ੰ':'n','ੱ':'','ਂ':'n','ੲ':'i','ੳ':'u','।':'.','੍':'','ੵ':'y',
-      '੦':'0','੧':'1','੨':'2','੩':'3','੪':'4','੫':'5',
-      '੬':'6','੭':'7','੮':'8','੯':'9',
-    };
-    clean = clean.split('').map(ch => gurmukhiCharMap[ch] !== undefined ? gurmukhiCharMap[ch] : ch).join('');
-  } else if (lang === 'ta-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 கோடி ரூபாய்')
-      .replace(/₹/g, 'ரூபாய் ')
-      .replace(/km\b/gi, 'கிலோமீட்டர்')
-      .replace(/\bNE-7\b/gi, 'என் இ 7')
-      .replace(/\bNICCI\b/gi, 'நிக்கி')
-      .replace(/\bDHARTI\b/gi, 'தர்த்தி')
-      .replace(/\bPCI\b/gi, 'பி சி ஐ');
-  } else if (lang === 'mr-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 कोटी रुपये')
-      .replace(/₹/g, 'रुपये ')
-      .replace(/km\b/gi, 'किलोमीटर')
-      .replace(/\bNE-7\b/gi, 'एन ई 7')
-      .replace(/\bNICCI\b/gi, 'निक्की')
-      .replace(/\bDHARTI\b/gi, 'धरती')
-      .replace(/\bPCI\b/gi, 'पी सी आय');
-  } else if (lang === 'te-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 కోట్ల రూపాయలు')
-      .replace(/₹/g, 'రూపాయలు ')
-      .replace(/km\b/gi, 'కిలోమీటర్లు')
-      .replace(/\bNE-7\b/gi, 'ఎన్ ఈ 7')
-      .replace(/\bNICCI\b/gi, 'నిక్కి')
-      .replace(/\bDHARTI\b/gi, 'ధర్తి')
-      .replace(/\bPCI\b/gi, 'పి సి ఐ');
+    if (isFallback) {
+      clean = transliterateGurmukhi(clean);
+    }
   } else {
-    // Default en-IN
+    // Default en-IN: Apply soft, authentic Indian English acoustic phonetic smoothing
     clean = clean
       .replace(/₹\s*([\d.]+)\s*Cr\b/gi, '$1 crore rupees')
       .replace(/₹\s*([\d.]+)\s*L\b/gi, '$1 lakh rupees')
       .replace(/₹/g, 'rupees ')
-      .replace(/\bNE-7\b/gi, 'N. E. 7 expressway')
-      .replace(/\bNE-4\b/gi, 'N. E. 4 expressway')
-      .replace(/\bNE-5\b/gi, 'N. E. 5 expressway')
-      .replace(/\bNE-2\b/gi, 'N. E. 2 expressway')
-      .replace(/\bNH-319B\b/gi, 'National Highway 319 B')
-      .replace(/\bNHAI\b/gi, 'N H A I')
-      .replace(/\bPCI\b/gi, 'P. C. I. Physical Contiguity Index')
-      .replace(/\bNICCI\b/gi, 'Nick-ee')
-      .replace(/\bDHARTI\b/gi, 'Dhar-tee')
-      .replace(/\bRFCTLARR\b/gi, 'R. F. C. T. L. A. R. R. Act')
-      .replace(/\bDGPS\b/gi, 'D. G. P. S.')
       .replace(/\bHa\b/gi, 'hectares')
-      .replace(/\bkm\b/gi, 'kilometers')
-      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'Writ Petition $1 of $2')
-      .replace(/\bP-118\b/gi, 'Parcel P one eighteen');
+      .replace(/\bkm\b/gi, 'kilometers');
+    clean = softIndianEnglishPhonetics(clean);
   }
+
+  // If using an English fallback voice, ensure NO unrenderable non-ASCII glyphs remain
+  if (isFallback) {
+    clean = transliterateDevanagari(clean);
+    clean = transliterateTamil(clean);
+    clean = transliterateTelugu(clean);
+    clean = transliterateGurmukhi(clean);
+    // Strip any remaining unmapped non-Latin unicode glyphs (keeping ASCII printable characters)
+    clean = clean.replace(/[^\x20-\x7E\u00A0-\u00FF]/g, ' ');
+    // Apply acoustic Indian syllabification to remove foreign/western accent from en-US synthesizer!
+    clean = acousticIndianPhonetics(clean, lang);
+  }
+
   return clean.replace(/\s+/g, ' ').trim();
+}
+
+/* ─── Acoustic Indian Phonetics Transformer (Removes foreign / English accent from TTS) ─── */
+function acousticIndianPhonetics(text, lang) {
+  if (!text) return '';
+  let s = text;
+
+  // 1. Core Salutations, Names & Officer tokens
+  s = s
+    .replace(/\bNamaskar\b/gi, 'Num-us-kaar')
+    .replace(/\bNamaskaar\b/gi, 'Num-us-kaar')
+    .replace(/\bNamaskaram\b/gi, 'Num-us-kaa-rum')
+    .replace(/\bNamaste\b/gi, 'Num-us-tay')
+    .replace(/\bSat Sri Akal\b/gi, 'Sut Shree Uh-kaal')
+    .replace(/\bSat Sri Akaal\b/gi, 'Sut Shree Uh-kaal')
+    .replace(/\bVanakkam\b/gi, 'Vuh-nuk-kum')
+    .replace(/\bshubhi\b/gi, 'Shoob-hee')
+    .replace(/\bShubhi\b/g, 'Shoob-hee')
+    .replace(/\bSharma\b/gi, 'Shur-maa')
+    .replace(/\bPatil\b/gi, 'Paa-teel')
+    .replace(/\bSingh\b/gi, 'Sing')
+    .replace(/\bKumar\b/gi, 'Koo-maar')
+    .replace(/\bReddy\b/gi, 'Red-dee')
+    .replace(/\bRao\b/gi, 'Raao')
+    .replace(/\bOfficer\b/gi, 'Off-ee-sur')
+    .replace(/\bCollector\b/gi, 'Kul-lek-tur')
+    .replace(/\bEngineer\b/gi, 'En-jee-neer');
+
+  // 2. Platform & Statutory Domain Identifiers
+  s = s
+    .replace(/\bDharti\b/gi, 'Dhur-tee')
+    .replace(/\bNikki\b/gi, 'Nick-kee')
+    .replace(/\bNICCI\b/gi, 'Nick-kee')
+    .replace(/\bRashtriya\b/gi, 'Raash-tree-yuh')
+    .replace(/\bRashtri\b/gi, 'Raash-tree')
+    .replace(/\bDesiya\b/gi, 'Day-see-yuh')
+    .replace(/\bJaatheeya\b/gi, 'Jaa-thee-yuh')
+    .replace(/\bBhoomi\b/gi, 'Bhoo-mee')
+    .replace(/\bBhoo\b/gi, 'Bhoo')
+    .replace(/\bZameen\b/gi, 'Zuh-meen')
+    .replace(/\bNila\b/gi, 'Nee-luh')
+    .replace(/\bSampadan\b/gi, 'Sum-paa-dun')
+    .replace(/\bBhoosampadan\b/gi, 'Bhoo-sum-paa-dun')
+    .replace(/\bAdhigrahan\b/gi, 'Udh-ee-gruh-hun')
+    .replace(/\bPrapti\b/gi, 'Praap-tee')
+    .replace(/\bPraapti\b/gi, 'Praap-tee')
+    .replace(/\bKaiyagapaduthal\b/gi, 'Kye-yuh-guh-puh-doo-thul')
+    .replace(/\bKaiyagappaduthal\b/gi, 'Kye-yuh-guh-puh-doo-thul')
+    .replace(/\bSekarana\b/gi, 'Say-kuh-ruh-nuh')
+    .replace(/\bNiyantran\b/gi, 'Nee-yun-trun')
+    .replace(/\bKattupaatu\b/gi, 'Kut-too-paat-too')
+    .replace(/\bKattupaattu\b/gi, 'Kut-too-paat-too')
+    .replace(/\bNiyanth?rana\b/gi, 'Nee-yun-thruh-nuh')
+    .replace(/\bControl\b/gi, 'Cun-trol')
+    .replace(/\bKendra\b/gi, 'Kayn-druh')
+    .replace(/\bKendram\b/gi, 'Kayn-drum')
+    .replace(/\bKendrachi\b/gi, 'Kayn-draa-chee')
+    .replace(/\bMaiyatthin\b/gi, 'Mye-yut-thin')
+    .replace(/\bdigital\b/gi, 'dij-ee-tul')
+    .replace(/\bsahayak\b/gi, 'suh-haa-yuk')
+    .replace(/\bsahaaik\b/gi, 'suh-haa-eek')
+    .replace(/\bsahayakuralini\b/gi, 'suh-haa-yuh-koo-raa-lee-nee')
+    .replace(/\bsahaayakuraalanu\b/gi, 'suh-haa-yuh-koo-raa-luh-noo')
+    .replace(/\budhaviyaalar\b/gi, 'ooth-uh-vee-yaa-lur')
+    .replace(/\budhavi-yaalar\b/gi, 'ooth-uh-vee-yaa-lur');
+
+  // 3. Marathi Phonetic Syllables
+  if (lang === 'mr-IN') {
+    s = s
+      .replace(/\bMee\b/g, 'Mee')
+      .replace(/\baahe\b/gi, 'aah-hay')
+      .replace(/\baahet\b/gi, 'aah-het')
+      .replace(/\bkashi\b/gi, 'kuh-shee')
+      .replace(/\bmadat\b/gi, 'mud-ut')
+      .replace(/\bkaroo\b/gi, 'kuh-roo')
+      .replace(/\btumchi\b/gi, 'toom-chee')
+      .replace(/\bkasa\b/gi, 'kuh-saa')
+      .replace(/\bkay\b/gi, 'kaay')
+      .replace(/\baani\b/gi, 'aa-nee')
+      .replace(/\bahaval\b/gi, 'uh-haa-vul')
+      .replace(/\bkaran\b/gi, 'kaa-run')
+      .replace(/\bthodkyat\b/gi, 'thode-kyaat')
+      .replace(/\bsarva\b/gi, 'sur-vuh')
+      .replace(/\bkendriya\b/gi, 'kayn-dree-yuh')
+      .replace(/\bmahiti\b/gi, 'maa-hee-tee')
+      .replace(/\bshasan\b/gi, 'shaa-sun')
+      .replace(/\bdarmiyan\b/gi, 'dur-mee-yaan')
+      .replace(/\bmule\b/gi, 'moo-lay')
+      .replace(/\bthamb-le\b/gi, 'thaamb-lay')
+      .replace(/\bsodavlyaas\b/gi, 'so-duv-lyaa-us')
+      .replace(/\bsalag\b/gi, 'suh-lug')
+      .replace(/\brastaa\b/gi, 'rus-taa')
+      .replace(/\bmokla\b/gi, 'moke-laa')
+      .replace(/\bho-eel\b/gi, 'ho-eel')
+      .replace(/\bparyant\b/gi, 'pur-yunth')
+      .replace(/\bvaadhel\b/gi, 'vaadh-el')
+      .replace(/\bpratyaksha\b/gi, 'prut-yuk-shuh')
+      .replace(/\bsaatatya\b/gi, 'saa-tut-yuh')
+      .replace(/\bnirdeshank\b/gi, 'neer-day-shaank')
+      .replace(/\bsadhya\b/gi, 'sudh-yuh')
+      .replace(/\bkramank\b/gi, 'kruh-maank')
+      .replace(/\bantargat\b/gi, 'un-tur-gut')
+      .replace(/\bsthagitee\b/gi, 'sthu-gee-tee')
+      .replace(/\blaagu\b/gi, 'laa-goo')
+      .replace(/\bvaaras\b/gi, 'vaa-rus')
+      .replace(/\bkshetraphal\b/gi, 'kshaye-truh-phul')
+      .replace(/\bsarvekshanat\b/gi, 'sur-vayk-shun-ut')
+      .replace(/\btafavat\b/gi, 'tuh-faa-vut')
+      .replace(/\baadesh\b/gi, 'aa-daysh')
+      .replace(/\bdenyat\b/gi, 'dayn-yut')
+      .replace(/\baala\b/gi, 'aa-laa')
+      .replace(/\bparivaar\b/gi, 'puh-ree-vaar')
+      .replace(/\bkutumbaanché\b/gi, 'koo-toom-baan-chay')
+      .replace(/\bkutumbé\b/gi, 'koo-toom-bay')
+      .replace(/\bzhaale\b/gi, 'zhaa-lay')
+      .replace(/\bzhaala\b/gi, 'zhaa-laa')
+      .replace(/\bkhaatedaaraanna\b/gi, 'khaa-tay-daa-raan-nuh')
+      .replace(/\bdurbal\b/gi, 'door-bul')
+      .replace(/\bvagalli\b/gi, 'vuh-gull-lee')
+      .replace(/\bnusar\b/gi, 'noo-saar')
+      .replace(/\btaabaa\b/gi, 'taa-baa')
+      .replace(/\bhastantaranavar\b/gi, 'hus-taan-tuh-run-aa-vur')
+      .replace(/\bbandee\b/gi, 'bun-dee')
+      .replace(/\bghalnyat\b/gi, 'ghul-nyut')
+      .replace(/\bmahamarga\b/gi, 'muh-haa-maar-guh')
+      .replace(/\bvan-kshetra\b/gi, 'vun-kshay-truh')
+      .replace(/\bvarun\b/gi, 'vuh-roon')
+      .replace(/\bthet\b/gi, 'thayt')
+      .replace(/\bnondavle\b/gi, 'non-duv-lay')
+      .replace(/\bgelyamule\b/gi, 'gay-lyaa-moo-lay')
+      .replace(/\bpranalinee\b/gi, 'pruh-naa-lee-nee')
+      .replace(/\bkela\b/gi, 'kay-laa')
+      .replace(/\bgavaateel\b/gi, 'gaa-vaa-teel')
+      .replace(/\bpurava\b/gi, 'poo-raa-vuh')
+      .replace(/\bpramaanit\b/gi, 'pruh-maa-neet')
+      .replace(/\bvaahatuk\b/gi, 'vaa-huh-took')
+      .replace(/\bmanzoori\b/gi, 'mun-zoo-ree')
+      .replace(/\bpatra\b/gi, 'put-ruh')
+      .replace(/\bsurakshit\b/gi, 'soo-ruk-sheet')
+      .replace(/\babhilekh\b/gi, 'ubh-ee-laykh')
+      .replace(/\bjodlele\b/gi, 'jode-lay-lay')
+      .replace(/\bpayabhoot\b/gi, 'paa-yaa-bhoot')
+      .replace(/\bsuvidha\b/gi, 'soo-vidh-aa')
+      .replace(/\bkalam\b/gi, 'kuh-lum')
+      .replace(/\bvaidhanik\b/gi, 'vye-dhaa-neek')
+      .replace(/\bprakriya\b/gi, 'pruh-kree-yaa')
+      .replace(/\bmobadlyachi\b/gi, 'mo-bud-lyaa-chee')
+      .replace(/\bdekhrekh\b/gi, 'daykh-raykh')
+      .replace(/\bkarte\b/gi, 'kur-tay');
+  }
+
+  // 4. Hindi Phonetic Syllables
+  if (lang === 'hi-IN') {
+    s = s
+      .replace(/\bMain\b/g, 'Main')
+      .replace(/\bhoon\b/gi, 'hoon')
+      .replace(/\baapki\b/gi, 'aap-kee')
+      .replace(/\bkya\b/gi, 'kyaa')
+      .replace(/\bseva\b/gi, 'say-vaa')
+      .replace(/\bsahayata\b/gi, 'suh-haa-yuh-tuh')
+      .replace(/\bkar sakti hoon\b/gi, 'kur suk-tee hoon')
+      .replace(/\bkaroon\b/gi, 'kuh-roon')
+      .replace(/\bkaise\b/gi, 'kye-say')
+      .replace(/\bjaankari\b/gi, 'jaan-kaa-ree')
+      .replace(/\bvivaran\b/gi, 'viv-run')
+      .replace(/\bvartamaan\b/gi, 'vur-tuh-maan')
+      .replace(/\bbhautik\b/gi, 'bhau-teek')
+      .replace(/\bnirantarata\b/gi, 'neer-un-tur-tuh')
+      .replace(/\bsoochkaank\b/gi, 'sooch-kaank')
+      .replace(/\bkaaran\b/gi, 'kaa-run')
+      .replace(/\bkaarya\b/gi, 'kaar-yuh')
+      .replace(/\bruka\b/gi, 'roo-kuh')
+      .replace(/\bhua\b/gi, 'hoo-uh')
+      .replace(/\bvivad\b/gi, 'vee-vaad')
+      .replace(/\bsamadhan\b/gi, 'suh-maa-dhaan')
+      .replace(/\bnirmaan\b/gi, 'neer-maan')
+      .replace(/\braasta\b/gi, 'raas-tuh')
+      .replace(/\bkhul\b/gi, 'khool')
+      .replace(/\bjaayega\b/gi, 'jaa-yay-guh')
+      .replace(/\bjaayegi\b/gi, 'jaa-yay-gee')
+      .replace(/\bpramaan\b/gi, 'pruh-maan')
+      .replace(/\bsatyapit\b/gi, 'sut-yaa-peet')
+      .replace(/\brok\b/gi, 'roke')
+      .replace(/\blaagu\b/gi, 'laa-goo')
+      .replace(/\bsamajik\b/gi, 'suh-maa-jeek')
+      .replace(/\bprabhav\b/gi, 'pruh-bhaav')
+      .replace(/\baakalan\b/gi, 'aa-kuh-lun')
+      .replace(/\bparivaaron\b/gi, 'puh-ree-vaa-ron')
+      .replace(/\basurakshit\b/gi, 'uh-soo-ruk-sheet')
+      .replace(/\bchhoot\b/gi, 'chhoot')
+      .replace(/\bkabza\b/gi, 'kub-zuh')
+      .replace(/\bhastantaran\b/gi, 'hus-taan-tuh-run')
+      .replace(/\bsakriya\b/gi, 'suk-ree-yuh')
+      .replace(/\bapne\b/gi, 'up-nay')
+      .replace(/\buttar\b/gi, 'oot-tur')
+      .replace(/\bbolkar\b/gi, 'bole-kur')
+      .replace(/\bdoongi\b/gi, 'doon-gee');
+  }
+
+  // 5. Punjabi Phonetic Syllables
+  if (lang === 'pa-IN') {
+    s = s
+      .replace(/\bMain\b/g, 'Main')
+      .replace(/\bhan\b/gi, 'haan')
+      .replace(/\bhaan\b/gi, 'haan')
+      .replace(/\btuhadi\b/gi, 'too-haa-dee')
+      .replace(/\bki\b/gi, 'kee')
+      .replace(/\bmadad\b/gi, 'mud-ud')
+      .replace(/\bkaran\b/gi, 'kuh-run')
+      .replace(/\bkaraan\b/gi, 'kuh-raan')
+      .replace(/\bkar sakdi han\b/gi, 'kur suk-dee haan')
+      .replace(/\bkiven\b/gi, 'kee-vein')
+      .replace(/\bdaso\b/gi, 'dus-so')
+      .replace(/\bvich\b/gi, 'veech')
+      .replace(/\bbhautik\b/gi, 'bhau-teek')
+      .replace(/\bnirantarta\b/gi, 'neer-un-tur-tuh')
+      .replace(/\bsoochak\b/gi, 'soo-chuk')
+      .replace(/\bis vele\b/gi, 'ees vay-lay')
+      .replace(/\bkaaran\b/gi, 'kaa-run')
+      .replace(/\bkamm\b/gi, 'kumm')
+      .replace(/\brukia\b/gi, 'roo-kee-uh')
+      .replace(/\bhoia\b/gi, 'ho-ee-uh')
+      .replace(/\bikk\b/gi, 'eek')
+      .replace(/\bnipatare\b/gi, 'neep-tu-ray')
+      .replace(/\bnaal\b/gi, 'naal')
+      .replace(/\bpanj\b/gi, 'punj')
+      .replace(/\blagataar\b/gi, 'luh-gaa-taar')
+      .replace(/\bnirmaan\b/gi, 'neer-maan')
+      .replace(/\brasta\b/gi, 'rus-tuh')
+      .replace(/\bkhull\b/gi, 'khool')
+      .replace(/\bjaavega\b/gi, 'jaa-vay-guh')
+      .replace(/\bate\b/gi, 'uh-tay')
+      .replace(/\bvadh\b/gi, 'wudh')
+      .replace(/\badheen\b/gi, 'udh-een')
+      .replace(/\badalti\b/gi, 'uh-daal-tee')
+      .replace(/\brok\b/gi, 'roke')
+      .replace(/\blaggi\b/gi, 'lug-gee')
+      .replace(/\bhoi\b/gi, 'ho-ee')
+      .replace(/\bmalki\b/gi, 'mul-kee')
+      .replace(/\bvivaad\b/gi, 'veev-aad')
+      .replace(/\bvichkaar\b/gi, 'veech-kaar')
+      .replace(/\bfarak\b/gi, 'fuh-ruk')
+      .replace(/\bditti\b/gi, 'deet-tee')
+      .replace(/\bgayi\b/gi, 'guy-ee')
+      .replace(/\bsamaajik\b/gi, 'suh-maa-jeek')
+      .replace(/\bprabhaav\b/gi, 'pruh-bhaav')
+      .replace(/\bmulankan\b/gi, 'moo-laan-kun')
+      .replace(/\bparivaaraan\b/gi, 'puh-ree-vaa-raan')
+      .replace(/\bkita\b/gi, 'kee-tuh')
+      .replace(/\bjithe\b/gi, 'jeeth-ay')
+      .replace(/\bmalkaanoo\b/gi, 'mul-kaan-noo')
+      .replace(/\bshaamal\b/gi, 'shaa-mul')
+      .replace(/\buthe\b/gi, 'ooth-ay')
+      .replace(/\basurakhit\b/gi, 'uh-soo-ruk-sheet')
+      .replace(/\bchhut\b/gi, 'chhoot')
+      .replace(/\bgaye\b/gi, 'guye')
+      .replace(/\bsan\b/gi, 'sun')
+      .replace(/\btehat\b/gi, 'tuh-hut')
+      .replace(/\bsaunpan\b/gi, 'sown-pun')
+      .replace(/\blagayi\b/gi, 'luh-gaa-yee')
+      .replace(/\baawaaz\b/gi, 'aa-vaaz')
+      .replace(/\bchaalu\b/gi, 'chaa-loo')
+      .replace(/\bjawaab\b/gi, 'juh-waab')
+      .replace(/\bdevaan gi\b/gi, 'day-vaan gee');
+  }
+
+  // 6. Tamil Phonetic Syllables
+  if (lang === 'ta-IN') {
+    s = s
+      .replace(/\bNaan\b/g, 'Naan')
+      .replace(/\bungalukku\b/gi, 'oong-guh-look-koo')
+      .replace(/\beppadi\b/gi, 'ep-puh-dee')
+      .replace(/\budhava\b/gi, 'ooth-uh-vuh')
+      .replace(/\budhavalaam\b/gi, 'ooth-uh-vuh-laam')
+      .replace(/\bmudiyum\b/gi, 'moo-dee-yoom')
+      .replace(/\bkural\b/gi, 'koo-rul')
+      .replace(/\biyakkappattadhu\b/gi, 'ee-yuk-kup-put-tuh-dhoo')
+      .replace(/\bbadhilgalai\b/gi, 'buh-thil-guh-lye')
+      .replace(/\bsatthamaaga\b/gi, 'sut-thuh-maa-guh')
+      .replace(/\bsolvayn\b/gi, 'sole-vayn')
+      .replace(/\bniruthappattadhu\b/gi, 'nee-roo-thup-put-tuh-dhoo')
+      .replace(/\bsaandru\b/gi, 'saan-droo')
+      .replace(/\bkaattungal\b/gi, 'kaat-toong-gul')
+      .replace(/\bneedhimanra\b/gi, 'nee-thee-mun-ruh')
+      .replace(/\bthadai\b/gi, 'thuh-dye')
+      .replace(/\bnilai\b/gi, 'nee-lye')
+      .replace(/\benna\b/gi, 'en-nuh')
+      .replace(/\bkudumbangal\b/gi, 'koo-doom-bung-gul')
+      .replace(/\baaivu\b/gi, 'aaye-voo')
+      .replace(/\bnedunjaalai\b/gi, 'nay-doon-jaa-lye')
+      .replace(/\bthaydu\b/gi, 'thay-doo')
+      .replace(/\bthodangu\b/gi, 'thoh-dung-goo');
+  }
+
+  // 7. Telugu Phonetic Syllables
+  if (lang === 'te-IN') {
+    s = s
+      .replace(/\bNenu\b/g, 'Nay-noo')
+      .replace(/\bmeeku\b/gi, 'mee-koo')
+      .replace(/\bela\b/gi, 'ay-laa')
+      .replace(/\bsaha?ayapadagalanu\b/gi, 'suh-haa-yuh-puh-duh-guh-luh-noo')
+      .replace(/\bpraarambhamaindi\b/gi, 'praa-rum-bhuh-myen-dee')
+      .replace(/\bsamaadhaanaalu\b/gi, 'suh-maa-dhaa-naa-loo')
+      .replace(/\bpolusthaanu\b/gi, 'po-loos-thaa-noo')
+      .replace(/\bprasthutham\b/gi, 'prus-thoo-thum')
+      .replace(/\bundi\b/gi, 'oon-dee')
+      .replace(/\bnundi\b/gi, 'noon-dee')
+      .replace(/\bvadda\b/gi, 'vud-duh')
+      .replace(/\bkaaranangaa\b/gi, 'kaa-ruh-nung-gaa')
+      .replace(/\bpanulu\b/gi, 'puh-noo-loo')
+      .replace(/\bnilichipoyaayi\b/gi, 'nee-lee-chee-po-yaa-yee')
+      .replace(/\bparishkarinchadam\b/gi, 'puh-reesh-kuh-reen-chuh-dum')
+      .replace(/\bdwaara\b/gi, 'dwaa-ruh')
+      .replace(/\bniranthara\b/gi, 'nee-run-thuh-ruh')
+      .replace(/\bnirmaana\b/gi, 'neer-maa-nuh')
+      .replace(/\brahadari\b/gi, 'ruh-huh-daa-ree')
+      .replace(/\bandubaatuki\b/gi, 'un-doo-baa-too-kee')
+      .replace(/\bvachi\b/gi, 'vuh-chee')
+      .replace(/\bperuguthundi\b/gi, 'pay-roo-goo-thoon-dee')
+      .replace(/\bkinda\b/gi, 'keen-duh')
+      .replace(/\bpai\b/gi, 'pye')
+      .replace(/\bnyayasthana\b/gi, 'nyaa-yuh-sthuh-nuh')
+      .replace(/\bamalloo\b/gi, 'uh-mul-loo')
+      .replace(/\byaajamaanya\b/gi, 'yaa-juh-maan-yuh')
+      .replace(/\bhakkula\b/gi, 'huk-koo-luh')
+      .replace(/\bvivaadam\b/gi, 'veev-aa-dum')
+      .replace(/\bmariyu\b/gi, 'muh-ree-yoo')
+      .replace(/\bvisteernaniki\b/gi, 'vees-teer-nuh-nee-kee')
+      .replace(/\bmadhya\b/gi, 'mudh-yuh')
+      .replace(/\btheda\b/gi, 'thay-daa')
+      .replace(/\bundatam\b/gi, 'oon-duh-tum')
+      .replace(/\bvalla\b/gi, 'vul-luh')
+      .replace(/\bivvabadindi\b/gi, 'eev-vuh-buh-deen-dee')
+      .replace(/\bkutumbaalanu\b/gi, 'koo-toom-baa-luh-noo')
+      .replace(/\bchesaaru\b/gi, 'chay-saa-roo')
+      .replace(/\baruguru\b/gi, 'uh-roo-goo-roo')
+      .replace(/\byajamaanulaku\b/gi, 'yuh-juh-maa-noo-luh-koo')
+      .replace(/\bkharaaru\b/gi, 'khuh-raa-roo')
+      .replace(/\bcheyaga\b/gi, 'chay-yuh-guh')
+      .replace(/\bbalahoona\b/gi, 'buh-luh-hoo-nuh')
+      .replace(/\bcherchabadaledu\b/gi, 'chayr-chuh-buh-duh-lay-doo')
+      .replace(/\bswaadheenam\b/gi, 'swaa-dhee-num')
+      .replace(/\bnilipivaeyabadindi\b/gi, 'nee-lee-pee-vye-yuh-buh-deen-dee')
+      .replace(/\bparyavekshisthundi\b/gi, 'pur-yuh-vayk-shees-thoon-dee')
+      .replace(/\bchattam-baddhamaina\b/gi, 'chut-tum-bud-dhuh-mye-nuh');
+  }
+
+  // 8. General Indian Geographic & Units Tuning
+  s = s
+    .replace(/\bcrore\b/gi, 'krore')
+    .replace(/\blakh\b/gi, 'laakh')
+    .replace(/\brupees\b/gi, 'roo-peez')
+    .replace(/\bhectare\b/gi, 'hek-tayr')
+    .replace(/\bhectares\b/gi, 'hek-tayrz')
+    .replace(/\bhigh court\b/gi, 'hye court')
+    .replace(/\bstay\b/gi, 'stay')
+    .replace(/\bparcel\b/gi, 'paar-sel')
+    .replace(/\bparcels\b/gi, 'paar-selz')
+    .replace(/\bsurvey\b/gi, 'sur-vay');
+
+  return s;
 }
 
 /* ─── Voice helpers: strict gender filtering ─────────────── */
@@ -732,19 +1539,38 @@ function isFemaleVoice(v) {
 /* ─── Voice preference per language (ordered by preference) ─────────────── */
 const NICCI_VOICE_PREFS = {
   'en-IN': [
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && !isMaleVoice(v),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
-    v => v.lang.startsWith('en') && isFemaleVoice(v),
+    // 1. Sweet, youthful Indian English female voices (Microsoft Neerja Online/Natural, Kavya, Ananya, Priya)
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && /neerja|kavya|ananya|priya|shruti|aarohi/i.test(v.name) && isFemaleVoice(v),
+    // 2. All authentic Indian English female voices (Heera, Veena, Raveena, Google English India)
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && isFemaleVoice(v),
+    // 3. Sweet, youthful Natural English female voices (Aria, Jenny, Sonia, Libby)
+    v => /aria|jenny|sonia|libby/i.test(v.name) && (v.lang || '').startsWith('en') && isFemaleVoice(v),
+    // 4. Any Indian English non-male voice
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name) || /neerja|heera|veena|raveena/i.test(v.name)) && !isMaleVoice(v),
+    // 5. Any Indian English voice
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
+    // 6. Soft British / Commonwealth English female voices (Hazel, Sonia, Libby, Google UK English Female)
+    v => (/en-GB|en_GB|en-IE|en-AU|en-NZ/i.test(v.lang) || /hazel|sonia|libby|uk english|british|great britain/i.test(v.name)) && isFemaleVoice(v),
+    // 7. Natural / Neural English female voices
+    v => (/natural|neural/i.test(v.name)) && (v.lang || '').startsWith('en') && isFemaleVoice(v),
+    // 8. Standard English female voices (e.g. Zira, calibrated to girlish pitch)
+    v => (v.lang || '').startsWith('en') && isFemaleVoice(v),
+    // 9. Non-male English voices
+    v => (v.lang || '').startsWith('en') && !isMaleVoice(v),
+    // 10. Any English voice
+    v => (v.lang || '').startsWith('en'),
+    // 11. Absolute fallback
     v => isFemaleVoice(v),
-    v => !isMaleVoice(v),
     v => true,
   ],
   'hi-IN': [
     v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && isFemaleVoice(v),
     v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && !isMaleVoice(v),
-    v => /hi-IN|hi_IN|hi\b/i.test(v.lang),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => /hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name),
+    v => (/mr-IN|mr_IN|mr\b/i.test(v.lang) || /marathi/i.test(v.name)),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && !isMaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
     v => isFemaleVoice(v),
     v => !isMaleVoice(v),
     v => true,
@@ -752,43 +1578,48 @@ const NICCI_VOICE_PREFS = {
   'pa-IN': [
     v => (/pa-IN|pa_IN|pa\b/i.test(v.lang) || /punjabi/i.test(v.name)) && isFemaleVoice(v),
     v => (/pa-IN|pa_IN|pa\b/i.test(v.lang) || /punjabi/i.test(v.name)) && !isMaleVoice(v),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => /pa-IN|pa_IN|pa\b/i.test(v.lang) || /punjabi/i.test(v.name),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && isFemaleVoice(v),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
     v => isFemaleVoice(v),
     v => !isMaleVoice(v),
     v => true,
   ],
   'ta-IN': [
-    v => /ta-IN|ta_IN|ta\b/i.test(v.lang) && isFemaleVoice(v),
-    v => /ta-IN|ta_IN|ta\b/i.test(v.lang) && !isMaleVoice(v),
-    v => /ta-IN|ta_IN|ta\b/i.test(v.lang),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => (/ta-IN|ta_IN|ta\b/i.test(v.lang) || /tamil/i.test(v.name)) && isFemaleVoice(v),
+    v => (/ta-IN|ta_IN|ta\b/i.test(v.lang) || /tamil/i.test(v.name)) && !isMaleVoice(v),
+    v => /ta-IN|ta_IN|ta\b/i.test(v.lang) || /tamil/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)),
     v => isFemaleVoice(v),
     v => !isMaleVoice(v),
     v => true,
   ],
   'mr-IN': [
-    v => /mr-IN|mr_IN|mr\b/i.test(v.lang) && isFemaleVoice(v),
-    v => /mr-IN|mr_IN|mr\b/i.test(v.lang) && !isMaleVoice(v),
-    v => /mr-IN|mr_IN|mr\b/i.test(v.lang),
-    v => (v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN') && isFemaleVoice(v),
+    v => (/mr-IN|mr_IN|mr\b/i.test(v.lang) || /marathi/i.test(v.name)) && isFemaleVoice(v),
+    v => (/mr-IN|mr_IN|mr\b/i.test(v.lang) || /marathi/i.test(v.name)) && !isMaleVoice(v),
+    v => /mr-IN|mr_IN|mr\b/i.test(v.lang) || /marathi/i.test(v.name),
+    // Hindi voices read Marathi Devanagari natively with an authentic Indian accent!
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && isFemaleVoice(v),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)) && !isMaleVoice(v),
+    v => /hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
     v => isFemaleVoice(v),
     v => !isMaleVoice(v),
     v => true,
   ],
   'te-IN': [
-    // 1. Primary priority: Telugu female voices (Microsoft Shruti, Chitra, Geetha, Kavya)
-    v => /te-IN|te_IN|te\b/i.test(v.lang) && isFemaleVoice(v),
-    // 2. Telugu voice that is NOT explicitly male (strictly excludes Microsoft Mohan)
-    v => /te-IN|te_IN|te\b/i.test(v.lang) && !isMaleVoice(v),
-    // 3. Any Telugu voice (pitch-shift to 1.34 if only male voice exists)
-    v => /te-IN|te_IN|te\b/i.test(v.lang),
-    // 4. Indian English/Hindi female voice
-    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || v.lang === 'hi-IN' || v.lang === 'hi_IN') && isFemaleVoice(v),
-    // 5. Any system female voice
+    v => (/te-IN|te_IN|te\b/i.test(v.lang) || /telugu/i.test(v.name)) && isFemaleVoice(v),
+    v => (/te-IN|te_IN|te\b/i.test(v.lang) || /telugu/i.test(v.name)) && !isMaleVoice(v),
+    v => /te-IN|te_IN|te\b/i.test(v.lang) || /telugu/i.test(v.name),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)) && isFemaleVoice(v),
+    v => (v.lang === 'en-IN' || v.lang === 'en_IN' || /india/i.test(v.name)),
+    v => (/hi-IN|hi_IN|hi\b/i.test(v.lang) || /hindi/i.test(v.name)),
     v => isFemaleVoice(v),
-    // 6. Any non-male voice
     v => !isMaleVoice(v),
     v => true,
   ],
@@ -801,8 +1632,8 @@ class NicciAssistant {
     this.isMaximized = false;
     this.ttsEnabled = true;
     this.isSpeaking = false;
-    this.isListening = false;
-    this.userName = sessionStorage.getItem('dharti_nicci_username') || '';
+    this.savedName = sessionStorage.getItem('dharti_nicci_username') || '';
+    this.userName = ''; // Always empty initially so splash dashboard appears when opened
     this.hasGreeted = false;
 
     // Language: default to Indian English
@@ -837,15 +1668,74 @@ class NicciAssistant {
   }
 
   _pickVoiceForLang(lang) {
+    if (!this.allVoices || this.allVoices.length === 0) {
+      if (this.speechSynth) this.allVoices = this.speechSynth.getVoices() || [];
+    }
+    const isEng = (lang === 'en-IN' || (lang && lang.startsWith('en')));
     const prefs = NICCI_VOICE_PREFS[lang] || NICCI_VOICE_PREFS['en-IN'];
     for (const test of prefs) {
       const v = this.allVoices.find(test);
       if (v) { this.selectedVoice = v; return; }
     }
+
+    if (isEng) {
+      // For English, prioritize sweet youthful girlish English voices and never select a Hindi/Regional Indic voice
+      const youthfulEng = this.allVoices.find(v => (v.lang || '').startsWith('en') && /neerja|aria|jenny|sonia|libby|kavya|ananya|priya/i.test(v.name) && isFemaleVoice(v));
+      if (youthfulEng) { this.selectedVoice = youthfulEng; return; }
+      const anyEngFemale = this.allVoices.find(v => (v.lang || '').startsWith('en') && isFemaleVoice(v));
+      if (anyEngFemale) { this.selectedVoice = anyEngFemale; return; }
+      const anyEng = this.allVoices.find(v => (v.lang || '').startsWith('en'));
+      if (anyEng) { this.selectedVoice = anyEng; return; }
+    } else {
+      // For Indic languages without specific match, try finding an Indian regional voice
+      const anyIndianVoice = this.allVoices.find(v => /-IN\b/i.test(v.lang) || /india|hindi|marathi|tamil|telugu|punjabi|swara|kalpana|neerja|heera|prabhat/i.test(v.name));
+      if (anyIndianVoice) { this.selectedVoice = anyIndianVoice; return; }
+    }
+
     const anyFemale = this.allVoices.find(isFemaleVoice);
     if (anyFemale) { this.selectedVoice = anyFemale; return; }
     const nonMale = this.allVoices.find(v => !isMaleVoice(v));
     this.selectedVoice = nonMale || this.allVoices[0] || null;
+  }
+
+  supportsNativeScript(lang) {
+    if (!this.selectedVoice || !this.selectedVoice.lang) return false;
+    const vLang = (this.selectedVoice.lang || '').toLowerCase();
+    const vName = (this.selectedVoice.name || '').toLowerCase();
+
+    // Check if voice is a native Indic voice
+    if (lang === 'hi-IN' || lang.startsWith('hi')) {
+      return vLang.startsWith('hi') || /hindi|swara|kalpana|madhur|hemant/i.test(vName);
+    }
+    if (lang === 'mr-IN' || lang.startsWith('mr')) {
+      // Both Marathi voices AND Hindi voices support Devanagari natively with an authentic Indian accent!
+      return vLang.startsWith('mr') || vLang.startsWith('hi') || /marathi|aarohi|manohar|hindi|swara|kalpana/i.test(vName);
+    }
+    if (lang === 'ta-IN' || lang.startsWith('ta')) {
+      return vLang.startsWith('ta') || /tamil|pallavi|valluvar/i.test(vName);
+    }
+    if (lang === 'te-IN' || lang.startsWith('te')) {
+      return vLang.startsWith('te') || /telugu|shruti|mohan/i.test(vName);
+    }
+    if (lang === 'pa-IN' || lang.startsWith('pa')) {
+      return vLang.startsWith('pa') || /punjabi|gurmukhi/i.test(vName);
+    }
+    return false;
+  }
+
+  isFallbackVoice() {
+    if (!this.selectedVoice || !this.selectedVoice.lang) return true;
+    if (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) {
+      return false;
+    }
+    // If the selected voice natively speaks the Indic script (e.g. Hindi/Marathi Devanagari),
+    // it is NOT a fallback voice!
+    if (this.supportsNativeScript(this.currentLang)) {
+      return false;
+    }
+    const targetPrefix = this.currentLang.split('-')[0].toLowerCase();
+    const voicePrefix = this.selectedVoice.lang.split(/[-_]/)[0].toLowerCase();
+    return voicePrefix !== targetPrefix;
   }
 
   /* ── STT init ── */
@@ -903,7 +1793,7 @@ class NicciAssistant {
       <div id="nicci-drawer" class="nicci-drawer hidden">
 
         <!-- STATE 1: Splash Screen -->
-        <div id="nicci-splash-view" class="nicci-splash-view ${this.userName ? 'hidden' : ''}">
+        <div id="nicci-splash-view" class="nicci-splash-view">
           <div class="nicci-splash-top-bar">
             <button id="nicci-splash-minimize" class="nicci-splash-btn" title="Minimize">⌵</button>
           </div>
@@ -936,17 +1826,17 @@ class NicciAssistant {
             <!-- STEP 2: Enter Name in Chosen Language -->
             <div class="nicci-splash-form">
               <div class="nicci-splash-step-label" id="nicci-splash-name-label">
-                <span>👤</span> <span>${cfg.namePrompt || '2. Officer Name & Designation'}</span>
+                <span>👤</span> <span>${cfg.namePrompt || '2. Enter Your Name / अपना नाम दर्ज करें'}</span>
               </div>
               <input type="text" id="nicci-user-name-input" class="nicci-splash-input"
-                placeholder="${cfg.namePlaceholder}" value="${this.userName || ''}" autocomplete="off">
+                placeholder="${cfg.namePlaceholder}" value="${this.savedName || ''}" autocomplete="off">
               <button id="nicci-btn-start" class="nicci-btn-start">${cfg.startBtn}</button>
             </div>
           </div>
         </div>
 
         <!-- STATE 2: Active Chat View -->
-        <div id="nicci-chat-view" class="nicci-chat-view ${this.userName ? '' : 'hidden'}">
+        <div id="nicci-chat-view" class="nicci-chat-view hidden">
           <!-- Top Header -->
           <div class="nicci-header">
             <div class="nicci-header-left">
@@ -963,13 +1853,14 @@ class NicciAssistant {
               </div>
             </div>
             <div class="nicci-header-right">
-              <button id="nicci-btn-menu" class="nicci-hdr-icon-btn" title="Menu">☰</button>
+              <button id="nicci-btn-menu" class="nicci-hdr-icon-btn" title="Choose Language / Profile (भाषा एवं प्रोफ़ाइल बदलें)">☰</button>
             </div>
           </div>
 
           <!-- Secondary Toolbar -->
           <div class="nicci-sub-toolbar">
             <div class="nicci-toolbar-left">
+              <button id="nicci-btn-back-splash" class="nicci-tool-btn" title="Language &amp; Profile Dashboard (भाषा / नाम बदलें)" style="font-size: 0.72rem; font-weight: 700; padding: 2px 7px;">🌐 Profile</button>
               <button id="nicci-btn-expand" class="nicci-tool-btn" title="Toggle Fullscreen">⤢</button>
               <button id="nicci-btn-move"   class="nicci-tool-btn" title="Drag &amp; Move">✥</button>
             </div>
@@ -1014,10 +1905,6 @@ class NicciAssistant {
     this.inputEl     = document.getElementById('nicci-user-input');
 
     this.bindEvents();
-
-    if (this.userName) {
-      this.renderInitialGreeting(false);
-    }
   }
 
   /* ── Event Binding ── */
@@ -1034,6 +1921,12 @@ class NicciAssistant {
 
     const splashMin = document.getElementById('nicci-splash-minimize');
     if (splashMin) splashMin.addEventListener('click', () => this.closeDrawer());
+
+    const menuBtn = document.getElementById('nicci-btn-menu');
+    if (menuBtn) menuBtn.addEventListener('click', () => this.showSplash());
+
+    const backSplashBtn = document.getElementById('nicci-btn-back-splash');
+    if (backSplashBtn) backSplashBtn.addEventListener('click', () => this.showSplash());
 
     const minBtn = document.getElementById('nicci-btn-minimize');
     if (minBtn) minBtn.addEventListener('click', () => this.closeDrawer());
@@ -1153,13 +2046,34 @@ class NicciAssistant {
   /* ── Session Start ── */
   handleStart() {
     const input = document.getElementById('nicci-user-name-input');
-    const val = (input ? input.value : '').trim() || 'Guest Officer';
+    const val = (input ? input.value : '').trim() || this.savedName || 'Friend';
     this.userName = val;
+    this.savedName = val;
     sessionStorage.setItem('dharti_nicci_username', val);
 
-    document.getElementById('nicci-splash-view').classList.add('hidden');
-    document.getElementById('nicci-chat-view').classList.remove('hidden');
+    const splash = document.getElementById('nicci-splash-view');
+    const chat = document.getElementById('nicci-chat-view');
+    if (splash) splash.classList.add('hidden');
+    if (chat) chat.classList.remove('hidden');
+
+    if (this.messagesEl) this.messagesEl.innerHTML = '';
     this.renderInitialGreeting(true);
+    if (this.inputEl) this.inputEl.focus();
+  }
+
+  /* ── Return to Language & Name Dashboard ── */
+  showSplash() {
+    if (this.speechSynth) this.speechSynth.cancel();
+    this.setSpeakingState(false);
+    const splash = document.getElementById('nicci-splash-view');
+    const chat = document.getElementById('nicci-chat-view');
+    if (chat) chat.classList.add('hidden');
+    if (splash) splash.classList.remove('hidden');
+    const ni = document.getElementById('nicci-user-name-input');
+    if (ni) {
+      if (this.userName || this.savedName) ni.value = this.userName || this.savedName;
+      setTimeout(() => ni.focus(), 60);
+    }
   }
 
   /* ── Initial Greeting ── */
@@ -1207,7 +2121,10 @@ class NicciAssistant {
 
     if (this.ttsEnabled && shouldSpeak && this.isOpen) {
       this.hasGreeted = true;
-      this.speak(cfg.greeting(this.userName));
+      const greetingText = (this.isFallbackVoice() && cfg.greetingPhonetic)
+        ? cfg.greetingPhonetic(this.userName)
+        : cfg.greeting(this.userName);
+      this.speak(greetingText);
     }
   }
 
@@ -1226,13 +2143,14 @@ class NicciAssistant {
         // Speak greeting only on entering if not yet greeted
         if (!this.hasGreeted && this.ttsEnabled) {
           this.hasGreeted = true;
-          this.speak(this.langCfg.greeting(this.userName));
+          const greetingText = (this.isFallbackVoice() && this.langCfg.greetingPhonetic)
+            ? this.langCfg.greetingPhonetic(this.userName)
+            : this.langCfg.greeting(this.userName);
+          this.speak(greetingText);
         }
       }
     } else {
-      drawer.classList.add('hidden');
-      if (this.speechSynth) this.speechSynth.cancel();
-      this.setSpeakingState(false);
+      this.closeDrawer();
     }
   }
 
@@ -1241,6 +2159,8 @@ class NicciAssistant {
     if (drawer) { drawer.classList.add('hidden'); this.isOpen = false; }
     if (this.speechSynth) this.speechSynth.cancel();
     this.setSpeakingState(false);
+    this.userName = '';
+    this.showSplash();
   }
 
   toggleMaximize() {
@@ -1257,7 +2177,10 @@ class NicciAssistant {
     if (this.ttsEnabled) {
       if (voiceBtn) voiceBtn.classList.add('active-voice');
       if (icon) icon.textContent = '🔊';
-      this.speak(this.langCfg.voiceOn);
+      const voiceText = (this.isFallbackVoice() && this.langCfg.voiceOnPhonetic)
+        ? this.langCfg.voiceOnPhonetic
+        : this.langCfg.voiceOn;
+      this.speak(voiceText);
     } else {
       if (voiceBtn) voiceBtn.classList.remove('active-voice');
       if (icon) icon.textContent = '🔇';
@@ -1281,7 +2204,9 @@ class NicciAssistant {
   }
 
   clearChat() {
-    if (this.messagesEl) { this.messagesEl.innerHTML = ''; this.renderInitialGreeting(); }
+    if (this.messagesEl) this.messagesEl.innerHTML = '';
+    this.userName = '';
+    this.showSplash();
   }
 
   /* ── Message handling ── */
@@ -1403,6 +2328,12 @@ class NicciAssistant {
           <button class="nicci-action-btn" data-action="OPEN_CURRENT_PROOF">📜 Open Official Geotagged Proof &amp; Seal</button>
           <button class="nicci-action-btn btn-sec" data-action="SWITCH_GIS_MAP">🗺️ Open GIS Corridor Map</button>
         </div>`;
+    } else if (resp.category === 'LEGAL_DOCUMENT_DRAFTING' || resp.action_type === 'OPEN_NYAYABOT') {
+      actionsHtml = `
+        <div class="nicci-action-cluster">
+          <button class="nicci-action-btn" data-action="OPEN_NYAYABOT">⚖️ Launch NyayaBot Legal Studio</button>
+          <button class="nicci-action-btn btn-sec" data-action="OPEN_CURRENT_PROOF">📜 View Reference Evidence</button>
+        </div>`;
     } else if (resp.category === 'LEGAL_LITIGATION') {
       actionsHtml = `
         <div class="nicci-action-cluster">
@@ -1456,7 +2387,10 @@ class NicciAssistant {
     this.scrollToBottom();
 
     if (this.ttsEnabled) {
-      this.speak(localized.direct_answer || resp.direct_answer);
+      const textToSpeak = (this.isFallbackVoice() && localized.spoken_phonetic)
+        ? localized.spoken_phonetic
+        : (localized.direct_answer || resp.direct_answer);
+      this.speak(textToSpeak);
     }
   }
 
@@ -1498,6 +2432,9 @@ class NicciAssistant {
         };
         window.documentProofModal.open(proof, p);
       }
+    } else if (action === 'OPEN_NYAYABOT' || action === 'OPEN_NYAYABOT_WORKSPACE') {
+      if (window.nyayaBot) window.nyayaBot.open();
+      else if (window.openNyayaBot) window.openNyayaBot();
     }
   }
 
@@ -1506,27 +2443,60 @@ class NicciAssistant {
     if (!this.speechSynth || !text) return;
     this.speechSynth.cancel();
 
+    const isFallback = this.isFallbackVoice();
+
     // Phonetic normalization for natural pronunciation across languages
-    const clean = phoneticNormalize(text, this.currentLang);
+    const clean = phoneticNormalize(text, this.currentLang, isFallback);
     if (!clean) return;
 
     const utt = new SpeechSynthesisUtterance(clean);
 
-    // ── Female Voice & Pitch Calibration ──
-    let targetPitch = 1.08;
-    if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
-      // If forced to use a male voice because no female voice is installed on OS,
-      // pitch-shift it into a natural feminine register (1.34)
-      targetPitch = 1.34;
-    } else if (this.selectedVoice && isFemaleVoice(this.selectedVoice)) {
-      targetPitch = 1.06;
-    } else {
-      targetPitch = 1.18;
-    }
+    // ── Female Voice & Pitch/Rate Calibration ──
+    const isEng = (this.currentLang === 'en-IN' || (this.currentLang && this.currentLang.startsWith('en')));
+    const vName = (this.selectedVoice && this.selectedVoice.name) ? this.selectedVoice.name.toLowerCase() : '';
+    const vLang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang.toLowerCase() : '';
 
-    utt.lang  = this.currentLang;
-    utt.rate  = (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) ? 0.94 : 0.92;
-    utt.pitch = targetPitch;
+    if (isFallback) {
+      utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
+      // Measured cadence (0.88) allows acoustic Indian syllables to articulate naturally without American phonetic slur
+      utt.rate = 0.88;
+      utt.pitch = 1.04;
+    } else if (isEng) {
+      utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
+      // Sweet, soft, girlish Indian English tone:
+      // Higher pitch (~1.18 - 1.24) lifts the fundamental formant into a pleasant, light, feminine, youthful register,
+      // completely removing the "hard", deep, heavy, or stern robotic tone.
+      // Rate ~0.92 - 0.94 provides a natural, sweet, cheerful conversational cadence.
+      if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
+        utt.rate = 0.92;
+        utt.pitch = 1.38; // pitch-shift male to feminine
+      } else if (/neerja|kavya|ananya|priya|shruti|aarohi/i.test(vName)) {
+        // Naturally youthful Indian female voice: sweet and cheerful
+        utt.rate = 0.94;
+        utt.pitch = 1.18;
+      } else if (/heera|veena|raveena|india/i.test(vName) || vLang.includes('en-in')) {
+        // Native Indian English female voice (Heera): light, sweet, girlish
+        utt.rate = 0.93;
+        utt.pitch = 1.20;
+      } else if (/sonia|libby|aria|jenny/i.test(vName)) {
+        // Naturally sweet, youthful female voice
+        utt.rate = 0.93;
+        utt.pitch = 1.18;
+      } else if (/hazel|george|uk|great britain/i.test(vName) || vLang.includes('en-gb')) {
+        // Commonwealth / British English female voice: gentle, sweet, non-rhotic
+        utt.rate = 0.92;
+        utt.pitch = 1.20;
+      } else {
+        // Standard Desktop English female voice (e.g. Microsoft Zira):
+        // Pitch 1.22 and rate 0.93 transforms Zira from a hard, flat robotic voice into a sweet, soft, girlish tone
+        utt.rate = 0.93;
+        utt.pitch = 1.22;
+      }
+    } else {
+      utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : this.currentLang;
+      utt.rate = 0.91;
+      utt.pitch = 1.0;
+    }
 
     if (this.selectedVoice) utt.voice = this.selectedVoice;
 

@@ -176,7 +176,7 @@ class ExplanatoryEngine {
           "High Court of Karnataka WP No. 4021/2023 Vacation Precedent",
           "Right to Information Act 2005 Section 6(1)"
         ],
-        action_type: "OPEN_DOCUMENT_PROOF"
+        action_type: "OPEN_NYAYABOT"
       }
     ];
   }
