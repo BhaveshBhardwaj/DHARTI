@@ -1037,8 +1037,8 @@ class NicciAssistant {
     this.isMaximized = false;
     this.ttsEnabled = true;
     this.isSpeaking = false;
-    this.isListening = false;
-    this.userName = sessionStorage.getItem('dharti_nicci_username') || '';
+    this.savedName = sessionStorage.getItem('dharti_nicci_username') || '';
+    this.userName = ''; // Always empty initially so splash dashboard appears when opened
     this.hasGreeted = false;
 
     // Language: default to Indian English
@@ -1149,7 +1149,7 @@ class NicciAssistant {
       <div id="nicci-drawer" class="nicci-drawer hidden">
 
         <!-- STATE 1: Splash Screen -->
-        <div id="nicci-splash-view" class="nicci-splash-view ${this.userName ? 'hidden' : ''}">
+        <div id="nicci-splash-view" class="nicci-splash-view">
           <div class="nicci-splash-top-bar">
             <button id="nicci-splash-minimize" class="nicci-splash-btn" title="Minimize">⌵</button>
           </div>
@@ -1185,14 +1185,14 @@ class NicciAssistant {
                 <span>👤</span> <span>${cfg.namePrompt || '2. Officer Name & Designation'}</span>
               </div>
               <input type="text" id="nicci-user-name-input" class="nicci-splash-input"
-                placeholder="${cfg.namePlaceholder}" value="${this.userName || ''}" autocomplete="off">
+                placeholder="${cfg.namePlaceholder}" value="${this.savedName || ''}" autocomplete="off">
               <button id="nicci-btn-start" class="nicci-btn-start">${cfg.startBtn}</button>
             </div>
           </div>
         </div>
 
         <!-- STATE 2: Active Chat View -->
-        <div id="nicci-chat-view" class="nicci-chat-view ${this.userName ? '' : 'hidden'}">
+        <div id="nicci-chat-view" class="nicci-chat-view hidden">
           <!-- Top Header -->
           <div class="nicci-header">
             <div class="nicci-header-left">
@@ -1209,13 +1209,14 @@ class NicciAssistant {
               </div>
             </div>
             <div class="nicci-header-right">
-              <button id="nicci-btn-menu" class="nicci-hdr-icon-btn" title="Menu">☰</button>
+              <button id="nicci-btn-menu" class="nicci-hdr-icon-btn" title="Choose Language / Profile (भाषा एवं प्रोफ़ाइल बदलें)">☰</button>
             </div>
           </div>
 
           <!-- Secondary Toolbar -->
           <div class="nicci-sub-toolbar">
             <div class="nicci-toolbar-left">
+              <button id="nicci-btn-back-splash" class="nicci-tool-btn" title="Language &amp; Profile Dashboard (भाषा / नाम बदलें)" style="font-size: 0.72rem; font-weight: 700; padding: 2px 7px;">🌐 Profile</button>
               <button id="nicci-btn-expand" class="nicci-tool-btn" title="Toggle Fullscreen">⤢</button>
               <button id="nicci-btn-move"   class="nicci-tool-btn" title="Drag &amp; Move">✥</button>
             </div>
@@ -1260,10 +1261,6 @@ class NicciAssistant {
     this.inputEl     = document.getElementById('nicci-user-input');
 
     this.bindEvents();
-
-    if (this.userName) {
-      this.renderInitialGreeting(false);
-    }
   }
 
   /* ── Event Binding ── */
@@ -1280,6 +1277,12 @@ class NicciAssistant {
 
     const splashMin = document.getElementById('nicci-splash-minimize');
     if (splashMin) splashMin.addEventListener('click', () => this.closeDrawer());
+
+    const menuBtn = document.getElementById('nicci-btn-menu');
+    if (menuBtn) menuBtn.addEventListener('click', () => this.showSplash());
+
+    const backSplashBtn = document.getElementById('nicci-btn-back-splash');
+    if (backSplashBtn) backSplashBtn.addEventListener('click', () => this.showSplash());
 
     const minBtn = document.getElementById('nicci-btn-minimize');
     if (minBtn) minBtn.addEventListener('click', () => this.closeDrawer());
@@ -1399,13 +1402,34 @@ class NicciAssistant {
   /* ── Session Start ── */
   handleStart() {
     const input = document.getElementById('nicci-user-name-input');
-    const val = (input ? input.value : '').trim() || 'Guest Officer';
+    const val = (input ? input.value : '').trim() || this.savedName || 'Officer';
     this.userName = val;
+    this.savedName = val;
     sessionStorage.setItem('dharti_nicci_username', val);
 
-    document.getElementById('nicci-splash-view').classList.add('hidden');
-    document.getElementById('nicci-chat-view').classList.remove('hidden');
+    const splash = document.getElementById('nicci-splash-view');
+    const chat = document.getElementById('nicci-chat-view');
+    if (splash) splash.classList.add('hidden');
+    if (chat) chat.classList.remove('hidden');
+
+    if (this.messagesEl) this.messagesEl.innerHTML = '';
     this.renderInitialGreeting(true);
+    if (this.inputEl) this.inputEl.focus();
+  }
+
+  /* ── Return to Language & Name Dashboard ── */
+  showSplash() {
+    if (this.speechSynth) this.speechSynth.cancel();
+    this.setSpeakingState(false);
+    const splash = document.getElementById('nicci-splash-view');
+    const chat = document.getElementById('nicci-chat-view');
+    if (chat) chat.classList.add('hidden');
+    if (splash) splash.classList.remove('hidden');
+    const ni = document.getElementById('nicci-user-name-input');
+    if (ni) {
+      if (this.userName || this.savedName) ni.value = this.userName || this.savedName;
+      setTimeout(() => ni.focus(), 60);
+    }
   }
 
   /* ── Initial Greeting ── */
@@ -1482,9 +1506,7 @@ class NicciAssistant {
         }
       }
     } else {
-      drawer.classList.add('hidden');
-      if (this.speechSynth) this.speechSynth.cancel();
-      this.setSpeakingState(false);
+      this.closeDrawer();
     }
   }
 
@@ -1493,6 +1515,8 @@ class NicciAssistant {
     if (drawer) { drawer.classList.add('hidden'); this.isOpen = false; }
     if (this.speechSynth) this.speechSynth.cancel();
     this.setSpeakingState(false);
+    this.userName = '';
+    this.showSplash();
   }
 
   toggleMaximize() {
@@ -1536,7 +1560,9 @@ class NicciAssistant {
   }
 
   clearChat() {
-    if (this.messagesEl) { this.messagesEl.innerHTML = ''; this.renderInitialGreeting(); }
+    if (this.messagesEl) this.messagesEl.innerHTML = '';
+    this.userName = '';
+    this.showSplash();
   }
 
   /* ── Message handling ── */
