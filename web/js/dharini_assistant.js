@@ -24,6 +24,7 @@ const NICCI_LANGUAGES = {
     namePrompt: '2. Officer Name & Designation',
     splashSubtitle: 'National Land Acquisition & Infrastructure Control Plane AI',
     greeting: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
+    greetingPhonetic: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
     welcome1: (name) => `Namaskaar ${name}`,
     welcome2: () => `This is <strong>NICCI</strong>, your digital assistant for any query related to Open Government Data and the DHARTI National Land Acquisition Control Plane.`,
     welcome3: () => `What can I do for you today?`,
@@ -37,6 +38,7 @@ const NICCI_LANGUAGES = {
       { q: 'Search corridors in Gujarat and Punjab',         label: '🔍 Search Corridors (NE-4, NE-5)' },
     ],
     voiceOn:  'Voice narration activated. I will speak my answers aloud.',
+    voiceOnPhonetic: 'Voice narration activated. I will speak my answers aloud.',
     namePlaceholder: 'e.g. Collector Sharma / Executive Engineer',
     startBtn: 'Start Assistant →',
   },
@@ -47,6 +49,7 @@ const NICCI_LANGUAGES = {
     namePrompt: '2. अधिकारी का नाम एवं पद दर्ज करें',
     splashSubtitle: 'राष्ट्रीय भूमि अधिग्रहण एवं आधारभूत संरचना नियंत्रण कक्ष AI',
     greeting: (name) => `नमस्कार ${name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
+    greetingPhonetic: (name) => `Namaskaar ${name}! Main Nikki hoon, Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak. Aapki kya seva karoon?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मैं <strong>NICCI</strong> हूँ, DHARTI राष्ट्रीय भूमि अधिग्रहण नियंत्रण केन्द्र की डिजिटल सहायक।`,
     welcome3: () => `आज मैं आपकी किस विषय में मदद कर सकती हूँ?`,
@@ -60,6 +63,7 @@ const NICCI_LANGUAGES = {
       { q: 'गुजरात और पंजाब में कॉरिडोर खोजें',           label: '🔍 कॉरिडोर खोज' },
     ],
     voiceOn:  'वॉइस नैरेशन सक्रिय। मैं अपने उत्तर बोलकर दूँगी।',
+    voiceOnPhonetic: 'Voice narration sakriya. Main apne uttar bolkar doongi.',
     namePlaceholder: 'उदा. कलेक्टर शर्मा / अधिशासी अभियंता',
     startBtn: 'सहायक शुरू करें →',
   },
@@ -70,6 +74,7 @@ const NICCI_LANGUAGES = {
     namePrompt: '2. ਅਧਿਕਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਅਹੁਦਾ ਦਰਜ ਕਰੋ',
     splashSubtitle: 'ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ',
     greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਮੈਂ ਨਿੱਕੀ ਹਾਂ, ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
+    greetingPhonetic: (name) => `Sat Sri Akaal ${name}! Main Nikki haan, Dharti zameen praapti sahaaik. Tuhadi kiven madad karaan?`,
     welcome1: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}`,
     welcome2: () => `ਮੈਂ <strong>NICCI</strong> ਹਾਂ, DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ।`,
     welcome3: () => `ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ?`,
@@ -82,6 +87,7 @@ const NICCI_LANGUAGES = {
       { q: 'ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ',       label: '🔍 ਕੌਰੀਡੋਰ ਖੋਜ' },
     ],
     voiceOn:  'ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ। ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ।',
+    voiceOnPhonetic: 'Aawaaz narration chaalu. Main bol ke jawaab devaan gi.',
     namePlaceholder: 'ਜਿਵੇਂ ਕੁਲੈਕਟਰ ਸ਼ਰਮਾ / ਕਾਰਜਕਾਰੀ ਇੰਜੀਨੀਅਰ',
     startBtn: 'ਸਹਾਇਕ ਸ਼ੁਰੂ ਕਰੋ →',
   },
@@ -92,6 +98,7 @@ const NICCI_LANGUAGES = {
     namePrompt: '2. அதிகாரி பெயர் மற்றும் பதவியை உள்ளிடவும்',
     splashSubtitle: 'தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையம் AI',
     greeting: (name) => `வணக்கம் ${name}! நான் நிக்கி, தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர். உங்களுக்கு எப்படி உதவலாம்?`,
+    greetingPhonetic: (name) => `Vanakkam ${name}! Naan Nikki, Dharti nila kaiyagappaduthal kattupaattu maiyatthin digital udhavi-yaalar. Ungalukku eppadi udhavalaam?`,
     welcome1: (name) => `வணக்கம் ${name}`,
     welcome2: () => `நான் <strong>NICCI</strong>, DHARTI தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் டிஜிட்டல் உதவியாளர்.`,
     welcome3: () => `இன்று நான் உங்களுக்கு எவ்வாறு உதவலாம்?`,
@@ -104,6 +111,7 @@ const NICCI_LANGUAGES = {
       { q: 'குஜராத் மற்றும் பஞ்சாபில் நெடுஞ்சாலை தேடு',          label: '🔍 நெடுஞ்சாலை தேடல்' },
     ],
     voiceOn:  'குரல் இயக்கப்பட்டது. நான் பதில்களை சத்தமாகச் சொல்வேன்.',
+    voiceOnPhonetic: 'Kural iyakkappattadhu. Naan badhilgalai satthamaaga solvayn.',
     namePlaceholder: 'எ.கா. ஆட்சியர் சர்மா / நிர்வாக பொறியாளர்',
     startBtn: 'உதவியாளரைத் தொடங்கு →',
   },
@@ -114,6 +122,7 @@ const NICCI_LANGUAGES = {
     namePrompt: '2. अधिकाऱ्याचे नाव व पद प्रविष्ट करा',
     splashSubtitle: 'राष्ट्रीय भूमी संपादन नियंत्रण केंद्र AI सहाय्यक',
     greeting: (name) => `नमस्कार ${name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
+    greetingPhonetic: (name) => `Namaskar ${name}! Mee Nikki aahe, Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak. Mee tumchi kashi madat karoo?`,
     welcome1: (name) => `नमस्कार ${name}`,
     welcome2: () => `मी <strong>NICCI</strong> आहे, DHARTI राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक.`,
     welcome3: () => `आज मी तुमची कोणत्या विषयावर मदत करू?`,
@@ -126,6 +135,7 @@ const NICCI_LANGUAGES = {
       { q: 'गुजरात आणि पंजाबमधील कॉरिडॉर शोधा',          label: '🔍 कॉरिडॉर शोध' },
     ],
     voiceOn:  'व्हॉइस नॅरेशन सुरू. मी माझ्या उत्तरे बोलेन.',
+    voiceOnPhonetic: 'Voice narration suru. Mee maajhi uttare boleen.',
     namePlaceholder: 'उदा. जिल्हाधिकारी शर्मा / कार्यकारी अभियंता',
     startBtn: 'सहाय्यक सुरू करा →',
   },
@@ -136,6 +146,7 @@ const NICCI_LANGUAGES = {
     namePrompt: '2. అధికారి పేరు మరియు హోదా నమోదు చేయండి',
     splashSubtitle: 'జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం AI సహాయకురాలు',
     greeting: (name) => `నమస్కారం ${name}! నేను నిక్కి, ధర్తి జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను. మీకు ఎలా సహాయపడగలను?`,
+    greetingPhonetic: (name) => `Namaskaram ${name}! Nenu Nikki, Dharti jaatheeya bhoo sekarana niyantrana kendram digital sahaayakuraalanu. Meeku ela sahaayapadagalanu?`,
     welcome1: (name) => `నమస్కారం ${name}`,
     welcome2: () => `నేను <strong>NICCI</strong>, DHARTI జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను.`,
     welcome3: () => `ఈ రోజు నేను మీకు ఎలా సహాయపడగలను?`,
@@ -148,6 +159,7 @@ const NICCI_LANGUAGES = {
       { q: 'గుజరాత్ మరియు పంజాబ్‌లో కారిడార్లు వెతకండి', label: '🔍 కారిడార్ శోధన' },
     ],
     voiceOn:  'వాయిస్ నేరేషన్ ప్రారంభమైంది. నేను సమాధానాలు పోలుస్తాను.',
+    voiceOnPhonetic: 'Voice narration praarambhamaindi. Nenu samaadhaanaalu polusthaanu.',
     namePlaceholder: 'ఉదా. కలెక్టర్ శర్మ / ఎగ్జిక్యూటివ్ ఇంజనీర్',
     startBtn: 'సహాయకురాలిని ప్రారంభించు →',
   },
@@ -159,6 +171,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "कॉरिडोर कब्ज़ा रुकावट एवं पीसीआई अनलॉक विश्लेषण",
       direct_answer: "बेंगलुरु-चेन्नई पैकेज IV पर वर्तमान में भौतिक निरंतरता सूचकांक (PCI) 41.7% है। किमी 5.0 से 6.5 पर पार्सल P-118 के कारण कार्य रुका हुआ है। इस एक पार्सल के विवाद का समाधान होने से +5.00 किमी का निरंतर निर्माण रास्ता खुल जाएगा और पीसीआई 83.3% हो जाएगी।",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 par vartamaan mein bhautik nirantarata soochkaank P. C. I. 41.7% hai. Kilo-metre 5.0 se 6.5 par parcel P 118 ke kaaran kaarya ruka hua hai. Is ek parcel ke vivad ka samadhan hone se 5.00 kilo-metre ka nirantar nirmaan raasta khul jaayega aur P. C. I. 83.3% ho jaayegi.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 38 (कब्ज़े से पूर्व पूर्ण मुआवज़ा अनिवार्य); राष्ट्रीय राजमार्ग अधिनियम 1956 धारा 3D",
       category_tag: "रुकावट निवारण (PCI)",
       verified_tag: "✓ सत्यापित",
@@ -170,6 +183,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "न्यायालय स्थगन आदेश एवं विधिक स्थिति ऑडिट",
       direct_answer: "कर्नाटक उच्च न्यायालय की रिट याचिका संख्या 4021/2023 (सुरेश कुमार बनाम राज्य व NHAI) के अंतर्गत पार्सल P-118 (किमी 5.0 - 6.5) पर न्यायिक रोक लागू है। यह रोक उत्तराधिकार विवाद एवं राजस्व अभिलेख (10,000 वर्ग मी) व कैडस्ट्रल सर्वे (11,500 वर्ग मी) के बीच 15% विसंगति के कारण लगी है।",
+      spoken_phonetic: "Karnataka uchha nyayalaya ki writ petition sankhya 4021 of 2023 ke antargat parcel P 118 par nyayik rok laagu hai. Yeh rok uttaradhikar vivad evam revenue record aur cadastral survey ke beech 15 pratishat visangati ke kaaran lagi hai.",
       statutory_authority: "भारतीय संविधान अनुच्छेद 226; राष्ट्रीय राजमार्ग अधिनियम 1956 धारा 3C/3D",
       category_tag: "न्यायालय वाद (LITIGATION)",
       verified_tag: "✓ प्रमाणित आदेश",
@@ -180,6 +194,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA सामाजिक सुरक्षा एवं नियम-4 अनुपालन ऑडिट",
       direct_answer: "बेंगलुरु-चेन्नई पैकेज IV के सामाजिक प्रभाव आकलन (SIA) में 10 परिवारों का सर्वेक्षण किया गया। जहाँ 6 भू-स्वामियों को धारा 23 अवार्ड में शामिल किया गया है, वहीं 4 आजीविका-निर्भर असुरक्षित परिवार (HH-7 से HH-10) मसौदा अवार्ड में छूट गए थे। धरती नियम-4 के तहत असुरक्षित नागरिकों की सुरक्षा हेतु कब्ज़ा हस्तांतरण पर रोक लगाई गई है।",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 ke samajik prabhav aakalan mein 10 parivaaron ka survey kiya gaya. Jahaan 6 bhoo-swamiyon ko Section 23 award mein shaamil kiya gaya hai, vahin 4 ajeevika-nirbhar asurakshit parivaar draft award mein chhoot gaye the. Dharti Niyam 4 ke tehat kabza hastantaran par rok lagayi gayi hai.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 16 एवं धारा 31 (पुनर्वास एवं पुनर्स्थापन योजना); धरती नियम 4",
       category_tag: "सामाजिक सुरक्षा (SIA)",
       verified_tag: "✓ सुरक्षा कवच",
@@ -190,6 +205,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-सूत्रीय साक्ष्य गेट एवं विसंगति क्वारंटीन",
       direct_answer: "दिल्ली-अमृतसर-कटरा (NE-5) पर प्रस्ताव EC24B012PB109231 को 7-सूत्रीय साक्ष्य इंजन द्वारा क्वारंटीन किया गया है क्योंकि वन डायवर्जन क्षेत्र 52.4 हेक्टेयर से सीधे 5,240 हेक्टेयर (100 गुना वृद्धि) दर्ज हुआ था। गलत मुआवज़ा भुगतान रोकने के लिए ऑटोमेटेड सर्किट ब्रेकर सक्रिय किया गया है।",
+      spoken_phonetic: "Delhi-Amritsar-Katra expressway par prastaav ko 7-sootriye saakshya engine dwara quarantine kiya gaya hai, kyonki forest diversion area 52.4 hectare se seedhe 5,240 hectare darj hua tha. Automated circuit breaker sakriya kiya gaya hai.",
       statutory_authority: "धरती 7-सूत्रीय साक्ष्य गेट (नियम 5: क्षेत्रफल सीमा सुसंगतता; नियम 1: अधिकृत स्रोत)",
       category_tag: "साक्ष्य सत्यापन",
       verified_tag: "✓ क्वारंटीन सक्रिय",
@@ -200,6 +216,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "आधिकारिक जियोटैग्ड दस्तावेज प्रमाण एवं सीमा",
       direct_answer: "कुंदाना गाँव में पार्सल P-118 का जियोटैग्ड सर्वे प्रमाण DGPS निर्देशांक 13.2410° N, 77.6812° E पर सत्यापित है। सड़क परिवहन मंत्रालय के क्षेत्रीय कार्यालय द्वारा स्टेज-1 वन मंज़ूरी पत्र जारी किया गया है, जो RFC 6234 SHA-256 डिजिटल सील द्वारा प्रमाणित है।",
+      spoken_phonetic: "Kundana gaon mein parcel P 118 ka geotagged survey pramaan D. G. P. S. coordinates 13.2410 North, 77.6812 East par satyapit hai. Sadak Parivahan Mantralaya dwara Stage-1 forest clearance patra jari kiya gaya hai jo SHA-256 digital seal dwara pramanit hai.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 धारा 38 एवं वन संरक्षण अधिनियम 1980",
       category_tag: "जियोटैग प्रमाण",
       verified_tag: "✓ SHA-256 सील",
@@ -211,6 +228,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15-पोर्टल एकीकृत डेटा स्क्रैपर हब",
       direct_answer: "धरती मंच 15 राज्यों के भूमि रिकॉर्ड पोर्टल (भूमि कर्नाटक, AnyRoR गुजरात, PLRS पंजाब, भूलेख यूपी), ई-कोर्ट्स वाद पंजी एवं भूमिराशि से एक साथ डेटा प्राप्त करता है। सभी 6 राष्ट्रीय कॉरिडोर वास्तविक समय में समकालिक हैं।",
+      spoken_phonetic: "Dharti manch 15 rajyon ke bhoomi record portal, e-Courts vaad panji evam BhoomiRashi se ek saath data praapt karta hai. Sabhi 6 rashtriya corridor real-time mein samakalik hain.",
       statutory_authority: "डिजिटल इंडिया भूमि अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP) एवं भूमिराशि",
       category_tag: "एकीकृत स्क्रैपर",
       verified_tag: "✓ रीयल-टाइम सिंक",
@@ -222,6 +240,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "धरती वैधानिक मूल्यांकन",
       direct_answer: "धरती भारत का राष्ट्रीय भूमि अधिग्रहण एवं अवसंरचना नियंत्रण मंच है, जो धारा 3A से 3G तक की वैधानिक प्रक्रियाओं, 2013 अधिनियम के मुआवज़ा गणित एवं न्यायालयी स्टे की रीयल-टाइम निगरानी करता है।",
+      spoken_phonetic: "Dharti Bharat ka rashtriya bhoomi adhigrahan evam avasanrachna niyantran manch hai, jo Section 3A se 3G tak ki vaidhanik prakriyaon aur adalat stay ki real-time nigrani karta hai.",
       statutory_authority: "भूमि अधिग्रहण कानून 2013 एवं राष्ट्रीय राजमार्ग अधिनियम 1956",
       category_tag: "कंट्रोल प्लेन",
       verified_tag: "✓ अधिकृत",
@@ -234,6 +253,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "ਕੌਰੀਡੋਰ ਕਬਜ਼ਾ ਰੁਕਾਵਟ ਅਤੇ PCI ਅਨਲੌਕ ਆਡਿਟ",
       direct_answer: "ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਪੈਕੇਜ IV ਵਿੱਚ ਭੌਤਿਕ ਨਿਰੰਤਰਤਾ ਸੂਚਕਾਂਕ (PCI) ਇਸ ਵੇਲੇ 41.7% ਹੈ। ਕਿਲੋਮੀਟਰ 5.0 ਤੋਂ 6.5 ਤੱਕ ਪਾਰਸਲ P-118 ਕਾਰਨ ਕੰਮ ਰੁਕਿਆ ਹੋਇਆ ਹੈ। ਇਸ ਇੱਕ ਪਾਰਸਲ ਦੇ ਨਿਪਟਾਰੇ ਨਾਲ +5.00 ਕਿਲੋਮੀਟਰ ਦਾ ਲਗਾਤਾਰ ਨਿਰਮਾਣ ਰਸਤਾ ਖੁੱਲ੍ਹ ਜਾਵੇਗਾ ਅਤੇ PCI ਵਧ ਕੇ 83.3% ਹੋ ਜਾਵੇਗਾ।",
+      spoken_phonetic: "Bengaluru-Chennai package 4 vich bhautik nirantarta soochak P. C. I. is vele 41.7% hai. Kilometre 5.0 ton 6.5 tak parcel P 118 kaaran kamm rukia hoia hai. Is ikk parcel de nipatare naal panj kilometre da lagataar nirmaan rasta khull jaavega ate P. C. I. vadh ke 83.3% ho jaavega.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 38 (ਕਬਜ਼ੇ ਤੋਂ ਪਹਿਲਾਂ ਪੂਰਾ ਮੁਆਵਜ਼ਾ ਲਾਜ਼ਮੀ); ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956 ਧਾਰਾ 3D",
       category_tag: "ਰੁਕਾਵਟ ਨਿਵਾਰਨ (PCI)",
       verified_tag: "✓ ਪ੍ਰਮਾਣਿਤ",
@@ -245,6 +265,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "ਅਦਾਲਤੀ ਸਟੇਅ ਹੁਕਮ ਅਤੇ ਕਾਨੂੰਨੀ ਸਥਿਤੀ ਆਡਿਟ",
       direct_answer: "ਕਰਨਾਟਕ ਹਾਈ ਕੋਰਟ ਦੀ ਰਿੱਟ ਪਟੀਸ਼ਨ ਨੰਬਰ 4021/2023 (ਸੁਰੇਸ਼ ਕੁਮਾਰ ਬਨਾਮ ਸਰਕਾਰ ਅਤੇ NHAI) ਅਧੀਨ ਪਾਰਸਲ P-118 (ਕਿਲੋਮੀਟਰ 5.0 - 6.5) 'ਤੇ ਅਦਾਲਤੀ ਰੋਕ ਲੱਗੀ ਹੋਈ ਹੈ। ਇਹ ਰੋਕ ਮਾਲਕੀ ਵਿਵਾਦ ਅਤੇ ਰਿਕਾਰਡ ਆਫ਼ ਰਾਈਟਸ (10,000 ਵਰਗ ਮੀਟਰ) ਤੇ ਕੈਡਾਸਟ੍ਰਲ ਸਰਵੇਖਣ (11,500 ਵਰਗ ਮੀਟਰ) ਵਿਚਕਾਰ 15% ਫ਼ਰਕ ਕਾਰਨ ਦਿੱਤੀ ਗਈ ਹੈ।",
+      spoken_phonetic: "Karnataka High Court di writ petition 4021 of 2023 adheen parcel P 118 te adalti rok laggi hoi hai. Eh rok malki vivaad ate revenue record ate cadastral survey vichkaar 15% farak kaaran ditti gayi hai.",
       statutory_authority: "ਭਾਰਤੀ ਸੰਵਿਧਾਨ ਧਾਰਾ 226; ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956 ਧਾਰਾ 3C/3D",
       category_tag: "ਅਦਾਲਤੀ ਕੇਸ",
       verified_tag: "✓ ਸਟੇਅ ਆਰਡਰ",
@@ -255,6 +276,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ ਅਤੇ ਨਿਯਮ-4 ਪਾਲਣਾ ਆਡਿਟ",
       direct_answer: "ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਪੈਕੇਜ IV ਦੇ ਸਮਾਜਿਕ ਪ੍ਰਭਾਵ ਮੁਲਾਂਕਣ (SIA) ਵਿੱਚ 10 ਪਰਿਵਾਰਾਂ ਦਾ ਸਰਵੇਖਣ ਕੀਤਾ ਗਿਆ। ਜਿੱਥੇ 6 ਜ਼ਮੀਨ ਮਾਲਕਾਂ ਨੂੰ ਧਾਰਾ 23 ਐਵਾਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ ਹੈ, ਉੱਥੇ 4 ਰੋਜ਼ੀ-ਰੋਟੀ ਨਿਰਭਰ ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰ (HH-7 ਤੋਂ HH-10) ਡਰਾਫਟ ਐਵਾਰਡ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਸਨ। ਧਰਤੀ ਨਿਯਮ-4 ਤਹਿਤ ਅਸੁਰੱਖਿਅਤ ਨਾਗਰਿਕਾਂ ਦੀ ਰੱਖਿਆ ਲਈ ਕਬਜ਼ਾ ਸੌਂਪਣ 'ਤੇ ਰੋਕ ਲਗਾਈ ਗਈ ਹੈ।",
+      spoken_phonetic: "Bengaluru-Chennai package 4 de samaajik prabhaav mulankan vich 10 parivaaraan da survey kita gaya. Jithe 6 zameen malkaanoo Section 23 award vich shaamal kita gaya hai, uthe 4 asurakhit parivaar chhut gaye san. Dharti niyam 4 tehat kabza saunpan te rok lagayi gayi hai.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 16 ਅਤੇ ਧਾਰਾ 31 (ਮੁੜ-ਵਸੇਬਾ ਅਤੇ ਮੁੜ-ਸਥਾਪਨਾ ਯੋਜਨਾ); ਧਰਤੀ ਨਿਯਮ 4",
       category_tag: "ਸਮਾਜਿਕ ਸੁਰੱਖਿਆ (SIA)",
       verified_tag: "✓ ਸੁਰੱਖਿਆ ਕਵਚ",
@@ -265,6 +287,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-ਨਿਯਮੀ ਸਬੂਤ ਗੇਟ ਅਤੇ ਅਸੰਗਤਤਾ ਕੁਆਰੰਟੀਨ",
       direct_answer: "ਦਿੱਲੀ-ਅੰਮ੍ਰਿਤਸਰ-ਕਟੜਾ (NE-5) 'ਤੇ ਤਜਵੀਜ਼ EC24B012PB109231 ਨੂੰ 7-ਨਿਯਮੀ ਸਬੂਤ ਇੰਜਣ ਦੁਆਰਾ ਕੁਆਰੰਟੀਨ ਕੀਤਾ ਗਿਆ ਹੈ ਕਿਉਂਕਿ ਜੰਗਲਾਤ ਖੇਤਰ 52.4 ਹੈਕਟੇਅਰ ਤੋਂ ਸਿੱਧਾ 5,240 ਹੈਕਟੇਅਰ (100 ਗੁਣਾ ਵਾਧਾ) ਹੋ ਗਿਆ ਸੀ। ਗ਼ਲਤ ਮੁਆਵਜ਼ਾ ਰੋਕਣ ਲਈ ਆਟੋਮੈਟਿਕ ਸਰਕਟ ਬ੍ਰੇਕਰ ਲਗਾਇਆ ਗਿਆ ਹੈ।",
+      spoken_phonetic: "Delhi-Amritsar-Katra te tajveez noo saat niyam saboot engine dwaara quarantine kita gaya hai, kyonki forest area 52.4 hectare ton sidha 5,240 hectare darj hoia si. Galat muaavza rokan layi automated circuit breaker lagaya gaya hai.",
       statutory_authority: "ਧਰਤੀ 7-ਨਿਯਮੀ ਸਬੂਤ ਗੇਟ (ਨਿਯਮ 5: ਰਕਬਾ ਸੀਮਾ ਜਾਂਚ; ਨਿਯਮ 1: ਅਧਿਕਾਰਤ ਸਰੋਤ)",
       category_tag: "ਸਬੂਤ ਜਾਂਚ",
       verified_tag: "✓ ਕੁਆਰੰਟੀਨ",
@@ -275,6 +298,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "ਅਧਿਕਾਰਤ ਜੀਓਟੈਗਡ ਦਸਤਾਵੇਜ਼ ਸਬੂਤ ਅਤੇ ਸੀਮਾ",
       direct_answer: "ਕੁੰਦਨਾ ਪਿੰਡ ਵਿੱਚ ਪਾਰਸਲ P-118 ਦਾ ਜੀਓਟੈਗਡ ਸਰਵੇਖਣ ਸਬੂਤ DGPS ਨਿਰਦੇਸ਼ਾਂਕ 13.2410° N, 77.6812° E 'ਤੇ ਤਸਦੀਕ ਕੀਤਾ ਗਿਆ ਹੈ। ਸੜਕੀ ਆਵਾਜਾਈ ਮੰਤਰਾਲੇ ਦੇ ਖੇਤਰੀ ਦਫ਼ਤਰ ਵੱਲੋਂ ਸਟੇਜ-1 ਜੰਗਲਾਤ ਪ੍ਰਵਾਨਗੀ ਪੱਤਰ ਜਾਰੀ ਕੀਤਾ ਗਿਆ ਹੈ, ਜੋ RFC 6234 SHA-256 ਡਿਜੀਟਲ ਸੀਲ ਦੁਆਰਾ ਸੁਰੱਖਿਅਤ ਹੈ।",
+      spoken_phonetic: "Kundana pind vich parcel P 118 da geotagged survey saboot D. G. P. S. coordinates 13.2410 North, 77.6812 East te tasdeeq kita gaya hai. MoRTH vallon Stage-1 forest clearance patra jaari kita gaya hai jo SHA-256 digital seal dwaara surakhit hai.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਧਾਰਾ 38 ਅਤੇ ਜੰਗਲਾਤ ਸੁਰੱਖਿਆ ਐਕਟ 1980",
       category_tag: "ਜੀਓਟੈਗ ਸਬੂਤ",
       verified_tag: "✓ SHA-256 ਸੀਲ",
@@ -286,6 +310,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15-ਪੋਰਟਲ ਏਕੀਕ੍ਰਿਤ ਡਾਟਾ ਸਕ੍ਰੈਪਰ ਹੱਬ",
       direct_answer: "ਧਰਤੀ ਪਲੇਟਫਾਰਮ 15 ਰਾਜਾਂ ਦੇ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਪੋਰਟਲਾਂ (ਪੀ.ਐਲ.ਆਰ.ਐਸ ਪੰਜਾਬ, ਭੂਮੀ ਕਰਨਾਟਕ, AnyRoR ਗੁਜਰਾਤ, ਭੂਲੇਖ ਯੂ.ਪੀ.), ਈ-ਕੋਰਟਸ ਅਤੇ ਭੂਮੀਰਾਸ਼ੀ ਤੋਂ ਲਗਾਤਾਰ ਡਾਟਾ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ। ਸਾਰੇ 6 ਕੌਮੀ ਕੌਰੀਡੋਰ ਰੀਅਲ-ਟਾਈਮ ਵਿੱਚ ਅੱਪਡੇਟ ਹਨ।",
+      spoken_phonetic: "Dharti platform 15 raajaan de zameeni record portalaan, e-Courts ate BhoomiRashi ton lagataar data praapt karda hai. Saare 6 rashtriya corridor real-time vich update han.",
       statutory_authority: "ਡਿਜੀਟਲ ਇੰਡੀਆ ਜ਼ਮੀਨੀ ਰਿਕਾਰਡ ਆਧੁਨਿਕੀਕਰਨ ਪ੍ਰੋਗਰਾਮ (DILRMP) ਅਤੇ ਭੂਮੀਰਾਸ਼ੀ",
       category_tag: "ਏਕੀਕ੍ਰਿਤ ਸਕ੍ਰੈਪਰ",
       verified_tag: "✓ ਰੀਅਲ-ਟਾਈਮ",
@@ -297,6 +322,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "ਧਰਤੀ ਕਾਨੂੰਨੀ ਮੁਲਾਂਕਣ",
       direct_answer: "ਧਰਤੀ ਭਾਰਤ ਦਾ ਕੌਮੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਅਤੇ ਬੁਨਿਆਦੀ ਢਾਂਚਾ ਕੰਟਰੋਲ ਪਲੇਨ ਹੈ, ਜੋ ਧਾਰਾ 3A ਤੋਂ 3G ਤੱਕ ਦੀਆਂ ਕਾਨੂੰਨੀ ਪ੍ਰਕਿਰਿਆਵਾਂ, 2013 ਐਕਟ ਦੇ ਮੁਆਵਜ਼ਾ ਗਣਿਤ ਅਤੇ ਅਦਾਲਤੀ ਸਟੇਅ ਦੀ ਰੀਅਲ-ਟਾਈਮ ਨਿਗਰਾਨੀ ਕਰਦਾ ਹੈ।",
+      spoken_phonetic: "Dharti Bharat da rashtriya zameen praapti ate buniyaadi dhaancha control plane hai, jo Section 3A ton 3G tak di kanooni prakriya ate court stay di nigrani karda hai.",
       statutory_authority: "ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕਾਨੂੰਨ 2013 ਅਤੇ ਕੌਮੀ ਰਾਜਮਾਰਗ ਐਕਟ 1956",
       category_tag: "ਕੰਟਰੋਲ ਪਲੇਨ",
       verified_tag: "✓ ਅਧਿਕਾਰਤ",
@@ -309,6 +335,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "நெடுஞ்சாலை கையகப்படுத்தல் தடை & PCI திறப்பு ஆய்வு",
       direct_answer: "பெங்களூரு-சென்னை நெடுஞ்சாலை தொகுப்பு IV இல் தொடர்ச்சி குறியீடு (PCI) தற்போது 41.7% ஆக உள்ளது. கி.மீ 5.0 முதல் 6.5 வரை சர்வே எண் P-118 காரணமாக பணிகள் முடங்கியுள்ளன. இந்த ஒரு நிலப்பகுதியை தீர்ப்பதன் மூலம் +5.00 கி.மீ தொடர் கட்டுமான பாதை திறக்கப்பட்டு PCI 83.3% ஆக உயரும்.",
+      spoken_phonetic: "Bengaluru-Chennai nedunjaalai thoguppu 4 il thodarchi kureeyeeddu P. C. I. tharpoadhu 41.7% aaga ulladhu. Kilo-meettar 5.0 mudhal 6.5 varai survey en P 118 kaaranamaaga panigal mudangiyullana. Indha oru nilappagudhiyai theerppadhan moolam 5.00 kilo-meettar thodar kattumaana paadhai thirakkappattu P. C. I. 83.3% aaga uyarum.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 38; தேசிய நெடுஞ்சாலைகள் சட்டம் 1956 பிரிவு 3D",
       category_tag: "தடை தீர்வு (PCI)",
       verified_tag: "✓ சரிபார்க்கப்பட்டது",
@@ -320,6 +347,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "நீதிமன்ற இடைக்கால தடை & சட்ட ஆய்வு",
       direct_answer: "கர்நாடக உயர்நீதிமன்ற ரிட் மனு 4021/2023 கீழ் சர்வே எண் P-118 இல் நீதிமன்ற தடை அமலில் உள்ளது. பட்டா உரிமை சர்ச்சை மற்றும் நில அளவீட்டில் 15% பரப்பளவு வேறுபாடு காரணமாக இந்த தடை உத்தரவு பிறப்பிக்கப்பட்டுள்ளது.",
+      spoken_phonetic: "Karnataka uyar needhimandram writ manu 4021 of 2023 keezh survey en P 118 il needhimandra thadai amallil ulladhu. Patta urimai sarchai matrum nila alaveettil 15% parappalavu vaerupaadu kaaranamaaga indha thadai utharavu pirapikkappattulladhu.",
       statutory_authority: "இந்திய அரசியலமைப்பு பிரிவு 226; தேசிய நெடுஞ்சாலைகள் சட்டம் 1956 பிரிவு 3C/3D",
       category_tag: "நீதிமன்ற வழக்கு",
       verified_tag: "✓ தடை ஆணை",
@@ -330,6 +358,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA சமூக பாதுகாப்பு மற்றும் விதி-4 தணிக்கை",
       direct_answer: "பெங்களூரு-சென்னை நெடுஞ்சாலைக்கான சமூக தாக்க மதிப்பீட்டில் (SIA) 10 குடும்பங்கள் ஆய்வு செய்யப்பட்டன. இதில் 6 பட்டாதாரர்கள் இழப்பீட்டு பட்டியலில் உள்ள நிலையில், வாழ்வாதாரத்தை மட்டுமே நம்பியுள்ள 4 எளிய குடும்பங்கள் (HH-7 முதல் HH-10) விடுபட்டுள்ளன. விதி 4 இன் கீழ் எளிய மக்களை பாதுகாக்க நிலம் கையகப்படுத்துதல் தற்காலிகமாக நிறுத்தப்பட்டுள்ளது.",
+      spoken_phonetic: "Bengaluru-Chennai nedunjaalaikkaana samooga thaakka madhippeeddil 10 kudumbangal aayvu seyyappattana. Idhil 6 pattaadhaarangal izhappeeddu pattiyallil ulla nilaiyil, 4 eliya kudumbangal vidupattullana. Vidhi 4 keezh eliya makkalai paadhukaakka nilam kaiyagappaduthal nirutthappattulladhu.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 16 & 31; தர்த்தி விதி 4",
       category_tag: "சமூக பாதுகாப்பு",
       verified_tag: "✓ பாதுகாப்பு கவசம்",
@@ -340,6 +369,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-விதி சான்று சரிபார்ப்பு & முரண்பாடு தனிமைப்படுத்தல்",
       direct_answer: "டெல்லி-அமிர்தசரஸ் நெடுஞ்சாலையில் முன்மொழிவு EC24B012PB109231 இல் காடு பயன்பாட்டு பரப்பு 52.4 ஹெக்டேரிலிருந்து 5,240 ஹெக்டேராக (100 மடங்கு) தவறாக பதிவானதால் கணினி தானாகவே இழப்பீட்டு விடுவிப்பை நிறுத்தியுள்ளது.",
+      spoken_phonetic: "Delhi-Amritsar nedunjaalaiyil kaadu payanpaattu parappu 52.4 hectare il irundhu 5,240 hectare aaga thavaraaga padhivaana kaaranathaal kanini thaanagavae izhappeeddu viduvippai nirutthiyulladhu.",
       statutory_authority: "தர்த்தி 7-விதி சரிபார்ப்பு முறை",
       category_tag: "சான்று சரிபார்ப்பு",
       verified_tag: "✓ தனிமைப்படுத்தப்பட்டது",
@@ -350,6 +380,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "அதிகாரப்பூர்வ புவிசார் சான்று & எல்லை",
       direct_answer: "குந்தனா கிராமத்தில் சர்வே எண் P-118 க்கான DGPS அட்சரேகை 13.2410° N, 77.6812° E இல் உறுதி செய்யப்பட்டுள்ளது. சாலை போக்குவரத்து அமைச்சகத்தின் முதற்கட்ட வன அனுமதி கடிதம் RFC 6234 SHA-256 டிஜிட்டல் முத்திரையுடன் இணைக்கப்பட்டுள்ளது.",
+      spoken_phonetic: "Kundana kiraamatthil survey en P 118 kkaana D. G. P. S. coordinates 13.2410 North, 77.6812 East il urudhi seyyappattulladhu. Saalai pokkuvaratthu amaichagatthin mudharkatta vana anumadhi kadidham SHA-256 digital mutthirayudan inaikka-pattulladhu.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013 பிரிவு 38",
       category_tag: "புவிசார் சான்று",
       verified_tag: "✓ SHA-256 முத்திரை",
@@ -361,6 +392,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15 மாநில நில தகவல் மைய ஒருங்கிணைப்பு",
       direct_answer: "தர்த்தி தளம் 15 மாநிலங்களின் நில பதிவேடுகள் (பூமி கர்நாடகா, குஜராத், பஞ்சாப், உ.பி), நீதிமன்ற பதிவுகள் மற்றும் பூமி ராசி தளத்துடன் உடனுக்குடன் இணைந்து 6 தேசிய நெடுஞ்சாலைகளை கண்காணிக்கிறது.",
+      spoken_phonetic: "Dharti thalam 15 maanilangalin nila padhivaedugal, needhimandra padhivugal matrum BhoomiRashi thalatthudan udanukku udan inaindhu 6 thesiya nedunjaalaigalai kankaannikkiradhu.",
       statutory_authority: "டிஜிட்டல் இந்தியா நில ஆவண நவீனமயமாக்கல் திட்டம் (DILRMP)",
       category_tag: "ஒருங்கிணைந்த மையம்",
       verified_tag: "✓ நிகழ்நேர இணைப்பு",
@@ -372,6 +404,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "தர்த்தி சட்ட மதிப்பீடு",
       direct_answer: "தர்த்தி என்பது தேசிய நில கையகப்படுத்தல் மற்றும் கட்டமைப்பு கட்டுப்பாட்டு மையம். இது பிரிவு 3A முதல் 3G வரையிலான சட்ட நடைமுறைகள் மற்றும் இழப்பீட்டு கணக்கீடுகளை துல்லியமாக கண்காணிக்கிறது.",
+      spoken_phonetic: "Dharti enbadhu thesiya nila kaiyagappaduthal matrum kattamaippu kattupaattu maiyam. Idhu pirivu 3A mudhal 3G varaiyilaana satta nadavadikkaigalai thulliyamaaga kankaannikkiradhu.",
       statutory_authority: "நிலம் கையகப்படுத்தல் சட்டம் 2013",
       category_tag: "கட்டுப்பாட்டு மையம்",
       verified_tag: "✓ அதிகாரப்பூர்வ",
@@ -384,6 +417,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "कॉरिडॉर ताबा अडथळा व PCI अनलॉक विश्लेषण",
       direct_answer: "बेंगळुरू-चेन्नई पॅकेज IV वर प्रत्यक्ष सातत्य निर्देशांक (PCI) सध्या 41.7% आहे. किमी 5.0 ते 6.5 दरम्यान पार्सल P-118 मुळे काम थांबले आहे. या एका पार्सलचा वाद सोडवल्यास +5.00 किमी सलग रस्ता मोकळा होईल आणि PCI 83.3% पर्यंत वाढेल.",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 var pratyaksha saatatya nirdeshank P. C. I. sadhya 41.7% aahe. Kilo-metre 5.0 te 6.5 darmiyan parcel P 118 mule kaam thamb-le aahe. Yaa eka parcel-chaa vaad sodavlyaas 5.00 kilo-metre salag rastaa mokla ho-eel aani P. C. I. 83.3% paryant vaadhel.",
       statutory_authority: "भूसंपादन कायदा 2013 कलम 38; राष्ट्रीय महामार्ग कायदा 1956 कलम 3D",
       category_tag: "अडथळा निवारण (PCI)",
       verified_tag: "✓ प्रमाणित",
@@ -395,6 +429,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "न्यायालयीन स्थगिती आदेश व कायदेशीर ऑडिट",
       direct_answer: "कर्नाटक उच्च न्यायालय रिट याचिका क्र. 4021/2023 अंतर्गत पार्सल P-118 वर न्यायालयीन स्थगिती लागू आहे. वारस हक्क वाद व 7/12 क्षेत्रफळ आणि मोजणी सर्वेक्षणात 15% तफावत आढळल्यामुळे हा स्थगिती आदेश देण्यात आला आहे.",
+      spoken_phonetic: "Karnataka uchha nyayalay writ yaachika kramank 4021 of 2023 antargat parcel P 118 var nyayaleen sthagitee laagu aahe. Vaaras hakka vaad aani saat-baara kshetraphal va mojani sarvekshanat 15% tafavat aadhal-lyamule haa sthagitee aadesh denyat aala aahe.",
       statutory_authority: "भारतीय संविधान कलम 226; राष्ट्रीय महामार्ग कायदा 1956 कलम 3C/3D",
       category_tag: "न्यायालयीन वाद",
       verified_tag: "✓ स्थगिती आदेश",
@@ -405,6 +440,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA सामाजिक सुरक्षा व नियम-4 अनुपालन ऑडिट",
       direct_answer: "बेंगळुरू-चेन्नई पॅकेज IV च्या सामाजिक प्रभाव मूल्यांकनात 10 कुटुंबांचे सर्वेक्षण झाले. 6 खातेदारांना कलम 23 निवाड्यात समाविष्ट केले असले तरी 4 उपजीविका अवलंबून असणारी दुर्बल कुटुंबे (HH-7 ते HH-10) वगळली गेली होती. धरती नियम-4 नुसार दुर्बल कुटुंबांच्या संरक्षणासाठी ताबा हस्तांतरणावर बंदी घालण्यात आली आहे.",
+      spoken_phonetic: "Bengaluru-Chennai Package 4 chya samajik prabhav mulyankanat 10 kutumbaanché sarvekshan zhaale. Sahaa khaatedaaraanna Section 23 nivaadyaat samavishta kele asle tari 4 durbal kutumbé vagalli geli hoti. Dharti niyam 4 nusar taabaa hastantaranavar bandee ghalnyat aali aahe.",
       statutory_authority: "भूसंपादन कायदा 2013 कलम 16 व 31; धरती नियम 4",
       category_tag: "सामाजिक सुरक्षा (SIA)",
       verified_tag: "✓ सुरक्षा कवच",
@@ -415,6 +451,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-सूत्री पुरावा तपासणी व विसंगती क्वारंटाइन",
       direct_answer: "दिल्ली-अमृतसर-कटरा महामार्गावरील प्रस्ताव EC24B012PB109231 मध्ये वनक्षेत्र 52.4 हेक्टरवरून थेट 5,240 हेक्टर (100 पट वाढ) नोंदवले गेल्यामुळे प्रणालीने चुकीचे वाटप रोखण्यासाठी हा प्रस्ताव क्वारंटाइन केला आहे.",
+      spoken_phonetic: "Delhi-Amritsar-Katra mahamarga-vareel prastaav EC24B012PB109231 madhye van-kshetra 52.4 hectare varun thet 5,240 hectare nondavle gelyamule pranalinee haa prastaav quarantine kela aahe.",
       statutory_authority: "धरती 7-सूत्री पुरावा प्रणाली",
       category_tag: "पुरावा पडताळणी",
       verified_tag: "✓ क्वारंटाइन",
@@ -425,6 +462,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "अधिकृत जिओटॅग दस्तऐवज पुरावा व सीमा",
       direct_answer: "कुंदना गावातील पार्सल P-118 चा DGPS जिओटॅग पुरावा 13.2410° N, 77.6812° E वर प्रमाणित झाला आहे. रस्ते वाहतूक मंत्रालयाचे वन मंजुरी पत्र RFC 6234 SHA-256 डिजिटल सीलसह सुरक्षित आहे.",
+      spoken_phonetic: "Kundana gavaateel parcel P 118 chaa D. G. P. S. geotag purava 13.2410 North, 77.6812 East var pramaanit zhaala aahe. Raste Vaahatuk Mantralayache van manzoori patra SHA-256 digital sealsah surakshit aahe.",
       statutory_authority: "भूसंपादन कायदा 2013 कलम 38",
       category_tag: "जिओटॅग पुरावा",
       verified_tag: "✓ SHA-256 सील",
@@ -436,6 +474,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15-पोर्टल एकत्रित डेटा स्क्रॅपर केंद्र",
       direct_answer: "धरती प्लॅटफॉर्म 15 राज्यांचे भूमी अभिलेख (भूमी कर्नाटक, AnyRoR गुजरात, PLRS पंजाब, भूलेख यूपी), ई-कोर्ट्स व भूमीराशी पोर्टलशी रिअल-टाइममध्ये जोडलेले आहे.",
+      spoken_phonetic: "Dharti platform 15 rajyanchi bhoomi abhilekh, e-Courts va BhoomiRashi portal-shee real-time madhye jodlele aahe. Sarva 6 rashtriya corridor update aahet.",
       statutory_authority: "डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP)",
       category_tag: "एकत्रित स्क्रॅपर",
       verified_tag: "✓ रिअल-टाइम सिंक",
@@ -447,6 +486,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "धरती कायदेशीर मूल्यांकन",
       direct_answer: "धरती हे राष्ट्रीय भूसंपादन व पायाभूत सुविधा नियंत्रण केंद्र आहे, जे कलम 3A ते 3G वैधानिक प्रक्रिया व 2013 कायद्यानुसार मोबदल्याची रिअल-टाइम देखरेख करते.",
+      spoken_phonetic: "Dharti he rashtriya bhoosampadan va payabhoot suvidha niyantran kendra aahe, je kalam 3A te 3G vaidhanik prakriya va mobadlyachi real-time dekhrekh karte.",
       statutory_authority: "भूसंपादन कायदा 2013",
       category_tag: "नियंत्रण केंद्र",
       verified_tag: "✓ अधिकृत",
@@ -459,6 +499,7 @@ const NICCI_RESPONSES = {
     'BOTTLENECK_OPTIMIZATION': {
       title: "కారిడార్ స్వాధీన అడ్డంకి & PCI అన్‌లాక్ విశ్లేషణ",
       direct_answer: "బెంగళూరు-చెన్నై ప్యాకేజీ IV లో భౌతిక నిరంతరత సూచిక (PCI) ప్రస్తుతం 41.7% గా ఉంది. కి.మీ 5.0 నుండి 6.5 వద్ద పార్సిల్ P-118 కారణంగా పనులు నిలిచిపోయాయి. ఈ ఒక్క పార్సిల్‌ను పరిష్కరించడం ద్వారా +5.00 కి.మీ నిరంతర నిర్మాణ రహదారి అందుబాటులోకి వచ్చి PCI 83.3% కి పెరుగుతుంది.",
+      spoken_phonetic: "Bengaluru-Chennai package 4 lo bhouthika nirantharatha soochika P. C. I. prasthutham 41.7% gaa undi. Kilo-meeter 5.0 nundi 6.5 vadda parcel P 118 kaaranangaa panulu nilichipoyaayi. Ee okka parcel-nu parishkarinchadam dwaara 5.00 kilo-meeter niranthara nirmaana rahadari andubaatuki vachi P. C. I. 83.3% ki peruguthundi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 38; జాతీయ రహదారుల చట్టం 1956 సెక్షన్ 3D",
       category_tag: "అడ్డంకి పరిష్కారం (PCI)",
       verified_tag: "✓ ధృవీకరించబడింది",
@@ -470,6 +511,7 @@ const NICCI_RESPONSES = {
     'LEGAL_LITIGATION': {
       title: "న్యాయస్థాన స్టే ఆర్డర్లు & చట్టపరమైన ఆడిట్",
       direct_answer: "కర్ణాటక హైకోర్టు రిట్ పిటిషన్ నం. 4021/2023 కింద పార్సిల్ P-118 పై న్యాయస్థాన స్టే అమల్లో ఉంది. యాజమాన్య హక్కుల వివాదం మరియు రెవెన్యూ రికార్డులకు, సర్వే విస్తీర్ణానికి మధ్య 15% తేడా ఉండటం వల్ల ఈ స్టే ఆర్డర్ ఇవ్వబడింది.",
+      spoken_phonetic: "Karnataka High Court writ petition number 4021 of 2023 kinda parcel P 118 pai nyayasthana stay amalloo undi. Yaajamaanya hakkula vivaadam mariyu revenue record-laku survey visteernaniki madhya 15% theda undatam valla ee stay order ivvabadindi.",
       statutory_authority: "భారత రాజ్యాంగం ఆర్టికల్ 226; జాతీయ రహదారుల చట్టం 1956 సెక్షన్ 3C/3D",
       category_tag: "కోర్టు కేసు",
       verified_tag: "✓ స్టే ఆర్డర్",
@@ -480,6 +522,7 @@ const NICCI_RESPONSES = {
     'SIA_SOCIAL_SAFEGUARD': {
       title: "SIA సామాజిక భద్రత & నియమం-4 ఆడిట్",
       direct_answer: "బెంగళూరు-చెన్నై ప్యాకేజీ IV సామాజిక ప్రభావ అంచనా (SIA) లో 10 కుటుంబాలను సర్వే చేశారు. 6 గురు భూ యజమానులకు సెక్షన్ 23 అవార్డును ఖరారు చేయగా, జీవనోపాధిపై ఆధారపడిన 4 బలహీన కుటుంబాలు (HH-7 నుండి HH-10) ముసాయిదా అవార్డులో చేర్చబడలేదు. నిబంధన 4 ప్రకారం బలహీన వర్గాల రక్షణ కోసం స్వాధీనం నిలిపివేయబడింది.",
+      spoken_phonetic: "Bengaluru-Chennai package 4 samaajika prabhaava anchana lo 10 kutumbaalanu survey chesaaru. Aruguru bhoo yajamaanulaku Section 23 award-nu kharaaru cheyaga, 4 balahoona kutumbaalu draft award-lo cherchabadaledu. Niyamam 4 prakaaram swaadheenam nilipivaeyabadindi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 16 & 31; ధర్తి నియమం 4",
       category_tag: "సామాజిక భద్రత (SIA)",
       verified_tag: "✓ రక్షణ కవచం",
@@ -490,6 +533,7 @@ const NICCI_RESPONSES = {
     'EVIDENCE_GATE_INTEGRITY': {
       title: "7-నిబంధనల సాక్ష్య ద్వారం & లోపాల నిర్బంధం",
       direct_answer: "ఢిల్లీ-అమృత్‌సర్-కత్రా హైవేపై ప్రతిపాదన EC24B012PB109231 లో అటవీ విస్తీర్ణం 52.4 హెక్టార్ల నుండి నేరుగా 5,240 హెక్టార్లు (100 రెట్లు) గా తప్పుగా నమోదు కావడం వల్ల వ్యవస్థ స్వయంచాలకంగా నిధుల విడుదలను నిలిపివేసింది.",
+      spoken_phonetic: "Delhi-Amritsar-Katra highway pai prathipaadana lo atavi visteernam 52.4 hectare nundi nerugaa 5,240 hectare gaa thappugaa namodu kaavadam valla vyavastha swayan-chaalangaa nidhula vidudalanu nilipivaesindi.",
       statutory_authority: "ధర్తి 7-నిబంధనల సాక్ష్య ద్వారం",
       category_tag: "సాక్ష్య పరిశీలన",
       verified_tag: "✓ నిర్బంధించబడింది",
@@ -500,6 +544,7 @@ const NICCI_RESPONSES = {
     'GEOTAGGED_DOCUMENT_PROOF': {
       title: "అధికారిక జియోట్యాగ్ పత్రం & సరిహద్దు",
       direct_answer: "కుందన గ్రామంలోని పార్సిల్ P-118 కొరకు DGPS కోఆర్డినేట్స్ 13.2410° N, 77.6812° E వద్ద ధృవీకరించబడింది. రోడ్డు రవాణా మంత్రిత్వ శాఖ జారీ చేసిన ఫారెస్ట్ క్లియరెన్స్ పత్రం RFC 6234 SHA-256 డిజిటల్ సీల్‌తో భద్రపరచబడింది.",
+      spoken_phonetic: "Kundana graamam-loni parcel P 118 koraku D. G. P. S. coordinates 13.2410 North, 77.6812 East vadda dhrveekarinchabadindi. Roddu Ravaana Mantrithva Shaakha jaaree chesina forest clearance pathram SHA-256 digital seal-tho bhadraparachabadindi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013 సెక్షన్ 38",
       category_tag: "జియోట్యాగ్ రుజువు",
       verified_tag: "✓ SHA-256 సీల్",
@@ -511,6 +556,7 @@ const NICCI_RESPONSES = {
     'FEDERATED_SCRAPERS': {
       title: "15 పోర్టల్ సమగ్ర డేటా స్క్రేపర్ హబ్",
       direct_answer: "ధర్తి ప్లాట్‌ఫారమ్ 15 రాష్ట్రాల భూ రికార్డులు (భూమి కర్ణాటక, గుజరాత్, పంజాబ్, యు.పి), ఈ-కోర్టులు మరియు భూమిరాశితో రియల్-టైమ్‌లో అనుసంధానించబడి 6 జాతీయ కారిడార్లను పర్యవేక్షిస్తుంది.",
+      spoken_phonetic: "Dharti platform 15 raashtraala bhoo record-lu, e-Courts mariyu BhoomiRashi-tho real-time-lo anusamdhaaninchabadi 6 jaatheeya corridor-lanu paryavekshisthundi.",
       statutory_authority: "డిజిటల్ ఇండియా ల్యాండ్ రికార్డ్స్ ఆధునీకరణ కార్యక్రమం (DILRMP)",
       category_tag: "సమగ్ర స్క్రేపర్",
       verified_tag: "✓ రియల్-టైమ్ సింక్",
@@ -522,6 +568,7 @@ const NICCI_RESPONSES = {
     'GENERAL_INQUIRY': {
       title: "ధర్తి చట్టబద్ధమైన అంచనా",
       direct_answer: "ధర్తి భారతదేశపు జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం, ఇది సెక్షన్ 3A నుండి 3G వరకు చట్టబద్ధమైన ప్రక్రియలను మరియు పరిహార గణనలను పర్యవేక్షిస్తుంది.",
+      spoken_phonetic: "Dharti Bharatadesapu jaatheeya bhoo sekarana niyantrana kendram, idhi Section 3A nundi 3G varaku chattam-baddhamaina prakriyalanu paryavekshisthundi.",
       statutory_authority: "భూ సేకరణ చట్టం 2013",
       category_tag: "నియంత్రణ కేంద్రం",
       verified_tag: "✓ అధికారిక",
@@ -532,45 +579,303 @@ const NICCI_RESPONSES = {
   }
 };
 
-/* ─── Phonetic Normalization for Natural Speech across Indian Languages ────── */
-function phoneticNormalize(text, lang) {
+/* ─── Phonetic Normalization & Transliteration for Natural Speech ────── */
+function transliterateDevanagari(text) {
+  if (!text) return '';
+  const charMap = {
+    'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au',
+    'क':'ka','ख':'kha','ग':'ga','घ':'gha','ङ':'nga',
+    'च':'cha','छ':'chha','ज':'ja','झ':'jha','ञ':'nya',
+    'ट':'ta','ठ':'tha','ड':'da','ढ':'dha','ण':'na',
+    'त':'ta','थ':'tha','द':'da','ध':'dha','न':'na',
+    'प':'pa','फ':'pha','ब':'ba','भ':'bha','म':'ma',
+    'य':'ya','र':'ra','ल':'la','व':'va','श':'sha','ष':'sha','स':'sa','ह':'ha','ळ':'la',
+    'क्ष':'ksha','ज्ञ':'gya','श्र':'shra',
+    'क़':'qa','ख़':'kha','ग़':'gha','ज़':'za','ड़':'da','ढ़':'dha','फ़':'fa',
+    'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au',
+    'ं':'n','ँ':'n','ः':'h','्':'',
+    '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9','।':'.'
+  };
+  const matras = new Set(['ा','ि','ी','ु','ू','ृ','े','ै','ो','ौ','्']);
+  let res = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const nextCh = text[i + 1];
+    let mapped = charMap[ch];
+    if (mapped !== undefined) {
+      if (nextCh && matras.has(nextCh) && mapped.endsWith('a')) {
+        mapped = mapped.slice(0, -1);
+      }
+      res += mapped;
+    } else {
+      res += ch;
+    }
+  }
+  return res;
+}
+
+function transliterateTamil(text) {
+  if (!text) return '';
+  const charMap = {
+    'அ':'a','ஆ':'aa','இ':'i','ஈ':'ee','உ':'u','ஊ':'oo','எ':'e','ஏ':'ae','ஐ':'ai','ஒ':'o','ஓ':'oa','ஔ':'au',
+    'க':'ka','ங':'nga','ச':'cha','ஞ':'nya','ட':'ta','ண':'na','த':'tha','ந':'na','ப':'pa','ம':'ma',
+    'ய':'ya','ர':'ra','ல':'la','வ':'va','ழ':'zha','ள':'la','ற':'ra','ன':'na',
+    'ஜ':'ja','ஷ':'sha','ஸ':'sa','ஹ':'ha','க்ஷ':'ksha',
+    'ா':'aa','ி':'i','ீ':'ee','ு':'u','ூ':'oo','ெ':'e','ே':'ae','ை':'ai','ொ':'o','ோ':'oa','ௌ':'au',
+    '்':'','ஃ':'ah',
+    '௦':'0','௧':'1','௨':'2','௩':'3','௪':'4','௫':'5','௬':'6','௭':'7','௮':'8','௯':'9'
+  };
+  const matras = new Set(['ா','ி','ீ','ு','ூ','ெ','ே','ை','ொ','ோ','ௌ','்']);
+  let res = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const nextCh = text[i + 1];
+    let mapped = charMap[ch];
+    if (mapped !== undefined) {
+      if (nextCh && matras.has(nextCh) && mapped.endsWith('a')) {
+        mapped = mapped.slice(0, -1);
+      }
+      res += mapped;
+    } else {
+      res += ch;
+    }
+  }
+  return res;
+}
+
+function transliterateTelugu(text) {
+  if (!text) return '';
+  const charMap = {
+    'అ':'a','ఆ':'aa','ఇ':'i','ఈ':'ee','ఉ':'u','ఊ':'oo','ఋ':'ru','ఎ':'e','ఏ':'ae','ఐ':'ai','ఒ':'o','ఓ':'oa','ఔ':'au',
+    'క':'ka','ఖ':'kha','గ':'ga','ఘ':'gha','ఙ':'nga',
+    'చ':'cha','ఛ':'chha','జ':'ja','ఝ':'jha','ఞ':'nya',
+    'ట':'ta','ఠ':'tha','డ':'da','ఢ':'dha','ణ':'na',
+    'త':'tha','థ':'thha','ద':'da','ధ':'dha','న':'na',
+    'ప':'pa','ఫ':'pha','బ':'ba','భ':'bha','మ':'ma',
+    'య':'ya','ర':'ra','ల':'la','ව':'va','శ':'sha','ష':'sha','స':'sa','హ':'ha','ళ':'la','క్ష':'ksha',
+    'ా':'aa','ి':'i','ీ':'ee','ు':'u','ూ':'oo','ృ':'ru','ె':'e','ే':'ae','ై':'ai','ొ':'o','ో':'oa','ౌ':'au',
+    'ం':'m','ః':'h','్':'',
+    '౦':'0','౧':'1','౨':'2','౩':'3','౪':'4','౵':'5','౬':'6','౭':'7','౮':'8','౯':'9'
+  };
+  const matras = new Set(['ా','ి','ీ','ు','ూ','ృ','ె','ే','ై','ొ','ో','ౌ','్']);
+  let res = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const nextCh = text[i + 1];
+    let mapped = charMap[ch];
+    if (mapped !== undefined) {
+      if (nextCh && matras.has(nextCh) && mapped.endsWith('a')) {
+        mapped = mapped.slice(0, -1);
+      }
+      res += mapped;
+    } else {
+      res += ch;
+    }
+  }
+  return res;
+}
+
+function transliterateGurmukhi(text) {
+  if (!text) return '';
+  const charMap = {
+    'ਅ':'a','ਆ':'aa','ਇ':'i','ਈ':'ee','ਉ':'u','ਊ':'oo','ਏ':'e','ਐ':'ai',
+    'ਓ':'o','ਔ':'au','ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਙ':'ng',
+    'ਚ':'ch','ਛ':'chh','ਜ':'j','ਝ':'jh','ਞ':'ny','ਟ':'t','ਠ':'th',
+    'ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh',
+    'ਨ':'n','ਪ':'p','ਫ':'ph','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y',
+    'ਰ':'r','ਲ':'l','ਵ':'v','ਸ':'s','ਹ':'h','ਸ਼':'sh','ਜ਼':'z',
+    'ਲ਼':'l','ਣ਼':'n','ੲ':'i','ੳ':'u','ਾ':'aa','ਿ':'i','ੀ':'ee',
+    'ੁ':'u','ੂ':'oo','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','਼':'',
+    'ੰ':'n','ੱ':'','ਂ':'n','।':'.','੍':'','ੵ':'y',
+    '੦':'0','੧':'1','੨':'2','੩':'3','੪':'4','੫':'5',
+    '੬':'6','੭':'7','੮':'8','੯':'9'
+  };
+  return text.split('').map(ch => charMap[ch] !== undefined ? charMap[ch] : ch).join('');
+}
+
+function phoneticNormalize(text, lang, isFallback = true) {
   if (!text) return '';
   let clean = text
     .replace(/[*_#`[\]()]/g, ' ')
     .replace(/https?:\/\/\S+/g, '')
     .replace(/<[^>]*>/g, ' ');
 
-  if (lang === 'hi-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 करोड़ रुपये')
-      .replace(/₹\s*([\d.]+)\s*(L|lakh)?/gi, '$1 लाख रुपये')
-      .replace(/₹/g, 'रुपये ')
-      .replace(/Ha\b/gi, 'हेक्टेयर')
-      .replace(/km\b/gi, 'किलोमीटर')
-      .replace(/\bNE-7\b/gi, 'एन ई सात एक्सप्रेसवे')
-      .replace(/\bNE-4\b/gi, 'एन ई चार')
-      .replace(/\bNE-5\b/gi, 'एन ई पांच')
-      .replace(/\bNE-2\b/gi, 'एन ई दो')
-      .replace(/\bNH-319B\b/gi, 'एन एच 319 बी')
-      .replace(/\bNHAI\b/gi, 'एन एच ए आई')
-      .replace(/\bPCI\b/gi, 'पी सी आई')
-      .replace(/\bMoRTH\b/gi, 'सड़क परिवहन मंत्रालय')
-      .replace(/\bNICCI\b/gi, 'निक़्क़ी')
-      .replace(/\bDHARTI\b/gi, 'धरती')
-      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'रिट याचिका संख्या $1 बटा $2')
-      .replace(/\bP-118\b/gi, 'पार्सल पी 118')
-      .replace(/\bP-(\d+)\b/gi, 'पार्सल पी $1')
-      .replace(/\bRFCTLARR\b/gi, 'भूमि अधिग्रहण कानून')
-      .replace(/\bDGPS\b/gi, 'डी जी पी एस')
-      .replace(/\bCALA\b/gi, 'सक्षम प्राधिकारी काला');
-  } else if (lang === 'pa-IN') {
-    // ── Gurmukhi → Roman phonetic transliteration ──
-    // Windows has only en-US voices; we must transliterate all Gurmukhi so
-    // the English TTS engine can speak Punjabi text correctly and fully.
+  // Standard abbreviations & acronyms for clean English phonetics
+  clean = clean
+    .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 crore rupees ')
+    .replace(/₹\s*([\d.]+)\s*(L|lakh)?/gi, '$1 lakh rupees ')
+    .replace(/₹/g, 'rupees ')
+    .replace(/\bNE-7\b/gi, 'N. E. 7 expressway')
+    .replace(/\bNE-4\b/gi, 'N. E. 4 expressway')
+    .replace(/\bNE-5\b/gi, 'N. E. 5 expressway')
+    .replace(/\bNE-2\b/gi, 'N. E. 2 expressway')
+    .replace(/\bNH-319B\b/gi, 'National Highway 319 B')
+    .replace(/\bNHAI\b/gi, 'N H A I')
+    .replace(/\bPCI\b/gi, 'P. C. I.')
+    .replace(/\bMoRTH\b/gi, 'MoRTH')
+    .replace(/\bRFCTLARR\b/gi, 'R F C T L A R R Act')
+    .replace(/\bDGPS\b/gi, 'D. G. P. S.')
+    .replace(/\bCALA\b/gi, 'CALA')
+    .replace(/\bSIA\b/gi, 'S I A')
+    .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'Writ Petition $1 of $2')
+    .replace(/\bP-118\b/gi, 'parcel P one eighteen')
+    .replace(/\bP-(\d+)\b/gi, 'parcel P $1');
 
-    // 1. Full phrase replacements (most specific first)
+  if (lang === 'hi-IN') {
+    const hindiPhrases = [
+      ['नमस्कार', 'Namaskaar'],
+      ['मैं निक़्क़ी हूँ', 'Main Nikki hoon'],
+      ['मैं निक्की हूँ', 'Main Nikki hoon'],
+      ['धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक', 'Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak'],
+      ['आपकी क्या सेवा करूँ', 'Aapki kya seva karoon'],
+      ['वॉइस नैरेशन सक्रिय', 'Voice narration sakriya'],
+      ['मैं अपने उत्तर बोलकर दूँगी', 'Main apne uttar bolkar doongi'],
+      ['बेंगलुरु-चेन्नई कॉरिडोर क्यों रुका है', 'Bengaluru Chennai corridor kyon ruka hai'],
+      ['GPS जियोटैग प्रमाण दिखाएं', 'GPS geotag pramaan dikhayein'],
+      ['न्यायालय स्टे आदेश की स्थिति क्या है', 'Nyayalaya stay aadesh ki sthiti kya hai'],
+      ['SIA असुरक्षित परिवारों की जाँच करें', 'SIA asurakshit parivaaron ki jaanch karein'],
+      ['गुजरात और पंजाब में कॉरिडोर खोजें', 'Gujarat aur Punjab mein corridor khojein'],
+      ['करोड़ रुपये', 'crore rupaye'],
+      ['लाख रुपये', 'lakh rupaye'],
+      ['रुपये', 'rupaye'],
+      ['किलोमीटर', 'kilometre'],
+      ['हेक्टेयर', 'hectare'],
+      ['पार्सल', 'parcel'],
+      ['कब्ज़ा', 'kabza'],
+      ['रुकावट', 'rukaavat'],
+      ['अधिग्रहण', 'adhigrahan'],
+      ['मुआवज़ा', 'muaavza'],
+      ['अदालत', 'adalat'],
+      ['न्यायालय', 'nyayalaya'],
+      ['स्थगन', 'sthagan'],
+      ['सत्यापित', 'satyapit'],
+      ['डिजिटल', 'digital'],
+      ['सड़क परिवहन मंत्रालय', 'Sadak Parivahan Mantralaya'],
+      ['नियम', 'niyam'],
+      ['साक्ष्य', 'saakshya'],
+      ['क्वारंटीन', 'quarantine'],
+      ['धरती', 'Dharti'],
+      ['निक़्क़ी', 'Nikki'],
+      ['निक्की', 'Nikki'],
+    ];
+    for (const [hi, rom] of hindiPhrases) {
+      clean = clean.split(hi).join(rom);
+    }
+    if (isFallback) {
+      clean = transliterateDevanagari(clean);
+    }
+  } else if (lang === 'mr-IN') {
+    const marathiPhrases = [
+      ['नमस्कार', 'Namaskar'],
+      ['मी निक्की आहे', 'Mee Nikki aahe'],
+      ['धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक', 'Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak'],
+      ['मी तुमची कशी मदत करू', 'Mee tumchi kashi madat karoo'],
+      ['व्हॉइस नॅरेशन सुरू', 'Voice narration suru'],
+      ['मी माझ्या उत्तरे बोलेन', 'Mee maajhi uttare boleen'],
+      ['बेंगळुरू-चेन्नई कॉरिडॉर का थांबला', 'Bengaluru Chennai corridor kaa thaambla'],
+      ['GPS जिओटॅग पुरावा दाखवा', 'GPS geotag purava daakhva'],
+      ['न्यायालय स्टे आदेशाची स्थिती काय आहे', 'Nyayalay stay aadeshachi sthiti kaay aahe'],
+      ['SIA असुरक्षित कुटुंबांचे ऑडिट करा', 'SIA asurakshit kutumbaanché audit kara'],
+      ['गुजरात आणि पंजाबमधील कॉरिडॉर शोधा', 'Gujarat aani Punjab-madheel corridor shodha'],
+      ['कोटी रुपये', 'crore rupaye'],
+      ['रुपये', 'rupaye'],
+      ['किलोमीटर', 'kilometre'],
+      ['हेक्टर', 'hectare'],
+      ['पार्सल', 'parcel'],
+      ['ताबा', 'taaba'],
+      ['अडथळा', 'adthala'],
+      ['संपादन', 'sampadan'],
+      ['मोबदला', 'mobadla'],
+      ['न्यायालय', 'nyayalay'],
+      ['स्थगिती', 'sthagitee'],
+      ['प्रमाणित', 'pramaanit'],
+      ['डिजिटल', 'digital'],
+      ['रस्ते वाहतूक मंत्रालय', 'Raste Vaahatuk Mantralaya'],
+      ['नियम', 'niyam'],
+      ['पुरावा', 'purava'],
+      ['क्वारंटाइन', 'quarantine'],
+      ['धरती', 'Dharti'],
+      ['निक्की', 'Nikki'],
+    ];
+    for (const [mr, rom] of marathiPhrases) {
+      clean = clean.split(mr).join(rom);
+    }
+    if (isFallback) {
+      clean = transliterateDevanagari(clean);
+    }
+  } else if (lang === 'ta-IN') {
+    const tamilPhrases = [
+      ['வணக்கம்', 'Vanakkam'],
+      ['நான் நிக்கி', 'Naan Nikki'],
+      ['தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர்', 'Dharti nila kaiyagappaduthal kattupaattu maiyatthin udhavi-yaalar'],
+      ['தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் டிஜிட்டல் உதவியாளர்', 'Dharti thesiya nila kaiyagappaduthal kattupaattu maiyatthin digital udhavi-yaalar'],
+      ['உங்களுக்கு எப்படி உதவலாம்', 'Ungalukku eppadi udhavalaam'],
+      ['குரல் இயக்கப்பட்டது', 'Kural iyakkappattadhu'],
+      ['நான் பதில்களை சத்தமாகச் சொல்வேன்', 'Naan badhilgalai satthamaaga solvayn'],
+      ['பெங்களூரு-சென்னை நெடுஞ்சாலை ஏன் நிறுத்தப்பட்டது', 'Bengaluru Chennai nedunjaalai aen nirutthappattadhu'],
+      ['GPS ஜியோடேக் சான்று காட்டுங்கள்', 'GPS geotag saandru kaattungal'],
+      ['நீதிமன்ற தடை நிலை என்ன', 'Needhimandra thadai nilai enna'],
+      ['SIA குடும்பங்கள் ஆய்வு', 'SIA kudumbangal aayvu'],
+      ['குஜராத் மற்றும் பஞ்சாபில் நெடுஞ்சாலை தேடு', 'Gujarat matrum Punjab-il nedunjaalai thaedu'],
+      ['கோடி ரூபாய்', 'crore roobai'],
+      ['ரூபாய்', 'roobai'],
+      ['கிலோமீட்டர்', 'kilo-meettar'],
+      ['ஹெக்டேர்', 'hectare'],
+      ['சர்வே எண்', 'survey en'],
+      ['தடை', 'thadai'],
+      ['நீதிமன்றம்', 'needhimandram'],
+      ['இழப்பீடு', 'izhappeeddu'],
+      ['சரிபார்க்கப்பட்டது', 'saripaarkkappattadhu'],
+      ['பாதுகாப்பு', 'paadhukaappu'],
+      ['தனிமைப்படுத்தப்பட்டது', 'thanimaippadutthappattadhu'],
+      ['நிகழ்நேர', 'real-time'],
+      ['தர்த்தி', 'Dharti'],
+      ['நிக்கி', 'Nikki'],
+    ];
+    for (const [ta, rom] of tamilPhrases) {
+      clean = clean.split(ta).join(rom);
+    }
+    if (isFallback) {
+      clean = transliterateTamil(clean);
+    }
+  } else if (lang === 'te-IN') {
+    const teluguPhrases = [
+      ['నమస్కారం', 'Namaskaram'],
+      ['నేను నిక్కి', 'Nenu Nikki'],
+      ['ధర్తి జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను', 'Dharti jaatheeya bhoo sekarana niyantrana kendram digital sahaayakuraalanu'],
+      ['మీకు ఎలా సహాయపడగలను', 'Meeku ela sahaayapadagalanu'],
+      ['వాయిస్ నేరేషన్ ప్రారంభమైంది', 'Voice narration praarambhamaindi'],
+      ['నేను సమాధానాలు పోలుస్తాను', 'Nenu samaadhaanaalu polusthaanu'],
+      ['బెంగళూరు-చెన్నై కారిడార్ ఎందుకు ఆగింది', 'Bengaluru Chennai corridor endhuku aagindi'],
+      ['GPS జియోటాగ్ ప్రమాణం చూపించు', 'GPS geotag pramaanam choopinchu'],
+      ['కోర్టు స్టే ఆర్డర్ స్థితి ఏమిటి', 'Court stay order sthiti emiti'],
+      ['SIA హాని గ్రస్తుల ఆడిట్', 'SIA haani grasthula audit'],
+      ['గుజరాత్ మరియు పంజాబ్‌లో కారిడార్లు వెతకండి', 'Gujarat mariyu Punjab-lo corridor-lu vethakandi'],
+      ['కోట్ల రూపాయలు', 'crore roopaayalu'],
+      ['రూపాయలు', 'roopaayalu'],
+      ['కిలోమీటర్లు', 'kilo-meeterlu'],
+      ['హెక్టార్లు', 'hectares'],
+      ['పార్సిల్', 'parcel'],
+      ['స్వాధీనం', 'swaadheenam'],
+      ['అడ్డంకి', 'addanki'],
+      ['పరిహారం', 'parihaaram'],
+      ['కోర్టు', 'court'],
+      ['న్యాయస్థాన', 'nyayasthana'],
+      ['స్టే', 'stay'],
+      ['ధృవీకరించబడింది', 'dhrveekarinchabadindi'],
+      ['భద్రత', 'bhadrathe'],
+      ['నిర్బంధించబడింది', 'nirbandhinchabadindi'],
+      ['ధర్తి', 'Dharti'],
+      ['నిక్కి', 'Nikki'],
+    ];
+    for (const [te, rom] of teluguPhrases) {
+      clean = clean.split(te).join(rom);
+    }
+    if (isFallback) {
+      clean = transliterateTelugu(clean);
+    }
+  } else if (lang === 'pa-IN') {
     const gurmukhiPhrases = [
-      // Greetings & NICCI identity
       ['ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'Sat Sri Akaal'],
       ['ਮੈਂ ਨਿੱਕੀ ਹਾਂ', 'Main Nikki haan'],
       ['ਮੈਂ NICCI ਹਾਂ', 'Main Nikki haan'],
@@ -578,17 +883,14 @@ function phoneticNormalize(text, lang) {
       ['ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ', 'Tuhadi kiven madad karaan'],
       ['ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ', 'Main bol ke jawaab devaan gi'],
       ['ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ', 'Aawaaz narration chaalu'],
-      // Welcome messages
       ['ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ', 'Rashtriya zameen praapti control plane AI sahaaik'],
       ['DHARTI ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਦੀ ਡਿਜੀਟਲ ਸਹਾਇਕ', 'Dharti Rashtriya zameen praapti control plane di digital sahaaik'],
       ['ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕਿਸ ਵਿਸ਼ੇ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦੀ ਹਾਂ', 'Aaj main tuhadi kis vishe vich madad kar sakdi haan'],
-      // Chip labels & questions
       ['ਬੈਂਗਲੁਰੂ-ਚੇਨਈ ਕੌਰੀਡੋਰ ਕਿਉਂ ਰੁਕਿਆ ਹੈ', 'Bengaluru Chennai corridor kiyun rukia hai'],
       ['GPS ਜੀਓਟੈਗ ਸਬੂਤ ਦਿਖਾਓ', 'GPS geotag saboot dikhaao'],
       ['ਕੋਰਟ ਸਟੇ ਦੀ ਸਥਿਤੀ ਕੀ ਹੈ', 'court stay di sthiti ki hai'],
       ['SIA ਅਸੁਰੱਖਿਅਤ ਪਰਿਵਾਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ', 'SIA asurakhit parivaaraan di jaanch karo'],
       ['ਗੁਜਰਾਤ ਅਤੇ ਪੰਜਾਬ ਵਿੱਚ ਕੌਰੀਡੋਰ ਲੱਭੋ', 'Gujarat ate Punjab vich corridor labho'],
-      // Common domain words
       ['ਕਰੋੜ ਰੁਪਏ', 'crore rupaye'],
       ['ਕਰੋੜ', 'crore'],
       ['ਰੁਪਏ', 'rupaye'],
@@ -621,97 +923,31 @@ function phoneticNormalize(text, lang) {
     for (const [gu, rom] of gurmukhiPhrases) {
       clean = clean.split(gu).join(rom);
     }
-
-    // 2. Money / units
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 crore rupaye')
-      .replace(/₹/g, 'rupaye ')
-      .replace(/\bHa\b/gi, 'hectare')
-      .replace(/km\b/gi, 'kilometre');
-
-    // 3. Project codes
-    clean = clean
-      .replace(/\bNE-7\b/gi, 'N E 7 expressway')
-      .replace(/\bNE-4\b/gi, 'N E 4')
-      .replace(/\bNE-5\b/gi, 'N E 5')
-      .replace(/\bNE-2\b/gi, 'N E 2')
-      .replace(/\bNH-319B\b/gi, 'N H 319 B')
-      .replace(/\bNHAI\b/gi, 'N H A I')
-      .replace(/\bPCI\b/gi, 'P C I')
-      .replace(/\bNICCI\b/gi, 'Nikki')
-      .replace(/\bDHARTI\b/gi, 'Dharti')
-      .replace(/\bRFCTLARR\b/gi, 'zameen adhigrahan kaanoon')
-      .replace(/\bDGPS\b/gi, 'D G P S')
-      .replace(/\bMoRTH\b/gi, 'sadak vibhaag')
-      .replace(/\bCALA\b/gi, 'CALA')
-      .replace(/\bSIA\b/gi, 'S I A')
-      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'writ yaachika $1 by $2')
-      .replace(/\bP-(\d+)\b/gi, 'parcel P $1');
-
-    // 4. Character-level Gurmukhi → Roman fallback for any remaining Gurmukhi
-    const gurmukhiCharMap = {
-      'ਅ':'a','ਆ':'aa','ਇ':'i','ਈ':'ee','ਉ':'u','ਊ':'oo','ਏ':'e','ਐ':'ai',
-      'ਓ':'o','ਔ':'au','ਕ':'k','ਖ':'kh','ਗ':'g','ਘ':'gh','ਙ':'ng',
-      'ਚ':'ch','ਛ':'chh','ਜ':'j','ਝ':'jh','ਞ':'ny','ਟ':'t','ਠ':'th',
-      'ਡ':'d','ਢ':'dh','ਣ':'n','ਤ':'t','ਥ':'th','ਦ':'d','ਧ':'dh',
-      'ਨ':'n','ਪ':'p','ਫ':'ph','ਬ':'b','ਭ':'bh','ਮ':'m','ਯ':'y',
-      'ਰ':'r','ਲ':'l','ਵ':'v','ਸ':'s','ਹ':'h','ਸ਼':'sh','ਜ਼':'z',
-      'ਲ਼':'l','ਣ਼':'n','ੲ':'i','ੳ':'u','ਾ':'aa','ਿ':'i','ੀ':'ee',
-      'ੁ':'u','ੂ':'oo','ੇ':'e','ੈ':'ai','ੋ':'o','ੌ':'au','਼':'',
-      'ੰ':'n','ੱ':'','ਂ':'n','ੲ':'i','ੳ':'u','।':'.','੍':'','ੵ':'y',
-      '੦':'0','੧':'1','੨':'2','੩':'3','੪':'4','੫':'5',
-      '੬':'6','੭':'7','੮':'8','੯':'9',
-    };
-    clean = clean.split('').map(ch => gurmukhiCharMap[ch] !== undefined ? gurmukhiCharMap[ch] : ch).join('');
-  } else if (lang === 'ta-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 கோடி ரூபாய்')
-      .replace(/₹/g, 'ரூபாய் ')
-      .replace(/km\b/gi, 'கிலோமீட்டர்')
-      .replace(/\bNE-7\b/gi, 'என் இ 7')
-      .replace(/\bNICCI\b/gi, 'நிக்கி')
-      .replace(/\bDHARTI\b/gi, 'தர்த்தி')
-      .replace(/\bPCI\b/gi, 'பி சி ஐ');
-  } else if (lang === 'mr-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 कोटी रुपये')
-      .replace(/₹/g, 'रुपये ')
-      .replace(/km\b/gi, 'किलोमीटर')
-      .replace(/\bNE-7\b/gi, 'एन ई 7')
-      .replace(/\bNICCI\b/gi, 'निक्की')
-      .replace(/\bDHARTI\b/gi, 'धरती')
-      .replace(/\bPCI\b/gi, 'पी सी आय');
-  } else if (lang === 'te-IN') {
-    clean = clean
-      .replace(/₹\s*([\d.]+)\s*(Cr|crore)?/gi, '$1 కోట్ల రూపాయలు')
-      .replace(/₹/g, 'రూపాయలు ')
-      .replace(/km\b/gi, 'కిలోమీటర్లు')
-      .replace(/\bNE-7\b/gi, 'ఎన్ ఈ 7')
-      .replace(/\bNICCI\b/gi, 'నిక్కి')
-      .replace(/\bDHARTI\b/gi, 'ధర్తి')
-      .replace(/\bPCI\b/gi, 'పి సి ఐ');
+    if (isFallback) {
+      clean = transliterateGurmukhi(clean);
+    }
   } else {
     // Default en-IN
     clean = clean
       .replace(/₹\s*([\d.]+)\s*Cr\b/gi, '$1 crore rupees')
       .replace(/₹\s*([\d.]+)\s*L\b/gi, '$1 lakh rupees')
       .replace(/₹/g, 'rupees ')
-      .replace(/\bNE-7\b/gi, 'N. E. 7 expressway')
-      .replace(/\bNE-4\b/gi, 'N. E. 4 expressway')
-      .replace(/\bNE-5\b/gi, 'N. E. 5 expressway')
-      .replace(/\bNE-2\b/gi, 'N. E. 2 expressway')
-      .replace(/\bNH-319B\b/gi, 'National Highway 319 B')
-      .replace(/\bNHAI\b/gi, 'N H A I')
-      .replace(/\bPCI\b/gi, 'P. C. I. Physical Contiguity Index')
       .replace(/\bNICCI\b/gi, 'Nick-ee')
       .replace(/\bDHARTI\b/gi, 'Dhar-tee')
-      .replace(/\bRFCTLARR\b/gi, 'R. F. C. T. L. A. R. R. Act')
-      .replace(/\bDGPS\b/gi, 'D. G. P. S.')
       .replace(/\bHa\b/gi, 'hectares')
-      .replace(/\bkm\b/gi, 'kilometers')
-      .replace(/\bWP\s*(\d+)\/(\d+)/gi, 'Writ Petition $1 of $2')
-      .replace(/\bP-118\b/gi, 'Parcel P one eighteen');
+      .replace(/\bkm\b/gi, 'kilometers');
   }
+
+  // If using an English fallback voice, ensure NO unrenderable non-ASCII glyphs remain
+  if (isFallback) {
+    clean = transliterateDevanagari(clean);
+    clean = transliterateTamil(clean);
+    clean = transliterateTelugu(clean);
+    clean = transliterateGurmukhi(clean);
+    // Strip any remaining unmapped non-Latin unicode glyphs (keeping ASCII printable characters)
+    clean = clean.replace(/[^\x20-\x7E\u00A0-\u00FF]/g, ' ');
+  }
+
   return clean.replace(/\s+/g, ' ').trim();
 }
 
@@ -846,6 +1082,16 @@ class NicciAssistant {
     if (anyFemale) { this.selectedVoice = anyFemale; return; }
     const nonMale = this.allVoices.find(v => !isMaleVoice(v));
     this.selectedVoice = nonMale || this.allVoices[0] || null;
+  }
+
+  isFallbackVoice() {
+    if (!this.selectedVoice || !this.selectedVoice.lang) return true;
+    if (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) {
+      return false;
+    }
+    const targetPrefix = this.currentLang.split('-')[0].toLowerCase();
+    const voicePrefix = this.selectedVoice.lang.split(/[-_]/)[0].toLowerCase();
+    return voicePrefix !== targetPrefix;
   }
 
   /* ── STT init ── */
@@ -1207,7 +1453,10 @@ class NicciAssistant {
 
     if (this.ttsEnabled && shouldSpeak && this.isOpen) {
       this.hasGreeted = true;
-      this.speak(cfg.greeting(this.userName));
+      const greetingText = (this.isFallbackVoice() && cfg.greetingPhonetic)
+        ? cfg.greetingPhonetic(this.userName)
+        : cfg.greeting(this.userName);
+      this.speak(greetingText);
     }
   }
 
@@ -1226,7 +1475,10 @@ class NicciAssistant {
         // Speak greeting only on entering if not yet greeted
         if (!this.hasGreeted && this.ttsEnabled) {
           this.hasGreeted = true;
-          this.speak(this.langCfg.greeting(this.userName));
+          const greetingText = (this.isFallbackVoice() && this.langCfg.greetingPhonetic)
+            ? this.langCfg.greetingPhonetic(this.userName)
+            : this.langCfg.greeting(this.userName);
+          this.speak(greetingText);
         }
       }
     } else {
@@ -1257,7 +1509,10 @@ class NicciAssistant {
     if (this.ttsEnabled) {
       if (voiceBtn) voiceBtn.classList.add('active-voice');
       if (icon) icon.textContent = '🔊';
-      this.speak(this.langCfg.voiceOn);
+      const voiceText = (this.isFallbackVoice() && this.langCfg.voiceOnPhonetic)
+        ? this.langCfg.voiceOnPhonetic
+        : this.langCfg.voiceOn;
+      this.speak(voiceText);
     } else {
       if (voiceBtn) voiceBtn.classList.remove('active-voice');
       if (icon) icon.textContent = '🔇';
@@ -1456,7 +1711,10 @@ class NicciAssistant {
     this.scrollToBottom();
 
     if (this.ttsEnabled) {
-      this.speak(localized.direct_answer || resp.direct_answer);
+      const textToSpeak = (this.isFallbackVoice() && localized.spoken_phonetic)
+        ? localized.spoken_phonetic
+        : (localized.direct_answer || resp.direct_answer);
+      this.speak(textToSpeak);
     }
   }
 
@@ -1506,8 +1764,10 @@ class NicciAssistant {
     if (!this.speechSynth || !text) return;
     this.speechSynth.cancel();
 
+    const isFallback = this.isFallbackVoice();
+
     // Phonetic normalization for natural pronunciation across languages
-    const clean = phoneticNormalize(text, this.currentLang);
+    const clean = phoneticNormalize(text, this.currentLang, isFallback);
     if (!clean) return;
 
     const utt = new SpeechSynthesisUtterance(clean);
@@ -1524,7 +1784,14 @@ class NicciAssistant {
       targetPitch = 1.18;
     }
 
-    utt.lang  = this.currentLang;
+    // When using an English fallback voice for Indic languages, set utterance language
+    // to the voice's native language (e.g. en-IN or en-US) so the synthesizer doesn't reject or filter it.
+    if (isFallback) {
+      utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
+    } else {
+      utt.lang = this.currentLang;
+    }
+
     utt.rate  = (this.currentLang === 'en-IN' || this.currentLang.startsWith('en')) ? 0.94 : 0.92;
     utt.pitch = targetPitch;
 
