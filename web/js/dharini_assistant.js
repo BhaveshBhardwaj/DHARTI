@@ -21,7 +21,7 @@ const NICCI_LANGUAGES = {
     label: 'English',
     flag:  '🇮🇳',
     langPrompt: '1. Select Your Language / भाषा चुनें',
-    namePrompt: '2. Officer Name & Designation',
+    namePrompt: '2. Enter Your Name / अपना नाम दर्ज करें',
     splashSubtitle: 'National Land Acquisition & Infrastructure Control Plane AI',
     greeting: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
     greetingPhonetic: (name) => `Namaskaar ${name}! This is NICCI, your digital assistant for the DHARTI Land Acquisition Control Plane. How can I help you?`,
@@ -39,14 +39,14 @@ const NICCI_LANGUAGES = {
     ],
     voiceOn:  'Voice narration activated. I will speak my answers aloud.',
     voiceOnPhonetic: 'Voice narration activated. I will speak my answers aloud.',
-    namePlaceholder: 'e.g. Collector Sharma / Executive Engineer',
+    namePlaceholder: 'Enter your name (e.g. Shubhi / Citizen / Officer)',
     startBtn: 'Start Assistant →',
   },
   'hi-IN': {
     label: 'हिन्दी',
     flag:  '🇮🇳',
     langPrompt: '1. भाषा का चयन करें (Choose Language)',
-    namePrompt: '2. अधिकारी का नाम एवं पद दर्ज करें',
+    namePrompt: '2. अपना नाम दर्ज करें (Enter Your Name)',
     splashSubtitle: 'राष्ट्रीय भूमि अधिग्रहण एवं आधारभूत संरचना नियंत्रण कक्ष AI',
     greeting: (name) => `नमस्कार ${name}! मैं निक़्क़ी हूँ, धरती राष्ट्रीय भूमि अधिग्रहण कंट्रोल प्लेन की डिजिटल सहायक। आपकी क्या सेवा करूँ?`,
     greetingPhonetic: (name) => `Namaskaar ${name}! Main Nikki hoon, Dharti Rashtriya Bhoomi Adhigrahan Control Plane ki digital sahayak. Aapki kya seva karoon?`,
@@ -64,14 +64,14 @@ const NICCI_LANGUAGES = {
     ],
     voiceOn:  'वॉइस नैरेशन सक्रिय। मैं अपने उत्तर बोलकर दूँगी।',
     voiceOnPhonetic: 'Voice narration sakriya. Main apne uttar bolkar doongi.',
-    namePlaceholder: 'उदा. कलेक्टर शर्मा / अधिशासी अभियंता',
+    namePlaceholder: 'अपना नाम लिखें (उदा. शुभी / नागरिक / अधिकारी)',
     startBtn: 'सहायक शुरू करें →',
   },
   'pa-IN': {
     label: 'ਪੰਜਾਬੀ',
     flag:  '🇮🇳',
     langPrompt: '1. ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ (Choose Language)',
-    namePrompt: '2. ਅਧਿਕਾਰੀ ਦਾ ਨਾਮ ਅਤੇ ਅਹੁਦਾ ਦਰਜ ਕਰੋ',
+    namePrompt: '2. ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ (Enter Your Name)',
     splashSubtitle: 'ਰਾਸ਼ਟਰੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਕੰਟਰੋਲ ਪਲੇਨ ਏ ਆਈ ਸਹਾਇਕ',
     greeting: (name) => `ਸਤ ਸ੍ਰੀ ਅਕਾਲ ${name}! ਮੈਂ ਨਿੱਕੀ ਹਾਂ, ਧਰਤੀ ਜ਼ਮੀਨ ਪ੍ਰਾਪਤੀ ਸਹਾਇਕ। ਤੁਹਾਡੀ ਕਿਵੇਂ ਮਦਦ ਕਰਾਂ?`,
     greetingPhonetic: (name) => `Sat Sri Akaal ${name}! Main Nikki haan, Dharti zameen praapti sahaaik. Tuhadi kiven madad karaan?`,
@@ -88,14 +88,14 @@ const NICCI_LANGUAGES = {
     ],
     voiceOn:  'ਆਵਾਜ਼ ਨੈਰੇਸ਼ਨ ਚਾਲੂ। ਮੈਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦੇਵਾਂਗੀ।',
     voiceOnPhonetic: 'Aawaaz narration chaalu. Main bol ke jawaab devaan gi.',
-    namePlaceholder: 'ਜਿਵੇਂ ਕੁਲੈਕਟਰ ਸ਼ਰਮਾ / ਕਾਰਜਕਾਰੀ ਇੰਜੀਨੀਅਰ',
+    namePlaceholder: 'ਆਪਣਾ ਨਾਮ ਲਿਖੋ (ਜਿਵੇਂ ਸ਼ੁਭੀ / ਨਾਗਰਿਕ / ਅਧਿਕਾਰੀ)',
     startBtn: 'ਸਹਾਇਕ ਸ਼ੁਰੂ ਕਰੋ →',
   },
   'ta-IN': {
     label: 'தமிழ்',
     flag:  '🇮🇳',
     langPrompt: '1. மொழியைத் தேர்ந்தெடுக்கவும்',
-    namePrompt: '2. அதிகாரி பெயர் மற்றும் பதவியை உள்ளிடவும்',
+    namePrompt: '2. உங்கள் பெயரை உள்ளிடவும் (Enter Your Name)',
     splashSubtitle: 'தேசிய நில கையகப்படுத்தல் கட்டுப்பாட்டு மையம் AI',
     greeting: (name) => `வணக்கம் ${name}! நான் நிக்கி, தர்த்தி நில கையகப்படுத்தல் கட்டுப்பாட்டு மையத்தின் உதவியாளர். உங்களுக்கு எப்படி உதவலாம்?`,
     greetingPhonetic: (name) => `Vanakkam ${name}! Naan Nikki, Dharti nila kaiyagappaduthal kattupaattu maiyatthin digital udhavi-yaalar. Ungalukku eppadi udhavalaam?`,
@@ -112,14 +112,14 @@ const NICCI_LANGUAGES = {
     ],
     voiceOn:  'குரல் இயக்கப்பட்டது. நான் பதில்களை சத்தமாகச் சொல்வேன்.',
     voiceOnPhonetic: 'Kural iyakkappattadhu. Naan badhilgalai satthamaaga solvayn.',
-    namePlaceholder: 'எ.கா. ஆட்சியர் சர்மா / நிர்வாக பொறியாளர்',
+    namePlaceholder: 'உங்கள் பெயரை உள்ளிடவும் (எ.கா. சுபி / குடிமகன் / அதிகாரி)',
     startBtn: 'உதவியாளரைத் தொடங்கு →',
   },
   'mr-IN': {
     label: 'मराठी',
     flag:  '🇮🇳',
     langPrompt: '1. भाषा निवडा (Choose Language)',
-    namePrompt: '2. अधिकाऱ्याचे नाव व पद प्रविष्ट करा',
+    namePrompt: '2. आपले नाव प्रविष्ट करा (Enter Your Name)',
     splashSubtitle: 'राष्ट्रीय भूमी संपादन नियंत्रण केंद्र AI सहाय्यक',
     greeting: (name) => `नमस्कार ${name}! मी निक्की आहे, धरती राष्ट्रीय भूमी संपादन नियंत्रण केंद्राची डिजिटल सहाय्यक. मी तुमची कशी मदत करू?`,
     greetingPhonetic: (name) => `Namaskar ${name}! Mee Nikki aahe, Dharti Rashtriya Bhoomi Sampadan Niyantran Kendrachi digital sahayak. Mee tumchi kashi madat karoo?`,
@@ -136,14 +136,14 @@ const NICCI_LANGUAGES = {
     ],
     voiceOn:  'व्हॉइस नॅरेशन सुरू. मी माझ्या उत्तरे बोलेन.',
     voiceOnPhonetic: 'Voice narration suru. Mee maajhi uttare boleen.',
-    namePlaceholder: 'उदा. जिल्हाधिकारी शर्मा / कार्यकारी अभियंता',
+    namePlaceholder: 'आपले नाव प्रविष्ट करा (उदा. शुभी / नागरिक / अधिकारी)',
     startBtn: 'सहाय्यक सुरू करा →',
   },
   'te-IN': {
     label: 'తెలుగు',
     flag:  '🇮🇳',
     langPrompt: '1. మీ భాషను ఎంచుకోండి (Choose Language)',
-    namePrompt: '2. అధికారి పేరు మరియు హోదా నమోదు చేయండి',
+    namePrompt: '2. మీ పేరు నమోదు చేయండి (Enter Your Name)',
     splashSubtitle: 'జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం AI సహాయకురాలు',
     greeting: (name) => `నమస్కారం ${name}! నేను నిక్కి, ధర్తి జాతీయ భూ సేకరణ నియంత్రణ కేంద్రం డిజిటల్ సహాయకురాలను. మీకు ఎలా సహాయపడగలను?`,
     greetingPhonetic: (name) => `Namaskaram ${name}! Nenu Nikki, Dharti jaatheeya bhoo sekarana niyantrana kendram digital sahaayakuraalanu. Meeku ela sahaayapadagalanu?`,
@@ -160,7 +160,7 @@ const NICCI_LANGUAGES = {
     ],
     voiceOn:  'వాయిస్ నేరేషన్ ప్రారంభమైంది. నేను సమాధానాలు పోలుస్తాను.',
     voiceOnPhonetic: 'Voice narration praarambhamaindi. Nenu samaadhaanaalu polusthaanu.',
-    namePlaceholder: 'ఉదా. కలెక్టర్ శర్మ / ఎగ్జిక్యూటివ్ ఇంజనీర్',
+    namePlaceholder: 'మీ పేరు నమోదు చేయండి (ఉదా. శుభి / పౌరుడు / అధికారి)',
     startBtn: 'సహాయకురాలిని ప్రారంభించు →',
   },
 };
@@ -1591,7 +1591,7 @@ class NicciAssistant {
             <!-- STEP 2: Enter Name in Chosen Language -->
             <div class="nicci-splash-form">
               <div class="nicci-splash-step-label" id="nicci-splash-name-label">
-                <span>👤</span> <span>${cfg.namePrompt || '2. Officer Name & Designation'}</span>
+                <span>👤</span> <span>${cfg.namePrompt || '2. Enter Your Name / अपना नाम दर्ज करें'}</span>
               </div>
               <input type="text" id="nicci-user-name-input" class="nicci-splash-input"
                 placeholder="${cfg.namePlaceholder}" value="${this.savedName || ''}" autocomplete="off">
@@ -1811,7 +1811,7 @@ class NicciAssistant {
   /* ── Session Start ── */
   handleStart() {
     const input = document.getElementById('nicci-user-name-input');
-    const val = (input ? input.value : '').trim() || this.savedName || 'Officer';
+    const val = (input ? input.value : '').trim() || this.savedName || 'Friend';
     this.userName = val;
     this.savedName = val;
     sessionStorage.setItem('dharti_nicci_username', val);
