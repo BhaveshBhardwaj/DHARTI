@@ -35,6 +35,7 @@ This specification is organized into modular chapters, each detailing a specific
 | **[18](18_navigation_modes_universal_hindi_and_card_elevation.md)** | [Navigation Modes, Universal Hindi & Card Elevation](18_navigation_modes_universal_hindi_and_card_elevation.md) | Navigation View Modes (SIH Pitch, Executive MoRTH, Legal, All 9 Modules) with 5-step storyboard stepper, universal dynamic Hindi translation across visible DOM, 100x card elevation across all 9 panels, language-first NICCI splash with phonetic normalization, and 440px executive tools pop-up. |
 | **[19](19_proposal_gateway_and_rest_api.md)** | [e-Adhigrahan Gateway & Threaded REST API](19_proposal_gateway_and_rest_api.md) | e-Adhigrahan digital proposal requisition portal (PS 26016 Core Requirements 1 & 2), 5-Gate quasi-judicial clearance pipeline, and high-concurrency threaded Python-C++ REST API server (`dharti_api_server.py`). |
 | **[20](20_money_flow_voice_ai_and_navigator.md)** | [PFMS Money Flow, Voice AI & Priority Navigator](20_money_flow_voice_ai_and_navigator.md) | PFMS ₹800 Cr Canvas Particle Physics Sankey, NICCI 6-language Indic voice synthesis with female pitch calibration, WhatsApp Kisan Bot with telephone calling (`📞`), and Quick Go-Through 10-flagship GoI priority navigator. |
+| **[21](21_cpp_backend_compute_backbone_and_c_abi_gateway.md)** | [Native C++ Compute Backbone & C-ABI Gateway](21_cpp_backend_compute_backbone_and_c_abi_gateway.md) | Pure C++17/C++20 native compute backbone (`dharti_core.dll` / `libdharti_core.so`), direct ctypes C-ABI dispatch, sub-millisecond PCI interval merging, 7-rule contradiction engine, and statutory query diagnostics. |
 
 ---
 
@@ -55,3 +56,5 @@ This specification is organized into modular chapters, each detailing a specific
 | **2.0.0** | 2026-09-26 | Antigravity AI / Shubhi Dixit | Added Chapter 18: Navigation View Modes, Universal Hindi Localization, Executive 100x Card Elevation, and Language-First NICCI Assistant. |
 | **2.1.0** | 2026-09-26 | Antigravity AI / Shubhi Dixit | Added Chapter 19: e-Adhigrahan Proposal Gateway & High-Concurrency Threaded REST API Architecture. |
 | **2.2.0** | 2026-09-27 | Antigravity AI / Shubhi Dixit | Added Chapter 20: PFMS Public Money Flow, 6-Language Indic Voice AI, WhatsApp Voice Calling, and Quick Go-Through Priority Navigator. |
+| **2.3.0** | 2026-09-28 | Antigravity AI / Shubhi Dixit | Added Chapter 21: Native C++17/C++20 Compute Backbone, C-ABI Shared Library Dynamic Dispatch, and Sub-Millisecond Gateway Integration. |
+

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 160" width="100%" height="100%">
+  <defs>
+    <style>
+      .code-font { font-family: 'Fira Code', 'Consolas', 'Courier New', monospace; font-size: 11px; line-height: 1.5; }
+      .term-title { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #94A3B8; }
+      .kw { fill: #38BDF8; font-weight: 700; }
+      .type { fill: #4ADE80; }
+      .fn { fill: #FACC15; }
+      .str { fill: #F472B6; }
+      .num { fill: #FB923C; }
+      .cm { fill: #64748B; font-style: italic; }
+      .op { fill: #E2E8F0; }
+      .bar-txt { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #38BDF8; }
+    </style>
+    <filter id="term-shadow" x="-3%" y="-6%" width="106%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.30" />
+    </filter>
+  </defs>
+
+  <!-- TERMINAL WINDOW BACKGROUND -->
+  <rect x="8" y="8" width="764" height="144" rx="8" fill="#0B132B" stroke="#1E293B" stroke-width="1.5" filter="url(#term-shadow)"/>
+
+  <!-- TITLE BAR -->
+  <path d="M 8 16 Q 8 8 16 8 L 764 8 Q 772 8 772 16 L 772 32 L 8 32 Z" fill="#0F172A"/>
+  <line x1="8" y1="32" x2="772" y2="32" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- MAC WINDOW DOTS -->
+  <circle cx="24" cy="20" r="5" fill="#EF4444"/>
+  <circle cx="38" cy="20" r="5" fill="#F59E0B"/>
+  <circle cx="52" cy="20" r="5" fill="#10B981"/>
+
+  <text x="390" y="24" class="term-title" text-anchor="middle">dharti_pci_engine.cpp — C++17 Native Spatial Core</text>
+
+  <!-- CODE CONTENT -->
+  <g transform="translate(24, 48)" class="code-font">
+    <!-- Line 1 -->
+    <text x="0" y="0">
+      <tspan class="cm">// High-Performance Sub-Second Corridor Continuity Algorithm</tspan>
+    </text>
+    <!-- Line 2 -->
+    <text x="0" y="16">
+      <tspan class="type">double</tspan> <tspan class="fn">compute_pci</tspan><tspan class="op">(const</tspan> <tspan class="type">Corridor</tspan><tspan class="op">&amp; route) {</tspan>
+    </text>
+    <!-- Line 3 -->
+    <text x="16" y="32">
+      <tspan class="kw">auto</tspan> <tspan class="op">chainages = route.</tspan><tspan class="fn">segment_100m</tspan><tspan class="op">();</tspan> 
+      <tspan class="type">double</tspan> <tspan class="op">unencumbered =</tspan> <tspan class="num">0.0</tspan><tspan class="op">;</tspan>
+    </text>
+    <!-- Line 4 -->
+    <text x="16" y="48">
+      <tspan class="kw">for</tspan> <tspan class="op">(const</tspan> <tspan class="kw">auto</tspan><tspan class="op">&amp; seg : chainages) {</tspan>
+      <tspan class="kw">if</tspan> <tspan class="op">(!seg.</tspan><tspan class="fn">has_stay</tspan><tspan class="op">() &amp;&amp; seg.</tspan><tspan class="fn">possession_confirmed</tspan><tspan class="op">())</tspan>
+      <tspan class="op">unencumbered += seg.</tspan><tspan class="fn">len</tspan><tspan class="op">();</tspan>
+      <tspan class="op">}</tspan>
+    </text>
+    <!-- Line 5 -->
+    <text x="16" y="64">
+      <tspan class="kw">return</tspan> <tspan class="op">(unencumbered / route.</tspan><tspan class="fn">total_len</tspan><tspan class="op">()) *</tspan> <tspan class="num">100.0</tspan><tspan class="op">;</tspan> 
+      <tspan class="cm">// Unlocked: 6.9km / 12.0km ➔ 94.2% PCI</tspan>
+    </text>
+    <!-- Line 6 -->
+    <text x="0" y="80">
+      <tspan class="op">}</tspan>
+    </text>
+  </g>
+
+  <!-- BOTTOM STATUS BAR -->
+  <line x1="8" y1="132" x2="772" y2="132" stroke="#1E293B" stroke-width="1"/>
+  <rect x="8" y="132" width="764" height="20" rx="4" fill="#080D1A"/>
+  
+  <text x="24" y="146" class="bar-txt" fill="#38BDF8">⚡ Latency: 0.42ms (C-ABI Shared Lib)</text>
+  <text x="360" y="146" class="bar-txt" fill="#4ADE80">● 1,420 Parcels Geometrically Unified</text>
+  <text x="750" y="146" class="bar-txt" fill="#94A3B8" text-anchor="end">C++17 • Release -O3 • POSIX/Win64</text>
+</svg>

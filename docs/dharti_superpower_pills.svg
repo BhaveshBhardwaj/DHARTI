@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 580" width="100%" height="100%">
+  <defs>
+    <style>
+      .badge-tag { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; }
+      .badge-sub { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #475569; }
+      .badge-metric { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 700; }
+    </style>
+    <filter id="pill-card-shadow" x="-8%" y="-8%" width="116%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <!-- ==================== PILL 1: C++17 CORE ==================== -->
+  <g transform="translate(10, 30)">
+    <rect x="0" y="0" width="220" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#pill-card-shadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#0C2340"/>
+    
+    <!-- Icon Circle -->
+    <circle cx="36" cy="40" r="18" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <path d="M37 30 L29 41 L35 41 L33 50 L42 39 L36 39 Z" fill="#0C2340"/>
+
+    <text x="64" y="36" class="badge-tag" fill="#0C2340">SUB-SECOND CORE</text>
+    <text x="64" y="52" class="badge-sub">C++17 Spatial Math</text>
+    
+    <!-- Metric Pill -->
+    <rect x="20" y="76" width="180" height="26" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="110" y="93" class="badge-metric" fill="#0C2340" text-anchor="middle">⚡ 100x Faster Than Python</text>
+  </g>
+
+  <!-- ==================== PILL 2: 7-RULE GATE ==================== -->
+  <g transform="translate(10, 200)">
+    <rect x="0" y="0" width="220" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#pill-card-shadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#C25E00"/>
+    
+    <!-- Icon Circle -->
+    <circle cx="36" cy="40" r="18" fill="#FFF7ED" stroke="#FED7AA"/>
+    <!-- Shield Icon -->
+    <path d="M36 29 L28 33 L28 41 Q28 47 36 51 Q44 47 44 41 L44 33 Z" fill="none" stroke="#C25E00" stroke-width="1.8"/>
+    <path d="M33 40 L35 42 L40 37" fill="none" stroke="#C25E00" stroke-width="1.8" stroke-linecap="round"/>
+
+    <text x="64" y="36" class="badge-tag" fill="#C25E00">7-RULE EVIDENCE</text>
+    <text x="64" y="52" class="badge-sub">SHA-256 Vault Audit</text>
+    
+    <!-- Metric Pill -->
+    <rect x="20" y="76" width="180" height="26" rx="6" fill="#FFF7ED" stroke="#FED7AA"/>
+    <text x="110" y="93" class="badge-metric" fill="#C25E00" text-anchor="middle">🛡️ 0% Unnoticed Stays / Fraud</text>
+  </g>
+
+  <!-- ==================== PILL 3: CITIZEN NYAYABOT ==================== -->
+  <g transform="translate(10, 370)">
+    <rect x="0" y="0" width="220" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#pill-card-shadow)"/>
+    <rect x="0" y="0" width="6" height="120" rx="3" fill="#065F46"/>
+    
+    <!-- Icon Circle -->
+    <circle cx="36" cy="40" r="18" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <!-- Mic / Speech Icon -->
+    <rect x="33" y="31" width="6" height="10" rx="3" fill="none" stroke="#065F46" stroke-width="1.8"/>
+    <path d="M30 38 A6 6 0 0 0 42 38 M36 44 L36 48" fill="none" stroke="#065F46" stroke-width="1.8" stroke-linecap="round"/>
+
+    <text x="64" y="36" class="badge-tag" fill="#065F46">NYAYABOT VOICE</text>
+    <text x="64" y="52" class="badge-sub">Regional AI Assistant</text>
+    
+    <!-- Metric Pill -->
+    <rect x="20" y="76" width="180" height="26" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="110" y="93" class="badge-metric" fill="#065F46" text-anchor="middle">🗣️ 12+ Indic Languages</text>
+  </g>
+</svg>

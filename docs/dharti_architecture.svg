@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="100%">
+  <defs>
+    <style>
+      .gov-main-title { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0C2340; }
+      .gov-tag { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+      .gov-label { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #1E293B; }
+      .gov-desc { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #64748B; }
+      .pipe-text { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #334155; }
+    </style>
+    
+    <filter id="gov-shadow" x="-5%" y="-5%" width="110%" height="115%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+
+    <marker id="gov-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 7 5 L 0 8.5 z" fill="#0C2340" />
+    </marker>
+  </defs>
+
+  <!-- ==================== 01: RAW SOURCES ==================== -->
+  <g transform="translate(10, 20)">
+    <rect x="0" y="0" width="160" height="330" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#gov-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 150 0 Q 160 0 160 10 L 160 5 L 0 5 Z" fill="#334155"/>
+    
+    <rect x="14" y="16" width="132" height="24" rx="4" fill="#F1F5F9"/>
+    <text x="80" y="32" class="gov-tag" fill="#334155" text-anchor="middle">RAW SOURCES</text>
+
+    <!-- Item 1 -->
+    <g transform="translate(14, 55)">
+      <circle cx="14" cy="14" r="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <path d="M9 8 L16 8 L19 11 L19 20 L9 20 Z" fill="none" stroke="#DC2626" stroke-width="1.5"/>
+      <text x="35" y="12" class="gov-label">Gazette PDFs</text>
+      <text x="35" y="24" class="gov-desc">3A, 3D, 3G, 3H</text>
+    </g>
+
+    <!-- Item 2 -->
+    <g transform="translate(14, 115)">
+      <circle cx="14" cy="14" r="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <path d="M9 10 L19 10 M14 7 L14 21 M8 21 L20 21" stroke="#0C2340" stroke-width="1.5"/>
+      <text x="35" y="12" class="gov-label">e-Courts NJDG</text>
+      <text x="35" y="24" class="gov-desc">Stay Petitions</text>
+    </g>
+
+    <!-- Item 3 -->
+    <g transform="translate(14, 175)">
+      <circle cx="14" cy="14" r="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <path d="M8 9 L13 6 L17 10 L20 8 L20 19 L15 21 L11 17 L8 20 Z" fill="none" stroke="#065F46" stroke-width="1.4"/>
+      <text x="35" y="12" class="gov-label">Cadastral GIS</text>
+      <text x="35" y="24" class="gov-desc">State RoR / KML</text>
+    </g>
+
+    <!-- Item 4 -->
+    <g transform="translate(14, 235)">
+      <circle cx="14" cy="14" r="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <rect x="7" y="9" width="14" height="10" rx="2" fill="none" stroke="#D97706" stroke-width="1.4"/>
+      <path d="M10 14 L18 14" stroke="#D97706" stroke-width="1.4"/>
+      <text x="35" y="12" class="gov-label">PFMS Portals</text>
+      <text x="35" y="24" class="gov-desc">DBT Vouchers</text>
+    </g>
+  </g>
+
+  <!-- ARROW 1 -->
+  <path d="M 175 185 L 205 185" stroke="#0C2340" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#gov-arrow)"/>
+
+  <!-- ==================== 02: INGESTION ==================== -->
+  <g transform="translate(210, 20)">
+    <rect x="0" y="0" width="195" height="330" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#gov-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 185 0 Q 195 0 195 10 L 195 5 L 0 5 Z" fill="#0C2340"/>
+    
+    <text x="16" y="28" class="gov-tag" fill="#0C2340">STAGE 01</text>
+    <text x="16" y="47" class="gov-main-title">Multi-Registry Ingestion</text>
+    <line x1="16" y1="58" x2="179" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g transform="translate(16, 75)">
+      <rect x="0" y="0" width="163" height="50" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="12" y="22" class="gov-label">Cross-Govt Adapters</text>
+      <text x="12" y="38" class="gov-desc">Bhoomi Rashi • PARIVESH</text>
+    </g>
+
+    <g transform="translate(16, 140)">
+      <rect x="0" y="0" width="163" height="50" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="12" y="22" class="gov-label">Format Normalization</text>
+      <text x="12" y="38" class="gov-desc">State Gazette &amp; GeoJSON</text>
+    </g>
+
+    <g transform="translate(16, 205)">
+      <rect x="0" y="0" width="163" height="50" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="12" y="22" class="gov-label">Scheduled Polling</text>
+      <text x="12" y="38" class="gov-desc">Real-time delta fetchers</text>
+    </g>
+  </g>
+
+  <!-- ARROW 2 -->
+  <path d="M 410 185 L 435 185" stroke="#0C2340" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#gov-arrow)"/>
+  <rect x="408" y="152" width="30" height="18" rx="3" fill="#F1F5F9"/>
+  <text x="423" y="164" class="pipe-text" text-anchor="middle">GeoJSON</text>
+
+  <!-- ==================== 03: EVIDENCE GATE + DUAL STORE ==================== -->
+  <g transform="translate(440, 20)">
+    <rect x="0" y="0" width="225" height="330" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#gov-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 215 0 Q 225 0 225 10 L 225 5 L 0 5 Z" fill="#C25E00"/>
+    
+    <text x="16" y="28" class="gov-tag" fill="#C25E00">STAGE 02</text>
+    <text x="16" y="47" class="gov-main-title">7-Rule Evidence Gate</text>
+    <line x1="16" y1="58" x2="209" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+
+    <g transform="translate(16, 70)">
+      <circle cx="12" cy="14" r="10" fill="#FFF7ED"/>
+      <text x="12" y="18" font-size="10" text-anchor="middle">🔒</text>
+      <text x="30" y="12" class="gov-label">SHA-256 Hashing</text>
+      <text x="30" y="25" class="gov-desc">Tamper-evident logs</text>
+    </g>
+
+    <g transform="translate(16, 118)">
+      <circle cx="12" cy="14" r="10" fill="#FFF7ED"/>
+      <text x="12" y="18" font-size="10" text-anchor="middle">⚖️</text>
+      <text x="30" y="12" class="gov-label">Bitemporal Filter</text>
+      <text x="30" y="25" class="gov-desc">Valid vs record timeline</text>
+    </g>
+
+    <g transform="translate(16, 166)">
+      <circle cx="12" cy="14" r="10" fill="#FFF7ED"/>
+      <text x="12" y="18" font-size="10" text-anchor="middle">🛡️</text>
+      <text x="30" y="12" class="gov-label">Quarantine Logic</text>
+      <text x="30" y="25" class="gov-desc">Blocks tender on stay</text>
+    </g>
+
+    <!-- Dual Store Sub-Box -->
+    <g transform="translate(12, 215)">
+      <rect x="0" y="0" width="201" height="98" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <rect x="0" y="0" width="201" height="22" rx="4" fill="#0C2340"/>
+      <text x="100" y="15" class="gov-tag" fill="#FFFFFF" text-anchor="middle">DUAL STORAGE CONTROL</text>
+      
+      <text x="10" y="44" class="gov-label" font-size="11">Neon Serverless PostGIS</text>
+      <text x="10" y="57" class="gov-desc">Live spatial geometry &amp; index</text>
+
+      <text x="10" y="78" class="gov-label" font-size="11">Google Drive Vault</text>
+      <text x="10" y="91" class="gov-desc">Immutable signed PDF repository</text>
+    </g>
+  </g>
+
+  <!-- ARROW 3 -->
+  <path d="M 670 185 L 695 185" stroke="#0C2340" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#gov-arrow)"/>
+  <rect x="668" y="152" width="30" height="18" rx="3" fill="#F1F5F9"/>
+  <text x="683" y="164" class="pipe-text" text-anchor="middle">Verified</text>
+
+  <!-- ==================== 04: C++17 SPATIAL CORE ==================== -->
+  <g transform="translate(700, 20)">
+    <rect x="0" y="0" width="210" height="330" rx="10" fill="#0C2340" filter="url(#gov-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 200 0 Q 210 0 210 10 L 210 5 L 0 5 Z" fill="#38BDF8"/>
+    
+    <text x="16" y="28" class="gov-tag" fill="#38BDF8">STAGE 03 • CORE ENGINE</text>
+    <text x="16" y="47" class="gov-main-title" fill="#FFFFFF">C++17 Spatial Core</text>
+    <line x1="16" y1="58" x2="194" y2="58" stroke="#1E3A8A" stroke-width="1"/>
+
+    <g transform="translate(16, 75)">
+      <rect x="0" y="0" width="178" height="58" rx="6" fill="#1E293B" stroke="#334155"/>
+      <text x="12" y="22" class="gov-label" fill="#F8FAFC">100m Linear Chainage</text>
+      <text x="12" y="38" class="gov-desc" fill="#94A3B8">Continuous corridor</text>
+      <text x="12" y="50" class="gov-desc" fill="#94A3B8">topology segmentation</text>
+    </g>
+
+    <g transform="translate(16, 145)">
+      <rect x="0" y="0" width="178" height="58" rx="6" fill="#1E293B" stroke="#334155"/>
+      <text x="12" y="22" class="gov-label" fill="#F8FAFC">Sub-Second Spatial Math</text>
+      <text x="12" y="38" class="gov-desc" fill="#94A3B8">Native C-ABI polygon</text>
+      <text x="12" y="50" class="gov-desc" fill="#94A3B8">unions &amp; intersections</text>
+    </g>
+
+    <g transform="translate(16, 215)">
+      <rect x="0" y="0" width="178" height="58" rx="6" fill="#1E293B" stroke="#334155"/>
+      <text x="12" y="22" class="gov-label" fill="#F8FAFC">Live PCI Algorithm</text>
+      <text x="12" y="38" class="gov-desc" fill="#94A3B8">Physical Continuity Index</text>
+      <text x="12" y="50" class="gov-desc" fill="#38BDF8">Unencumbered stretch %</text>
+    </g>
+  </g>
+
+  <!-- ARROW 4 -->
+  <path d="M 915 185 L 940 185" stroke="#0C2340" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#gov-arrow)"/>
+  <rect x="913" y="152" width="30" height="18" rx="3" fill="#F1F5F9"/>
+  <text x="928" y="164" class="pipe-text" text-anchor="middle">Ready</text>
+
+  <!-- ==================== 05: OMNICHANNEL & CITIZEN ==================== -->
+  <g transform="translate(945, 20)">
+    <rect x="0" y="0" width="245" height="330" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#gov-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 235 0 Q 245 0 245 10 L 245 5 L 0 5 Z" fill="#065F46"/>
+    
+    <text x="16" y="28" class="gov-tag" fill="#065F46">STAGE 04 • TOUCHPOINTS</text>
+    <text x="16" y="47" class="gov-main-title">Omnichannel Delivery</text>
+    <line x1="16" y1="58" x2="229" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Output 1 -->
+    <g transform="translate(16, 75)">
+      <rect x="0" y="0" width="213" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="14" y="22" class="gov-label" fill="#065F46">MoRTH Apex Web Cockpit</text>
+      <text x="14" y="38" class="gov-desc" fill="#166534">Interactive Leaflet GIS Heatmaps</text>
+      <text x="14" y="50" class="gov-desc" fill="#166534">Corridor readiness &amp; PMO view</text>
+    </g>
+
+    <!-- Output 2 -->
+    <g transform="translate(16, 150)">
+      <rect x="0" y="0" width="213" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="14" y="22" class="gov-label" fill="#065F46">CALA Mobile APK (Offline)</text>
+      <text x="14" y="38" class="gov-desc" fill="#166534">Native Android field surveying</text>
+      <text x="14" y="50" class="gov-desc" fill="#166534">Zero-connectivity tile cache</text>
+    </g>
+
+    <!-- Output 3 -->
+    <g transform="translate(16, 225)">
+      <rect x="0" y="0" width="213" height="60" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+      <text x="14" y="22" class="gov-label" fill="#065F46">Citizen NyayaBot Voice</text>
+      <text x="14" y="38" class="gov-desc" fill="#166534">WhatsApp &amp; Web Speech API</text>
+      <text x="14" y="50" class="gov-desc" fill="#166534">12+ regional Indic languages</text>
+    </g>
+  </g>
+</svg>

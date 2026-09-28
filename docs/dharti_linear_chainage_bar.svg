@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 135" width="100%" height="100%">
+  <defs>
+    <style>
+      .bar-hdr { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; fill: #0C2340; }
+      .seg-txt { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+      .kpi-val { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <filter id="c-shadow" x="-3%" y="-6%" width="106%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- CONTAINER -->
+  <rect x="10" y="8" width="760" height="118" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#c-shadow)"/>
+
+  <!-- TOP HEADER -->
+  <g transform="translate(25, 25)">
+    <circle cx="10" cy="5" r="9" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <path d="M7 11 L9 1 M13 11 L11 1 M10 2 L10 4 M10 7 L10 8" stroke="#0C2340" stroke-width="1.2"/>
+    <text x="26" y="9" class="bar-hdr">CORRIDOR READINESS TOPOLOGY • 100m Chainage Window (KM 0 ➔ KM 12)</text>
+  </g>
+
+  <!-- LINEAR HIGHWAY SEGMENT STRIP -->
+  <g transform="translate(25, 45)">
+    <!-- Segment 1: Ready -->
+    <rect x="0" y="0" width="295" height="26" rx="4" fill="#16A34A"/>
+    <text x="147" y="17" class="seg-txt">KM 0.00 — KM 4.50 (UNENCUMBERED • 4.5 KM)</text>
+
+    <!-- Segment 2: Stayed (P-118) -->
+    <rect x="300" y="0" width="75" height="26" rx="4" fill="#DC2626"/>
+    <text x="337" y="17" class="seg-txt">STAY: P-118</text>
+
+    <!-- Segment 3: Ready -->
+    <rect x="380" y="0" width="350" height="26" rx="4" fill="#16A34A"/>
+    <text x="555" y="17" class="seg-txt">KM 5.10 — KM 12.00 (POSSESSION CONFIRMED • 6.9 KM)</text>
+  </g>
+
+  <!-- BOTTOM 3 KPI PILLS -->
+  <g transform="translate(25, 83)">
+    <!-- KPI 1: Live PCI -->
+    <rect x="0" y="0" width="220" height="26" rx="5" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="110" y="17" class="kpi-val" fill="#166534" text-anchor="middle">⚡ Live PCI Metric: 94.2%</text>
+
+    <!-- KPI 2: Longest Run -->
+    <rect x="235" y="0" width="245" height="26" rx="5" fill="#F0F8FF" stroke="#BAE6FD"/>
+    <text x="357" y="17" class="kpi-val" fill="#0369A1" text-anchor="middle">🛣️ Longest Frontage: 6.9 km Unlocked</text>
+
+    <!-- KPI 3: Bottleneck -->
+    <rect x="495" y="0" width="235" height="26" rx="5" fill="#FEF2F2" stroke="#FECACA"/>
+    <text x="612" y="17" class="kpi-val" fill="#991B1B" text-anchor="middle">🚨 Critical Bottleneck: Parcel P-118</text>
+  </g>
+</svg>

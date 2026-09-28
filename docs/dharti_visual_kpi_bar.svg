@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 110" width="100%" height="100%">
+  <defs>
+    <style>
+      .kpi-big { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 26px; font-weight: 800; }
+      .kpi-title { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+      .kpi-sub { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10.5px; font-weight: 600; }
+    </style>
+    <filter id="kpi-shadow" x="-3%" y="-8%" width="106%" height="125%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- CONTAINER -->
+  <rect x="8" y="8" width="784" height="94" rx="10" fill="#FFFFFF" stroke="#0C2340" stroke-width="1.5" filter="url(#kpi-shadow)"/>
+
+  <!-- ==================== COL 1: 94.2% PCI ==================== -->
+  <g transform="translate(25, 20)">
+    <!-- Icon Circle -->
+    <circle cx="28" cy="35" r="22" fill="#0C2340"/>
+    <path d="M22 47 L25 23 M34 47 L31 23 M28 25 L28 28 M28 32 L28 35 M28 39 L28 42" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Numbers & Text -->
+    <text x="60" y="32" class="kpi-big" fill="#0C2340">94.2%</text>
+    <text x="60" y="48" class="kpi-title" fill="#0C2340">CORRIDOR READINESS (PCI)</text>
+    <text x="60" y="64" class="kpi-sub" fill="#166534">🛣️ 6.9 km Continuous Frontage Unlocked</text>
+  </g>
+
+  <!-- DIVIDER 1 -->
+  <line x1="280" y1="20" x2="280" y2="90" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- ==================== COL 2: 100% ULPIN ==================== -->
+  <g transform="translate(295, 20)">
+    <!-- Icon Circle -->
+    <circle cx="28" cy="35" r="22" fill="#0C2340"/>
+    <!-- Cadastral Map Polygon Pin -->
+    <path d="M20 28 L27 23 L36 28 L34 42 L24 45 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <circle cx="28" cy="33" r="3" fill="#38BDF8"/>
+
+    <!-- Numbers & Text -->
+    <text x="60" y="32" class="kpi-big" fill="#0C2340">100%</text>
+    <text x="60" y="48" class="kpi-title" fill="#0C2340">ULPIN RESOLUTION</text>
+    <text x="60" y="64" class="kpi-sub" fill="#0369A1">📍 RoR Ownership Georeferenced</text>
+  </g>
+
+  <!-- DIVIDER 2 -->
+  <line x1="535" y1="20" x2="535" y2="90" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- ==================== COL 3: ZERO STAYS ==================== -->
+  <g transform="translate(550, 20)">
+    <!-- Icon Circle -->
+    <circle cx="28" cy="35" r="22" fill="#C25E00"/>
+    <!-- Shield Icon -->
+    <path d="M28 23 L20 27 L20 35 Q20 42 28 47 Q36 42 36 35 L36 27 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <path d="M24 35 L27 38 L32 32" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Numbers & Text -->
+    <text x="60" y="32" class="kpi-big" fill="#C25E00">ZERO</text>
+    <text x="60" y="48" class="kpi-title" fill="#C25E00">STAY SURPRISES</text>
+    <text x="60" y="64" class="kpi-sub" fill="#991B1B">🚨 Parcel P-118 Quarantined</text>
+  </g>
+</svg>

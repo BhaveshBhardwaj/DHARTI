@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .top-pill { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; fill: #0F2744; }
+      .letter { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; }
+      .step-title { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #0F2744; }
+      .step-sub { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 500; fill: #64748B; }
+    </style>
+    <filter id="pill-shadow" x="-5%" y="-5%" width="110%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- TOP HEADER PILL -->
+  <g transform="translate(65, 10)">
+    <rect x="0" y="0" width="250" height="34" rx="17" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <circle cx="22" cy="17" r="5" fill="#16A34A"/>
+    <text x="135" y="22" class="top-pill" text-anchor="middle">THE D.H.A.R.T.I. PILLARS</text>
+  </g>
+
+  <!-- CENTRAL CONNECTING VERTICAL ROADWAY / TRANSIT LINE -->
+  <line x1="50" y1="80" x2="50" y2="570" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="50" y1="80" x2="50" y2="570" stroke="#0F2744" stroke-width="2" stroke-dasharray="6,6"/>
+
+  <!-- STEP 1: D - DYNAMIC -->
+  <g transform="translate(25, 65)">
+    <!-- Node Circle -->
+    <circle cx="25" cy="25" r="22" fill="#EA580C" filter="url(#pill-shadow)"/>
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="25" y="31" class="letter">D</text>
+
+    <!-- Card -->
+    <rect x="62" y="5" width="280" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <rect x="62" y="5" width="4" height="42" rx="2" fill="#EA580C"/>
+    <text x="78" y="24" class="step-title">DYNAMIC</text>
+    <text x="78" y="39" class="step-sub">Real-Time Registry Ingestion</text>
+  </g>
+
+  <!-- STEP 2: H - HIGHWAY -->
+  <g transform="translate(25, 150)">
+    <!-- Node Circle -->
+    <circle cx="25" cy="25" r="22" fill="#D97706" filter="url(#pill-shadow)"/>
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="25" y="31" class="letter">H</text>
+
+    <!-- Card -->
+    <rect x="62" y="5" width="280" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <rect x="62" y="5" width="4" height="42" rx="2" fill="#D97706"/>
+    <text x="78" y="24" class="step-title">HIGHWAY</text>
+    <text x="78" y="39" class="step-sub">100m Linear Chainage Topology</text>
+  </g>
+
+  <!-- STEP 3: A - ACQUISITION -->
+  <g transform="translate(25, 235)">
+    <!-- Node Circle -->
+    <circle cx="25" cy="25" r="22" fill="#0F2744" filter="url(#pill-shadow)"/>
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="25" y="31" class="letter">A</text>
+
+    <!-- Card -->
+    <rect x="62" y="5" width="280" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <rect x="62" y="5" width="4" height="42" rx="2" fill="#0F2744"/>
+    <text x="78" y="24" class="step-title">ACQUISITION</text>
+    <text x="78" y="39" class="step-sub">Section 3A to 3H Digital Trail</text>
+  </g>
+
+  <!-- STEP 4: R - READINESS -->
+  <g transform="translate(25, 320)">
+    <!-- Node Circle -->
+    <circle cx="25" cy="25" r="22" fill="#0284C7" filter="url(#pill-shadow)"/>
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="25" y="31" class="letter">R</text>
+
+    <!-- Card -->
+    <rect x="62" y="5" width="280" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <rect x="62" y="5" width="4" height="42" rx="2" fill="#0284C7"/>
+    <text x="78" y="24" class="step-title">READINESS</text>
+    <text x="78" y="39" class="step-sub">Live Physical Continuity Index (PCI)</text>
+  </g>
+
+  <!-- STEP 5: T - TRACKING -->
+  <g transform="translate(25, 405)">
+    <!-- Node Circle -->
+    <circle cx="25" cy="25" r="22" fill="#0D9488" filter="url(#pill-shadow)"/>
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="25" y="31" class="letter">T</text>
+
+    <!-- Card -->
+    <rect x="62" y="5" width="280" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <rect x="62" y="5" width="4" height="42" rx="2" fill="#0D9488"/>
+    <text x="78" y="24" class="step-title">TRACKING</text>
+    <text x="78" y="39" class="step-sub">Automated 7-Rule Evidence Gate</text>
+  </g>
+
+  <!-- STEP 6: I - INFRASTRUCTURE -->
+  <g transform="translate(25, 490)">
+    <!-- Node Circle -->
+    <circle cx="25" cy="25" r="22" fill="#16A34A" filter="url(#pill-shadow)"/>
+    <circle cx="25" cy="25" r="18" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6"/>
+    <text x="25" y="31" class="letter">I</text>
+
+    <!-- Card -->
+    <rect x="62" y="5" width="280" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2" filter="url(#pill-shadow)"/>
+    <rect x="62" y="5" width="4" height="42" rx="2" fill="#16A34A"/>
+    <text x="78" y="24" class="step-title">INFRASTRUCTURE</text>
+    <text x="78" y="39" class="step-sub">GatiShakti Mesh + NyayaBot Voice</text>
+  </g>
+</svg>

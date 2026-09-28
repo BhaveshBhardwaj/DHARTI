@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 160" width="100%" height="100%">
+  <defs>
+    <style>
+      .card-tag { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+      .card-title { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #0C2340; }
+      .card-sub { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .pill-text { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 11px; font-weight: 700; }
+    </style>
+    <filter id="human-shadow" x="-5%" y="-5%" width="110%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+    <marker id="human-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 6 5 L 0 8 z" fill="#0C2340" />
+    </marker>
+  </defs>
+
+  <!-- ==================== CARD 1 ==================== -->
+  <g transform="translate(10, 15)">
+    <rect x="0" y="0" width="250" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#human-shadow)"/>
+    
+    <!-- Solid Circular Glyph Badge (Navy) -->
+    <circle cx="34" cy="34" r="18" fill="#0C2340"/>
+    <!-- Geometric Highway Path -->
+    <path d="M28 44 L31 24 M40 44 L37 24 M34 26 L34 29 M34 33 L34 36 M34 40 L34 42" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="62" y="28" class="card-tag" fill="#0C2340">CORRIDOR ALGORITHM</text>
+    <text x="62" y="46" class="card-title">100m Chainage PCI</text>
+    
+    <text x="20" y="76" class="card-sub">Continuous physical ground readiness</text>
+
+    <!-- Pill Badge -->
+    <rect x="20" y="92" width="210" height="26" rx="6" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="125" y="109" class="pill-text" fill="#065F46" text-anchor="middle">🛣️ Live PCI Metric: 94.2%</text>
+  </g>
+
+  <!-- ARROW 1 -->
+  <line x1="268" y1="80" x2="288" y2="80" stroke="#0C2340" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#human-arrow)"/>
+
+  <!-- ==================== CARD 2 ==================== -->
+  <g transform="translate(295, 15)">
+    <rect x="0" y="0" width="250" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#human-shadow)"/>
+    
+    <!-- Solid Circular Glyph Badge (Amber) -->
+    <circle cx="34" cy="34" r="18" fill="#C25E00"/>
+    <!-- Geometric Shield & Checkmark -->
+    <path d="M34 24 L26 28 L26 34 Q26 40 34 44 Q42 40 42 34 L42 28 Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M30 34 L33 37 L38 31" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="62" y="28" class="card-tag" fill="#C25E00">INTEGRITY &amp; AUDIT</text>
+    <text x="62" y="46" class="card-title">7-Rule Evidence Gate</text>
+    
+    <text x="20" y="76" class="card-sub">SHA-256 vault &amp; bitemporal stays</text>
+
+    <!-- Pill Badge -->
+    <rect x="20" y="92" width="210" height="26" rx="6" fill="#FFF7ED" stroke="#FED7AA"/>
+    <text x="125" y="109" class="pill-text" fill="#C25E00" text-anchor="middle">🛡️ Zero-Trust Verification</text>
+  </g>
+
+  <!-- ARROW 2 -->
+  <line x1="553" y1="80" x2="573" y2="80" stroke="#0C2340" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#human-arrow)"/>
+
+  <!-- ==================== CARD 3 ==================== -->
+  <g transform="translate(580, 15)">
+    <rect x="0" y="0" width="250" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#human-shadow)"/>
+    
+    <!-- Solid Circular Glyph Badge (Royal Blue) -->
+    <circle cx="34" cy="34" r="18" fill="#1E3A8A"/>
+    <!-- Geometric Lightning / Core -->
+    <path d="M36 24 L28 34 L34 34 L32 44 L41 32 L35 32 Z" fill="#FFFFFF"/>
+
+    <text x="62" y="28" class="card-tag" fill="#1E3A8A">HIGH PERFORMANCE</text>
+    <text x="62" y="46" class="card-title">C++17 Spatial Core</text>
+    
+    <text x="20" y="76" class="card-sub">Sub-second native polygon math</text>
+
+    <!-- Pill Badge -->
+    <rect x="20" y="92" width="210" height="26" rx="6" fill="#F0F4F8" stroke="#CBD5E1"/>
+    <text x="125" y="109" class="pill-text" fill="#0C2340" text-anchor="middle">⚡ &lt; 500ms C-ABI Latency</text>
+  </g>
+</svg>

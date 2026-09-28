@@ -20,9 +20,16 @@ if ($compiler) {
 }
 
 $hasWsl = $false
+$hasUbuntu = $false
 $wslCmd = Get-Command wsl -ErrorAction SilentlyContinue
 if ($wslCmd) {
     $hasWsl = $true
+    try {
+        $rawDistros = ((wsl -l -q | Out-String) -replace '\x00','')
+        if ($rawDistros -match "Ubuntu") {
+            $hasUbuntu = $true
+        }
+    } catch {}
 }
 
 if ($hasNativeGcc17) {
@@ -71,17 +78,29 @@ if ($hasNativeGcc17) {
     Write-Host "==> Executing Real Wall-Clock Performance Benchmark..." -ForegroundColor Green
     & .\bin\dharti_cli.exe --benchmark 1000
 } elseif ($hasWsl) {
-    Write-Host "==> Building DHARTI via WSL Linux Toolchain (g++ 11.4 C++17)..." -ForegroundColor Cyan
-    wsl make all
+    Write-Host "==> Building DHARTI via WSL Linux Toolchain (g++ 15.2 C++17/C++20)..." -ForegroundColor Cyan
+    if ($hasUbuntu) {
+        wsl -d Ubuntu make all
+        Write-Host "==> Executing DHARTI C++ Test Suite in WSL Ubuntu..." -ForegroundColor Green
+        wsl -d Ubuntu make test
+        Write-Host "==> Executing DHARTI CLI on Real Data Assets in WSL Ubuntu..." -ForegroundColor Green
+        wsl -d Ubuntu ./bin/dharti_cli
+        Write-Host "==> Executing Real Wall-Clock Performance Benchmark in WSL Ubuntu..." -ForegroundColor Green
+        wsl -d Ubuntu ./bin/dharti_cli --benchmark 1000
+    } else {
+        wsl make all
+        Write-Host "==> Executing DHARTI C++ Test Suite in WSL..." -ForegroundColor Green
+        wsl make test
+        Write-Host "==> Executing DHARTI CLI on Real Data Assets in WSL..." -ForegroundColor Green
+        wsl ./bin/dharti_cli
+        Write-Host "==> Executing Real Wall-Clock Performance Benchmark in WSL..." -ForegroundColor Green
+        wsl ./bin/dharti_cli --benchmark 1000
+    }
 
-    Write-Host "==> Executing DHARTI C++ Test Suite in WSL..." -ForegroundColor Green
-    wsl make test
-
-    Write-Host "==> Executing DHARTI CLI on Real Data Assets in WSL..." -ForegroundColor Green
-    wsl ./bin/dharti_cli
-
-    Write-Host "==> Executing Real Wall-Clock Performance Benchmark..." -ForegroundColor Green
-    wsl ./bin/dharti_cli --benchmark 1000
+    if (Test-Path "tests/cpp/test_dharti_core.exe") {
+        Write-Host "==> Verifying Native Windows C++ Test Runner..." -ForegroundColor Green
+        & .\tests\cpp\test_dharti_core.exe
+    }
 } else {
     Write-Error "Neither a C++17 compliant g++ compiler nor WSL was detected in the environment."
 }

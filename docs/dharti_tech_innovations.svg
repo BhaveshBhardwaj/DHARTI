@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 150" width="100%" height="100%">
+  <defs>
+    <style>
+      .card-tag { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; }
+      .card-title { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 12.5px; font-weight: 700; fill: #0C2340; }
+      .card-desc { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #475569; line-height: 1.4; }
+      .pill-txt { font-family: 'Segoe UI', Inter, Arial, sans-serif; font-size: 9.5px; font-weight: 700; }
+    </style>
+    <filter id="top-shadow" x="-5%" y="-5%" width="110%" height="120%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- CARD 1: PCI ALGORITHM -->
+  <g transform="translate(10, 10)">
+    <rect x="0" y="0" width="245" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#top-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 235 0 Q 245 0 245 10 L 245 4 L 0 4 Z" fill="#0C2340"/>
+    
+    <!-- Icon -->
+    <circle cx="26" cy="28" r="13" fill="#F1F5F9"/>
+    <path d="M21 34 L24 22 M31 34 L28 22 M26 23 L26 25 M26 28 L26 30 M26 33 L26 34" stroke="#0C2340" stroke-width="1.5"/>
+
+    <text x="46" y="24" class="card-tag" fill="#0C2340">CORRIDOR ALGORITHM</text>
+    <text x="46" y="38" class="card-title">Physical Continuity (PCI)</text>
+    
+    <text x="14" y="62" class="card-desc">100m chainage segmentation measuring</text>
+    <text x="14" y="76" class="card-desc">unencumbered drivable road readiness,</text>
+    <text x="14" y="90" class="card-desc">replacing bulk acre percentages.</text>
+
+    <!-- Pill -->
+    <rect x="14" y="100" width="160" height="20" rx="4" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="94" y="114" class="pill-txt" fill="#065F46" text-anchor="middle">🛣️ Live PCI Metric: 94.2%</text>
+  </g>
+
+  <!-- CARD 2: 7-RULE GATE -->
+  <g transform="translate(268, 10)">
+    <rect x="0" y="0" width="245" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#top-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 235 0 Q 245 0 245 10 L 245 4 L 0 4 Z" fill="#C25E00"/>
+    
+    <!-- Icon -->
+    <circle cx="26" cy="28" r="13" fill="#FFF7ED"/>
+    <path d="M26 20 L20 23 L20 29 Q20 34 26 37 Q32 34 32 29 L32 23 Z" fill="none" stroke="#C25E00" stroke-width="1.5"/>
+    <path d="M24 28 L25 30 L29 26" fill="none" stroke="#C25E00" stroke-width="1.5" stroke-linecap="round"/>
+
+    <text x="46" y="24" class="card-tag" fill="#C25E00">EVIDENCE GATE</text>
+    <text x="46" y="38" class="card-title">7-Rule Truth Engine</text>
+    
+    <text x="14" y="62" class="card-desc">SHA-256 tamper-proof document hashing</text>
+    <text x="14" y="76" class="card-desc">with bitemporal audit. Quarantines active</text>
+    <text x="14" y="90" class="card-desc">court stays before project tenders.</text>
+
+    <!-- Pill -->
+    <rect x="14" y="100" width="160" height="20" rx="4" fill="#FFF7ED" stroke="#FED7AA"/>
+    <text x="94" y="114" class="pill-txt" fill="#C25E00" text-anchor="middle">🛡️ Zero-Trust Verification</text>
+  </g>
+
+  <!-- CARD 3: C++17 ENGINE -->
+  <g transform="translate(525, 10)">
+    <rect x="0" y="0" width="245" height="130" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#top-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 235 0 Q 245 0 245 10 L 245 4 L 0 4 Z" fill="#065F46"/>
+    
+    <!-- Icon -->
+    <circle cx="26" cy="28" r="13" fill="#F0FDF4"/>
+    <path d="M27 20 L21 28 L25 28 L23 35 L30 27 L26 27 Z" fill="#065F46"/>
+
+    <text x="46" y="24" class="card-tag" fill="#065F46">HIGH PERFORMANCE</text>
+    <text x="46" y="38" class="card-title">C++17 Spatial Core</text>
+    
+    <text x="14" y="62" class="card-desc">Custom C-ABI shared library executing</text>
+    <text x="14" y="76" class="card-desc">cadastral polygon geometry unions</text>
+    <text x="14" y="90" class="card-desc">100x faster than traditional Python GIS.</text>
+
+    <!-- Pill -->
+    <rect x="14" y="100" width="160" height="20" rx="4" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="94" y="114" class="pill-txt" fill="#065F46" text-anchor="middle">⚡ &lt; 500ms C-ABI Latency</text>
+  </g>
+</svg>

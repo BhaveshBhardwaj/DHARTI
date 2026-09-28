@@ -23,17 +23,28 @@ if (-not (Test-Path "bin/dharti_cli") -and -not (Test-Path "bin/dharti_cli.exe")
     powershell -ExecutionPolicy Bypass -File .\build.ps1
 }
 
-# Determine execution platform (WSL or Native Windows)
+# Determine execution platform (Native Windows or WSL)
 $hasWsl = $null -ne (Get-Command wsl -ErrorAction SilentlyContinue)
+$hasUbuntu = $false
+if ($hasWsl) {
+    try {
+        $rawDistros = ((wsl -l -q | Out-String) -replace '\x00','')
+        if ($rawDistros -match "Ubuntu") {
+            $hasUbuntu = $true
+        }
+    } catch {}
+}
 
 if ($Test) {
     Write-Host "[RUN] Executing DHARTI C++ Automated Test Suite..." -ForegroundColor Cyan
-    if ($hasWsl -and (Test-Path "tests/cpp/test_dharti_core")) {
-        wsl ./tests/cpp/test_dharti_core
-    } elseif (Test-Path "tests/cpp/test_dharti_core.exe") {
+    if (Test-Path "tests/cpp/test_dharti_core.exe") {
         & .\tests\cpp\test_dharti_core.exe
+    } elseif ($hasUbuntu -and (Test-Path "tests/cpp/test_dharti_core")) {
+        wsl -d Ubuntu ./tests/cpp/test_dharti_core
+    } elseif ($hasWsl -and (Test-Path "tests/cpp/test_dharti_core")) {
+        wsl ./tests/cpp/test_dharti_core
     } else {
-        wsl make test
+        if ($hasUbuntu) { wsl -d Ubuntu make test } else { wsl make test }
     }
     exit 0
 }
@@ -60,20 +71,31 @@ if ($Poll) {
     Write-Host "[INFO] Executing Real Data Ingestion, SIA Audit, Corridor PCI & Cryptographic Ledger..." -ForegroundColor Yellow
 }
 
-if ($hasWsl -and (Test-Path "bin/dharti_cli")) {
-    if ($cliArgs.Count -gt 0) {
-        wsl ./bin/dharti_cli $cliArgs
-    } else {
-        wsl ./bin/dharti_cli
-    }
-} elseif (Test-Path "bin/dharti_cli.exe") {
+if (Test-Path "bin/dharti_cli.exe") {
     if ($cliArgs.Count -gt 0) {
         & .\bin\dharti_cli.exe $cliArgs
     } else {
         & .\bin\dharti_cli.exe
     }
+} elseif ($hasUbuntu -and (Test-Path "bin/dharti_cli")) {
+    if ($cliArgs.Count -gt 0) {
+        wsl -d Ubuntu ./bin/dharti_cli $cliArgs
+    } else {
+        wsl -d Ubuntu ./bin/dharti_cli
+    }
+} elseif ($hasWsl -and (Test-Path "bin/dharti_cli")) {
+    if ($cliArgs.Count -gt 0) {
+        wsl ./bin/dharti_cli $cliArgs
+    } else {
+        wsl ./bin/dharti_cli
+    }
 } else {
-    Write-Host "[INFO] Building backend with make in WSL..." -ForegroundColor Yellow
-    wsl make all
-    wsl ./bin/dharti_cli $cliArgs
+    Write-Host "[INFO] Building backend in WSL..." -ForegroundColor Yellow
+    if ($hasUbuntu) {
+        wsl -d Ubuntu make all
+        wsl -d Ubuntu ./bin/dharti_cli $cliArgs
+    } else {
+        wsl make all
+        wsl ./bin/dharti_cli $cliArgs
+    }
 }
