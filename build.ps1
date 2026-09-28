@@ -55,7 +55,9 @@ if ($hasNativeGcc17) {
         "src/scrapers/web_scraper.cpp",
         "src/adapters/bhoomi_rashi_adapter.cpp",
         "src/services/polling_daemon.cpp",
-        "src/services/explanatory_query_engine.cpp"
+        "src/services/explanatory_query_engine.cpp",
+        "src/native/award_calculator.cpp",
+        "src/native/mis_engine.cpp"
     )
 
     Write-Host "==> Compiling DHARTI C++ Core Library (src/native/dharti_core.dll)..." -ForegroundColor Cyan

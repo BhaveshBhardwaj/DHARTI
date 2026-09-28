@@ -256,10 +256,41 @@ class AwardCalculatorManager {
 
   recalculate() {
     const res = this.calculate();
+    this.renderOutputs(res);
+
+    // Asynchronously dispatch to Native C++ Backend Engine (/api/award/calculate)
+    const payload = {
+      circleRateSqm: this.currentParcel.circleRateSqm,
+      areaSqm: this.currentParcel.areaSqm,
+      ruralFactor: this.currentParcel.ruralFactor,
+      mangoTrees: this.currentParcel.mangoTrees,
+      mangoRate: this.currentParcel.mangoRate,
+      teakTrees: this.currentParcel.teakTrees,
+      teakRate: this.currentParcel.teakRate,
+      borewells: this.currentParcel.borewells,
+      borewellRate: this.currentParcel.borewellRate,
+      structureValue: this.currentParcel.structureValue,
+      interestMonths: this.currentParcel.interestMonths
+    };
+
+    fetch("/api/award/calculate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(r => r.ok ? r.json() : null)
+      .then(cxxRes => {
+        if (cxxRes && cxxRes.cxx_native) {
+          this.renderOutputs(cxxRes, true, cxxRes.latency_microseconds);
+        }
+      })
+      .catch(() => {});
+  }
+
+  renderOutputs(res, isCxxNative = false, latencyUs = 0) {
     const fmt = (num) => "₹ " + num.toLocaleString("en-IN", { maximumFractionDigits: 0 });
     const fmtCr = (num) => "₹ " + (num / 1e7).toFixed(2) + " Cr";
 
-    // Set UI outputs
     const setTxt = (id, txt) => {
       const el = document.getElementById(id);
       if (el) el.textContent = txt;
@@ -277,7 +308,11 @@ class AwardCalculatorManager {
     // Update dynamic summary pill
     const factorPill = document.getElementById("calc-out-factor-pill");
     if (factorPill) {
-      factorPill.textContent = `${this.currentParcel.ruralFactor}x Multiplier`;
+      if (isCxxNative) {
+        factorPill.textContent = `${this.currentParcel.ruralFactor}x Multiplier (C++17 Engine: ${latencyUs} µs)`;
+      } else {
+        factorPill.textContent = `${this.currentParcel.ruralFactor}x Multiplier`;
+      }
     }
   }
 }

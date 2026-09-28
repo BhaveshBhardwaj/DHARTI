@@ -205,6 +205,20 @@ class MISReports {
 
     return html;
   }
+
+  static async fetchCxxAggregate(parcels) {
+    try {
+      const resp = await fetch("/api/mis/aggregate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ parcels })
+      });
+      if (resp.ok) {
+        return await resp.json();
+      }
+    } catch (e) {}
+    return null;
+  }
 }
 
 window.MISReports = MISReports;

@@ -106,6 +106,29 @@ class PCIEngine {
       rankings: rankings
     };
   }
+
+  static async computePCINative(parcels, corridorLengthKm) {
+    try {
+      const resp = await fetch("/api/pci/calculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ corridor_length_km: corridorLengthKm, parcels })
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        return {
+          pci: data.pci_percent,
+          maxContinuousFrontageKm: data.max_continuous_frontage_km,
+          totalReadyKm: data.total_ready_km,
+          mergedSegments: data.merged_segments || [],
+          cxxNative: data.cxx_native,
+          cxxLatencyUs: data.cxx_latency_microseconds,
+          unlockPriorities: data.unlock_priorities || []
+        };
+      }
+    } catch (e) {}
+    return this.computePCI(parcels, corridorLengthKm);
+  }
 }
 
 window.PCIEngine = PCIEngine;

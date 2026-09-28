@@ -29,6 +29,8 @@
 #include "dharti/storage/gdrive_client.hpp"
 #include "dharti/storage/neon_client.hpp"
 #include "dharti/services/explanatory_query_engine.hpp"
+#include "dharti/services/award_calculator.hpp"
+#include "dharti/services/mis_engine.hpp"
 
 using namespace dharti;
 
@@ -830,6 +832,61 @@ void test_federated_15_portal_suite() {
     std::cout << "[PASS] Pure C++ Federated 15-Portal Suite & Concurrent Scraper test passed (All 15 portals active)." << std::endl;
 }
 
+void test_award_calculator() {
+    services::AwardInput inp;
+    inp.survey_no = "118/2A";
+    inp.circle_rate_sqm = 2500.0;
+    inp.area_sqm = 17250.0;
+    inp.rural_factor = 1.5;
+    inp.mango_trees = 24;
+    inp.mango_rate = 8500.0;
+    inp.teak_trees = 10;
+    inp.teak_rate = 18000.0;
+    inp.borewells = 2;
+    inp.borewell_rate = 185000.0;
+    inp.structure_value = 450000.0;
+    inp.interest_months = 14;
+
+    auto res = services::AwardCalculator::calculate(inp);
+
+    assert(std::abs(res.base_land_value - 43125000.0) < 1.0);
+    assert(std::abs(res.multiplied_land_value - 64687500.0) < 1.0);
+    assert(std::abs(res.total_assets_value - 1204000.0) < 1.0);
+    assert(std::abs(res.sub_total_market_value - 65891500.0) < 1.0);
+    assert(std::abs(res.solatium_amount - 65891500.0) < 1.0);
+    assert(std::abs(res.additional_interest - 9224810.0) < 1.0);
+    assert(std::abs(res.total_statutory_award - 141007810.0) < 1.0);
+    assert(std::abs(res.total_crores - 14.100781) < 0.001);
+
+    std::cout << "[PASS] Pure C++ RFCTLARR Statutory Award Calculator test passed (100% Solatium & 12% Interest verified)." << std::endl;
+}
+
+void test_mis_engine() {
+    std::vector<services::MISParcelData> parcels = {
+        {101, 35000000.0, 35000000.0, 30050.0, true, false, false},
+        {102, 28000000.0, 28000000.0, 20020.0, true, false, false},
+        {118, 45000000.0, 0.0, 17250.0, false, true, true},
+        {104, 52000000.0, 52000000.0, 35080.0, true, false, false},
+        {105, 30000000.0, 0.0, 20040.0, false, false, false}
+    };
+
+    auto rep = services::MISEngine::aggregate(parcels);
+
+    assert(rep.total_parcels == 5);
+    assert(rep.ready_parcels == 3);
+    assert(rep.blocked_parcels == 2);
+    assert(rep.court_stay_count == 1);
+    assert(rep.title_dispute_count == 1);
+    assert(std::abs(rep.total_sanctioned_inr - 190000000.0) < 1.0);
+    assert(std::abs(rep.total_disbursed_inr - 115000000.0) < 1.0);
+    assert(std::abs(rep.pending_liability_inr - 75000000.0) < 1.0);
+    assert(std::abs(rep.total_area_hectares - 12.244) < 0.01);
+    assert(rep.disbursement_velocity_percent > 60.0);
+    assert(rep.handover_completion_percent == 60.0);
+
+    std::cout << "[PASS] Pure C++ MIS Corridor Analytics & Aggregation Engine test passed." << std::endl;
+}
+
 int main() {
     std::cout << "=================================================" << std::endl;
     std::cout << "   DHARTI National Land Acquisition Control Plane" << std::endl;
@@ -843,6 +900,8 @@ int main() {
     test_contradiction_engine();
     test_sia_inclusion_engine();
     test_pci_engine();
+    test_award_calculator();
+    test_mis_engine();
     test_federated_adapters();
     test_parivesh_clearance_adapter();
     test_evidence_engine_7_rules_and_change_detection();

@@ -107,6 +107,60 @@ class CSIAAuditSummary(ctypes.Structure):
         ("is_compliant", ctypes.c_int)
     ]
 
+class CAwardInput(ctypes.Structure):
+    _fields_ = [
+        ("circle_rate_sqm", ctypes.c_double),
+        ("area_sqm", ctypes.c_double),
+        ("rural_factor", ctypes.c_double),
+        ("mango_trees", ctypes.c_int),
+        ("mango_rate", ctypes.c_double),
+        ("teak_trees", ctypes.c_int),
+        ("teak_rate", ctypes.c_double),
+        ("borewells", ctypes.c_int),
+        ("borewell_rate", ctypes.c_double),
+        ("structure_value", ctypes.c_double),
+        ("interest_months", ctypes.c_int)
+    ]
+
+class CAwardResult(ctypes.Structure):
+    _fields_ = [
+        ("base_land_value", ctypes.c_double),
+        ("multiplied_land_value", ctypes.c_double),
+        ("total_assets_value", ctypes.c_double),
+        ("sub_total_market_value", ctypes.c_double),
+        ("solatium_amount", ctypes.c_double),
+        ("additional_interest", ctypes.c_double),
+        ("total_statutory_award", ctypes.c_double),
+        ("total_crores", ctypes.c_double)
+    ]
+
+class CMISParcelInput(ctypes.Structure):
+    _fields_ = [
+        ("parcel_id", ctypes.c_int),
+        ("sanctioned_amount_inr", ctypes.c_double),
+        ("disbursed_amount_inr", ctypes.c_double),
+        ("polygon_area_sqm", ctypes.c_double),
+        ("is_construction_ready", ctypes.c_int),
+        ("has_court_stay", ctypes.c_int),
+        ("has_title_dispute", ctypes.c_int)
+    ]
+
+class CMISAggregateResult(ctypes.Structure):
+    _fields_ = [
+        ("total_sanctioned_inr", ctypes.c_double),
+        ("total_disbursed_inr", ctypes.c_double),
+        ("pending_liability_inr", ctypes.c_double),
+        ("total_polygon_area_sqm", ctypes.c_double),
+        ("total_area_hectares", ctypes.c_double),
+        ("total_parcels", ctypes.c_int),
+        ("ready_parcels", ctypes.c_int),
+        ("blocked_parcels", ctypes.c_int),
+        ("court_stay_count", ctypes.c_int),
+        ("title_dispute_count", ctypes.c_int),
+        ("disbursement_velocity_percent", ctypes.c_double),
+        ("handover_completion_percent", ctypes.c_double)
+    ]
+
 class CxxEngineBridge:
     def __init__(self):
         self.dll = None
@@ -165,6 +219,23 @@ class CxxEngineBridge:
                 ctypes.POINTER(CSIAAuditSummary)
             ]
             self.dll.audit_sia_inclusion_native.restype = ctypes.c_int
+
+        # calculate_rfctlarr_award_native
+        if hasattr(self.dll, "calculate_rfctlarr_award_native"):
+            self.dll.calculate_rfctlarr_award_native.argtypes = [
+                ctypes.POINTER(CAwardInput),
+                ctypes.POINTER(CAwardResult)
+            ]
+            self.dll.calculate_rfctlarr_award_native.restype = ctypes.c_int
+
+        # aggregate_corridor_mis_native
+        if hasattr(self.dll, "aggregate_corridor_mis_native"):
+            self.dll.aggregate_corridor_mis_native.argtypes = [
+                ctypes.POINTER(CMISParcelInput),
+                ctypes.c_int,
+                ctypes.POINTER(CMISAggregateResult)
+            ]
+            self.dll.aggregate_corridor_mis_native.restype = ctypes.c_int
 
     def compute_pci(self, total_length_km, intervals_list):
         """
@@ -384,6 +455,139 @@ class CxxEngineBridge:
             "max_continuous_frontage_km": round(max_run, 2),
             "total_ready_km": round(tot_ready, 2),
             "corridor_length_km": float(total_length)
+        }
+
+    def calculate_award(self, data):
+        """
+        Executes C++ calculate_rfctlarr_award_native for statutory First Schedule compensation.
+        """
+        start_time = time.perf_counter_ns()
+        if not self.loaded or not hasattr(self.dll, "calculate_rfctlarr_award_native"):
+            return self._calculate_award_fallback(data)
+
+        inp = CAwardInput(
+            float(data.get("circleRateSqm", data.get("circle_rate_sqm", 2500.0))),
+            float(data.get("areaSqm", data.get("area_sqm", 17250.0))),
+            float(data.get("ruralFactor", data.get("rural_factor", 1.5))),
+            int(data.get("mangoTrees", data.get("mango_trees", 24))),
+            float(data.get("mangoRate", data.get("mango_rate", 8500.0))),
+            int(data.get("teakTrees", data.get("teak_trees", 10))),
+            float(data.get("teakRate", data.get("teak_rate", 18000.0))),
+            int(data.get("borewells", data.get("borewells", 2))),
+            float(data.get("borewellRate", data.get("borewell_rate", 185000.0))),
+            float(data.get("structureValue", data.get("structure_value", 450000.0))),
+            int(data.get("interestMonths", data.get("interest_months", 14)))
+        )
+
+        res = CAwardResult()
+        rc = self.dll.calculate_rfctlarr_award_native(ctypes.byref(inp), ctypes.byref(res))
+        latency_us = (time.perf_counter_ns() - start_time) / 1000.0
+
+        return {
+            "cxx_native": True,
+            "return_code": rc,
+            "latency_microseconds": round(latency_us, 2),
+            "baseLandValue": round(res.base_land_value, 2),
+            "multipliedLandValue": round(res.multiplied_land_value, 2),
+            "totalAssetsValue": round(res.total_assets_value, 2),
+            "subTotal": round(res.sub_total_market_value, 2),
+            "solatium": round(res.solatium_amount, 2),
+            "interest": round(res.additional_interest, 2),
+            "totalAward": round(res.total_statutory_award, 2),
+            "totalCrores": round(res.total_crores, 4)
+        }
+
+    def aggregate_mis(self, parcels):
+        """
+        Executes C++ aggregate_corridor_mis_native for executive MIS briefings.
+        """
+        start_time = time.perf_counter_ns()
+        if not self.loaded or not hasattr(self.dll, "aggregate_corridor_mis_native"):
+            return self._aggregate_mis_fallback(parcels)
+
+        n = len(parcels)
+        c_parcels = (CMISParcelInput * n)()
+        for i, p in enumerate(parcels):
+            pid = int(p.get("parcel_id", i + 1))
+            sanctioned = float(p.get("sanctioned_amount_inr", 0.0))
+            disbursed = float(p.get("disbursed_amount_inr", 0.0))
+            area = float(p.get("polygon_area_sqm", 0.0))
+            ready = 1 if p.get("state") == "ConstructionReady" or p.get("is_ready") == 1 else 0
+            stay = 1 if p.get("court_stay") or p.get("has_stay") else 0
+            dispute = 1 if p.get("title_dispute") or p.get("has_title_dispute") else 0
+            c_parcels[i] = CMISParcelInput(pid, sanctioned, disbursed, area, ready, stay, dispute)
+
+        res = CMISAggregateResult()
+        rc = self.dll.aggregate_corridor_mis_native(c_parcels, n, ctypes.byref(res))
+        latency_us = (time.perf_counter_ns() - start_time) / 1000.0
+
+        return {
+            "cxx_native": True,
+            "return_code": rc,
+            "latency_microseconds": round(latency_us, 2),
+            "totalSanctionedInr": round(res.total_sanctioned_inr, 2),
+            "totalDisbursedInr": round(res.total_disbursed_inr, 2),
+            "pendingLiabilityInr": round(res.pending_liability_inr, 2),
+            "totalPolygonAreaSqm": round(res.total_polygon_area_sqm, 2),
+            "totalAreaHectares": round(res.total_area_hectares, 2),
+            "totalParcels": res.total_parcels,
+            "readyParcels": res.ready_parcels,
+            "blockedParcels": res.blocked_parcels,
+            "courtStayCount": res.court_stay_count,
+            "titleDisputeCount": res.title_dispute_count,
+            "disbursementVelocityPercent": round(res.disbursement_velocity_percent, 2),
+            "handoverCompletionPercent": round(res.handover_completion_percent, 2)
+        }
+
+    def _calculate_award_fallback(self, data):
+        c_rate = float(data.get("circleRateSqm", 2500.0))
+        area = float(data.get("areaSqm", 17250.0))
+        factor = float(data.get("ruralFactor", 1.5))
+        base = c_rate * area
+        mult = base * factor
+        m_val = float(data.get("mangoTrees", 24)) * float(data.get("mangoRate", 8500.0))
+        t_val = float(data.get("teakTrees", 10)) * float(data.get("teakRate", 18000.0))
+        b_val = float(data.get("borewells", 2)) * float(data.get("borewellRate", 185000.0))
+        s_val = float(data.get("structureValue", 450000.0))
+        assets = m_val + t_val + b_val + s_val
+        sub = mult + assets
+        sol = sub * 1.0
+        months = float(data.get("interestMonths", 14))
+        interest = sub * 0.12 * (months / 12.0)
+        total = sub + sol + interest
+        return {
+            "cxx_native": False,
+            "baseLandValue": round(base, 2),
+            "multipliedLandValue": round(mult, 2),
+            "totalAssetsValue": round(assets, 2),
+            "subTotal": round(sub, 2),
+            "solatium": round(sol, 2),
+            "interest": round(interest, 2),
+            "totalAward": round(total, 2),
+            "totalCrores": round(total / 1e7, 4)
+        }
+
+    def _aggregate_mis_fallback(self, parcels):
+        tot_s = sum(float(p.get("sanctioned_amount_inr", 0)) for p in parcels)
+        tot_d = sum(float(p.get("disbursed_amount_inr", 0)) for p in parcels)
+        tot_a = sum(float(p.get("polygon_area_sqm", 0)) for p in parcels)
+        ready = sum(1 for p in parcels if p.get("state") == "ConstructionReady")
+        stays = sum(1 for p in parcels if p.get("court_stay"))
+        disputes = sum(1 for p in parcels if p.get("title_dispute"))
+        return {
+            "cxx_native": False,
+            "totalSanctionedInr": tot_s,
+            "totalDisbursedInr": tot_d,
+            "pendingLiabilityInr": max(0.0, tot_s - tot_d),
+            "totalPolygonAreaSqm": tot_a,
+            "totalAreaHectares": round(tot_a / 10000.0, 2),
+            "totalParcels": len(parcels),
+            "readyParcels": ready,
+            "blockedParcels": len(parcels) - ready,
+            "courtStayCount": stays,
+            "titleDisputeCount": disputes,
+            "disbursementVelocityPercent": round((tot_d / tot_s * 100.0), 2) if tot_s > 0 else 0.0,
+            "handoverCompletionPercent": round((ready / len(parcels) * 100.0), 2) if len(parcels) > 0 else 0.0
         }
 
 # Global singleton

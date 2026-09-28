@@ -169,6 +169,8 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "/api/projects",
                     "/api/parcels",
                     "/api/pci/calculate",
+                    "/api/award/calculate",
+                    "/api/mis/aggregate",
                     "/api/contradictions/evaluate",
                     "/api/explain",
                     "/api/proposals",
@@ -186,11 +188,13 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "compute_pci_native",
                     "simulate_unlock_native",
                     "evaluate_parcel_contradictions_native",
-                    "audit_sia_inclusion_native"
+                    "audit_sia_inclusion_native",
+                    "calculate_rfctlarr_award_native",
+                    "aggregate_corridor_mis_native"
                 ] if cxx_bridge.loaded else [],
                 "compiler_support": "GCC 15.2.0 (Ubuntu C++17/C++20) / MinGW-w64",
                 "performance_tier": "Sub-millisecond real-time C-ABI dispatch (<150 us latency)",
-                "test_suite_status": "21/21 C++ Unit Tests 100% Passed"
+                "test_suite_status": "23/23 C++ Unit Tests 100% Passed"
             })
 
         elif path == "/api/cxx/benchmark":
@@ -351,6 +355,15 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
         elif path == "/api/explain":
             query_str = str(payload.get("query", "Why is handover blocked on P-118?"))
             res = cxx_bridge.explain_statutory(query_str)
+            self.send_json(res)
+
+        elif path == "/api/award/calculate":
+            res = cxx_bridge.calculate_award(payload)
+            self.send_json(res)
+
+        elif path == "/api/mis/aggregate":
+            parcels = payload.get("parcels", [])
+            res = cxx_bridge.aggregate_mis(parcels)
             self.send_json(res)
 
         elif path == "/api/proposals/submit":

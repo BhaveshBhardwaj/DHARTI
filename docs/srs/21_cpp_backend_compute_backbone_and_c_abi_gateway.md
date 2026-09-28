@@ -97,6 +97,29 @@ In compliance with non-negotiable architectural directives, DHARTI enforces that
   ```
 - **Description**: Audits the Social Impact Assessment (SIA) survey against the Section 23 Award and Section 31 R&R lists, triggering Invariant-4 circuit breakers if any vulnerable family is unaccounted for.
 
+### 3.5 calculate_rfctlarr_award_native
+- **Header**: `src/native/dharti_c_api.h`
+- **Signature**:
+  ```c
+  DHARTI_EXPORT int calculate_rfctlarr_award_native(
+      const CAwardInput* input,
+      CAwardResult* out_result
+  );
+  ```
+- **Description**: Computes statutory land acquisition awards under the RFCTLARR 2013 First Schedule: determines multiplied guidance market value ($1.0\times$ to $2.0\times$), values standing assets under Section 29, adds mandatory 100% solatium under Section 30(1), and calculates 12% per annum additional statutory interest under Section 30(3).
+
+### 3.6 aggregate_corridor_mis_native
+- **Header**: `src/native/dharti_c_api.h`
+- **Signature**:
+  ```c
+  DHARTI_EXPORT int aggregate_corridor_mis_native(
+      const CMISParcelInput* parcels,
+      int parcel_count,
+      CMISAggregateResult* out_result
+  );
+  ```
+- **Description**: Aggregates multi-parcel corridor commitments in $O(N)$ native C++ time, computing total sanctioned amounts, disbursed funds, pending liabilities, hectares notified, and handover velocity for cabinet reporting.
+
 ## 4. REST to Native C++ Endpoints
 
 | HTTP Method | Route | C++ Dispatch Function | Output Metrics |
@@ -105,10 +128,12 @@ In compliance with non-negotiable architectural directives, DHARTI enforces that
 | `GET` | `/api/cxx/status` | Symbol Introspection | Bound symbols, compiler standard, latency tier |
 | `GET` | `/api/cxx/benchmark` | `dharti_cli --benchmark N` | Real wall-clock benchmark (microseconds per run) |
 | `POST` | `/api/pci/calculate` | `compute_pci_native` | Continuous frontage, corridor PCI, unlock priority |
+| `POST` | `/api/award/calculate` | `calculate_rfctlarr_award_native` | Base value, assets, solatium, interest, total award |
+| `POST` | `/api/mis/aggregate` | `aggregate_corridor_mis_native` | Total sanctioned, disbursed, pending, ready count |
 | `POST` | `/api/contradictions/evaluate`| `evaluate_parcel_contradictions_native` | Title mismatches, area variance, stay injunctions |
 | `POST` | `/api/explain` | `ExplanatoryQueryEngine` | RFCTLARR statutory citations, legal diagnosis |
 
 ## 5. Verification & Validation
-- **Unit Tests**: 21/21 pure C++17 unit tests verified via `tests/cpp/test_dharti_core.exe` (100% pass rate).
+- **Unit Tests**: 23/23 pure C++17 unit tests verified via `tests/cpp/test_dharti_core.exe` (100% pass rate).
 - **Cross-Platform Compilation**: Supports Windows MinGW-w64 toolchain and Linux WSL GCC 15.2.0 toolchain.
 - **Throughput**: Over 75,000 spatial corridor evaluations per second on standard hardware.

@@ -73,6 +73,73 @@ DHARTI_EXPORT int audit_sia_inclusion_native(
     CSIAAuditSummary* out_summary
 );
 
+typedef struct {
+    double circle_rate_sqm;
+    double area_sqm;
+    double rural_factor;
+    int mango_trees;
+    double mango_rate;
+    int teak_trees;
+    double teak_rate;
+    int borewells;
+    double borewell_rate;
+    double structure_value;
+    int interest_months;
+} CAwardInput;
+
+typedef struct {
+    double base_land_value;
+    double multiplied_land_value;
+    double total_assets_value;
+    double sub_total_market_value;
+    double solatium_amount;
+    double additional_interest;
+    double total_statutory_award;
+    double total_crores;
+} CAwardResult;
+
+typedef struct {
+    int parcel_id;
+    double sanctioned_amount_inr;
+    double disbursed_amount_inr;
+    double polygon_area_sqm;
+    int is_construction_ready;
+    int has_court_stay;
+    int has_title_dispute;
+} CMISParcelInput;
+
+typedef struct {
+    double total_sanctioned_inr;
+    double total_disbursed_inr;
+    double pending_liability_inr;
+    double total_polygon_area_sqm;
+    double total_area_hectares;
+    int total_parcels;
+    int ready_parcels;
+    int blocked_parcels;
+    int court_stay_count;
+    int title_dispute_count;
+    double disbursement_velocity_percent;
+    double handover_completion_percent;
+} CMISAggregateResult;
+
+/**
+ * Calculates statutory compensation under RFCTLARR 2013 First Schedule.
+ */
+DHARTI_EXPORT int calculate_rfctlarr_award_native(
+    const CAwardInput* input,
+    CAwardResult* out_result
+);
+
+/**
+ * Aggregates corridor parcels for executive MIS reporting.
+ */
+DHARTI_EXPORT int aggregate_corridor_mis_native(
+    const CMISParcelInput* parcels,
+    int parcel_count,
+    CMISAggregateResult* out_result
+);
+
 #ifdef __cplusplus
 }
 #endif
