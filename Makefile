@@ -31,7 +31,9 @@ SOURCES = \
 	src/native/mis_engine.cpp \
 	src/native/proposal_engine.cpp \
 	src/native/financial_flow_engine.cpp \
-	src/native/nyayabot_engine.cpp
+	src/native/nyayabot_engine.cpp \
+	src/native/kisan_engine.cpp \
+	src/native/corridor_risk_engine.cpp
 
 TEST_SOURCES = tests/cpp/test_main.cpp $(SOURCES)
 CLI_SOURCES = src/cli/main.cpp $(SOURCES)

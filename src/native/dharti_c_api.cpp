@@ -6,6 +6,8 @@
 #include "dharti/services/proposal_engine.hpp"
 #include "dharti/services/financial_flow_engine.hpp"
 #include "dharti/services/nyayabot_engine.hpp"
+#include "dharti/services/kisan_engine.hpp"
+#include "dharti/services/corridor_risk_engine.hpp"
 #include <cstring>
 #include <algorithm>
 
@@ -295,6 +297,91 @@ DHARTI_EXPORT int audit_legal_compliance_native(
 
     std::strncpy(out_result->primary_citation, rep.primary_statutory_citation.c_str(), sizeof(out_result->primary_citation) - 1);
     out_result->primary_citation[sizeof(out_result->primary_citation) - 1] = '\0';
+
+    std::strncpy(out_result->audit_digest, rep.audit_digest.c_str(), sizeof(out_result->audit_digest) - 1);
+    out_result->audit_digest[sizeof(out_result->audit_digest) - 1] = '\0';
+
+    return 0;
+}
+
+DHARTI_EXPORT int evaluate_kisan_holding_native(
+    const CKisanInput* input,
+    CKisanResult* out_result
+) {
+    if (!input || !out_result) {
+        return -1;
+    }
+
+    dharti::services::KisanParcelInput inp;
+    inp.survey_no = input->survey_no ? input->survey_no : "";
+    inp.ulpin = input->ulpin ? input->ulpin : "";
+    inp.total_area_sqm = input->total_area_sqm;
+    inp.acquired_area_sqm = input->acquired_area_sqm;
+    inp.circle_rate_sqm = input->circle_rate_sqm;
+    inp.sanctioned_amount_inr = input->sanctioned_amount_inr;
+    inp.disbursed_amount_inr = input->disbursed_amount_inr;
+    inp.has_court_stay = (input->has_court_stay != 0);
+    inp.is_irrigated = (input->is_irrigated != 0);
+    inp.district_scale_of_finance_per_ha = input->district_scale_of_finance_per_ha > 0.0 ? input->district_scale_of_finance_per_ha : 125000.0;
+
+    auto rep = dharti::services::KisanEngine::evaluate_farmer_holding(inp);
+
+    out_result->residual_area_sqm = rep.residual_area_sqm;
+    out_result->residual_area_ha = rep.residual_area_ha;
+    out_result->acquired_area_ha = rep.acquired_area_ha;
+    out_result->severance_ratio = rep.severance_ratio;
+    out_result->severe_fragmentation = rep.severe_fragmentation ? 1 : 0;
+    out_result->statutory_severance_allowance_inr = rep.statutory_severance_allowance_inr;
+    out_result->kcc_loan_limit_inr = rep.kcc_loan_limit_inr;
+    out_result->is_kcc_eligible = rep.is_kcc_eligible ? 1 : 0;
+    out_result->compensation_pending_inr = rep.compensation_pending_inr;
+    out_result->is_fully_settled = rep.is_fully_settled ? 1 : 0;
+    out_result->grievance_urgency_score = rep.grievance_urgency_score;
+
+    std::strncpy(out_result->stage_text, rep.plain_language_stage.c_str(), sizeof(out_result->stage_text) - 1);
+    out_result->stage_text[sizeof(out_result->stage_text) - 1] = '\0';
+
+    std::strncpy(out_result->audit_digest, rep.audit_digest.c_str(), sizeof(out_result->audit_digest) - 1);
+    out_result->audit_digest[sizeof(out_result->audit_digest) - 1] = '\0';
+
+    return 0;
+}
+
+DHARTI_EXPORT int evaluate_corridor_risk_native(
+    const CCorridorRiskInput* input,
+    CCorridorRiskResult* out_result
+) {
+    if (!input || !out_result) {
+        return -1;
+    }
+
+    dharti::services::CorridorRiskInput inp;
+    inp.total_length_km = input->total_length_km;
+    inp.max_continuous_frontage_km = input->max_continuous_frontage_km;
+    inp.total_parcels = input->total_parcels;
+    inp.active_court_stays = input->active_court_stays;
+    inp.total_sanctioned_inr = input->total_sanctioned_inr;
+    inp.total_disbursed_inr = input->total_disbursed_inr;
+    inp.unmapped_vulnerable_households = input->unmapped_vulnerable_households;
+    inp.area_variance_parcels = input->area_variance_parcels;
+
+    auto rep = dharti::services::CorridorRiskEngine::evaluate_corridor_risk(inp);
+
+    out_result->fragmentation_risk_score = rep.fragmentation_risk_score;
+    out_result->litigation_risk_score = rep.litigation_risk_score;
+    out_result->financial_lag_risk_score = rep.financial_lag_risk_score;
+    out_result->social_vulnerability_risk_score = rep.social_vulnerability_risk_score;
+    out_result->cadastral_variance_risk_score = rep.cadastral_variance_risk_score;
+    out_result->composite_risk_score = rep.composite_risk_score;
+
+    std::strncpy(out_result->risk_tier, rep.risk_tier.c_str(), sizeof(out_result->risk_tier) - 1);
+    out_result->risk_tier[sizeof(out_result->risk_tier) - 1] = '\0';
+
+    std::strncpy(out_result->primary_risk_factor, rep.primary_risk_factor.c_str(), sizeof(out_result->primary_risk_factor) - 1);
+    out_result->primary_risk_factor[sizeof(out_result->primary_risk_factor) - 1] = '\0';
+
+    std::strncpy(out_result->recommended_intervention, rep.recommended_intervention.c_str(), sizeof(out_result->recommended_intervention) - 1);
+    out_result->recommended_intervention[sizeof(out_result->recommended_intervention) - 1] = '\0';
 
     std::strncpy(out_result->audit_digest, rep.audit_digest.c_str(), sizeof(out_result->audit_digest) - 1);
     out_result->audit_digest[sizeof(out_result->audit_digest) - 1] = '\0';

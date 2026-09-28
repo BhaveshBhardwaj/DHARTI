@@ -221,6 +221,69 @@ DHARTI_EXPORT int audit_legal_compliance_native(
     CLegalComplianceResult* out_result
 );
 
+typedef struct {
+    const char* survey_no;
+    const char* ulpin;
+    double total_area_sqm;
+    double acquired_area_sqm;
+    double circle_rate_sqm;
+    double sanctioned_amount_inr;
+    double disbursed_amount_inr;
+    int has_court_stay;
+    int is_irrigated;
+    double district_scale_of_finance_per_ha;
+} CKisanInput;
+
+typedef struct {
+    double residual_area_sqm;
+    double residual_area_ha;
+    double acquired_area_ha;
+    double severance_ratio;
+    int severe_fragmentation;
+    double statutory_severance_allowance_inr;
+    double kcc_loan_limit_inr;
+    int is_kcc_eligible;
+    double compensation_pending_inr;
+    int is_fully_settled;
+    int grievance_urgency_score;
+    char stage_text[128];
+    char audit_digest[65];
+} CKisanResult;
+
+DHARTI_EXPORT int evaluate_kisan_holding_native(
+    const CKisanInput* input,
+    CKisanResult* out_result
+);
+
+typedef struct {
+    double total_length_km;
+    double max_continuous_frontage_km;
+    int total_parcels;
+    int active_court_stays;
+    double total_sanctioned_inr;
+    double total_disbursed_inr;
+    int unmapped_vulnerable_households;
+    int area_variance_parcels;
+} CCorridorRiskInput;
+
+typedef struct {
+    double fragmentation_risk_score;
+    double litigation_risk_score;
+    double financial_lag_risk_score;
+    double social_vulnerability_risk_score;
+    double cadastral_variance_risk_score;
+    double composite_risk_score;
+    char risk_tier[32];
+    char primary_risk_factor[128];
+    char recommended_intervention[256];
+    char audit_digest[65];
+} CCorridorRiskResult;
+
+DHARTI_EXPORT int evaluate_corridor_risk_native(
+    const CCorridorRiskInput* input,
+    CCorridorRiskResult* out_result
+);
+
 #ifdef __cplusplus
 }
 #endif

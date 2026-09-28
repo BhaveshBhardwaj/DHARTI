@@ -1017,6 +1017,68 @@ void test_nyayabot_engine() {
     std::cout << "[PASS] Pure C++ NyayaBot Statutory Compliance & Limitation Engine test passed." << std::endl;
 }
 
+#include "dharti/services/kisan_engine.hpp"
+#include "dharti/services/corridor_risk_engine.hpp"
+
+void test_kisan_engine() {
+    services::KisanParcelInput inp;
+    inp.survey_no = "118/2A";
+    inp.ulpin = "29010041800118";
+    inp.total_area_sqm = 17250.0;
+    inp.acquired_area_sqm = 5000.0;
+    inp.circle_rate_sqm = 1200.0;
+    inp.sanctioned_amount_inr = 45000000.0;
+    inp.disbursed_amount_inr = 0.0;
+    inp.has_court_stay = true;
+    inp.is_irrigated = true;
+    inp.district_scale_of_finance_per_ha = 125000.0;
+
+    auto res = services::KisanEngine::evaluate_farmer_holding(inp);
+    assert(std::abs(res.residual_area_sqm - 12250.0) < 0.01);
+    assert(std::abs(res.residual_area_ha - 1.225) < 0.001);
+    assert(std::abs(res.acquired_area_ha - 0.500) < 0.001);
+    assert(std::abs(res.severance_ratio - (5000.0 / 17250.0)) < 0.001);
+    assert(!res.severe_fragmentation);
+    assert(res.statutory_severance_allowance_inr == 0.0);
+    assert(std::abs(res.kcc_loan_limit_inr - (1.225 * 125000.0)) < 0.01);
+    assert(res.is_kcc_eligible);
+    assert(res.compensation_pending_inr == 45000000.0);
+    assert(!res.is_fully_settled);
+    assert(res.grievance_urgency_score >= 80);
+    assert(res.audit_digest.length() == 64);
+
+    // Test severe fragmentation
+    services::KisanParcelInput frag_inp = inp;
+    frag_inp.total_area_sqm = 5000.0;
+    frag_inp.acquired_area_sqm = 4200.0;
+    auto frag_res = services::KisanEngine::evaluate_farmer_holding(frag_inp);
+    assert(frag_res.severe_fragmentation);
+    assert(frag_res.statutory_severance_allowance_inr > 0.0);
+
+    std::cout << "[PASS] Pure C++ Kisan Residual Land & KCC Loan Calculation Engine test passed." << std::endl;
+}
+
+void test_corridor_risk_engine() {
+    services::CorridorRiskInput inp;
+    inp.total_length_km = 12.0;
+    inp.max_continuous_frontage_km = 5.0;
+    inp.total_parcels = 5;
+    inp.active_court_stays = 1;
+    inp.total_sanctioned_inr = 190000000.0;
+    inp.total_disbursed_inr = 115000000.0;
+    inp.unmapped_vulnerable_households = 4;
+    inp.area_variance_parcels = 1;
+
+    auto res = services::CorridorRiskEngine::evaluate_corridor_risk(inp);
+    assert(res.composite_risk_score > 40.0);
+    assert(!res.risk_tier.empty());
+    assert(!res.primary_risk_factor.empty());
+    assert(!res.recommended_intervention.empty());
+    assert(res.audit_digest.length() == 64);
+
+    std::cout << "[PASS] Pure C++ Corridor Multi-Criteria Risk Scoring & Prioritization Engine test passed." << std::endl;
+}
+
 int main() {
     std::cout << "=================================================" << std::endl;
     std::cout << "   DHARTI National Land Acquisition Control Plane" << std::endl;
@@ -1035,6 +1097,8 @@ int main() {
     test_proposal_engine();
     test_financial_flow_engine();
     test_nyayabot_engine();
+    test_kisan_engine();
+    test_corridor_risk_engine();
     test_federated_adapters();
     test_parivesh_clearance_adapter();
     test_evidence_engine_7_rules_and_change_detection();

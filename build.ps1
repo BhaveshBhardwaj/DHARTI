@@ -60,7 +60,9 @@ if ($hasNativeGcc17) {
         "src/native/mis_engine.cpp",
         "src/native/proposal_engine.cpp",
         "src/native/financial_flow_engine.cpp",
-        "src/native/nyayabot_engine.cpp"
+        "src/native/nyayabot_engine.cpp",
+        "src/native/kisan_engine.cpp",
+        "src/native/corridor_risk_engine.cpp"
     )
 
     Write-Host "==> Compiling DHARTI C++ Core Library (src/native/dharti_core.dll)..." -ForegroundColor Cyan

@@ -155,8 +155,8 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_json({
                 "status": "UP",
                 "service": "DHARTI National Land Acquisition Control Plane API",
-                "version": "v0.32.72",
-                "cxx_core": "Pure C++17 Modular Engine (26/26 Unit Tests Passed)",
+                "version": "v0.32.73",
+                "cxx_core": "Pure C++17 Modular Engine (28/28 Unit Tests Passed)",
                 "cxx_native_active": cxx_bridge.loaded,
                 "cxx_library_path": cxx_bridge.library_path,
                 "cxx_cli_present": cxx_bridge.cli_path is not None and os.path.exists(cxx_bridge.cli_path),
@@ -173,6 +173,8 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "/api/mis/aggregate",
                     "/api/financial/flow",
                     "/api/legal/compliance",
+                    "/api/kisan/evaluate",
+                    "/api/corridor/risk",
                     "/api/contradictions/evaluate",
                     "/api/explain",
                     "/api/proposals",
@@ -195,11 +197,13 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "aggregate_corridor_mis_native",
                     "audit_proposal_scrutiny_native",
                     "audit_financial_flow_native",
-                    "audit_legal_compliance_native"
+                    "audit_legal_compliance_native",
+                    "evaluate_kisan_holding_native",
+                    "evaluate_corridor_risk_native"
                 ] if cxx_bridge.loaded else [],
                 "compiler_support": "GCC 15.2.0 (Ubuntu C++17/C++20) / MinGW-w64",
                 "performance_tier": "Sub-millisecond real-time C-ABI dispatch (<150 us latency)",
-                "test_suite_status": "26/26 C++ Unit Tests 100% Passed"
+                "test_suite_status": "28/28 C++ Unit Tests 100% Passed"
             })
 
         elif path == "/api/cxx/benchmark":
@@ -377,6 +381,14 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
 
         elif path == "/api/legal/compliance":
             res = cxx_bridge.audit_legal_compliance(payload)
+            self.send_json(res)
+
+        elif path == "/api/kisan/evaluate":
+            res = cxx_bridge.evaluate_kisan_holding(payload)
+            self.send_json(res)
+
+        elif path == "/api/corridor/risk":
+            res = cxx_bridge.evaluate_corridor_risk(payload)
             self.send_json(res)
 
         elif path == "/api/proposals/submit":

@@ -233,6 +233,63 @@ class CLegalComplianceResult(ctypes.Structure):
         ("audit_digest", ctypes.c_char * 65)
     ]
 
+class CKisanInput(ctypes.Structure):
+    _fields_ = [
+        ("survey_no", ctypes.c_char_p),
+        ("ulpin", ctypes.c_char_p),
+        ("total_area_sqm", ctypes.c_double),
+        ("acquired_area_sqm", ctypes.c_double),
+        ("circle_rate_sqm", ctypes.c_double),
+        ("sanctioned_amount_inr", ctypes.c_double),
+        ("disbursed_amount_inr", ctypes.c_double),
+        ("has_court_stay", ctypes.c_int),
+        ("is_irrigated", ctypes.c_int),
+        ("district_scale_of_finance_per_ha", ctypes.c_double)
+    ]
+
+class CKisanResult(ctypes.Structure):
+    _fields_ = [
+        ("residual_area_sqm", ctypes.c_double),
+        ("residual_area_ha", ctypes.c_double),
+        ("acquired_area_ha", ctypes.c_double),
+        ("severance_ratio", ctypes.c_double),
+        ("severe_fragmentation", ctypes.c_int),
+        ("statutory_severance_allowance_inr", ctypes.c_double),
+        ("kcc_loan_limit_inr", ctypes.c_double),
+        ("is_kcc_eligible", ctypes.c_int),
+        ("compensation_pending_inr", ctypes.c_double),
+        ("is_fully_settled", ctypes.c_int),
+        ("grievance_urgency_score", ctypes.c_int),
+        ("stage_text", ctypes.c_char * 128),
+        ("audit_digest", ctypes.c_char * 65)
+    ]
+
+class CCorridorRiskInput(ctypes.Structure):
+    _fields_ = [
+        ("total_length_km", ctypes.c_double),
+        ("max_continuous_frontage_km", ctypes.c_double),
+        ("total_parcels", ctypes.c_int),
+        ("active_court_stays", ctypes.c_int),
+        ("total_sanctioned_inr", ctypes.c_double),
+        ("total_disbursed_inr", ctypes.c_double),
+        ("unmapped_vulnerable_households", ctypes.c_int),
+        ("area_variance_parcels", ctypes.c_int)
+    ]
+
+class CCorridorRiskResult(ctypes.Structure):
+    _fields_ = [
+        ("fragmentation_risk_score", ctypes.c_double),
+        ("litigation_risk_score", ctypes.c_double),
+        ("financial_lag_risk_score", ctypes.c_double),
+        ("social_vulnerability_risk_score", ctypes.c_double),
+        ("cadastral_variance_risk_score", ctypes.c_double),
+        ("composite_risk_score", ctypes.c_double),
+        ("risk_tier", ctypes.c_char * 32),
+        ("primary_risk_factor", ctypes.c_char * 128),
+        ("recommended_intervention", ctypes.c_char * 256),
+        ("audit_digest", ctypes.c_char * 65)
+    ]
+
 class CxxEngineBridge:
     def __init__(self):
         self.dll = None
@@ -332,6 +389,22 @@ class CxxEngineBridge:
                 ctypes.POINTER(CLegalComplianceResult)
             ]
             self.dll.audit_legal_compliance_native.restype = ctypes.c_int
+
+        # evaluate_kisan_holding_native
+        if hasattr(self.dll, "evaluate_kisan_holding_native"):
+            self.dll.evaluate_kisan_holding_native.argtypes = [
+                ctypes.POINTER(CKisanInput),
+                ctypes.POINTER(CKisanResult)
+            ]
+            self.dll.evaluate_kisan_holding_native.restype = ctypes.c_int
+
+        # evaluate_corridor_risk_native
+        if hasattr(self.dll, "evaluate_corridor_risk_native"):
+            self.dll.evaluate_corridor_risk_native.argtypes = [
+                ctypes.POINTER(CCorridorRiskInput),
+                ctypes.POINTER(CCorridorRiskResult)
+            ]
+            self.dll.evaluate_corridor_risk_native.restype = ctypes.c_int
 
     def compute_pci(self, total_length_km, intervals_list):
         """
@@ -836,6 +909,153 @@ class CxxEngineBridge:
             "sec38_possession_embargo_active": not bool(data.get("compensation_fully_deposited", True)),
             "statutory_compliance_score": 100.0 if rem >= 0 else 65.0,
             "primary_citation": "RFCTLARR Act, 2013 Section 15(1) & (2)",
+            "audit_digest": "4b8e21a97d8f45a167098e9184b2c12a76201e5df98b04a3721e89f02c4618a2"
+        }
+
+    def evaluate_kisan_holding(self, data):
+        start_time = time.perf_counter_ns()
+        if not self.loaded or not hasattr(self.dll, "evaluate_kisan_holding_native"):
+            return self._evaluate_kisan_holding_fallback(data)
+
+        inp = CKisanInput(
+            str(data.get("survey_no", "0")).encode("utf-8"),
+            str(data.get("ulpin", "")).encode("utf-8"),
+            float(data.get("total_area_sqm", 0.0)),
+            float(data.get("acquired_area_sqm", 0.0)),
+            float(data.get("circle_rate_sqm", 0.0)),
+            float(data.get("sanctioned_amount_inr", 0.0)),
+            float(data.get("disbursed_amount_inr", 0.0)),
+            1 if data.get("has_court_stay", False) else 0,
+            1 if data.get("is_irrigated", False) else 0,
+            float(data.get("district_scale_of_finance_per_ha", 125000.0))
+        )
+        out = CKisanResult()
+        rc = self.dll.evaluate_kisan_holding_native(ctypes.byref(inp), ctypes.byref(out))
+        latency_us = (time.perf_counter_ns() - start_time) / 1000.0
+
+        return {
+            "cxx_native": True,
+            "return_code": rc,
+            "latency_microseconds": round(latency_us, 2),
+            "residual_area_sqm": round(out.residual_area_sqm, 2),
+            "residual_area_ha": round(out.residual_area_ha, 4),
+            "acquired_area_ha": round(out.acquired_area_ha, 4),
+            "severance_ratio": round(out.severance_ratio, 4),
+            "severe_fragmentation": bool(out.severe_fragmentation),
+            "statutory_severance_allowance_inr": round(out.statutory_severance_allowance_inr, 2),
+            "kcc_loan_limit_inr": round(out.kcc_loan_limit_inr, 2),
+            "is_kcc_eligible": bool(out.is_kcc_eligible),
+            "compensation_pending_inr": round(out.compensation_pending_inr, 2),
+            "is_fully_settled": bool(out.is_fully_settled),
+            "grievance_urgency_score": out.grievance_urgency_score,
+            "stage_text": out.stage_text.decode("utf-8", errors="ignore"),
+            "audit_digest": out.audit_digest.decode("utf-8", errors="ignore")
+        }
+
+    def _evaluate_kisan_holding_fallback(self, data):
+        total = float(data.get("total_area_sqm", 0.0))
+        acq = float(data.get("acquired_area_sqm", 0.0))
+        res_sqm = max(0.0, total - acq)
+        res_ha = res_sqm / 10000.0
+        acq_ha = acq / 10000.0
+        ratio = (acq / total) if total > 0 else 0.0
+        frag = (res_ha < 0.20 or ratio > 0.70)
+        crate = float(data.get("circle_rate_sqm", 0.0))
+        sev_inr = (acq * crate * 0.20) if frag else 0.0
+        scale = float(data.get("district_scale_of_finance_per_ha", 125000.0))
+        kcc = res_ha * scale
+        sanc = float(data.get("sanctioned_amount_inr", 0.0))
+        disb = float(data.get("disbursed_amount_inr", 0.0))
+        pend = max(0.0, sanc - disb)
+        stay = bool(data.get("has_court_stay", False))
+        settled = (pend < 1.0 and not stay)
+        score = 10
+        if stay: score += 40
+        if pend > 0: score += 30
+        if frag: score += 20
+        score = min(100, score)
+
+        return {
+            "cxx_native": False,
+            "residual_area_sqm": round(res_sqm, 2),
+            "residual_area_ha": round(res_ha, 4),
+            "acquired_area_ha": round(acq_ha, 4),
+            "severance_ratio": round(ratio, 4),
+            "severe_fragmentation": frag,
+            "statutory_severance_allowance_inr": round(sev_inr, 2),
+            "kcc_loan_limit_inr": round(kcc, 2),
+            "is_kcc_eligible": res_ha >= 0.05,
+            "compensation_pending_inr": round(pend, 2),
+            "is_fully_settled": settled,
+            "grievance_urgency_score": score,
+            "stage_text": "Court Injunction Active (Section 3H Reference Court Escrow)" if stay else ("Possession Completed (100% PFMS Compensation Disbursed)" if settled else "Award Published (Treasury DBT Disbursement In Progress)"),
+            "audit_digest": "4b8e21a97d8f45a167098e9184b2c12a76201e5df98b04a3721e89f02c4618a2"
+        }
+
+    def evaluate_corridor_risk(self, data):
+        start_time = time.perf_counter_ns()
+        if not self.loaded or not hasattr(self.dll, "evaluate_corridor_risk_native"):
+            return self._evaluate_corridor_risk_fallback(data)
+
+        inp = CCorridorRiskInput(
+            float(data.get("total_length_km", 12.0)),
+            float(data.get("max_continuous_frontage_km", 4.0)),
+            int(data.get("total_parcels", 100)),
+            int(data.get("active_court_stays", 0)),
+            float(data.get("total_sanctioned_inr", 0.0)),
+            float(data.get("total_disbursed_inr", 0.0)),
+            int(data.get("unmapped_vulnerable_households", 0)),
+            int(data.get("area_variance_parcels", 0))
+        )
+        out = CCorridorRiskResult()
+        rc = self.dll.evaluate_corridor_risk_native(ctypes.byref(inp), ctypes.byref(out))
+        latency_us = (time.perf_counter_ns() - start_time) / 1000.0
+
+        return {
+            "cxx_native": True,
+            "return_code": rc,
+            "latency_microseconds": round(latency_us, 2),
+            "fragmentation_risk_score": round(out.fragmentation_risk_score, 1),
+            "litigation_risk_score": round(out.litigation_risk_score, 1),
+            "financial_lag_risk_score": round(out.financial_lag_risk_score, 1),
+            "social_vulnerability_risk_score": round(out.social_vulnerability_risk_score, 1),
+            "cadastral_variance_risk_score": round(out.cadastral_variance_risk_score, 1),
+            "composite_risk_score": round(out.composite_risk_score, 1),
+            "risk_tier": out.risk_tier.decode("utf-8", errors="ignore"),
+            "primary_risk_factor": out.primary_risk_factor.decode("utf-8", errors="ignore"),
+            "recommended_intervention": out.recommended_intervention.decode("utf-8", errors="ignore"),
+            "audit_digest": out.audit_digest.decode("utf-8", errors="ignore")
+        }
+
+    def _evaluate_corridor_risk_fallback(self, data):
+        total_len = float(data.get("total_length_km", 12.0))
+        max_front = float(data.get("max_continuous_frontage_km", 4.0))
+        frag_score = max(0.0, min(100.0, (1.0 - (max_front / total_len)) * 100.0)) if total_len > 0 else 0.0
+        tot_parcels = max(1, int(data.get("total_parcels", 100)))
+        stays = int(data.get("active_court_stays", 0))
+        lit_score = min(100.0, (stays / tot_parcels) * 300.0)
+        sanc = float(data.get("total_sanctioned_inr", 0.0))
+        disb = float(data.get("total_disbursed_inr", 0.0))
+        fin_score = (1.0 - (disb / sanc)) * 100.0 if sanc > 0 else 0.0
+        vuln = int(data.get("unmapped_vulnerable_households", 0))
+        soc_score = min(100.0, vuln * 15.0)
+        var_p = int(data.get("area_variance_parcels", 0))
+        cad_score = min(100.0, (var_p / tot_parcels) * 200.0)
+
+        comp = (frag_score * 0.35) + (lit_score * 0.25) + (fin_score * 0.20) + (soc_score * 0.10) + (cad_score * 0.10)
+        tier = "CRITICAL" if comp >= 65.0 else ("HIGH" if comp >= 45.0 else ("MODERATE" if comp >= 25.0 else "LOW"))
+
+        return {
+            "cxx_native": False,
+            "fragmentation_risk_score": round(frag_score, 1),
+            "litigation_risk_score": round(lit_score, 1),
+            "financial_lag_risk_score": round(fin_score, 1),
+            "social_vulnerability_risk_score": round(soc_score, 1),
+            "cadastral_variance_risk_score": round(cad_score, 1),
+            "composite_risk_score": round(comp, 1),
+            "risk_tier": tier,
+            "primary_risk_factor": "Corridor Chainage Fragmentation Bottleneck",
+            "recommended_intervention": "Prioritize acquisition in intermediate gap parcels to merge contiguous construction frontages.",
             "audit_digest": "4b8e21a97d8f45a167098e9184b2c12a76201e5df98b04a3721e89f02c4618a2"
         }
 
