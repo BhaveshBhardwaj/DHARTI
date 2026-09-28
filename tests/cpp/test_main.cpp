@@ -887,6 +887,136 @@ void test_mis_engine() {
     std::cout << "[PASS] Pure C++ MIS Corridor Analytics & Aggregation Engine test passed." << std::endl;
 }
 
+#include "dharti/services/proposal_engine.hpp"
+#include "dharti/services/financial_flow_engine.hpp"
+#include "dharti/services/nyayabot_engine.hpp"
+
+void test_proposal_engine() {
+    auto prop = services::ProposalEngine::create_proposal(
+        "Varanasi-Ranchi-Kolkata Expressway",
+        "NHAI PIU Sasaram",
+        "MoRTH",
+        "NH-319B",
+        "Bihar",
+        "Rohtas",
+        54.2,
+        142.5,
+        1250.0,
+        "Greenfield Economic Corridor",
+        "2026-08-10"
+    );
+
+    assert(prop.gates.size() == 5);
+    assert(prop.current_gate == 1);
+    assert(prop.gates[0].status == services::GateStatus::IN_PROGRESS);
+    assert(prop.gates[1].status == services::GateStatus::PENDING);
+    assert(prop.sha256_hash.length() == 64);
+
+    // Test Invariant: Advancing Gate 3 when Gate 1 & 2 are not approved fails
+    services::ScrutinyActionInput invalid_action;
+    invalid_action.docket_id = prop.docket_id;
+    invalid_action.gate_to_advance = 3;
+    invalid_action.officer_name = "CALA";
+    invalid_action.remarks = "Skipping ahead";
+    invalid_action.approve = true;
+    auto invalid_res = services::ProposalEngine::advance_gate(prop, invalid_action, "2026-08-15");
+    assert(!invalid_res.success);
+    assert(invalid_res.error_code == 2);
+
+    // Advance Gate 1 (Approve)
+    services::ScrutinyActionInput g1_action;
+    g1_action.docket_id = prop.docket_id;
+    g1_action.gate_to_advance = 1;
+    g1_action.officer_name = "DoLR Scrutiny Cell";
+    g1_action.remarks = "Eco-check verified via Parivesh";
+    g1_action.approve = true;
+    auto g1_res = services::ProposalEngine::advance_gate(prop, g1_action, "2026-08-14");
+    assert(g1_res.success);
+    assert(prop.current_gate == 2);
+    assert(prop.gates[0].status == services::GateStatus::APPROVED);
+    assert(prop.gates[1].status == services::GateStatus::IN_PROGRESS);
+
+    // Advance Gate 2 (Approve)
+    services::ScrutinyActionInput g2_action;
+    g2_action.docket_id = prop.docket_id;
+    g2_action.gate_to_advance = 2;
+    g2_action.officer_name = "Collector Rohtas";
+    g2_action.remarks = "Sec 11 preliminary notice published";
+    g2_action.approve = true;
+    auto g2_res = services::ProposalEngine::advance_gate(prop, g2_action, "2026-08-28");
+    assert(g2_res.success);
+    assert(prop.current_gate == 3);
+
+    std::cout << "[PASS] Pure C++ Proposal Scrutiny Engine test passed (5-Gate Invariant Sequencing & SHA-256 Seal verified)." << std::endl;
+}
+
+void test_financial_flow_engine() {
+    services::FinancialFlowMetrics m;
+    m.allocated_cr = 800.0;
+    m.sanctioned_cr = 540.0;
+    m.unallocated_cr = 260.0;
+    m.disbursed_cr = 420.0;
+    m.pending_release_cr = 120.0;
+    m.reached_landowners_cr = 380.0;
+    m.stuck_litigation_cr = 40.0;
+
+    auto rep = services::FinancialFlowEngine::audit_flow(m);
+    assert(rep.conservation_of_capital_valid);
+    assert(rep.audit_passed);
+    assert(std::abs(rep.disbursement_velocity_percent - 77.777) < 0.01);
+    assert(std::abs(rep.direct_delivery_percent - 47.50) < 0.01);
+    assert(std::abs(rep.escrow_quarantine_percent - 9.523) < 0.01);
+    assert(rep.audit_hash.length() == 64);
+
+    // Test stay vacation simulation
+    auto sim = services::FinancialFlowEngine::simulate_stay_vacation(m);
+    assert(sim.conservation_of_capital_valid);
+    assert(std::abs(sim.simulated_stay_vacated_delivery_cr - 420.0) < 0.001);
+    assert(std::abs(sim.simulated_stay_vacated_percent - 52.50) < 0.01);
+    assert(std::abs(sim.unlocked_capital_gain_cr - 40.0) < 0.001);
+
+    std::cout << "[PASS] Pure C++ Financial Flow & Escrow Simulation Engine test passed (Conservation of Capital verified)." << std::endl;
+}
+
+void test_nyayabot_engine() {
+    // 1. Valid Section 15(1) within 60 days
+    services::LegalComplianceInput in1;
+    in1.template_type = 1;
+    in1.days_since_notification = 28;
+    in1.circle_rate = 1200.0;
+    in1.claimed_market_rate = 2800.0;
+    in1.awarded_solatium_percent = 100.0;
+    in1.awarded_interest_percent = 12.0;
+    in1.is_multi_crop_irrigated = true;
+    in1.compensation_fully_deposited = true;
+
+    auto res1 = services::NyayaBotEngine::audit_legal_compliance(in1);
+    assert(res1.limitation_compliant);
+    assert(res1.limitation_days_remaining == 32);
+    assert(res1.solatium_compliant);
+    assert(res1.interest_compliant);
+    assert(res1.sec10_multi_crop_bar_active);
+    assert(!res1.sec38_possession_embargo_active);
+    assert(res1.statutory_compliance_score == 100.0);
+    assert(res1.audit_digest.length() == 64);
+
+    // 2. Limitation barred Section 15(1)
+    services::LegalComplianceInput in2 = in1;
+    in2.days_since_notification = 75; // Exceeds 60 days!
+    auto res2 = services::NyayaBotEngine::audit_legal_compliance(in2);
+    assert(!res2.limitation_compliant);
+    assert(res2.limitation_days_remaining == -15);
+    assert(res2.statutory_compliance_score < 70.0);
+
+    // 3. Compensation not deposited -> Section 38 embargo
+    services::LegalComplianceInput in3 = in1;
+    in3.compensation_fully_deposited = false;
+    auto res3 = services::NyayaBotEngine::audit_legal_compliance(in3);
+    assert(res3.sec38_possession_embargo_active);
+
+    std::cout << "[PASS] Pure C++ NyayaBot Statutory Compliance & Limitation Engine test passed." << std::endl;
+}
+
 int main() {
     std::cout << "=================================================" << std::endl;
     std::cout << "   DHARTI National Land Acquisition Control Plane" << std::endl;
@@ -902,6 +1032,9 @@ int main() {
     test_pci_engine();
     test_award_calculator();
     test_mis_engine();
+    test_proposal_engine();
+    test_financial_flow_engine();
+    test_nyayabot_engine();
     test_federated_adapters();
     test_parivesh_clearance_adapter();
     test_evidence_engine_7_rules_and_change_detection();

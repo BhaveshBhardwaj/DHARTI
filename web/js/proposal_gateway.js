@@ -219,8 +219,9 @@ class ProposalGatewayManager {
     }
 
     // Try posting to API
+    let cxxScrutinyResult = null;
     try {
-      await fetch(window.DHARTI_API_URL + "/api/proposals/scrutiny", {
+      const res = await fetch(window.DHARTI_API_URL + "/api/proposals/scrutiny", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -230,6 +231,9 @@ class ProposalGatewayManager {
           remarks: `Statutory clearance granted for Gate ${gateNum} upon verification.`
         })
       });
+      if (res.ok) {
+        cxxScrutinyResult = await res.json();
+      }
     } catch (e) {}
 
     // Update local state
@@ -253,6 +257,10 @@ class ProposalGatewayManager {
         prop.status = "ALL_GATES_CLEARED_POSSESSION_GRANTED";
       }
 
+      if (cxxScrutinyResult && cxxScrutinyResult.proposal && cxxScrutinyResult.proposal.sha256) {
+        prop.sha256 = cxxScrutinyResult.proposal.sha256;
+      }
+
       this.saveProposalsCache();
       this.renderProposalsList();
 
@@ -264,8 +272,11 @@ class ProposalGatewayManager {
       }
 
       if (window.app) {
+        const cxxBadge = (cxxScrutinyResult && cxxScrutinyResult.cxx_native)
+          ? ` (⚡ Pure C++17 Scrutiny: ${cxxScrutinyResult.cxx_latency_microseconds} μs)`
+          : "";
         window.app.showNotification(
-          `⚖️ Gate ${gateNum} cleared for Docket ${docketId}! Statutory progression updated.`,
+          `⚖️ Gate ${gateNum} cleared for Docket ${docketId}! Statutory progression updated${cxxBadge}.`,
           "success"
         );
       }

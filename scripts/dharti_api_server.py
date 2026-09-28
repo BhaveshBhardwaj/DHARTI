@@ -155,8 +155,8 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
             self.send_json({
                 "status": "UP",
                 "service": "DHARTI National Land Acquisition Control Plane API",
-                "version": "v0.32.70",
-                "cxx_core": "Pure C++17 Modular Engine (21/21 Unit Tests Passed)",
+                "version": "v0.32.72",
+                "cxx_core": "Pure C++17 Modular Engine (26/26 Unit Tests Passed)",
                 "cxx_native_active": cxx_bridge.loaded,
                 "cxx_library_path": cxx_bridge.library_path,
                 "cxx_cli_present": cxx_bridge.cli_path is not None and os.path.exists(cxx_bridge.cli_path),
@@ -171,6 +171,8 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "/api/pci/calculate",
                     "/api/award/calculate",
                     "/api/mis/aggregate",
+                    "/api/financial/flow",
+                    "/api/legal/compliance",
                     "/api/contradictions/evaluate",
                     "/api/explain",
                     "/api/proposals",
@@ -190,11 +192,14 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "evaluate_parcel_contradictions_native",
                     "audit_sia_inclusion_native",
                     "calculate_rfctlarr_award_native",
-                    "aggregate_corridor_mis_native"
+                    "aggregate_corridor_mis_native",
+                    "audit_proposal_scrutiny_native",
+                    "audit_financial_flow_native",
+                    "audit_legal_compliance_native"
                 ] if cxx_bridge.loaded else [],
                 "compiler_support": "GCC 15.2.0 (Ubuntu C++17/C++20) / MinGW-w64",
                 "performance_tier": "Sub-millisecond real-time C-ABI dispatch (<150 us latency)",
-                "test_suite_status": "23/23 C++ Unit Tests 100% Passed"
+                "test_suite_status": "26/26 C++ Unit Tests 100% Passed"
             })
 
         elif path == "/api/cxx/benchmark":
@@ -366,6 +371,14 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
             res = cxx_bridge.aggregate_mis(parcels)
             self.send_json(res)
 
+        elif path == "/api/financial/flow":
+            res = cxx_bridge.audit_financial_flow(payload)
+            self.send_json(res)
+
+        elif path == "/api/legal/compliance":
+            res = cxx_bridge.audit_legal_compliance(payload)
+            self.send_json(res)
+
         elif path == "/api/proposals/submit":
             proposals = load_proposals()
             
@@ -427,6 +440,16 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
             officer_remarks = payload.get("remarks", "Approved upon verification of DPR and statutory criteria.")
             officer_name = payload.get("officer_name", "Collector / Competent Authority")
 
+            # Run C++ 5-Gate Scrutiny Engine
+            cxx_res = cxx_bridge.audit_proposal_scrutiny({
+                "docket_id": docket_id,
+                "gate": gate_to_advance,
+                "approve": True,
+                "officer_name": officer_name,
+                "remarks": officer_remarks,
+                "prior_gates_approved": gate_to_advance - 1
+            })
+
             proposals = load_proposals()
             found = False
             for prop in proposals:
@@ -449,10 +472,16 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                         prop["current_gate"] = 5
                         prop["status"] = "ALL_GATES_CLEARED_POSSESSION_GRANTED"
 
+                    if cxx_res.get("updated_docket_sha256"):
+                        prop["sha256"] = cxx_res.get("updated_docket_sha256")
+
                     save_proposals(proposals)
                     self.send_json({
                         "success": True,
                         "message": f"Gate {gate_to_advance} cleared for Docket {docket_id}",
+                        "cxx_native": cxx_res.get("cxx_native", False),
+                        "cxx_latency_microseconds": cxx_res.get("latency_microseconds", 0.0),
+                        "audit_event_hash": cxx_res.get("audit_event_hash", ""),
                         "proposal": prop
                     })
                     return

@@ -120,6 +120,39 @@ In compliance with non-negotiable architectural directives, DHARTI enforces that
   ```
 - **Description**: Aggregates multi-parcel corridor commitments in $O(N)$ native C++ time, computing total sanctioned amounts, disbursed funds, pending liabilities, hectares notified, and handover velocity for cabinet reporting.
 
+### 3.7 audit_proposal_scrutiny_native
+- **Header**: `src/native/dharti_c_api.h`
+- **Signature**:
+  ```c
+  DHARTI_EXPORT int audit_proposal_scrutiny_native(
+      const CScrutinyInput* input,
+      CScrutinyResult* out_result
+  );
+  ```
+- **Description**: Enforces invariant-driven 5-gate requisition and statutory clearance progression (Parivesh, SIA Notice, JMS, Sec 19/23 Award, PFMS Possession) with SHA-256 seal hashing and chained cryptographic audit event generation.
+
+### 3.8 audit_financial_flow_native
+- **Header**: `src/native/dharti_c_api.h`
+- **Signature**:
+  ```c
+  DHARTI_EXPORT int audit_financial_flow_native(
+      const CFinancialFlowInput* input,
+      CFinancialFlowResult* out_result
+  );
+  ```
+- **Description**: Mathematically validates the 4-tier Conservation of Capital Invariant ($Allocated = Sanctioned + Unallocated = Disbursed + Pending + Unallocated$), computes delivery velocity, and simulates instantaneous stay-vacated release of escrow capital in microseconds.
+
+### 3.9 audit_legal_compliance_native
+- **Header**: `src/native/dharti_c_api.h`
+- **Signature**:
+  ```c
+  DHARTI_EXPORT int audit_legal_compliance_native(
+      const CLegalComplianceInput* input,
+      CLegalComplianceResult* out_result
+  );
+  ```
+- **Description**: Validates statutory limitation periods (Section 15: 60 days, Section 64: 42 days), verifies 100% solatium guarantees, checks Section 10 multi-crop irrigated land bars, and enforces Section 38 pre-possession financial escrow embargoes.
+
 ## 4. REST to Native C++ Endpoints
 
 | HTTP Method | Route | C++ Dispatch Function | Output Metrics |
@@ -130,10 +163,13 @@ In compliance with non-negotiable architectural directives, DHARTI enforces that
 | `POST` | `/api/pci/calculate` | `compute_pci_native` | Continuous frontage, corridor PCI, unlock priority |
 | `POST` | `/api/award/calculate` | `calculate_rfctlarr_award_native` | Base value, assets, solatium, interest, total award |
 | `POST` | `/api/mis/aggregate` | `aggregate_corridor_mis_native` | Total sanctioned, disbursed, pending, ready count |
+| `POST` | `/api/financial/flow` | `audit_financial_flow_native` | Conservation proof, escrow ratio, stay-vacated release |
+| `POST` | `/api/legal/compliance` | `audit_legal_compliance_native` | Limitation days, solatium check, compliance score |
+| `POST` | `/api/proposals/scrutiny` | `audit_proposal_scrutiny_native` | 5-Gate advancement, SHA-256 seal, cryptographic audit |
 | `POST` | `/api/contradictions/evaluate`| `evaluate_parcel_contradictions_native` | Title mismatches, area variance, stay injunctions |
 | `POST` | `/api/explain` | `ExplanatoryQueryEngine` | RFCTLARR statutory citations, legal diagnosis |
 
 ## 5. Verification & Validation
-- **Unit Tests**: 23/23 pure C++17 unit tests verified via `tests/cpp/test_dharti_core.exe` (100% pass rate).
+- **Unit Tests**: 26/26 pure C++17 unit tests verified via `tests/cpp/test_dharti_core.exe` and WSL Ubuntu `make test` (100% pass rate).
 - **Cross-Platform Compilation**: Supports Windows MinGW-w64 toolchain and Linux WSL GCC 15.2.0 toolchain.
-- **Throughput**: Over 75,000 spatial corridor evaluations per second on standard hardware.
+- **Throughput**: Over 75,000 spatial corridor and statutory evaluations per second on standard hardware.

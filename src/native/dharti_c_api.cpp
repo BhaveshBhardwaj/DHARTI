@@ -3,6 +3,9 @@
 #include "dharti/services/sia_inclusion_engine.hpp"
 #include "dharti/services/award_calculator.hpp"
 #include "dharti/services/mis_engine.hpp"
+#include "dharti/services/proposal_engine.hpp"
+#include "dharti/services/financial_flow_engine.hpp"
+#include "dharti/services/nyayabot_engine.hpp"
 #include <cstring>
 #include <algorithm>
 
@@ -165,6 +168,136 @@ DHARTI_EXPORT int aggregate_corridor_mis_native(
     out_result->title_dispute_count = rep.title_dispute_count;
     out_result->disbursement_velocity_percent = rep.disbursement_velocity_percent;
     out_result->handover_completion_percent = rep.handover_completion_percent;
+
+    return 0;
+}
+
+DHARTI_EXPORT int audit_proposal_scrutiny_native(
+    const CScrutinyInput* input,
+    CScrutinyResult* out_result
+) {
+    if (!input || !out_result) {
+        return -1;
+    }
+
+    dharti::services::ProposalRequisition prop;
+    prop.docket_id = input->docket_id ? input->docket_id : "REQ-2026-LIVE-0001";
+    prop.project_name = "National Linear Corridor Acquisition";
+    prop.current_gate = input->gate_to_advance;
+
+    for (int i = 1; i <= 5; ++i) {
+        dharti::services::GateRecord g;
+        g.gate_index = i;
+        if (i < input->gate_to_advance) {
+            if ((input->prior_gates_approved & (1 << (i - 1))) != 0 || input->prior_gates_approved >= (input->gate_to_advance - 1)) {
+                g.status = dharti::services::GateStatus::APPROVED;
+            } else {
+                g.status = dharti::services::GateStatus::PENDING;
+            }
+        } else if (i == input->gate_to_advance) {
+            g.status = dharti::services::GateStatus::IN_PROGRESS;
+        } else {
+            g.status = dharti::services::GateStatus::PENDING;
+        }
+        prop.gates.push_back(g);
+    }
+    prop.sha256_hash = dharti::services::ProposalEngine::compute_docket_sha256(prop);
+
+    dharti::services::ScrutinyActionInput action;
+    action.docket_id = prop.docket_id;
+    action.gate_to_advance = input->gate_to_advance;
+    action.officer_name = input->officer_name ? input->officer_name : "Competent Authority";
+    action.remarks = input->remarks ? input->remarks : "Statutory Scrutiny Clear";
+    action.approve = (input->approve != 0);
+
+    auto res = dharti::services::ProposalEngine::advance_gate(prop, action, "2026-09-28T23:45:00Z");
+
+    out_result->success = res.success ? 1 : 0;
+    out_result->error_code = res.error_code;
+    out_result->new_current_gate = res.new_current_gate;
+
+    std::strncpy(out_result->new_status_code, res.new_status_code.c_str(), sizeof(out_result->new_status_code) - 1);
+    out_result->new_status_code[sizeof(out_result->new_status_code) - 1] = '\0';
+
+    std::strncpy(out_result->updated_docket_sha256, res.updated_docket_sha256.c_str(), sizeof(out_result->updated_docket_sha256) - 1);
+    out_result->updated_docket_sha256[sizeof(out_result->updated_docket_sha256) - 1] = '\0';
+
+    std::strncpy(out_result->audit_event_hash, res.audit_event_hash.c_str(), sizeof(out_result->audit_event_hash) - 1);
+    out_result->audit_event_hash[sizeof(out_result->audit_event_hash) - 1] = '\0';
+
+    return 0;
+}
+
+DHARTI_EXPORT int audit_financial_flow_native(
+    const CFinancialFlowInput* input,
+    CFinancialFlowResult* out_result
+) {
+    if (!input || !out_result) {
+        return -1;
+    }
+
+    dharti::services::FinancialFlowMetrics m;
+    m.allocated_cr = input->allocated_cr;
+    m.sanctioned_cr = input->sanctioned_cr;
+    m.unallocated_cr = input->unallocated_cr;
+    m.disbursed_cr = input->disbursed_cr;
+    m.pending_release_cr = input->pending_release_cr;
+    m.reached_landowners_cr = input->reached_landowners_cr;
+    m.stuck_litigation_cr = input->stuck_litigation_cr;
+
+    auto rep = dharti::services::FinancialFlowEngine::audit_flow(m);
+
+    out_result->conservation_of_capital_valid = rep.conservation_of_capital_valid ? 1 : 0;
+    out_result->disbursement_velocity_percent = rep.disbursement_velocity_percent;
+    out_result->direct_delivery_percent = rep.direct_delivery_percent;
+    out_result->escrow_quarantine_percent = rep.escrow_quarantine_percent;
+    out_result->simulated_stay_vacated_delivery_cr = rep.simulated_stay_vacated_delivery_cr;
+    out_result->simulated_stay_vacated_percent = rep.simulated_stay_vacated_percent;
+    out_result->unlocked_capital_gain_cr = rep.unlocked_capital_gain_cr;
+    out_result->audit_passed = rep.audit_passed ? 1 : 0;
+
+    std::strncpy(out_result->audit_hash, rep.audit_hash.c_str(), sizeof(out_result->audit_hash) - 1);
+    out_result->audit_hash[sizeof(out_result->audit_hash) - 1] = '\0';
+
+    return 0;
+}
+
+DHARTI_EXPORT int audit_legal_compliance_native(
+    const CLegalComplianceInput* input,
+    CLegalComplianceResult* out_result
+) {
+    if (!input || !out_result) {
+        return -1;
+    }
+
+    dharti::services::LegalComplianceInput inp;
+    inp.template_type = input->template_type;
+    inp.days_since_notification = input->days_since_notification;
+    inp.days_since_award = input->days_since_award;
+    inp.circle_rate = input->circle_rate;
+    inp.claimed_market_rate = input->claimed_market_rate;
+    inp.awarded_solatium_percent = input->awarded_solatium_percent;
+    inp.awarded_interest_percent = input->awarded_interest_percent;
+    inp.is_multi_crop_irrigated = (input->is_multi_crop_irrigated != 0);
+    inp.compensation_fully_deposited = (input->compensation_fully_deposited != 0);
+
+    auto rep = dharti::services::NyayaBotEngine::audit_legal_compliance(inp);
+
+    out_result->limitation_compliant = rep.limitation_compliant ? 1 : 0;
+    out_result->limitation_days_remaining = rep.limitation_days_remaining;
+    out_result->solatium_compliant = rep.solatium_compliant ? 1 : 0;
+    out_result->solatium_deficit_percent = rep.solatium_deficit_percent;
+    out_result->interest_compliant = rep.interest_compliant ? 1 : 0;
+    out_result->interest_deficit_percent = rep.interest_deficit_percent;
+    out_result->sec10_multi_crop_bar_active = rep.sec10_multi_crop_bar_active ? 1 : 0;
+    out_result->sec38_possession_embargo_active = rep.sec38_possession_embargo_active ? 1 : 0;
+    out_result->statutory_compliance_score = rep.statutory_compliance_score;
+
+    std::strncpy(out_result->primary_citation, rep.primary_statutory_citation.c_str(), sizeof(out_result->primary_citation) - 1);
+    out_result->primary_citation[sizeof(out_result->primary_citation) - 1] = '\0';
+
+    std::strncpy(out_result->audit_digest, rep.audit_digest.c_str(), sizeof(out_result->audit_digest) - 1);
+    out_result->audit_digest[sizeof(out_result->audit_digest) - 1] = '\0';
 
     return 0;
 }

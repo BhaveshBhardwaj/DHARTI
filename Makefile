@@ -28,7 +28,10 @@ SOURCES = \
 	src/services/polling_daemon.cpp \
 	src/services/explanatory_query_engine.cpp \
 	src/native/award_calculator.cpp \
-	src/native/mis_engine.cpp
+	src/native/mis_engine.cpp \
+	src/native/proposal_engine.cpp \
+	src/native/financial_flow_engine.cpp \
+	src/native/nyayabot_engine.cpp
 
 TEST_SOURCES = tests/cpp/test_main.cpp $(SOURCES)
 CLI_SOURCES = src/cli/main.cpp $(SOURCES)

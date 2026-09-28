@@ -140,6 +140,87 @@ DHARTI_EXPORT int aggregate_corridor_mis_native(
     CMISAggregateResult* out_result
 );
 
+typedef struct {
+    int gate_to_advance;
+    int approve;
+    const char* docket_id;
+    const char* officer_name;
+    const char* remarks;
+    int prior_gates_approved;
+} CScrutinyInput;
+
+typedef struct {
+    int success;
+    int error_code;
+    int new_current_gate;
+    char new_status_code[64];
+    char updated_docket_sha256[65];
+    char audit_event_hash[65];
+} CScrutinyResult;
+
+DHARTI_EXPORT int audit_proposal_scrutiny_native(
+    const CScrutinyInput* input,
+    CScrutinyResult* out_result
+);
+
+typedef struct {
+    double allocated_cr;
+    double sanctioned_cr;
+    double unallocated_cr;
+    double disbursed_cr;
+    double pending_release_cr;
+    double reached_landowners_cr;
+    double stuck_litigation_cr;
+} CFinancialFlowInput;
+
+typedef struct {
+    int conservation_of_capital_valid;
+    double disbursement_velocity_percent;
+    double direct_delivery_percent;
+    double escrow_quarantine_percent;
+    double simulated_stay_vacated_delivery_cr;
+    double simulated_stay_vacated_percent;
+    double unlocked_capital_gain_cr;
+    char audit_hash[65];
+    int audit_passed;
+} CFinancialFlowResult;
+
+DHARTI_EXPORT int audit_financial_flow_native(
+    const CFinancialFlowInput* input,
+    CFinancialFlowResult* out_result
+);
+
+typedef struct {
+    int template_type;
+    int days_since_notification;
+    int days_since_award;
+    double circle_rate;
+    double claimed_market_rate;
+    double awarded_solatium_percent;
+    double awarded_interest_percent;
+    int is_multi_crop_irrigated;
+    int compensation_fully_deposited;
+} CLegalComplianceInput;
+
+typedef struct {
+    int limitation_compliant;
+    int limitation_days_remaining;
+    int solatium_compliant;
+    double solatium_deficit_percent;
+    int interest_compliant;
+    double interest_deficit_percent;
+    int sec10_multi_crop_bar_active;
+    int sec38_possession_embargo_active;
+    double statutory_compliance_score;
+    char primary_citation[128];
+    char audit_digest[65];
+} CLegalComplianceResult;
+
+DHARTI_EXPORT int audit_legal_compliance_native(
+    const CLegalComplianceInput* input,
+    CLegalComplianceResult* out_result
+);
+
 #ifdef __cplusplus
 }
 #endif
