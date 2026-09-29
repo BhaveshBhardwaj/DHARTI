@@ -290,12 +290,12 @@ class I18nManager {
       { sel: '#btn-ribbon-cinematic span', en: '🎬 Cinematic Walk', hi: '🎬 सिनेमैटिक वॉक' },
 
       // Feature: Animated Money Flow
-      { sel: '#animated-money-flow-section .money-flow-main-title', isHtml: true, en: '<span>🌊</span> Animated Money Flow — "Where Did ₹800 Crore Go?"', hi: '<span>🌊</span> एनिमेटेड मनी फ्लो — "₹800 करोड़ कहाँ गए?"' },
+      { sel: '#animated-money-flow-section .money-flow-main-title', isHtml: true, en: '<span>🌊</span> Animated Money Flow - "Where Did ₹800 Crore Go?"', hi: '<span>🌊</span> एनिमेटेड मनी फ्लो - "₹800 करोड़ कहाँ गए?"' },
       { sel: '#animated-money-flow-section .money-flow-badge-tag span:last-child', en: 'PFMS ESCROW CONDUIT & SANKEY FLOW', hi: 'PFMS एस्क्रो प्रवाह एवं संकी चार्ट' },
       { sel: '#btn-money-flow-vacate', en: '⚡ Dissolve Injunction & Release ₹40 Cr', hi: '⚡ स्थगन हटाएं एवं ₹40 करोड़ जारी करें' },
 
       // Feature: Evidence Timeline Cinematic Walk
-      { sel: '#evidence-timeline-container .money-flow-main-title', isHtml: true, en: '<span>🎞️</span> "Evidence Timeline" — Parcel Lifecycle Film Reel', hi: '<span>🎞️</span> "साक्ष्य टाइमलाइन" — पार्सल जीवनचक्र फिल्म रील' },
+      { sel: '#evidence-timeline-container .money-flow-main-title', isHtml: true, en: '<span>🎞️</span> "Evidence Timeline" - Parcel Lifecycle Film Reel', hi: '<span>🎞️</span> "साक्ष्य टाइमलाइन" - पार्सल जीवनचक्र फिल्म रील' },
       { sel: '#evidence-timeline-container .money-flow-badge-tag span:last-child', en: 'CINEMATIC TEMPORAL WALK • RFC 6234 AUDIT', hi: 'सिनेमैटिक कालखंड वॉक • RFC 6234 ऑडिट' },
       { sel: '#btn-timeline-play span:last-child', en: 'Play Film', hi: 'फिल्म चलाएं' },
       { sel: '#btn-timeline-pause span:last-child', en: 'Pause', hi: 'रोकें' },

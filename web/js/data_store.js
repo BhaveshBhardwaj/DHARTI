@@ -608,7 +608,7 @@ const NATIONAL_CORRIDORS_DATA = {
         bank_utr: "SBIN00011789912999",
         payment_status: "SUCCESS",
         court_stay: false,
-        dispute_details: "Clear Title — Handover approved."
+        dispute_details: "Clear Title - Handover approved."
       },
       {
         parcel_id: 903,
@@ -786,7 +786,7 @@ class DataStore {
         bank_utr: "SBINLIVE" + Date.now().toString().slice(-6),
         payment_status: "SUCCESS",
         court_stay: false,
-        dispute_details: "Clear Title — Handed over under Section 3E."
+        dispute_details: "Clear Title - Handed over under Section 3E."
       },
       {
         parcel_id: 802,

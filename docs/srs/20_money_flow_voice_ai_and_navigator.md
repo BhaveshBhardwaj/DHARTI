@@ -21,14 +21,18 @@ Tracks central capital outlays through the statutory escrow and disbursement con
 ## 2. NICCI Multilingual Indic Voice AI Assistant (FR-VOICE-01)
 Provides an accessible voice interface for revenue officers, auditors, and citizens across multiple regional languages.
 
-### 2.1 Multilingual Parity & Phonetic Normalization
+### 2.1 Multilingual Parity, Phonetic Normalization & Punjabi Pitch Calibration
 - Supports 6 Indian languages: Hindi (`hi-IN`), Indian English (`en-IN`), Punjabi (`pa-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), and Marathi (`mr-IN`).
 - Implements specialized phonetic normalization rules for legal acronyms (RFCTLARR, DGPS, CALA, NHAI, PFMS, ULPIN).
-- Implements Gurmukhi Bindi phonetic Romanization to ensure authentic Punjabi audio synthesis across standard browser speech engines.
+- Implements natural whole-word phonetic synthesis for Punjabi (`pa-IN`), eliminating hyphenated syllable fragments and stuttering audio.
+- Calibrates Punjabi speech synthesis pitch (1.20 - 1.24 on native/Indic engines, 1.30 on desktop voices) and rate (0.93 - 0.94) for a sweet, melodic, fluent feminine cadence instead of a sluggish crawl or flat robotic drone.
+- Enhances Gurmukhi to Devanagari cross-script mapping to handle bare and decomposed vowel bearers (`\u0A72`, `\u0A73`, `\u0A75`) and authentic Devanagari acoustics.
 - Strict female voice priority selecting official civil service voices (`Microsoft Neerja`, `Microsoft Swara`, `Google हिन्दी`).
+- Live speech recognition with `interimResults = true`, displaying real-time transcribed words in the input field before query dispatch.
 
-### 2.2 Kisan Seva Kendra Voice Calling
+### 2.2 Kisan Seva Kendra Voice Calling & Echo Cancellation
 - Features live telephone call simulation (`📞`) enabling rural farmers to query survey numbers and compensation statuses verbally.
+- Implements automatic speech pause guarding so speech recognition pauses during bot speech synthesis, eliminating acoustic feedback loops.
 
 ---
 

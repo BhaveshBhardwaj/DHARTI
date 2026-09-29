@@ -106,7 +106,7 @@ class AppController {
       });
     }
 
-    // Tools dropdown — outside-click dismissal only
+    // Tools dropdown - outside-click dismissal only
     // (Open/close is handled by window.toggleToolsMenu() via onclick on the button element)
     const toolsBtn = document.getElementById('btn-hdr-tools');
     const toolsMenu = document.getElementById('hdr-tools-menu');
@@ -1248,7 +1248,7 @@ if (typeof window !== "undefined") {
       }
 
       if (window.app && window.app.showNotification) {
-        window.app.showNotification("🗺️ Interactive GIS Corridor Map (12.0 Km Alignment) — Click Parcel or Callout to View Details", "info");
+        window.app.showNotification("🗺️ Interactive GIS Corridor Map (12.0 Km Alignment) - Click Parcel or Callout to View Details", "info");
       }
     }, 220);
   };

@@ -279,7 +279,7 @@ class EvidenceTimelineEngine {
       banner.innerHTML = `
         <span class="ticker-icon">🎬</span>
         <strong>Stage ${this.currentStep + 1} of 6: ${m.stage}</strong>
-        <span>(${m.date}) — ${m.authority}</span>
+        <span>(${m.date}) - ${m.authority}</span>
       `;
     }
   }

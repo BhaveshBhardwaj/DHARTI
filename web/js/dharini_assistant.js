@@ -5,7 +5,7 @@
  * Features:
  * - Authentic NICCI UI with "NEED HELP? ASK NICCI" pill callout
  * - Splash Screen with State Emblem of India and name onboarding
- * - Full Voice Narration (Text-To-Speech) — Indian-English voice with per-language support
+ * - Full Voice Narration (Text-To-Speech) - Indian-English voice with per-language support
  * - Speech Recognition (Microphone Speech-To-Text) synced to selected language
  * - Language Selector: English (en-IN), हिन्दी (hi-IN), ਪੰਜਾਬੀ (pa-IN),
  *                      தமிழ் (ta-IN), मराठी (mr-IN), తెలుగు (te-IN)
@@ -799,7 +799,21 @@ function transliterateTelugu(text) {
 function gurmukhiToDevanagari(text) {
   if (!text) return '';
   let s = text.normalize('NFC');
-  s = s.replace(/\u0A38\u0A3C/g, 'श')
+
+  // Map decomposed Gurmukhi vowel-bearer sequences to independent Devanagari vowels
+  s = s.replace(/\u0A72\u0A3F/g, 'इ')
+       .replace(/\u0A72\u0A40/g, 'ई')
+       .replace(/\u0A72\u0A47/g, 'ए')
+       .replace(/\u0A73\u0A41/g, 'उ')
+       .replace(/\u0A73\u0A42/g, 'ऊ')
+       .replace(/\u0A73\u0A4B/g, 'ओ')
+       .replace(/\u0A05\u0A3E/g, 'आ')
+       .replace(/\u0A05\u0A48/g, 'ऐ')
+       .replace(/\u0A05\u0A4C/g, 'औ')
+       .replace(/\u0A72/g, 'इ')
+       .replace(/\u0A73/g, 'उ')
+       .replace(/\u0A75/g, 'य')
+       .replace(/\u0A38\u0A3C/g, 'श')
        .replace(/\u0A1C\u0A3C/g, 'ज़')
        .replace(/\u0A16\u0A3C/g, 'ख़')
        .replace(/\u0A17\u0A3C/g, 'ग़')
@@ -820,6 +834,7 @@ function gurmukhiToDevanagari(text) {
     '\u0A3E':'ा', '\u0A3F':'ि', '\u0A40':'ी', '\u0A41':'ु', '\u0A42':'ू',
     '\u0A47':'े', '\u0A48':'ै', '\u0A4B':'ो', '\u0A4C':'ौ', '\u0A4D':'्',
     '\u0A02':'ं', '\u0A70':'ं',
+    '\u0A72':'इ', '\u0A73':'उ', '\u0A75':'य',
     '।':'।',
     '\u0A66':'०', '\u0A67':'१', '\u0A68':'२', '\u0A69':'३', '\u0A6A':'४',
     '\u0A6B':'५', '\u0A6C':'६', '\u0A6D':'७', '\u0A6E':'८', '\u0A6F':'९'
@@ -848,12 +863,25 @@ function gurmukhiToDevanagari(text) {
   return res
     .replace(/स्री/g, 'श्री')
     .replace(/सहाइक/g, 'सहायक')
+    .replace(/सहाइका/g, 'सहायिका')
     .replace(/प्रापती/g, 'प्राप्ति')
+    .replace(/विच्चੋਂ/g, 'विचों')
     .replace(/विच्च/g, 'विच')
-    .replace(/विशे/g, 'विषय')
-    .replace(/रुकिया/g, 'रुका')
-    .replace(/होइआ/g, 'होया')
-    .replace(/होई/g, 'होई');
+    .replace(/रुकिआ|रुकिया/g, 'रुक्या')
+    .replace(/होइआ|होयिआ/g, 'होया')
+    .replace(/गिआ/g, 'गया')
+    .replace(/लगाइआ/g, 'लगाया')
+    .replace(/होई/g, 'होई')
+    .replace(/ਕਿਉਂ|ਕਿਓਂ|किउं/g, 'क्यों')
+    .replace(/ਕਿਵੇਂ|किवेँ/g, 'किवें')
+    .replace(/ਕੌਰੀਡੋਰ|कौरीडोर/g, 'कॉरिडोर')
+    .replace(/ਪੈਕੇਜ|पैकेज/g, 'पैकेज')
+    .replace(/ਮੁਆਵਜ਼ਾ|मुआवज़ा|मुआविज़ा/g, 'मुआवज़ा')
+    .replace(/ਲਈ/g, 'लई')
+    .replace(/ਤੁਹਾਡੀ/g, 'तुहाडी')
+    .replace(/ਵੱਧ/g, 'वध')
+    .replace(/ਕਬਜ਼ਾ/g, 'कब्ज़ा')
+    .replace(/ਲਗਾਤਾਰ/g, 'लगातार');
 }
 
 function transliterateGurmukhi(text) {
@@ -1481,71 +1509,73 @@ function acousticIndianPhonetics(text, lang) {
       .replace(/\bdoongi\b/gi, 'doon-gee');
   }
 
-  // 5. Punjabi Phonetic Syllables
+  // 5. Punjabi Phonetic Whole-Words (Fluent, melodic, sweet Indian English cadence)
   if (lang === 'pa-IN') {
     s = s
       .replace(/\bMain\b/g, 'Main')
       .replace(/\bhan\b/gi, 'haan')
       .replace(/\bhaan\b/gi, 'haan')
-      .replace(/\btuhadi\b/gi, 'too-haa-dee')
+      .replace(/\btuhadi\b/gi, 'Tuhaadi')
       .replace(/\bki\b/gi, 'kee')
-      .replace(/\bmadad\b/gi, 'mud-ud')
-      .replace(/\bkaran\b/gi, 'kuh-run')
-      .replace(/\bkaraan\b/gi, 'kuh-raan')
-      .replace(/\bkar sakdi han\b/gi, 'kur suk-dee haan')
-      .replace(/\bkiven\b/gi, 'kee-vein')
-      .replace(/\bdaso\b/gi, 'dus-so')
-      .replace(/\bvich\b/gi, 'veech')
-      .replace(/\bbhautik\b/gi, 'bhau-teek')
-      .replace(/\bnirantarta\b/gi, 'neer-un-tur-tuh')
-      .replace(/\bsoochak\b/gi, 'soo-chuk')
-      .replace(/\bis vele\b/gi, 'ees vay-lay')
-      .replace(/\bkaaran\b/gi, 'kaa-run')
-      .replace(/\bkamm\b/gi, 'kumm')
-      .replace(/\brukia\b/gi, 'roo-kee-uh')
-      .replace(/\bhoia\b/gi, 'ho-ee-uh')
-      .replace(/\bikk\b/gi, 'eek')
-      .replace(/\bnipatare\b/gi, 'neep-tu-ray')
-      .replace(/\bnaal\b/gi, 'naal')
-      .replace(/\bpanj\b/gi, 'punj')
-      .replace(/\blagataar\b/gi, 'luh-gaa-taar')
-      .replace(/\bnirmaan\b/gi, 'neer-maan')
-      .replace(/\brasta\b/gi, 'rus-tuh')
-      .replace(/\bkhull\b/gi, 'khool')
-      .replace(/\bjaavega\b/gi, 'jaa-vay-guh')
-      .replace(/\bate\b/gi, 'uh-tay')
-      .replace(/\bvadh\b/gi, 'wudh')
-      .replace(/\badheen\b/gi, 'udh-een')
-      .replace(/\badalti\b/gi, 'uh-daal-tee')
-      .replace(/\brok\b/gi, 'roke')
-      .replace(/\blaggi\b/gi, 'lug-gee')
-      .replace(/\bhoi\b/gi, 'ho-ee')
-      .replace(/\bmalki\b/gi, 'mul-kee')
-      .replace(/\bvivaad\b/gi, 'veev-aad')
-      .replace(/\bvichkaar\b/gi, 'veech-kaar')
-      .replace(/\bfarak\b/gi, 'fuh-ruk')
-      .replace(/\bditti\b/gi, 'deet-tee')
-      .replace(/\bgayi\b/gi, 'guy-ee')
-      .replace(/\bsamaajik\b/gi, 'suh-maa-jeek')
-      .replace(/\bprabhaav\b/gi, 'pruh-bhaav')
-      .replace(/\bmulankan\b/gi, 'moo-laan-kun')
-      .replace(/\bparivaaraan\b/gi, 'puh-ree-vaa-raan')
-      .replace(/\bkita\b/gi, 'kee-tuh')
-      .replace(/\bjithe\b/gi, 'jeeth-ay')
-      .replace(/\bmalkaanoo\b/gi, 'mul-kaan-noo')
-      .replace(/\bshaamal\b/gi, 'shaa-mul')
-      .replace(/\buthe\b/gi, 'ooth-ay')
-      .replace(/\basurakhit\b/gi, 'uh-soo-ruk-sheet')
-      .replace(/\bchhut\b/gi, 'chhoot')
-      .replace(/\bgaye\b/gi, 'guye')
-      .replace(/\bsan\b/gi, 'sun')
-      .replace(/\btehat\b/gi, 'tuh-hut')
-      .replace(/\bsaunpan\b/gi, 'sown-pun')
-      .replace(/\blagayi\b/gi, 'luh-gaa-yee')
-      .replace(/\baawaaz\b/gi, 'aa-vaaz')
-      .replace(/\bchaalu\b/gi, 'chaa-loo')
-      .replace(/\bjawaab\b/gi, 'juh-waab')
-      .replace(/\bdevaan gi\b/gi, 'day-vaan gee');
+      .replace(/\bmadad\b/gi, 'Madad')
+      .replace(/\bkaran\b/gi, 'Karan')
+      .replace(/\bkaraan\b/gi, 'Karaan')
+      .replace(/\bkar sakdi han\b/gi, 'kar sakdi haan')
+      .replace(/\bkiven\b/gi, 'Kivein')
+      .replace(/\bdaso\b/gi, 'Dasso')
+      .replace(/\bvich\b/gi, 'Vich')
+      .replace(/\bbhautik\b/gi, 'Bhautik')
+      .replace(/\bnirantarta\b/gi, 'Nirantarta')
+      .replace(/\bsoochak\b/gi, 'Soochak')
+      .replace(/\bis vele\b/gi, 'is veleh')
+      .replace(/\bkaaran\b/gi, 'Kaaran')
+      .replace(/\bkamm\b/gi, 'Kamm')
+      .replace(/\brukia\b/gi, 'Rukya')
+      .replace(/\bhoia\b/gi, 'Hoya')
+      .replace(/\bikk\b/gi, 'Ikk')
+      .replace(/\bnipatare\b/gi, 'Niptaare')
+      .replace(/\bnaal\b/gi, 'Naal')
+      .replace(/\bpanj\b/gi, 'Panj')
+      .replace(/\blagataar\b/gi, 'Lagataar')
+      .replace(/\bnirmaan\b/gi, 'Nirmaan')
+      .replace(/\brasta\b/gi, 'Raasta')
+      .replace(/\bkhull\b/gi, 'Khull')
+      .replace(/\bjaavega\b/gi, 'Jaavega')
+      .replace(/\bate\b/gi, 'Ateh')
+      .replace(/\bvadh\b/gi, 'Vadh')
+      .replace(/\badheen\b/gi, 'Adheen')
+      .replace(/\badalti\b/gi, 'Adaaltee')
+      .replace(/\brok\b/gi, 'Rok')
+      .replace(/\blaggi\b/gi, 'Laggi')
+      .replace(/\bhoi\b/gi, 'Hoyi')
+      .replace(/\bmalki\b/gi, 'Malkee')
+      .replace(/\bvivaad\b/gi, 'Vivaad')
+      .replace(/\bvichkaar\b/gi, 'Vichkaar')
+      .replace(/\bfarak\b/gi, 'Farak')
+      .replace(/\bditti\b/gi, 'Ditti')
+      .replace(/\bgayi\b/gi, 'Gayi')
+      .replace(/\bsamaajik\b/gi, 'Samaajik')
+      .replace(/\bprabhaav\b/gi, 'Prabhaav')
+      .replace(/\bmulankan\b/gi, 'Mulaankan')
+      .replace(/\bparivaaraan\b/gi, 'Parivaaraan')
+      .replace(/\bkita\b/gi, 'Keeta')
+      .replace(/\bjithe\b/gi, 'Jitthe')
+      .replace(/\bmalkaanoo\b/gi, 'Malkaanoo')
+      .replace(/\bshaamal\b/gi, 'Shaamil')
+      .replace(/\buthe\b/gi, 'Utthe')
+      .replace(/\basurakhit\b/gi, 'Asurakshit')
+      .replace(/\bchhut\b/gi, 'Chhut')
+      .replace(/\bgaye\b/gi, 'Gaye')
+      .replace(/\bsan\b/gi, 'San')
+      .replace(/\btehat\b/gi, 'Tehat')
+      .replace(/\bsaunpan\b/gi, 'Saunpan')
+      .replace(/\blagayi\b/gi, 'Lagaayi')
+      .replace(/\baawaaz\b/gi, 'Aawaaz')
+      .replace(/\bchaalu\b/gi, 'Chaalu')
+      .replace(/\bjawaab\b/gi, 'Jawaab')
+      .replace(/\bdevaan gi\b/gi, 'Devaangi')
+      .replace(/\bSat Sri Akal\b/gi, 'Sat Shree Akaal')
+      .replace(/\bSat Sri Akaal\b/gi, 'Sat Shree Akaal');
   }
 
   // 6. Tamil Phonetic Syllables
@@ -1869,15 +1899,49 @@ class NicciAssistant {
     try {
       this.recognition = new SR();
       this.recognition.continuous = false;
-      this.recognition.interimResults = false;
+      this.recognition.interimResults = true;
       this.recognition.lang = this.currentLang;
 
-      this.recognition.onstart  = () => { this.isListening = true;  this.updateMicUi(true);  };
-      this.recognition.onend    = () => { this.isListening = false; this.updateMicUi(false); };
-      this.recognition.onerror  = (e) => { console.warn('STT error:', e); this.isListening = false; this.updateMicUi(false); };
+      this.recognition.onstart  = () => {
+        this.isListening = true;
+        this.updateMicUi(true);
+        if (this.inputEl) {
+          this.inputEl.placeholder = '🎙️ Listening... Speak your query';
+        }
+      };
+      this.recognition.onend    = () => {
+        this.isListening = false;
+        this.updateMicUi(false);
+        if (this.inputEl && !this.inputEl.value) {
+          this.inputEl.placeholder = this.langCfg.placeholder;
+        }
+      };
+      this.recognition.onerror  = (e) => {
+        console.warn('STT error:', e);
+        this.isListening = false;
+        this.updateMicUi(false);
+        if (this.inputEl && !this.inputEl.value) {
+          this.inputEl.placeholder = this.langCfg.placeholder;
+        }
+      };
       this.recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        if (this.inputEl) { this.inputEl.value = transcript; this.handleSend(); }
+        let interimTranscript = '';
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+        if (this.inputEl) {
+          if (finalTranscript) {
+            this.inputEl.value = finalTranscript.trim();
+            this.handleSend();
+          } else if (interimTranscript) {
+            this.inputEl.value = interimTranscript;
+          }
+        }
       };
     } catch (err) {
       console.warn('Speech recognition init failed:', err);
@@ -2318,6 +2382,9 @@ class NicciAssistant {
       alert('Speech recognition is not supported in this browser. Please type your query.');
       return;
     }
+    if (this.speechSynth) this.speechSynth.cancel();
+    this.setSpeakingState(false);
+
     if (this.isListening) {
       this.recognition.stop();
     } else {
@@ -2580,7 +2647,31 @@ class NicciAssistant {
     const vName = (this.selectedVoice && this.selectedVoice.name) ? this.selectedVoice.name.toLowerCase() : '';
     const vLang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang.toLowerCase() : '';
 
-    if (isFallback) {
+    if (this.currentLang === 'pa-IN') {
+      // Calibrate Punjabi speech synthesis: natural, sweet, fluent feminine cadence
+      utt.volume = 0.96;
+      const isPurePunjabiVoice = vLang.startsWith('pa') || /punjabi|harpreet|raavi/i.test(vName);
+      const isHindiVoice = vLang.startsWith('hi') || /hindi|swara|kalpana/i.test(vName);
+
+      if (isPurePunjabiVoice) {
+        utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'pa-IN';
+        utt.rate = 0.94;
+        utt.pitch = 1.20; // Sweet, youthful feminine tone for native Punjabi voice
+      } else if (isHindiVoice) {
+        utt.lang = 'hi-IN'; // Synthesizes Punjabi via high-fidelity Indic Devanagari acoustics
+        utt.rate = 0.93;
+        utt.pitch = 1.24; // Sweet, melodic Indic feminine tone
+      } else {
+        // Desktop / English fallback voice (e.g. Microsoft Zira / David)
+        utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
+        utt.rate = 0.94;
+        if (this.selectedVoice && isMaleVoice(this.selectedVoice)) {
+          utt.pitch = 1.48; // Pitch-shift male to feminine
+        } else {
+          utt.pitch = 1.30; // Sweet, youthful feminine pitch, eliminates robotic rasp
+        }
+      }
+    } else if (isFallback) {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'en-IN';
       // Measured cadence (0.88) allows acoustic Indian syllables to articulate naturally without American phonetic slur
       utt.rate = 0.88;
@@ -2616,17 +2707,6 @@ class NicciAssistant {
         // Pitch 1.32 and rate 0.94 completely transforms Zira from a hard, flat robotic voice into a sweet, soft, girlish tone
         utt.rate = 0.94;
         utt.pitch = 1.32;
-      }
-    } else if (this.currentLang === 'pa-IN') {
-      const isHindiVoice = vLang.startsWith('hi') || /hindi|swara|kalpana/i.test(vName);
-      if (isHindiVoice) {
-        utt.lang = 'hi-IN'; // Synthesizes Punjabi via high-fidelity Indic Devanagari acoustics
-        utt.rate = 0.92;    // Natural Punjabi conversational pace
-        utt.pitch = 1.18;   // Sweet, clear, youthful feminine tone
-      } else {
-        utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : 'pa-IN';
-        utt.rate = 0.91;
-        utt.pitch = 1.05;
       }
     } else {
       utt.lang = (this.selectedVoice && this.selectedVoice.lang) ? this.selectedVoice.lang : this.currentLang;

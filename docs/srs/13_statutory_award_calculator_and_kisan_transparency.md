@@ -44,3 +44,9 @@ The Executive Cockpit MUST render an interactive 5-stage stepper (Requisition &r
 
 ### FR-NYAYA-01: NyayaBot AI Legal Document & Petition Drafting Workspace
 The system MUST provide the NyayaBot legal document automation workspace to convert raw parcel facts, survey records, and dispute grounds into structured statutory documents (Section 15(1) objection petitions, compensation dispute applications, stay vacation rejoinders, affidavits, and RTI notices) with verified statutory citations and versioned export rather than requiring manual formatting from scratch.
+
+### FR-KISAN-04: WhatsApp Kisan Grievance Bot & Real Voice NLP Intelligence
+The system MUST provide a simulated WhatsApp Kisan Grievance Bot (`WhatsAppKisanBot`) with:
+1. **Dynamic Multi-Corridor Parcel Search**: Real-time statutory lookup across all 5 national corridors for survey numbers (e.g. 116/1, 118/2A, 187/2, 88/1, 412/1) retrieving authentic landowner identity, sanctioned compensation, PFMS DBT status, bank UTR, court stays, and residual land hectarage.
+2. **Conversational Intent NLP**: Authentic handling of farmer queries for greetings, compensation rules and statutory timelines, Sections 3A/3D/3H explanations, 100% Solatium calculations, court stay escrow protections, and Section 3G(5) arbitration objections.
+3. **Inline Voice Input & Echo-Free Voice Call**: Dedicated inline microphone button with real-time interim speech recognition and visual feedback, paired with acoustic feedback cancellation that automatically pauses speech recognition while the bot synthesizes audio responses.

@@ -619,7 +619,7 @@ code, pre, kbd, samp,
   border-right: 1.5px solid #cbd5e1;
 }
 
-/* Flagship Policy Simulation Tab (Wider & Bolder — outline only when active) */
+/* Flagship Policy Simulation Tab (Wider & Bolder - outline only when active) */
 .nav-tab-btn[data-tab="simulation-hub"] {
   min-width: 200px;
   padding: 7px 20px;
@@ -627,7 +627,7 @@ code, pre, kbd, samp,
   font-weight: 800;
   font-size: 0.83rem;
   letter-spacing: 0.2px;
-  /* NO permanent border/background/shadow — inherits base .nav-tab-btn styles */
+  /* NO permanent border/background/shadow - inherits base .nav-tab-btn styles */
 }
 
 .nav-tab-btn[data-tab="simulation-hub"]:hover {
@@ -1321,7 +1321,7 @@ code, pre, kbd, samp,
   margin-right: 4px;
 }
 
-/* Individual Highway Corridor Buttons — Clean, High-Contrast Compact Pills */
+/* Individual Highway Corridor Buttons - Clean, High-Contrast Compact Pills */
 .quick-proj-btn {
   background: #ffffff;
   border: 1.5px solid #cbd5e1;
@@ -5068,7 +5068,7 @@ code, pre, kbd, samp,
   color: #ffffff;
 }
 
-/* Role Advisory Alert Bar — GoI Official Notification Strip */
+/* Role Advisory Alert Bar - GoI Official Notification Strip */
 .role-advisory-bar {
   display: flex;
   align-items: center;
@@ -7437,7 +7437,7 @@ code, pre, kbd, samp,
   filter: none;
 }
 
-/* Corridor Lifecycle Audit Bar — Crisp White Executive Card */
+/* Corridor Lifecycle Audit Bar - Crisp White Executive Card */
 .corridor-lifecycle-strip,
 .sih-pitch-tour-strip {
   background: #ffffff;
@@ -8798,6 +8798,39 @@ html.lang-hi h4 {
   background: #075E54;
 }
 
+.whatsapp-mic-btn {
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.whatsapp-mic-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.whatsapp-mic-btn.mic-recording {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #ef4444;
+  animation: wa-mic-pulse 1s infinite alternate;
+}
+
+@keyframes wa-mic-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  100% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
 /* ==========================================================================
    FEATURE: 30-SEC EVALUATOR GIS MAP FAST-TOUR & SPOTLIGHT SHOWCASE
    ========================================================================== */
@@ -8824,7 +8857,7 @@ html.lang-hi h4 {
   100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
 }
 
-/* MAP badge — separate clickable area inside cockpit nav tab */
+/* MAP badge - separate clickable area inside cockpit nav tab */
 .nav-map-badge {
   cursor: pointer;
   background: #059669;
@@ -8841,7 +8874,7 @@ html.lang-hi h4 {
   70%  { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
   100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
 }
-/* Split cockpit tab — text and badge sit side-by-side, both clickable */
+/* Split cockpit tab - text and badge sit side-by-side, both clickable */
 .nav-tab-btn--split {
   display: inline-flex;
   align-items: center;
@@ -9639,7 +9672,7 @@ body.map-fullscreen-active .panel-card.map-card-expanded-fullscreen {
 }
 
 /* ==========================================================================
-   CITIZEN CORNER v2 — Hub & Spoke (Floating button + Bottom Sheet)
+   CITIZEN CORNER v2 - Hub & Spoke (Floating button + Bottom Sheet)
    ========================================================================== */
 
 /* Floating trigger - Vibrant Ocean Teal / Electric Cyan Civic Palette (High Pop, Zero Clash) */
