@@ -161,7 +161,7 @@
                   </div>
                 </button>
 
-                <button class="hdr-tools-card-item" role="menuitem"
+                <button class="hdr-tools-card-item" id="btn-quick-award-calc" role="menuitem"
                   onclick="event.stopPropagation(); if(window.openAwardCalculator) window.openAwardCalculator(); else if(window.awardCalculator) window.awardCalculator.open();"
                   title="RFCTLARR Section 23/3G Statutory Award &amp; Solatium Calculator">
                   <div class="hdr-tool-icon-box icon-calc">
@@ -177,7 +177,7 @@
                   </div>
                 </button>
 
-                <button class="hdr-tools-card-item" role="menuitem"
+                <button class="hdr-tools-card-item" id="btn-quick-kisan-portal" role="menuitem"
                   onclick="event.stopPropagation(); if(window.openKisanPortal) window.openKisanPortal(); else if(window.kisanPortal) window.kisanPortal.open();"
                   title="Kisan Seva &amp; Citizen Landowner Transparency Portal">
                   <div class="hdr-tool-icon-box icon-kisan">
@@ -316,7 +316,7 @@
       </div>
 
       <!-- COMPACT EVALUATOR SPOTLIGHT STRIP: INTERACTIVE GIS CADASTRAL MAP SHORTCUT -->
-      <div class="gis-spotlight-hero-card gis-spotlight-compact" onclick="window.navigateToGisMap(118)" title="Click to view interactive GIS Cadastral Map">
+      <div class="gis-spotlight-hero-card gis-spotlight-compact" id="spotlight-strip-card" onclick="window.navigateToGisMap(118)" title="Click to view interactive GIS Cadastral Map">
         <div class="gis-spotlight-compact-left">
           <div class="gis-spotlight-icon-badge">
             <span class="gis-live-pulse-dot"></span>
@@ -324,18 +324,18 @@
           </div>
           <div class="gis-spotlight-text-group">
             <div class="gis-spotlight-headline-line">
-              <strong class="gis-spotlight-title" data-i18n="gis_spotlight_title">Live 12.0 Km Corridor Cadastral Alignment &amp; High Court Stay Map</strong>
+              <strong class="gis-spotlight-title" id="spotlight-corridor-name" data-i18n="gis_spotlight_title">Live 12.0 Km Corridor Cadastral Alignment &amp; High Court Stay Map</strong>
               <span class="gis-spotlight-pill-30s">⚡ 30-Sec Tour</span>
-              <span class="gis-chip chip-danger">⚠️ Sy 118/2A Stay (Km 5.0)</span>
-              <span class="gis-chip">📍 6 Parcels</span>
+              <span class="gis-chip chip-danger" id="spotlight-bottleneck-chip">⚠️ Sy 118/2A Stay (Km 5.0)</span>
+              <span class="gis-chip" id="spotlight-parcels-count">📍 6 Parcels</span>
             </div>
-            <p class="gis-spotlight-desc" data-i18n="gis_spotlight_desc">
+            <p class="gis-spotlight-desc" id="spotlight-desc-text" data-i18n="gis_spotlight_desc">
               Directly inspect Bhoomi Rashi cadastral polygons, RoW centerlines, satellite imagery &amp; ex-parte High Court injunction at Km 5.0.
             </p>
           </div>
         </div>
         <div class="gis-spotlight-compact-right" style="display: flex; align-items: center; gap: 8px;">
-          <button class="btn-gis-spotlight-launch btn-gis-compact" onclick="event.stopPropagation(); window.navigateToGisMap(118);">
+          <button class="btn-gis-spotlight-launch btn-gis-compact" id="btn-spotlight-explore" onclick="event.stopPropagation(); window.navigateToGisMap(118);">
             <span>🚀 Explore Map</span>
             <span class="btn-gis-arrow">&rarr;</span>
           </button>
@@ -573,7 +573,7 @@
             </div>
           </div>
           <div class="scraper-hub-actions">
-            <span class="badge-portals-online">✓ 15 / 15 PORTALS OPERATIONAL</span>
+            <span class="badge-portals-online">ADAPTER REGISTRY (HONEST STATUS)</span>
             <button id="btn-scrape-all-portals" class="btn-scrape-all">
               <span>⚡ Run Concurrent 15-Agency Scrape</span>
             </button>
@@ -857,6 +857,8 @@
       
       <!-- Role Command & Context Banner (Adapts dynamically by Role) -->
       <div id="role-command-banner-container"></div>
+      <!-- Active Dataset & Recommended Officer Workflow Guidance Container -->
+      <div id="active-ingestion-guidance-container"></div>
 
       <!-- 5-STAGE STATUTORY LIFECYCLE STEPPER -->
       <section class="lifecycle-stepper-section" aria-label="Statutory Land Acquisition Lifecycle Journey">
@@ -1396,7 +1398,7 @@
           <div style="background: var(--primary-subtle); border: 1px solid var(--primary-border); padding: 16px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; margin-top: 18px;">
             <div>
               <h4 style="font-size: 0.98rem; font-weight: 700; color: var(--primary);">Automated Statutory Lifecycle Audit</h4>
-              <p style="font-size: 0.82rem; color: var(--text-secondary);">Executes all 6 steps sequentially with live UI state updates, demonstrating full compliance with MoRTH Land Acquisition statutory requirements.</p>
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">Executes all 6 steps sequentially with live UI state updates, demonstrating full compliance with DoLR (MoRD) multi-sector statutory requirements.</p>
             </div>
             <button class="btn-action btn-primary" onclick="window.testRunner.runFullWalkthroughDemo()">
               Execute Full Statutory Lifecycle Audit
@@ -1832,10 +1834,10 @@
     <div class="gov-footer-bottom">
       <div>
         <span>Portal Content Managed by: Department of Land Resources (DoLR), Ministry of Rural Development, New Delhi</span> | 
-        <span>Hosting: Neon Cloud PostgreSQL &amp; Google Drive Immutable Vault</span>
+        <span>Database: PostgreSQL+PostGIS (Prod) / SQLite (Local Dev)</span>
       </div>
       <div>
-        <span>Last Reviewed & Updated: 08-Sep-2026</span> | 
+        <span>Last Reviewed & Updated: 23-Dec-2026</span> | 
         <span>Version: v0.10.2 Pure C++ Edition</span>
       </div>
     </div>
@@ -2928,7 +2930,7 @@
       <div id="cc-screen-hub" class="cc-screen cc-screen-active">
         <div class="cc-sheet-header">
           <div>
-            <div class="cc-hdr-eyebrow">🇮🇳 DIGITAL INDIA · MoRTH Land Acquisition</div>
+            <div class="cc-hdr-eyebrow">🇮🇳 DIGITAL INDIA · DoLR (MoRD) Multi-Sector Land Acquisition</div>
             <h2 class="cc-hdr-title">Citizen &amp; Landowner Self-Service Portal</h2>
           </div>
           <button class="cc-close-btn" onclick="window.closeCitizenCorner()">✕</button>
@@ -3135,5 +3137,6 @@
     };
     document.addEventListener("keydown", e => { if (e.key === "Escape") window.closeCitizenCorner(); });
   </script>
+  <script src="js/offline_field_sync.js"></script>
 </body>
 </html>

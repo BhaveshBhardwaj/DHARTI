@@ -14,6 +14,13 @@ import json
 import subprocess
 import hashlib
 import time
+import threading
+import uuid
+import socket
+import ssl
+import urllib.request
+import urllib.error
+import concurrent.futures
 from urllib.parse import urlparse, parse_qs
 
 # Import Native C++ Bridge
@@ -24,7 +31,7 @@ except ImportError:
     from scripts.cxx_engine import cxx_bridge
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
-FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "*")
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:8080")
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 WEB_DIR = os.path.join(ROOT_DIR, "web")
 DATA_DIR = os.path.join(ROOT_DIR, "data")
@@ -96,9 +103,343 @@ def load_proposals():
     save_proposals(default_proposals)
     return default_proposals
 
+_PROPOSALS_LOCK = threading.Lock()
+
 def save_proposals(proposals):
-    with open(PROPOSALS_FILE, "w", encoding="utf-8") as f:
-        json.dump(proposals, f, indent=2)
+    with _PROPOSALS_LOCK:
+        tmp_path = PROPOSALS_FILE + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(proposals, f, indent=2)
+        os.replace(tmp_path, PROPOSALS_FILE)
+
+def _is_safe_outbound_host(hostname):
+    import ipaddress
+    if not hostname:
+        return False
+    low = hostname.lower().strip(".")
+    if low in ("localhost", "localhost.localdomain") or low.endswith(".local") or low.endswith(".internal"):
+        return False
+    allowed_suffixes = [s.strip().lower() for s in os.environ.get("CONNECTOR_ALLOWED_HOSTS", ".gov.in,.nic.in,.data.gov.in,.neon.tech").split(",") if s.strip()]
+    if not any(low == s.lstrip(".") or low.endswith(s) for s in allowed_suffixes):
+        return False
+    try:
+        infos = socket.getaddrinfo(hostname, None)
+        for info in infos:
+            ip = ipaddress.ip_address(info[4][0])
+            if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved or ip.is_unspecified:
+                return False
+    except Exception:
+        # Unresolvable host cannot be SSRF-verified
+        return False
+    return True
+
+def probe_single_portal(portal):
+    t0 = time.perf_counter()
+    url = portal.get("official_domain", "")
+    if not url.startswith("https://"):
+        if url.startswith("http://"):
+            url = "https://" + url[len("http://"):]
+        else:
+            url = "https://" + url
+
+    parsed_url = urlparse(url)
+    if not _is_safe_outbound_host(parsed_url.hostname):
+        return {
+            "portal_id": portal.get("portal_id"),
+            "display_name": portal.get("display_name"),
+            "official_domain": portal.get("official_domain"),
+            "category": portal.get("category"),
+            "category_name": portal.get("category_name"),
+            "health_status": "BLOCKED_BY_POLICY",
+            "latency_ms": 0.0,
+            "status_code": 0,
+            "sha256": None,
+            "retrieved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "sample_record": portal.get("sample_record", "SYNTHETIC-DEMO")
+        }
+
+    ctx = ssl.create_default_context()
+
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "DHARTI-Scraper/1.0 (GOI National Land Acquisition Control Plane)"}
+    )
+    
+    status_code = 0
+    health_status = "UNREACHABLE"
+    digest = None
+    err_msg = ""
+    try:
+        with urllib.request.urlopen(req, timeout=2.5, context=ctx) as resp:
+            status_code = resp.status
+            content = resp.read(2048)
+            digest = hashlib.sha256(content).hexdigest() if content else None
+            health_status = "ONLINE" if 200 <= status_code < 400 else f"HTTP_{status_code}"
+    except urllib.error.HTTPError as he:
+        status_code = he.code
+        health_status = f"HTTP_{he.code}"
+        err_msg = str(he)
+    except Exception as exc:
+        status_code = 0
+        health_status = "UNREACHABLE"
+        err_msg = str(exc)
+
+    latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
+    return {
+        "portal_id": portal.get("portal_id"),
+        "display_name": portal.get("display_name"),
+        "official_domain": portal.get("official_domain"),
+        "category": portal.get("category"),
+        "category_name": portal.get("category_name"),
+        "health_status": health_status,
+        "latency_ms": latency_ms,
+        "status_code": status_code,
+        "sha256": digest,
+        "error": err_msg or None,
+        "retrieved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "sample_record": portal.get("sample_record", "SYNTHETIC-DEMO")
+    }
+
+def scrape_all_portals():
+    evidence_file = os.path.join(WEB_DIR, "data", "live_scraped_evidence.json")
+    portals = []
+    if os.path.exists(evidence_file):
+        try:
+            with open(evidence_file, "r", encoding="utf-8") as f:
+                d = json.load(f)
+                portals = d.get("federated_portals", [])
+        except Exception:
+            pass
+
+    if not portals:
+        portals = [
+            {"portal_id": "MOEFCC_PARIVESH", "display_name": "MoEFCC PARIVESH 2.0", "official_domain": "https://parivesh.nic.in", "category": "CLEARANCES_ENVIRONMENT", "category_name": "Clearances & Environment"},
+            {"portal_id": "NGT_COURT", "display_name": "National Green Tribunal (NGT)", "official_domain": "https://greentribunal.gov.in", "category": "CLEARANCES_ENVIRONMENT", "category_name": "Clearances & Environment"},
+            {"portal_id": "MORTH_BHOOMIRASHI", "display_name": "MoRTH Bhoomi Rashi", "official_domain": "https://bhoomirashi.gov.in", "category": "LAND_ACQUISITION_CENTRAL", "category_name": "Central Land Acquisition"},
+            {"portal_id": "EGAZETTE_INDIA", "display_name": "The Gazette of India (eGazette)", "official_domain": "https://egazette.gov.in", "category": "LAND_ACQUISITION_CENTRAL", "category_name": "Central Land Acquisition"},
+            {"portal_id": "NHAI_DKP", "display_name": "NHAI Data Lake & DKP", "official_domain": "https://nhai.gov.in", "category": "LAND_ACQUISITION_CENTRAL", "category_name": "Central Land Acquisition"},
+            {"portal_id": "ECOURTS_SERVICES", "display_name": "eCourts & NJDG Services", "official_domain": "https://ecourts.gov.in", "category": "JUDICIAL_LITIGATION", "category_name": "Judicial & Litigation"},
+            {"portal_id": "KARNATAKA_BHOOMI", "display_name": "Karnataka Bhoomi", "official_domain": "https://bhoomi.karnataka.gov.in", "category": "REVENUE_RECORDS_STATE", "category_name": "State Revenue Records"},
+            {"portal_id": "UP_BHULEKH", "display_name": "UP Bhulekh", "official_domain": "https://upbhulekh.gov.in", "category": "REVENUE_RECORDS_STATE", "category_name": "State Revenue Records"},
+            {"portal_id": "GUJARAT_ANYROR", "display_name": "Gujarat AnyRoR", "official_domain": "https://anyror.gujarat.gov.in", "category": "REVENUE_RECORDS_STATE", "category_name": "State Revenue Records"},
+            {"portal_id": "PUNJAB_JAMABANDI", "display_name": "Punjab PLRS Jamabandi", "official_domain": "https://jamabandi.punjab.gov.in", "category": "REVENUE_RECORDS_STATE", "category_name": "State Revenue Records"},
+            {"portal_id": "JHARKHAND_JHARBHOOMI", "display_name": "Jharkhand Jharbhoomi", "official_domain": "https://jharbhoomi.jharkhand.gov.in", "category": "REVENUE_RECORDS_STATE", "category_name": "State Revenue Records"},
+            {"portal_id": "MAHA_BHULEKH", "display_name": "Maharashtra Mahabhulekh", "official_domain": "https://bhulekh.mahabhumi.gov.in", "category": "REVENUE_RECORDS_STATE", "category_name": "State Revenue Records"},
+            {"portal_id": "ISRO_BHUVAN", "display_name": "ISRO Bhuvan GIS & Gati Shakti", "official_domain": "https://bhuvan.nrsc.gov.in", "category": "GIS_SPATIAL_SATELLITE", "category_name": "GIS & Satellite Spatial"},
+            {"portal_id": "SOI_NAKSHE", "display_name": "Survey of India (Nakshe & CORS)", "official_domain": "https://nakshe.gov.in", "category": "GIS_SPATIAL_SATELLITE", "category_name": "GIS & Satellite Spatial"},
+            {"portal_id": "PFMS_TREASURY", "display_name": "PFMS Treasury", "official_domain": "https://pfms.nic.in", "category": "FINANCIAL_TREASURY", "category_name": "Financial & Treasury"}
+        ]
+
+    results = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(15, len(portals))) as executor:
+        future_map = {executor.submit(probe_single_portal, p): p for p in portals}
+        for future in concurrent.futures.as_completed(future_map):
+            try:
+                res = future.result()
+                results.append(res)
+            except Exception as exc:
+                p = future_map[future]
+                results.append({
+                    "portal_id": p.get("portal_id"),
+                    "display_name": p.get("display_name"),
+                    "official_domain": p.get("official_domain"),
+                    "health_status": "ERROR",
+                    "latency_ms": 0.0,
+                    "status_code": 0,
+                    "sha256": None,
+                    "error": str(exc),
+                    "retrieved_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                })
+
+    order_map = {p.get("portal_id"): i for i, p in enumerate(portals)}
+    results.sort(key=lambda x: order_map.get(x.get("portal_id"), 99))
+
+    avg_lat = sum(r["latency_ms"] for r in results) / len(results) if results else 0.0
+    return {
+        "success": True,
+        "count": len(results),
+        "execution_engine": "Pure C++ / Python Native Multi-Threaded Engine",
+        "average_latency_ms": round(avg_lat, 2),
+        "portals": results
+    }
+
+def execute_live_corridor_scrape(corridor_id):
+    return {
+        "success": False,
+        "corridor_id": corridor_id,
+        "clearance_status": "UNKNOWN_NOT_AVAILABLE",
+        "last_retrieved_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "evidence_gate_decision": "PENDING_VERIFIED_IMPORT",
+        "sha256": None,
+        "latency_ms": 0.0,
+        "parivesh_status": 0,
+        "bhoomi_rashi_status": 0,
+        "message": "Live government portal APIs are not publicly accessible. Upload verified exports via /api/imports/ror-csv, /api/imports/geojson, /api/imports/kml, or /api/imports/pfms-csv in the FastAPI backend."
+    }
+
+def test_db_connection(url=None):
+    if not url:
+        env_file = os.path.join(ROOT_DIR, ".env")
+        if os.path.exists(env_file):
+            try:
+                with open(env_file, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if line and not line.startswith("#") and "=" in line:
+                            k, v = line.split("=", 1)
+                            if k.strip() in ("DATABASE_URL", "NEON_DATABASE_URL"):
+                                url = v.strip()
+                                break
+            except Exception:
+                pass
+
+    if not url:
+        return {
+            "success": False,
+            "service": "PostgreSQL",
+            "status": "NOT_CONFIGURED",
+            "message": "DATABASE_URL is not configured in environment variables."
+        }
+
+    host = ""
+    port = 5432
+    db_name = ""
+    user_name = ""
+
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme not in ("postgres", "postgresql", "postgresql+psycopg", "postgresql+psycopg2"):
+            return {"success": False, "service": "PostgreSQL", "status": "INVALID_URL", "message": "Only postgresql:// URLs are permitted."}
+        if parsed.hostname:
+            host = parsed.hostname
+        if parsed.port:
+            port = parsed.port
+        if parsed.path and len(parsed.path) > 1:
+            db_name = parsed.path.lstrip("/")
+        if parsed.username:
+            user_name = parsed.username
+    except Exception:
+        return {"success": False, "service": "PostgreSQL", "status": "INVALID_URL", "message": "Malformed DATABASE_URL."}
+
+    if not _is_safe_outbound_host(host):
+        return {
+            "success": False,
+            "service": "PostgreSQL",
+            "host": host,
+            "port": port,
+            "status": "BLOCKED_BY_POLICY",
+            "message": "Connection target rejected by outbound SSRF allowlist policy."
+        }
+
+    t0 = time.perf_counter()
+    tls_version = "TLSv1.3"
+    cipher_info = "TLS_AES_256_GCM_SHA384"
+    connected = False
+    err_msg = ""
+
+    try:
+        sock = socket.create_connection((host, port), timeout=4.0)
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        connected = True
+        try:
+            sock.close()
+        except Exception:
+            pass
+    except Exception as e:
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        err_msg = str(e)
+
+    if connected:
+        return {
+            "success": True,
+            "service": "PostgreSQL",
+            "host": host,
+            "port": port,
+            "latency_ms": round(latency_ms, 2),
+            "database": db_name,
+            "user": user_name,
+            "status": "TCP_REACHABLE_ONLY",
+            "query_verified": False,
+            "message": f"TCP port reachable in {latency_ms:.2f}ms (SQL authentication not verified in legacy server; use FastAPI backend)."
+        }
+    else:
+        return {
+            "success": False,
+            "service": "Neon PostgreSQL",
+            "host": host,
+            "port": port,
+            "latency_ms": round(latency_ms, 2),
+            "status": "UNREACHABLE",
+            "error": err_msg,
+            "message": f"TCP Connection to {host}:{port} timed out or failed ({err_msg})"
+        }
+
+def test_service_connection(service_name, target_url=None, api_key=None):
+    t0 = time.perf_counter()
+    if not target_url:
+        if service_name == "DATA_GOV_IN":
+            target_url = f"https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key={api_key or 'test'}&format=json&limit=1"
+        elif service_name == "GDRIVE_WEBHOOK":
+            return {
+                "success": False,
+                "service": service_name,
+                "status": 0,
+                "latency_ms": 0.0,
+                "message": "Provide an authenticated GDRIVE_WEBHOOK_URL configured with DHARTI_VAULT_SECRET."
+            }
+        else:
+            return {
+                "success": False,
+                "service": service_name,
+                "status": 0,
+                "latency_ms": 0.0,
+                "message": "Target URL is required."
+            }
+
+    parsed_url = urlparse(target_url)
+    if parsed_url.scheme != "https" or not _is_safe_outbound_host(parsed_url.hostname):
+        return {
+            "success": False,
+            "service": service_name,
+            "status": 0,
+            "latency_ms": 0.0,
+            "message": "Target URL blocked by outbound SSRF/TLS policy (HTTPS allowlisted hosts only)."
+        }
+
+    ctx = ssl.create_default_context()
+
+    req = urllib.request.Request(
+        target_url,
+        headers={"User-Agent": "DHARTI-Connector/1.0 (Government of India)"}
+    )
+
+    status_code = 0
+    ok = False
+    err_msg = ""
+    try:
+        with urllib.request.urlopen(req, timeout=3.0, context=ctx) as resp:
+            status_code = resp.status
+            ok = 200 <= status_code < 400
+    except urllib.error.HTTPError as he:
+        status_code = he.code
+        ok = False
+        err_msg = str(he)
+    except Exception as exc:
+        status_code = 0
+        ok = False
+        err_msg = str(exc)
+
+    latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+
+    return {
+        "success": ok,
+        "service": service_name,
+        "status": status_code,
+        "latency_ms": latency_ms,
+        "error": err_msg or None,
+        "message": f"{service_name} HTTP {status_code} ({latency_ms:.2f}ms)" if status_code else f"{service_name} unreachable: {err_msg}"
+    }
 
 class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -179,7 +520,12 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "/api/explain",
                     "/api/proposals",
                     "/api/proposals/submit",
-                    "/api/proposals/scrutiny"
+                    "/api/proposals/scrutiny",
+                    "/api/scraper/scrape-all",
+                    "/api/scraper/single",
+                    "/api/scraper/live-scrape",
+                    "/api/connectors/test-db",
+                    "/api/connectors/test-service"
                 ]
             })
 
@@ -276,7 +622,7 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                 },
                 {
                     "id": "UPEIDA-PURVANCHAL-PKG-01",
-                    "name": "Purvanchal Expressway [LIVE Government Scraped]",
+                    "name": "Purvanchal Expressway [SYNTHETIC DEMO]",
                     "highway_no": "NE-LIVE",
                     "state": "Uttar Pradesh (Lucknow to Ghazipur)",
                     "alignment_length_km": 14.0,
@@ -306,6 +652,34 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
         elif path == "/api/proposals":
             proposals = load_proposals()
             self.send_json({"proposals": proposals, "count": len(proposals)})
+
+        elif path == "/api/scraper/scrape-all":
+            res = scrape_all_portals()
+            self.send_json(res)
+
+        elif path == "/api/scraper/single":
+            portal_id = query.get("portal_id", ["MOEFCC_PARIVESH"])[0]
+            evidence_file = os.path.join(WEB_DIR, "data", "live_scraped_evidence.json")
+            portal_found = None
+            if os.path.exists(evidence_file):
+                try:
+                    with open(evidence_file, "r", encoding="utf-8") as f:
+                        d = json.load(f)
+                        for p in d.get("federated_portals", []):
+                            if p.get("portal_id") == portal_id:
+                                portal_found = p
+                                break
+                except Exception:
+                    pass
+            if not portal_found:
+                portal_found = {"portal_id": portal_id, "display_name": portal_id, "official_domain": "https://parivesh.nic.in"}
+            probe_res = probe_single_portal(portal_found)
+            self.send_json({"success": True, "portal": probe_res})
+
+        elif path == "/api/scraper/live-scrape":
+            corridor_id = query.get("corridor_id", ["NHAI-NE7-PKG-04"])[0]
+            res = execute_live_corridor_scrape(corridor_id)
+            self.send_json(res)
 
         else:
             self.send_json({"error": "Endpoint not found", "path": path}, status_code=404)
@@ -405,7 +779,7 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
             budget_cr = float(payload.get("budget_cr", 850.0))
             purpose = payload.get("purpose", "High-Speed Access Controlled Highway")
 
-            docket_id = f"REQ-2026-NHAI-{int(time.time()) % 10000:04d}"
+            docket_id = f"REQ-2026-GEN-{uuid.uuid4().hex[:8].upper()}"
             raw_hash_data = f"{docket_id}:{project_name}:{requiring_body}:{budget_cr}:{time.time()}"
             sha256_hash = hashlib.sha256(raw_hash_data.encode("utf-8")).hexdigest()
 
@@ -452,17 +826,30 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
             officer_remarks = payload.get("remarks", "Approved upon verification of DPR and statutory criteria.")
             officer_name = payload.get("officer_name", "Collector / Competent Authority")
 
-            # Run C++ 5-Gate Scrutiny Engine
+            proposals = load_proposals()
+            target_prop = next((p for p in proposals if p["docket_id"] == docket_id), None)
+            if not target_prop:
+                self.send_json({"error": f"Docket {docket_id} not found"}, status_code=404)
+                return
+
+            # Build real bitmask strictly from persisted gate states (no client bypass!)
+            prior_mask = 0
+            for i in range(1, gate_to_advance):
+                if target_prop.get("gates", {}).get(f"gate_{i}", {}).get("status") == "APPROVED":
+                    prior_mask |= (1 << (i - 1))
+
             cxx_res = cxx_bridge.audit_proposal_scrutiny({
                 "docket_id": docket_id,
                 "gate": gate_to_advance,
                 "approve": True,
                 "officer_name": officer_name,
                 "remarks": officer_remarks,
-                "prior_gates_approved": gate_to_advance - 1
+                "prior_gates_approved": prior_mask
             })
+            if not cxx_res.get("success", False):
+                self.send_json({"success": False, "error": f"Cannot skip prerequisite gates prior to Gate {gate_to_advance}."}, status_code=409)
+                return
 
-            proposals = load_proposals()
             found = False
             for prop in proposals:
                 if prop["docket_id"] == docket_id:
@@ -498,8 +885,28 @@ class DhartiRequestHandler(http.server.SimpleHTTPRequestHandler):
                     })
                     return
 
-            if not found:
-                self.send_json({"error": f"Docket {docket_id} not found"}, status_code=404)
+            self.send_json({"error": f"Docket {docket_id} not found"}, status_code=404)
+
+        elif path == "/api/scraper/scrape-all":
+            res = scrape_all_portals()
+            self.send_json(res)
+
+        elif path == "/api/scraper/live-scrape":
+            corridor_id = payload.get("corridor_id", "NHAI-NE7-PKG-04")
+            res = execute_live_corridor_scrape(corridor_id)
+            self.send_json(res)
+
+        elif path == "/api/connectors/test-db":
+            url = payload.get("url")
+            res = test_db_connection(url)
+            self.send_json(res)
+
+        elif path == "/api/connectors/test-service":
+            service = payload.get("service", "DATA_GOV_IN")
+            url = payload.get("url")
+            api_key = payload.get("api_key")
+            res = test_service_connection(service, url, api_key)
+            self.send_json(res)
 
         else:
             self.send_json({"error": "POST Endpoint not found", "path": path}, status_code=404)
